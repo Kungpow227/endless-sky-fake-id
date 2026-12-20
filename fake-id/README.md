@@ -1,15 +1,15 @@
-# Fake ID 1.0
+# Fake ID 1.0.2 beta
 
-An identity-forgery plugin for **Endless Sky 0.11.4**. Buy a new name,
+An identity-forgery plugin for **Endless Sky 0.11.4** (also loads on 0.10.4). Buy a new name,
 inherit a dead person's life, cover a stolen military hull, work for
 Mr. Salieri, go undercover for the Navy, found a Freehold, seize
-worlds, or build a business empire on forged paper. 586 missions, two
+worlds, or build a business empire on forged paper. 592 missions, two
 alternative starts, two governments (the Freehold and the Salieri
 Family).
 
 ## Install
 
-1. Extract `fake-id-v2.zip` **into your Endless Sky `plugins` folder
+1. Extract `fake-id-v1.0.2-beta.zip` **into your Endless Sky `plugins` folder
    itself**. The zip already contains a `fake-id/` folder, so you
    should end up with:
 
@@ -57,8 +57,9 @@ mechanical depends on it.
 Buy a **Forged Identity** (1,000,000 credits) from a pirate outfitter,
 then take the **"A clean slate"** job on a pirate world. Accepting
 consumes the outfit and resets reputation with Republic, Free Worlds,
-Syndicate, Merchant, Militia, Deep, and Pirate to 0 — good reputation
-is wiped too. Alien governments are not reset. Tribute from dominated
+Syndicate, Merchant, Militia, and Deep to 0 — good reputation
+is wiped too. Pirate standing becomes +25: you bought the name through
+their forger, so pirates leave their own customers alone. Alien governments are not reset. Tribute from dominated
 worlds is cleared: worlds that feared your old name no longer know
 you. (In 0.10.4 the tribute clearing may only fully register after a
 save/reload.)
@@ -70,7 +71,7 @@ Other identity outfits, all at pirate outfitters:
 | Forged Identity | 1,000,000 | The standard clean slate |
 | First Papers | 250,000 | Not sold; earned via the forger's apprentice path (below) |
 | Dead Man's Papers | 400,000 | Inherit a dead person's life (below) |
-| Immaculate Identity | 2,500,000 | Premium papers; needs Syndicate reputation ≥ 50 to buy |
+| Immaculate Identity | 2,500,000 | Premium papers, no reputation gate. Grants +25 reputation with all seven human governments while worn — burn or abandon the name and the standing dies with it |
 | Transponder Spoof | 100,000 | Scan interference + radar jamming; cuts inspection odds |
 
 Broke pilots: land on a pirate world holding under 2,000,000 credits
@@ -142,17 +143,24 @@ problem is only ever a hull that is not yours on paper.
 ## Dead Man's Papers
 
 400,000 credits buys a dead person's life — and it is a gamble. One of
-360 names (182 male / 178 female; pronouns follow the draw). The first time you claim papers — bought, looted, or in Dead Man Walking — the forger asks once what kind of name fits your face (a man's, a woman's, or doesn't matter) and remembers it; the identity ledger shows the preference and lets you change it for future draws, a biography,
+400 names (202 male / 198 female; pronouns follow the draw). The first time you claim papers — bought, looted, or in Dead Man Walking — the forger asks once what kind of name fits your face (a man's, a woman's, or doesn't matter) and remembers it; the identity ledger shows the preference and lets you change it for future draws, a biography,
 relationship residue, a keepsake, and reputation jitter (±10). The
 forger reads the whole dossier aloud when you claim the name — who they
 were, how they died, who their friends and enemies are, what they owed
-or left behind — and the identity ledger will read it back any time.
-Nine profiles: nobody (22%), wanted (14%, +300,000 stash, Republic
-warrants), runner (14%, −500,000 lien, Syndicate wants the name erased),
-officer (10%, −250,000), heir (8%, +200,000 estate), defector (10%),
-explorer (8%, +150,000 chart cache, friends everywhere), bounty hunter
-(9%, +200,000 bounties owed, pirates want the name dead), and
-aristocrat (5%, +500,000 inheritance, doors open). Sometimes you draw
+or left behind — and the identity ledger will read it back any time, at any port you can
+land at — even a bounty-hunter name the pirates would shoot on sight
+gets its page read.
+Ten profiles: nobody (21.2%), wanted (13.0%, +300,000 stash, Republic
+warrants), runner (13.1%, −500,000 lien, Syndicate wants the name erased),
+officer (9.6%, −250,000, pirates remember the uniform), heir (7.7%,
++200,000 estate, pirates read the name as prey), defector (9.1%,
+pirates read it as a soft target),
+explorer (7.6%, +150,000 chart cache, friends everywhere), bounty hunter
+(8.4%, +200,000 bounties owed, pirates want the name dead), inventor
+(6.0%, −300,000 grant clawbacks, the Syndicate is still angry, the Deep
+cites their papers — and if the name is Gunther Wachenstein, the dossier
+has a little extra to say), and aristocrat (4.4%, +500,000 inheritance,
+doors open — and pirate patrols treat the title as a ransom note). Sometimes you draw
 a really good name. Sometimes you draw a bad one. Names never repeat
 in a save until a profile's pool is exhausted.
 
@@ -184,7 +192,7 @@ bluff at the risk of burning the identity itself. Aristocrat yachts
 dock at luxury worlds (Martini). Selling a title as-is pays a fifth
 of hull value, warned and permanent. Business stakes pay weekly for
 a fixed term only while you wear the name (2,000×6 nobody up to
-30,000×8 aristocrat; max 12,000–240,000), claimed in person from a
+30,000×8 aristocrat; inventor patent royalties 12,000×8; max 12,000–240,000), claimed in person from a
 manager who may recognize the face; disputes pause payments until
 settled in person (30,000 audit fee or bluff). Burn or abandon the
 identity before claiming and everything titled to it — ships, locker,
@@ -228,6 +236,44 @@ two settlements and a landing; refusing costs Merchant −25 / Syndicate
   cannot override a clean-slate or dead-man dossier. It reports where
   your ship's story doesn't match your papers, your name preference,
   and every unclaimed asset/stake with its dock.
+
+**The Experiment.** An inventor's name sometimes owns a ship (20% of
+inventor draws, ~1.2% of all papers): a Blackbird laboratory variant
+called *The Experiment*, every system aboard a one-off prototype. The
+reactor out-generates almost anything its size and out-heats its own
+cooling; the battery is enormous and shortens the thermal fuse; the
+toast array cools actively and eats energy to do it. The
+Almost-Teleport Drive jumps like a jump drive — any lane, 300 fuel a
+jump, and slow enough to plan a sandwich around. The Wachenstein Veil
+cloaks for seconds, not minutes. The arc projector is devastating and
+cannot aim. The point defense shoots missiles and only missiles. The
+nanobot interns repair the hull and weld doors shut; the doors are
+flavor, the repair is real, and neither will ever trap you. The engine
+flame is violet. None of it can be bought, none of it can be replaced,
+and selling the ship sells the only one there is. He was not building
+the future of civilization. He was building something that might
+explode before the future arrives.
+
+## Good deeds, in your own name
+
+Redemption is a campaign, not a purchase. **Witness protection** now
+has two doors on the same board: carry her to a forger for 400,000 as
+always, or hand her to Republic authorities for nothing — Republic
++10, Pirate −10, and the forger network cools; do it three times and
+the forger's witness work closes to you for good. She can only board
+once: whichever door she actually walks through is the only one that
+counts. **Deniable work** — hunting pirate raiders or Free Worlds
+raiders for an intermediary who is not a Republic officer — pays no
+credits, improves your Republic standing by 10 a job, costs you with
+the pirates, and runs at most once a week. Amnesty from Republic −100
+is roughly ten deeds over two months, not a shortcut. Handing the
+captured captain back to the Republic alive (+15 Republic, −10 Pirate)
+counts too, and is a different choice from selling him or letting him
+go. After three good deeds, someone from the Navy introduces herself —
+no uniform, a file with a second column — and offers you the undercover
+door into the Salieri arc early. Clearance and licenses are earned
+inside, not at the dock; refusing costs nothing, because she has no
+leverage yet. She remembers that she asked nicely.
 
 ## Mr. Salieri, the Family, and the Navy
 
@@ -346,8 +392,10 @@ mutineer on sight and welcome you among their ranks — and where names
 are bought. Your first assumed name ends the war; after that the
 frigate is a paperwork problem (hull inspection) instead of a treason
 problem. Sell the captain (1,500,000; Republic −50, Pirate +25),
-release him (Republic +10), or keep him in the brig. There is no
-ransom path for the captain. Takeoff is not free: a Navy frigate —
+release him (Republic +10), hand him to the Republic (good deed,
+below), or keep him in the brig. There is no ransom path for the
+captain — and if you sell or remove the Brig with him still in it,
+he escapes in port and every option closes. Takeoff is not free: a Navy frigate —
 your ship's own sister — with a gunboat on her flank is waiting in
 Aldhibain. Running south immediately escapes with damage; standing
 to fight a mirror match plus escort is costly and uncertain, and
