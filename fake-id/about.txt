@@ -1,4 +1,4 @@
-Fake ID 1.0
+Fake ID 1.0.3 beta
 
 Buy a Forged Identity outfit from a pirate outfitter (1,000,000 credits),
 then take the "A clean slate" job on a pirate world. The moment you
@@ -23,7 +23,7 @@ Freehold founding and world seizure, captives, and a full business
 layer (trade routes that get disrupted and need repair trips, stocks,
 gambling, hired merchants under risk policies you choose, mercenaries
 including Captain Vex on salary, loans that default into collection
-contracts, stations run by policy, smuggling, competitors, upkeep).
+contracts, stations run by policy, five tiers of smuggling (pirate short hops, Syndicate/Free Worlds customs runs, Republic runs, and cross-map long hauls), competitors, upkeep).
 And the brig: enslaved people can be bought, kept, sold, or freed —
 Brig outfit required, ratio-driven mutiny risk, inspections, and a
 genuine liberation exit. Dark, narrow, and consequential by design.

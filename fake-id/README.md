@@ -1,15 +1,15 @@
-# Fake ID 1.0.2 beta
+# Fake ID 1.0.3 beta
 
 An identity-forgery plugin for **Endless Sky 0.11.4** (also loads on 0.10.4). Buy a new name,
 inherit a dead person's life, cover a stolen military hull, work for
 Mr. Salieri, go undercover for the Navy, found a Freehold, seize
-worlds, or build a business empire on forged paper. 592 missions, two
+worlds, or build a business empire on forged paper. 597 missions, two
 alternative starts, two governments (the Freehold and the Salieri
 Family).
 
 ## Install
 
-1. Extract `fake-id-v1.0.2-beta.zip` **into your Endless Sky `plugins` folder
+1. Extract `fake-id-v1.0.3-beta.zip` **into your Endless Sky `plugins` folder
    itself**. The zip already contains a `fake-id/` folder, so you
    should end up with:
 
@@ -311,16 +311,31 @@ Forger-adjacent money, mostly gated on credits held rather than clean
 slates: trade routes (1,000,000 to buy in), stocks (500,000; sell at
 300,000/550,000), gambling (1,000,000 held, 100,000 stake), hired
 merchants (750,000) and mercenaries, loans, stations (5,000,000, three
-types), upgrades, smuggling contraband into Republic space (800,000 delivery;
-300,000 fines if caught), witness protection pickups on Republic
+types), upgrades, smuggling (five tiers, below), witness protection pickups on Republic
 worlds delivered to pirate forgers (400,000), competitors, upkeep, market shocks, and war-economy effects.
 Passive income shares one cooldown (~8 days): one payout per window,
 flat regardless of how much you own. Captives from boarding (10%)
 feed a captives economy: sell tiers 150k/320k/550k/1M, or ransom.
 
-Note: the 800,000 smuggle job gates on Pirate reputation ≥ 25 or made
-man — which the Stolen Colors start meets on day one. Whether that
-early availability stands is pending the author's call.
+Smuggling comes in tiers, all gated on Pirate reputation ≥ 25 or made
+man — which the Stolen Colors start meets on day one — plus free cargo
+space for the load:
+
+| Run | Route | Cargo | Pays | Caught |
+|---|---|---|---|---|
+| Short hop | pirate port → pirate port, 1–5 jumps | 10t | 200,000 | 10%: −50,000, Pirate −5 |
+| Customs run | → Syndicate / Free Worlds, 2–14 jumps | 10t | 450,000 | 15%: −150,000, Syndicate −10, Free Worlds −5 |
+| Republic run | → Republic, 2–8 jumps | 10t | 800,000 | 20%: −300,000, Republic −10 |
+| Long haul | pirate port → pirate port, 12–19 jumps | 20t | 1,000,000 | 25%: −350,000, Pirate −10 |
+| Cross-map | pirate port → pirate port, 20–30 jumps | 20t | 1,400,000 | 30%: −500,000, Pirate −15 |
+
+The customs run reaches 14 jumps because the Syndicate is a long way
+from the southern pirate ports (Bloodsea's nearest Syndicate world is
+11 jumps out) and there are no Free Worlds systems at the start of the
+game — the Free Worlds end of that route opens up as the campaign
+changes the map. The long pirate-to-pirate hauls pay the most because
+the route itself is the danger: the longer you fly, the more crews
+hear about the cargo.
 
 Businesses can go wrong in ways you have to travel to fix. Trade routes
 get disrupted: income pauses until you fly out and pay to rebuild
