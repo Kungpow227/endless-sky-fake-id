@@ -1,20 +1,50 @@
-# Fake ID 1.0.5 beta
+# Fake ID 1.0.6 beta
 
 An identity-forgery plugin for **Endless Sky 0.11.4** (also loads on 0.10.4). Buy a new name,
 inherit a dead person's life, cover a stolen military hull, work for
 Mr. Salieri, go undercover for the Navy, found a Freehold, seize
-worlds, or build a business empire on forged paper. 755 missions, two
+worlds, or build a business empire on forged paper. 763 missions, two
 alternative starts, two governments (the Freehold and the Salieri
 Family).
 
+## What's new in 1.0.6
+
+- **Pristine personas:** the Immaculate Identity now comes as a choice of
+  exemplary lives — a shelf of eight (War Hero, Aristocrat, Celebrated
+  Explorer, Philanthropist, Republic Navy Commander, Militia Commander,
+  Shipping Magnate, the Surgeon); the forger lays out a random four at
+  each claim. Rank is not paperwork: the commanders carry standing, not
+  licenses. Every persona also holds property in the name — a ship or an
+  account at a named port, claimed in person like any inheritance.
+- **Claims come to you:** hold identity papers and land at a pirate or
+  Freehold port, and the forger's claim conversation opens on landing —
+  no more hunting the job board. Same for the captured captain: the
+  brokers' 1,500,000 offer is now a landing scene at pirate ports.
+- **A second door to Mr. Salieri:** proven smugglers (3+ completed runs)
+  get recruited directly, on paid work, no inherited debt required.
+- **The Navy path, clarified and earned:** job listings now say plainly
+  that good deeds are counted toward a Navy approach — and it takes
+  five, earned over time. The captain surrendered counts double.
+- **Customs recognizes you:** inspection scenes now read your file —
+  per-profile lines for dead men's lives, per-persona lines for
+  pristine ones.
+- **Stocks scale:** the weekly market report pays (and charges) per
+  block held, up to ten blocks.
+- **Playtest fixes:** the identity ledger prints your exact brig
+  captive count; the rename prompt is a transponder registry scene;
+  witness job descriptions stand alone; review jobs say up front that
+  the report arrives at your next landing.
+- **Repo layout:** the data now ships as topical files under
+  `data/systems/` instead of one giant text file.
+
 ## Install
 
-1. Extract `fake-id-v1.0.5-beta.zip` **into your Endless Sky `plugins` folder
+1. Extract `fake-id-v1.0.6-beta.zip` **into your Endless Sky `plugins` folder
    itself**. The zip already contains a `fake-id/` folder, so you
    should end up with:
 
    ```
-   plugins/fake-id/data/fake-id.txt
+   plugins/fake-id/data/systems/ (a folder of topical .txt files)
    plugins/fake-id/about.txt
    plugins/fake-id/README.md
    plugins/fake-id/images/...
