@@ -1,8 +1,8 @@
-# Fake ID 1.0.2 beta
+# Fake ID 1.0.3 beta
 
 **Buy a new name, inherit a dead person's life, or disappear.**
 
-An identity-forgery plugin for **Endless Sky 0.11.4** — 593 missions,
+An identity-forgery plugin for **Endless Sky 0.11.4** — 597 missions,
 two alternative starts, two new governments. Reputation in vanilla is
 forever. Here, names are bought and sold — and every name has a price,
 a past, and people who remember it.
@@ -21,18 +21,22 @@ a past, and people who remember it.
 
 - **The clean slate.** A Forged Identity (1,000,000 credits at pirate
   outfitters) resets your standing with all seven human governments to
-  zero — the good reputation too. Tribute from worlds that feared your
-  old name is cleared with it.
+  zero — the good reputation too, though pirates ignore a name bought
+  through their own forger. Tribute from worlds that feared your old
+  name is cleared with it. An Immaculate Identity (2,500,000) goes
+  further: liked everywhere, until you burn it.
 - **Dead Man's Papers (400,000).** Cheaper because they aren't blank.
-  You inherit a real dead person's life: one of 360 names across nine
+  You inherit a real dead person's life: one of 400 names across ten
   profiles — nobody, wanted, runner, officer, heir, defector, explorer,
-  bounty hunter, aristocrat. The forger reads you the whole dossier:
-  who they were, who their friends and enemies are, what they owed.
-  Sometimes you draw an aristocrat with a yacht at Martini and 500,000
-  in inheritance. Sometimes you draw a runner the Syndicate wants
-  erased, with a 500,000 lien attached. It's a gamble, and the
-  identity ledger will read your dossier back any time. The forger asks
-  once what kind of name fits your face, and remembers.
+  bounty hunter, inventor, aristocrat. The forger reads you the whole
+  dossier: who they were, who their friends and enemies are, what they
+  owed. Sometimes you draw an aristocrat with a yacht at Martini and
+  500,000 in inheritance. Sometimes you draw a runner the Syndicate
+  wants erased, with a 500,000 lien attached. Rarely, the inventor's
+  name comes with *The Experiment*, a one-of-one prototype ship.
+  It's a gamble, and the identity ledger will read your dossier back
+  any time. The forger asks once what kind of name fits your face,
+  and remembers.
 - **Inheritances you have to claim in person.** Rarely, the name owns
   property — a ship at a dock, a locker, a business stake that pays
   weekly only while you wear the name. Ownership isn't possession: you
@@ -59,8 +63,14 @@ a past, and people who remember it.
   earn it back the hard way: claw your Republic reputation to zero
   hunting pirates while both sides shoot at you, and the warrant is
   withdrawn by deeds — though the forger's doors stay shut until a
-  first clean slate. Sell the captain, release him, or keep him in
-  the brig.
+  first clean slate. Sell the captain, release him, hand him to the
+  Republic, or keep him in the brig. Sell the Brig out from under him
+  and he escapes in port.
+- **Good deeds for the wanted.** Hand the witness to the Republic
+  instead of the pirates, hunt raiders on deniable contracts, surrender
+  a captured captain — small standing gains, real pirate-side costs.
+  Do enough of them and someone from the Navy introduces herself:
+  a side door into the undercover path.
 - **Dead Man Walking start.** Bloodsea, a dead man's Sparrow, his
   debts — including to Mr. Salieri.
 - **Mr. Salieri and the Family.** Debt jobs, a questline to made man,
@@ -69,13 +79,22 @@ a past, and people who remember it.
   under four banners depending on your standing. Republic and Free
   Worlds seizure flags are strict-gated on actual service — forged
   licenses alone don't earn them.
+- **Smuggling in tiers.** Five runs on the pirate job board, all
+  needing Pirate reputation 25+ (or made man) and room in the hold:
+  short pirate-to-pirate hops pay 200,000 at low risk; customs runs
+  into Syndicate space pay 450,000 (caught costs fines and standing
+  with Syndicate and Free Worlds both — their databases talk);
+  Republic runs pay 800,000 against checkpoints with dogs; long
+  hauls of 12+ jumps between pirate ports pay 1,000,000, and
+  cross-map runs of 20+ jumps through hostile space pay 1,400,000
+  with a 30% chance someone was waiting for you.
 - **A business layer on forged paper.** Trade routes that get
   disrupted and must be repaired in person, merchant captains whose
   risk you can insure, loans that default into collection contracts,
   an elite mercenary on salary (her contract is with the name you're
   wearing — burn it and she's gone), stations run by policy, stocks,
-  gambling, smuggling into Republic space, witness protection out of
-  it. Passive income shares one cooldown; failure never pays out.
+  gambling, witness protection. Passive income shares one cooldown;
+  failure never pays out.
 - **The brig.** Captives can be ransomed or sold; bought people can be
   kept in a Brig (required outfit, four per Brig, flagship only) and
   put to work offsetting crew wages — roughly 350 days to break even,
@@ -94,15 +113,14 @@ a past, and people who remember it.
 
 ## Install
 
-1. Download `fake-id-v1.0.2-beta.zip` from the
-   [Releases](../../releases) page.
+1. Download `fake-id-v1.0.3-beta.zip` from the [Releases](../../releases) page.
 2. Extract it **into your Endless Sky `plugins` folder itself**. The
    zip already contains a `fake-id/` folder, so you should end up
    with:
 
    ```text
    plugins/fake-id/data/fake-id.txt
-   plugins/fake-id/about.txt
+   plugins/fake-id/plugin.txt
    plugins/fake-id/README.md
    plugins/fake-id/images/...
    ```
@@ -127,24 +145,22 @@ Tested loading clean in Endless Sky 0.11.4 alongside Pirate Expansion
 and a stack of popular mods (Better Vanilla Pirates,
 Boarding-Enhancements, Becca's Endless Expansion, Shields Up,
 Eternals), with no mission/outfit/government/ship/planet name
-collisions, and asset-claim and business jobs spot-checked under the
-full stack. Note: Pirate Expansion's own "Slave" outfit and slave
+collisions. Note: Pirate Expansion's own "Slave" outfit and slave
 missions are a separate system — the two don't feed each other, and
 its outfit doesn't count toward Fake ID's Brig population.
 
 ## Known limitations (beta honesty)
 
-- Menu load is noticeably slower with 593 generated missions.
+- Very beta, actively developed: lots of missions are untested and
+  things are still being added and changed. Bug reports especially
+  welcome.
+- Menu load is noticeably slower with 597 generated missions.
 - The Dead Man draw is reload-fragile: save-scumming the job board
   can re-roll your inheritance. Consider it a gentleman's agreement.
 - The identity ledger shows your brig ratio *band*, not exact
   numbers — conversation text can't interpolate condition values.
 - Endless Sky can't rename your pilot mid-save; the manual explains
   the optional save-file edit.
-- A few design calls are still open and feedback is genuinely
-  welcome: an 800k smuggling job available on day one of Stolen
-  Colors, what should happen to the captain if you sell the Brig,
-  and some job geography.
 
 Feedback welcome — especially edge cases where identities, assets, and
 governments collide. That's exactly what the beta is for. Please
