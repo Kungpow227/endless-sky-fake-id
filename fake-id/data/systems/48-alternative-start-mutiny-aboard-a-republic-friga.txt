@@ -1,0 +1,97 @@
+# Alternative start: mutiny aboard a Republic Frigate, crew names you captain
+start "stolen colors"
+	name "Stolen Colors"
+	thumbnail "scene/lobby"
+	description `You were nobody in the Republic Navy. Enlisted crew, a bunk, a rating, and orders you weren't paid to question. Your frigate was docked at Glaze, on the southern edge of Republic space, making a routine port call. Then your captain gave an order the crew couldn't follow: weapons trained on people who weren't shooting back.`
+	description `	Somebody had to refuse. It was you.`
+	description `	The mutiny began aboard the ship and ended on the dock, less than an hour later. The captain is confined in his own brig. The officers who sided with him are locked away with him. With the chain of command broken and the port still unaware, the crew needed someone to take charge. They chose the person who had spoken up first. You.`
+	description `	The Republic doesn't know. Not yet.`
+	description `	To Glaze port authority, your frigate is still on a routine visit. Her transponder is transmitting the right codes, her paperwork is in order, and nobody has raised an alarm. But you have no orders to depart and no clearance to lift. The moment you leave the dock, someone will ask questions. And the captain in your brig has every reason to make sure they get answers.`
+	description `	You can remain docked, at least for a while. But sooner or later, someone will notice that a Republic warship has stopped answering its orders.`
+	description `	You have a frigate — hull at eighty-five percent, half her torpedoes still on the dock — twenty-three loyalists who chose to follow you — barely more than the twenty-one she needs to fly, with the rest brigged, ashore, or gone — and 250,000 credits in saved pay. No loans, no mortgages, and no debts to anyone. Bloodsea lies two jumps south-west, through Republic space — a pirate port, and pirates don't extradite mutineers.`
+	description `	For now, you still have a choice. Stay at Glaze and hope nobody looks too closely, or take your chances beyond Republic territory.`
+	description `	Either way, the life you had in the Navy is over.`
+	description `	Your ship is called Borrowed Authority. You may find the name more appropriate than you would like.`
+	date 16 11 3013
+	system "Aldhibain"
+	planet "Glaze"
+	conversation "stolen colors intro"
+	account
+		credits 250000
+		score 400
+	ship "Frigate"
+		name "Borrowed Authority"
+		sprite "ship/frigate"
+		thumbnail "thumbnail/frigate"
+		crew 23
+		attributes
+			category "Medium Warship"
+			licenses
+				Navy
+			"cost" 5200000
+			"shields" 8000
+			"hull" 2500
+			"required crew" 21
+			"bunks" 44
+			"mass" 310
+			"drag" 5.2
+			"heat dissipation" .7
+			"fuel capacity" 500
+			"cargo space" 35
+			"outfit space" 413
+			"weapon capacity" 170
+			"engine capacity" 100
+			weapon
+				"blast radius" 100
+				"shield damage" 1000
+				"hull damage" 500
+				"hit force" 1500
+		outfits
+			"Particle Cannon" 2
+			"Torpedo Launcher"
+			"Torpedo" 30
+			"Sidewinder Missile Launcher"
+			"Sidewinder Missile" 60
+			"Blaster Turret" 2
+			"Heavy Anti-Missile Turret"
+			"Fission Reactor"
+			"Supercapacitor"
+			"D41-HY Shield Generator"
+			"Large Radar Jammer"
+			"LP036a Battery Pack"
+			"Laser Rifle" 20
+			"Fragmentation Grenades" 20
+			"Security Station"
+			"Brig"
+			"Unfinished Repairs"
+			"X3700 Ion Thruster"
+			"X3200 Ion Steering"
+			"Ionic Afterburner"
+			"Hyperdrive"
+		fuel 500
+		shields 8000
+		hull 2125
+		engine -26 96.5
+		engine 26 96.5
+		gun -11 -84.5 "Particle Cannon"
+		gun 11 -84.5 "Particle Cannon"
+		gun -11 -84.5 "Torpedo Launcher"
+		gun 11 -84.5 "Sidewinder Missile Launcher"
+		turret 0 -37.5 "Heavy Anti-Missile Turret"
+		turret -15.5 -12.5 "Blaster Turret"
+		turret 15.5 -12.5 "Blaster Turret"
+		leak "leak" 40 50
+		leak "flame" 50 80
+		leak "big leak" 90 30
+		explode "tiny explosion" 18
+		explode "small explosion" 36
+		explode "medium explosion" 24
+		explode "large explosion" 8
+		"final explode" "final explosion medium"
+	set "license: Pilot's"
+	set "fake id: mutiny undiscovered"
+	set "fake id: captain in brig"
+	"fake id: captives" = 1
+	"reputation: Republic" = 0
+	"reputation: Pirate" = 25
+

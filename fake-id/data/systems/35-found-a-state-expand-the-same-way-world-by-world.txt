@@ -1,0 +1,782 @@
+# found a state. Expand the same way, world by world. Unrelated to
+# the Salieri campaign — this one is yours.
+
+government "Freehold"
+	swizzle 2
+	color 0.2 0.45 0.7
+	"player reputation" 100
+	"attitude toward"
+		"Pirate" -.01
+		"Republic" .01
+		"Merchant" .01
+	"bribe" .01
+	"fine" 1000
+	"friendly hail" "friendly merchant"
+	"hostile hail" "hostile merchant"
+
+fleet "Freehold Patrol"
+	government "Freehold"
+	names "freehold"
+	variant 10
+		"Argosy" 1
+		"Fury" 1
+	variant 10
+		"Argosy" 2
+
+event "fake id: freehold buccaneer-bay"
+	system Algenib
+		government "Freehold"
+		fleet "Freehold Patrol" 800
+	planet "Buccaneer Bay"
+		description `The Freehold did not have to invent a government on Buccaneer Bay; the pirate descendants had already built one to run the hospitals and schools. It simply placed its own administrators over the regional councils, began collecting a modest levy for orbital patrols, and started stenciling Freehold registry numbers on the shipyard's cheerfully pirated Syndicate and Republic designs. Locals who once paid no taxes to anyone grumble about the levy, then point out that at least the money is argued over in their own council chambers rather than sent to the Republic.`
+
+event "fake id: freehold freedom"
+	system Almaaz
+		government "Freehold"
+		fleet "Freehold Patrol" 800
+	planet "Freedom"
+		description `The Freehold now governs the oldest anarchist colony in human space, an arrangement neither East Mesa nor West Mesa voted for and neither will quite admit to obeying. Tax collectors work the brackish coast and the desert farms, patrols keep offworld raiders away from the empty interior, and both towns still refuse to share a council chamber. The administration calls this proof that even anarchists need a state; the mesas call it a temporary inconvenience that has lasted rather a long time.`
+
+event "fake id: freehold zenith"
+	system Alnilam
+		government "Freehold"
+		fleet "Freehold Patrol" 800
+	planet "Zenith"
+		description `Zenith now has, for the first time, a government willing to claim it: Freehold census takers work the equatorial villages, tax notices go out to holdings that can be found, and patrols make a point of being seen above the fog. The owners of the larger concrete fortresses mostly ignore the paperwork, and the underground bunkers ignore it entirely, which the administration tolerates because counting Zenith was never going to be exact. The tides still flood the lowlands daily, the storms still arrive without asking, and anyone who wants to build here had better still be prepared to defend the claim — now possibly against a Freehold court as well as a neighbor.`
+
+event "fake id: freehold bloodsea"
+	system Antares
+		government "Freehold"
+		fleet "Freehold Patrol" 800
+	planet "Bloodsea"
+		description `A Freehold customs house now stands above Bloodsea's white beaches, issuing salvage licenses to pirate outposts that once simply resold whatever their raids brought in. Cargo without papers is impounded, patrol cutters cruise the red algal seas, and the tax office takes its percentage in credits rather than plunder. The climate remains temperate and the swimming remains inadvisable, for reasons that have nothing to do with the algae.`
+
+event "fake id: freehold haven"
+	system Arneb
+		government "Freehold"
+		fleet "Freehold Patrol" 800
+	planet "Haven"
+		description `The Freehold is the fifteenth government Haven has had, and the first to insist on calling itself one in writing. The little shops that sell outfits no Republic inspector would approve now pay a manufacturing tax and receive, in return, a patrol schedule and a court that will hear a smuggler's complaint without laughing. The customized shipyard still sells to people with the right connections; the connections are merely documented now. Out in the desert the crops still grow and the strip mines still foul the rivers, because independence has not yet produced a budget for either.`
+
+event "fake id: freehold thule"
+	system Men
+		government "Freehold"
+		fleet "Freehold Patrol" 800
+	planet "Thule"
+		description `Thule spent centuries repulsing the Republic, and joining the Freehold has not made its nearly billion people noticeably more obedient. What has changed is accounting: the pirate fleets Thule once quietly sponsored now sail under Freehold letters of marque or not at all, their cheap materials enter through customs, and taxes from the mountain cities fund patrols instead of deniability. The Freehold argument, repeated often here, is that Thule has traded one distant master for a nearer state it can actually argue with. Thule argues, constantly, which officials cite as proof the arrangement works.`
+
+event "fake id: freehold new-tortuga"
+	system Misam
+		government "Freehold"
+		fleet "Freehold Patrol" 800
+	planet "New Tortuga"
+		description `Freehold administration on New Tortuga mostly happens underground, in the same hardened settlements the Syndicate dissidents built to survive storms, earthquakes, and attention. The blast doors at the spaceport now open for customs inspectors as readily as for anyone else, which the factory owners regard as a mixed blessing. Their shipyards and outfitters pay export duties and get a government willing to tell the Syndicate, formally, that raiding its factories would be an act of war. Whether that deters anyone remains untested, and the ground keeps shaking either way.`
+
+event "fake id: freehold albatross"
+	system Nunki
+		government "Freehold"
+		fleet "Freehold Patrol" 800
+	planet "Albatross"
+		description `On Albatross, Freehold rule looks different depending on latitude. The equatorial anarchist communes now pay a tax assessed mostly in food and labor, which they resent on principle and accept in practice because Freehold patrols keep raiders away from their farms, while several old pirate bases in the craggy mountains have been rechartered as patrol outposts with their former occupants still manning them. The cold ocean, the communes, and the pirates all remain; what changed is that someone now claims the authority to keep them from preying on one another.`
+
+event "fake id: freehold greenrock"
+	system Shaula
+		government "Freehold"
+		fleet "Freehold Patrol" 800
+	planet "Greenrock"
+		description `Greenrock's pirate corporations have been rechartered as Freehold companies, which changed their letterheads more than their business. The slave market is closed by decree and patrolled in earnest, weapons sales are taxed and registered, and rival bands that once negotiated here as neutrals now plead before a Freehold arbitration court. The government argues that this is order without the Republic; the corporations argue, mostly in private, that order was cheaper before it had forms.`
+
+event "fake id: freehold stormhold"
+	system Alcyone
+		government "Freehold"
+		fleet "Freehold Patrol" 800
+	planet "Stormhold"
+		description `On paper, Stormhold is Freehold territory, administered from a spaceport office that has never managed a reliable census of the villages in the fog. Patrols can hold orbit and the main landing fields, collect landing fees, and issue identity papers that the forest fugitives pointedly do not apply for. The pirate factions still run their own outposts, but they now run them under a law that claims the right to arrest them. Everyone involved understands this is less a settled state than an argument the Freehold intends to win slowly.`
+
+event "fake id: freehold deadmans-cove"
+	system Almach
+		government "Freehold"
+		fleet "Freehold Patrol" 800
+	planet "Deadman's Cove"
+		description `Freehold surveyors are charting islands that were deliberately left off charts, which has not made them popular, and a customs house now stands where captains once paid in unmarked cargo for a quiet berth. Patrol cutters run between the archipelagos in daylight; at night the old staging bases still go dark and pretend to be uninhabited. The ocean, which covers nine-tenths of the planet, remains effectively ungoverned, and everyone involved appears to understand this.`
+
+event "fake id: freehold covert"
+	system Gienah
+		government "Freehold"
+		fleet "Freehold Patrol" 800
+	planet "Covert"
+		description `Covert's cartel managers kept their offices, but they now file production reports with a Freehold customs house and pay duty on every gram of enriched uranium that leaves the planet. The Freehold abolished the open sale of captured crews and registered the mine laborers as paid workers, a reform the cartel accepted with the enthusiasm of men reading their own indictments. Patrol cutters have replaced the pirate fleet above the spaceport. Whether this makes Covert a governed world or merely a better-documented one is argued nightly in its bars.`
+
+mission "Fake ID: Freehold Buccaneer Bay"
+	landing
+	repeat
+	invisible
+	source
+		planet "Buccaneer Bay"
+	to offer
+		"tribute: Buccaneer Bay" >= 1
+		not "fake id: freehold buccaneer-bay"
+		not "fake id: buccaneer-bay protected"
+	on offer
+		conversation
+			branch founded
+				has "fake id: freehold founded"
+			`The captains who used to run Buccaneer Bay now pay you to leave them alone. That is extortion, and extortionists get rich and die. But a world that already pays one man can learn to pay a government instead: a capital, a flag, patrols flying under your name. Every state in human space began as somebody's armed camp. This could be yours.`
+			choice
+				`(Found your government here. Buccaneer Bay is the capital.)`
+					goto found
+				`(Keep it simple. Tribute is enough.)`
+					goto tribute
+			label found
+			action
+				set "fake id: freehold founded"
+				set "fake id: seized founded freehold"
+				clear "fake id: abdicated founded"
+				clear "fake id: identity changed"
+				set "fake id: freehold buccaneer-bay"
+				set "fake id: seized buccaneer-bay freehold"
+				clear "fake id: abdicated buccaneer-bay"
+				event "fake id: freehold buccaneer-bay"
+				"fake id: freehold worlds" += 1
+			`It takes a day. A proclamation read in the spaceport, a flag nobody has seen before, patrol captains swearing to a name that was nobody's yesterday. Buccaneer Bay is a capital now, the first world of the Freehold, recognized by exactly the people standing on it. The Republic will have opinions. Let them.`
+				accept
+			label tribute
+			`Tribute it is. The money arrives daily, the world stays pirate, and no flag flies over Buccaneer Bay but the old one. The thought does not entirely leave you. It rarely does, once a person has stood where you are standing.`
+				accept
+			label founded
+			`Buccaneer Bay pays tribute to your fleet. But tribute is what pirates take. Your government — the Freehold, with its capital and its flag and its patrols — offers something else: join, and be protected as citizens instead of milked as victims. The representatives do the arithmetic every fringe world does. Protection beats extortion, especially when the extortionist is offering to stop.`
+			choice
+				`(Bring Buccaneer Bay into the Freehold.)`
+					goto join
+				`(Keep collecting tribute.)`
+					goto tribute2
+			label join
+			action
+				set "fake id: freehold buccaneer-bay"
+				set "fake id: seized buccaneer-bay freehold"
+				event "fake id: freehold buccaneer-bay"
+				"fake id: freehold worlds" += 1
+			`The flag goes up over Buccaneer Bay by evening. Freehold patrols take station in orbit, and the tribute office reopens with a new sign: taxes, now, and receipts. The government grows by one world.`
+				accept
+			label tribute2
+			`Tribute continues. The Freehold's flag stays folded. Some worlds are worth more as income than as citizens, and a ruler who cannot tell the difference does not rule long.`
+				accept
+		fail
+
+mission "Fake ID: Freehold Freedom"
+	landing
+	repeat
+	invisible
+	source
+		planet "Freedom"
+	to offer
+		"tribute: Freedom" >= 1
+		not "fake id: freehold freedom"
+		not "fake id: freedom protected"
+	on offer
+		conversation
+			branch founded
+				has "fake id: freehold founded"
+			`Freedom pays tribute because its defense fleet lost. You can keep taking the money until someone stronger takes it from you, or you can do what every government in human space once did and call the arrangement a state. A capital. A flag. Patrols under your name.`
+			choice
+				`(Found your government here. Freedom is the capital.)`
+					goto found
+				`(Keep it simple. Tribute is enough.)`
+					goto tribute
+			label found
+			action
+				set "fake id: freehold founded"
+				set "fake id: seized founded freehold"
+				clear "fake id: abdicated founded"
+				clear "fake id: identity changed"
+				set "fake id: freehold freedom"
+				set "fake id: seized freedom freehold"
+				clear "fake id: abdicated freedom"
+				event "fake id: freehold freedom"
+				"fake id: freehold worlds" += 1
+			`By evening there is a flag over Freedom and a proclamation nailed up where the tribute notices used to go. The Freehold exists because the people here decided, or were persuaded, that it does. That is how every state begins.`
+				accept
+			label tribute
+			`Tribute it is. The money arrives daily, the world stays pirate, and no flag flies over Freedom but the old one. The thought does not entirely leave you. It rarely does, once a person has stood where you are standing.`
+				accept
+			label founded
+			`Freedom pays tribute to your fleet. But tribute is what pirates take. Your government — the Freehold, with its capital and its flag and its patrols — offers something else: join, and be protected as citizens instead of milked as victims. The representatives do the arithmetic every fringe world does. Protection beats extortion, especially when the extortionist is offering to stop.`
+			choice
+				`(Bring Freedom into the Freehold.)`
+					goto join
+				`(Keep the tribute. Income over empire, for now.)`
+					goto tribute2
+			label join
+			action
+				set "fake id: freehold freedom"
+				set "fake id: seized freedom freehold"
+				event "fake id: freehold freedom"
+				"fake id: freehold worlds" += 1
+			`Freedom joins without a shot. The representatives sign, the patrols change colors, and the payments continue under a more respectable name. That is annexation on a bad frontier.`
+				accept
+			label tribute2
+			`Tribute continues. The Freehold's flag stays folded. Some worlds are worth more as income than as citizens, and a ruler who cannot tell the difference does not rule long.`
+				accept
+		fail
+
+mission "Fake ID: Freehold Zenith"
+	landing
+	repeat
+	invisible
+	source
+		planet "Zenith"
+	to offer
+		"tribute: Zenith" >= 1
+		not "fake id: freehold zenith"
+		not "fake id: zenith protected"
+	on offer
+		conversation
+			branch founded
+				has "fake id: freehold founded"
+			`Tribute from Zenith arrives on time, because everyone here remembers why it is paid. That makes you a pirate with good bookkeeping. Standing on a world nobody governs, another thought arrives: stop taking tribute and start being the government.`
+			choice
+				`(Found your government here. Zenith is the capital.)`
+					goto found
+				`(Keep it simple. Tribute is enough.)`
+					goto tribute
+			label found
+			action
+				set "fake id: freehold founded"
+				set "fake id: seized founded freehold"
+				clear "fake id: abdicated founded"
+				clear "fake id: identity changed"
+				set "fake id: freehold zenith"
+				set "fake id: seized zenith freehold"
+				clear "fake id: abdicated zenith"
+				event "fake id: freehold zenith"
+				"fake id: freehold worlds" += 1
+			`The ceremony is short and mostly improvised. A flag, an oath, a new name on the spaceport register: Zenith, capital of the Freehold. Nobody off-world recognizes it yet. Nobody off-world was asked.`
+				accept
+			label tribute
+			`Tribute it is. The money arrives daily, the world stays pirate, and no flag flies over Zenith but the old one. The thought does not entirely leave you. It rarely does, once a person has stood where you are standing.`
+				accept
+			label founded
+			`Zenith pays tribute to your fleet. But tribute is what pirates take. Your government — the Freehold, with its capital and its flag and its patrols — offers something else: join, and be protected as citizens instead of milked as victims. The representatives do the arithmetic every fringe world does. Protection beats extortion, especially when the extortionist is offering to stop.`
+			choice
+				`(Bring Zenith into the Freehold.)`
+					goto join
+				`(Leave the flag folded. Tribute is enough.)`
+					goto tribute2
+			label join
+			action
+				set "fake id: freehold zenith"
+				set "fake id: seized zenith freehold"
+				event "fake id: freehold zenith"
+				"fake id: freehold worlds" += 1
+			`By evening Zenith flies the Freehold flag. Its people are citizens now, with a citizen's right to complain about taxes instead of tribute. Most of them exercise it immediately.`
+				accept
+			label tribute2
+			`Tribute continues. The Freehold's flag stays folded. Some worlds are worth more as income than as citizens, and a ruler who cannot tell the difference does not rule long.`
+				accept
+		fail
+
+mission "Fake ID: Freehold Bloodsea"
+	landing
+	repeat
+	invisible
+	source
+		planet "Bloodsea"
+	to offer
+		"tribute: Bloodsea" >= 1
+		not "fake id: freehold bloodsea"
+		not "fake id: bloodsea protected"
+	on offer
+		conversation
+			branch founded
+				has "fake id: freehold founded"
+			`Bloodsea already pays you. The only question is what the payment is called. Call it tribute and you are an extortionist, rich until you are dead. Call it taxes, raise a flag, put patrols in orbit, and you are a government — the Freehold, with Bloodsea as its capital.`
+			choice
+				`(Found your government here. Bloodsea is the capital.)`
+					goto found
+				`(Keep it simple. Tribute is enough.)`
+					goto tribute
+			label found
+			action
+				set "fake id: freehold founded"
+				set "fake id: seized founded freehold"
+				clear "fake id: abdicated founded"
+				clear "fake id: identity changed"
+				set "fake id: freehold bloodsea"
+				set "fake id: seized bloodsea freehold"
+				clear "fake id: abdicated bloodsea"
+				event "fake id: freehold bloodsea"
+				"fake id: freehold worlds" += 1
+			`You sign the proclamation in a borrowed office and watch the flag go up over Bloodsea. Patrol captains who were pirates last month salute it, some of them sincerely. The Freehold is one world old.`
+				accept
+			label tribute
+			`Tribute it is. The money arrives daily, the world stays pirate, and no flag flies over Bloodsea but the old one. The thought does not entirely leave you. It rarely does, once a person has stood where you are standing.`
+				accept
+			label founded
+			`Bloodsea pays tribute to your fleet. But tribute is what pirates take. Your government — the Freehold, with its capital and its flag and its patrols — offers something else: join, and be protected as citizens instead of milked as victims. The representatives do the arithmetic every fringe world does. Protection beats extortion, especially when the extortionist is offering to stop.`
+			choice
+				`(Bring Bloodsea into the Freehold.)`
+					goto join
+				`(Not today. The tribute still pays.)`
+					goto tribute2
+			label join
+			action
+				set "fake id: freehold bloodsea"
+				set "fake id: seized bloodsea freehold"
+				event "fake id: freehold bloodsea"
+				"fake id: freehold worlds" += 1
+			`The signing takes an hour; the flag-raising takes five minutes. Bloodsea is Freehold territory, its patrols yours, its law whatever you can enforce. Governments grow this way more often than history admits.`
+				accept
+			label tribute2
+			`Tribute continues. The Freehold's flag stays folded. Some worlds are worth more as income than as citizens, and a ruler who cannot tell the difference does not rule long.`
+				accept
+		fail
+
+mission "Fake ID: Freehold Haven"
+	landing
+	repeat
+	invisible
+	source
+		planet "Haven"
+	to offer
+		"tribute: Haven" >= 1
+		not "fake id: freehold haven"
+		not "fake id: haven protected"
+	on offer
+		conversation
+			branch founded
+				has "fake id: freehold founded"
+			`The defense fleet is beaten and Haven pays. Extortion is a living, but it is not a legacy. You could found something here: a capital, a flag nobody has seen before, patrols flying under your name. Every state began this way, whatever its history books claim.`
+			choice
+				`(Found your government here. Haven is the capital.)`
+					goto found
+				`(Keep it simple. Tribute is enough.)`
+					goto tribute
+			label found
+			action
+				set "fake id: freehold founded"
+				set "fake id: seized founded freehold"
+				clear "fake id: abdicated founded"
+				clear "fake id: identity changed"
+				set "fake id: freehold haven"
+				set "fake id: seized haven freehold"
+				clear "fake id: abdicated haven"
+				event "fake id: freehold haven"
+				"fake id: freehold worlds" += 1
+			`It is done before the tribute would have been due. Haven is a capital, the Freehold has a flag, and the patrols in orbit answer to your name. What the Republic calls that is the Republic's problem.`
+				accept
+			label tribute
+			`Tribute it is. The money arrives daily, the world stays pirate, and no flag flies over Haven but the old one. The thought does not entirely leave you. It rarely does, once a person has stood where you are standing.`
+				accept
+			label founded
+			`Haven pays tribute to your fleet. But tribute is what pirates take. Your government — the Freehold, with its capital and its flag and its patrols — offers something else: join, and be protected as citizens instead of milked as victims. The representatives do the arithmetic every fringe world does. Protection beats extortion, especially when the extortionist is offering to stop.`
+			choice
+				`(Bring Haven into the Freehold.)`
+					goto join
+				`(Collect and go. This world can wait.)`
+					goto tribute2
+			label join
+			action
+				set "fake id: freehold haven"
+				set "fake id: seized haven freehold"
+				event "fake id: freehold haven"
+				"fake id: freehold worlds" += 1
+			`Haven comes into the Freehold the way it paid tribute: because the alternative was worse. The flag is new, the patrols are yours, and protection is now a promise instead of a threat.`
+				accept
+			label tribute2
+			`Tribute continues. The Freehold's flag stays folded. Some worlds are worth more as income than as citizens, and a ruler who cannot tell the difference does not rule long.`
+				accept
+		fail
+
+mission "Fake ID: Freehold Thule"
+	landing
+	repeat
+	invisible
+	source
+		planet "Thule"
+	to offer
+		"tribute: Thule" >= 1
+		not "fake id: freehold thule"
+		not "fake id: thule protected"
+	on offer
+		conversation
+			branch founded
+				has "fake id: freehold founded"
+			`Thule pays you because it cannot stop you. That is how tribute works, and how it ends. But worlds that pay one pilot can be taught to pay a state instead, and the state could be yours: the Freehold, founded here.`
+			choice
+				`(Found your government here. Thule is the capital.)`
+					goto found
+				`(Keep it simple. Tribute is enough.)`
+					goto tribute
+			label found
+			action
+				set "fake id: freehold founded"
+				set "fake id: seized founded freehold"
+				clear "fake id: abdicated founded"
+				clear "fake id: identity changed"
+				set "fake id: freehold thule"
+				set "fake id: seized thule freehold"
+				clear "fake id: abdicated thule"
+				event "fake id: freehold thule"
+				"fake id: freehold worlds" += 1
+			`A day of paperwork, oaths, and paint. Thule wakes up a pirate world and goes to sleep the capital of the Freehold. The flag is new. The habits under it are not, and will take longer.`
+				accept
+			label tribute
+			`Tribute it is. The money arrives daily, the world stays pirate, and no flag flies over Thule but the old one. The thought does not entirely leave you. It rarely does, once a person has stood where you are standing.`
+				accept
+			label founded
+			`Thule pays tribute to your fleet. But tribute is what pirates take. Your government — the Freehold, with its capital and its flag and its patrols — offers something else: join, and be protected as citizens instead of milked as victims. The representatives do the arithmetic every fringe world does. Protection beats extortion, especially when the extortionist is offering to stop.`
+			choice
+				`(Bring Thule into the Freehold.)`
+					goto join
+				`(Keep it simple: tribute, no occupation.)`
+					goto tribute2
+			label join
+			action
+				set "fake id: freehold thule"
+				set "fake id: seized thule freehold"
+				event "fake id: freehold thule"
+				"fake id: freehold worlds" += 1
+			`No battle, no proclamation from a balcony. Just signatures, a flag over Thule, and patrols in Freehold colors. The state grows by one world, quietly.`
+				accept
+			label tribute2
+			`Tribute continues. The Freehold's flag stays folded. Some worlds are worth more as income than as citizens, and a ruler who cannot tell the difference does not rule long.`
+				accept
+		fail
+
+mission "Fake ID: Freehold New Tortuga"
+	landing
+	repeat
+	invisible
+	source
+		planet "New Tortuga"
+	to offer
+		"tribute: New Tortuga" >= 1
+		not "fake id: freehold new-tortuga"
+		not "fake id: new-tortuga protected"
+	on offer
+		conversation
+			branch founded
+				has "fake id: freehold founded"
+			`Nobody governs New Tortuga, which is why its tribute comes to you. Keep it that way and you are a well-paid pirate. Change it — a proclamation, a flag, patrols under your name — and New Tortuga becomes the capital of the Freehold. Every government in human space started as an armed camp with better stationery.`
+			choice
+				`(Found your government here. New Tortuga is the capital.)`
+					goto found
+				`(Keep it simple. Tribute is enough.)`
+					goto tribute
+			label found
+			action
+				set "fake id: freehold founded"
+				set "fake id: seized founded freehold"
+				clear "fake id: abdicated founded"
+				clear "fake id: identity changed"
+				set "fake id: freehold new-tortuga"
+				set "fake id: seized new-tortuga freehold"
+				clear "fake id: abdicated new-tortuga"
+				event "fake id: freehold new-tortuga"
+				"fake id: freehold worlds" += 1
+			`The proclamation is read twice, once for the captains and once for everyone else. New Tortuga is the first world of the Freehold now, and its defense is no longer a tribute negotiation. It is yours.`
+				accept
+			label tribute
+			`Tribute it is. The money arrives daily, the world stays pirate, and no flag flies over New Tortuga but the old one. The thought does not entirely leave you. It rarely does, once a person has stood where you are standing.`
+				accept
+			label founded
+			`New Tortuga pays tribute to your fleet. But tribute is what pirates take. Your government — the Freehold, with its capital and its flag and its patrols — offers something else: join, and be protected as citizens instead of milked as victims. The representatives do the arithmetic every fringe world does. Protection beats extortion, especially when the extortionist is offering to stop.`
+			choice
+				`(Bring New Tortuga into the Freehold.)`
+					goto join
+				`(Keep collecting tribute.)`
+					goto tribute2
+			label join
+			action
+				set "fake id: freehold new-tortuga"
+				set "fake id: seized new-tortuga freehold"
+				event "fake id: freehold new-tortuga"
+				"fake id: freehold worlds" += 1
+			`The representatives of New Tortuga do the arithmetic and sign. Citizenship, protection, taxes. The Freehold flag goes up over a world that has decided respectability is cheaper than tribute.`
+				accept
+			label tribute2
+			`Tribute continues. The Freehold's flag stays folded. Some worlds are worth more as income than as citizens, and a ruler who cannot tell the difference does not rule long.`
+				accept
+		fail
+
+mission "Fake ID: Freehold Albatross"
+	landing
+	repeat
+	invisible
+	source
+		planet "Albatross"
+	to offer
+		"tribute: Albatross" >= 1
+		not "fake id: freehold albatross"
+		not "fake id: albatross protected"
+	on offer
+		conversation
+			branch founded
+				has "fake id: freehold founded"
+			`The money from Albatross is tribute, paid to the pilot who beat its fleet. It will keep coming until a bigger fleet arrives. A government lasts longer than a reputation: found the Freehold here, and the payments become taxes and the patrols become yours by law, such as it is.`
+			choice
+				`(Found your government here. Albatross is the capital.)`
+					goto found
+				`(Keep it simple. Tribute is enough.)`
+					goto tribute
+			label found
+			action
+				set "fake id: freehold founded"
+				set "fake id: seized founded freehold"
+				clear "fake id: abdicated founded"
+				clear "fake id: identity changed"
+				set "fake id: freehold albatross"
+				set "fake id: seized albatross freehold"
+				clear "fake id: abdicated albatross"
+				event "fake id: freehold albatross"
+				"fake id: freehold worlds" += 1
+			`Nobody cheers, exactly. But nobody shoots, either, and the flag over Albatross stays up. The Freehold begins the way most states do: with a claim, a garrison, and a great deal of nerve.`
+				accept
+			label tribute
+			`Tribute it is. The money arrives daily, the world stays pirate, and no flag flies over Albatross but the old one. The thought does not entirely leave you. It rarely does, once a person has stood where you are standing.`
+				accept
+			label founded
+			`Albatross pays tribute to your fleet. But tribute is what pirates take. Your government — the Freehold, with its capital and its flag and its patrols — offers something else: join, and be protected as citizens instead of milked as victims. The representatives do the arithmetic every fringe world does. Protection beats extortion, especially when the extortionist is offering to stop.`
+			choice
+				`(Bring Albatross into the Freehold.)`
+					goto join
+				`(Keep the tribute. Income over empire, for now.)`
+					goto tribute2
+			label join
+			action
+				set "fake id: freehold albatross"
+				set "fake id: seized albatross freehold"
+				event "fake id: freehold albatross"
+				"fake id: freehold worlds" += 1
+			`Albatross joins the Freehold by evening. The old tribute collectors keep their jobs and get new titles, which tells you most of what you need to know about how states are actually built.`
+				accept
+			label tribute2
+			`Tribute continues. The Freehold's flag stays folded. Some worlds are worth more as income than as citizens, and a ruler who cannot tell the difference does not rule long.`
+				accept
+		fail
+
+mission "Fake ID: Freehold Greenrock"
+	landing
+	repeat
+	invisible
+	source
+		planet "Greenrock"
+	to offer
+		"tribute: Greenrock" >= 1
+		not "fake id: freehold greenrock"
+		not "fake id: greenrock protected"
+	on offer
+		conversation
+			branch founded
+				has "fake id: freehold founded"
+			`Greenrock pays. That is the whole of your authority here, and everyone knows it. You could make it more: a capital, a flag, patrol captains swearing to your name. Independence is worth more than tribute, if you are willing to defend it.`
+			choice
+				`(Found your government here. Greenrock is the capital.)`
+					goto found
+				`(Keep it simple. Tribute is enough.)`
+					goto tribute
+			label found
+			action
+				set "fake id: freehold founded"
+				set "fake id: seized founded freehold"
+				clear "fake id: abdicated founded"
+				clear "fake id: identity changed"
+				set "fake id: freehold greenrock"
+				set "fake id: seized greenrock freehold"
+				clear "fake id: abdicated greenrock"
+				event "fake id: freehold greenrock"
+				"fake id: freehold worlds" += 1
+			`By nightfall Greenrock has a government, a flag, and a capital's worth of new letterhead. The Freehold is real in the only way that matters so far: the patrols in orbit say so.`
+				accept
+			label tribute
+			`Tribute it is. The money arrives daily, the world stays pirate, and no flag flies over Greenrock but the old one. The thought does not entirely leave you. It rarely does, once a person has stood where you are standing.`
+				accept
+			label founded
+			`Greenrock pays tribute to your fleet. But tribute is what pirates take. Your government — the Freehold, with its capital and its flag and its patrols — offers something else: join, and be protected as citizens instead of milked as victims. The representatives do the arithmetic every fringe world does. Protection beats extortion, especially when the extortionist is offering to stop.`
+			choice
+				`(Bring Greenrock into the Freehold.)`
+					goto join
+				`(Leave the flag folded. Tribute is enough.)`
+					goto tribute2
+			label join
+			action
+				set "fake id: freehold greenrock"
+				set "fake id: seized greenrock freehold"
+				event "fake id: freehold greenrock"
+				"fake id: freehold worlds" += 1
+			`The flag rises over Greenrock and the patrols take station. What was extortion is now administration, and the difference, for the people paying, is that you now owe them protection in return.`
+				accept
+			label tribute2
+			`Tribute continues. The Freehold's flag stays folded. Some worlds are worth more as income than as citizens, and a ruler who cannot tell the difference does not rule long.`
+				accept
+		fail
+
+mission "Fake ID: Freehold Stormhold"
+	landing
+	repeat
+	invisible
+	source
+		planet "Stormhold"
+	to offer
+		"tribute: Stormhold" >= 1
+		not "fake id: freehold stormhold"
+		not "fake id: stormhold protected"
+	on offer
+		conversation
+			branch founded
+				has "fake id: freehold founded"
+			`Stormhold has known protectors before, and paid them all. What it has never had is a government of its own. You beat its fleet; its tribute is yours. Found the Freehold here and the tribute becomes revenue, the patrols become a navy, and Stormhold becomes a capital instead of a prize.`
+			choice
+				`(Found your government here. Stormhold is the capital.)`
+					goto found
+				`(Keep it simple. Tribute is enough.)`
+					goto tribute
+			label found
+			action
+				set "fake id: freehold founded"
+				set "fake id: seized founded freehold"
+				clear "fake id: abdicated founded"
+				clear "fake id: identity changed"
+				set "fake id: freehold stormhold"
+				set "fake id: seized stormhold freehold"
+				clear "fake id: abdicated stormhold"
+				event "fake id: freehold stormhold"
+				"fake id: freehold worlds" += 1
+			`The oath is sworn in a room that still smells of the last regime. Stormhold is a capital now. Whether the Freehold becomes a state or a footnote depends on what you do next.`
+				accept
+			label tribute
+			`Tribute it is. The money arrives daily, the world stays pirate, and no flag flies over Stormhold but the old one. The thought does not entirely leave you. It rarely does, once a person has stood where you are standing.`
+				accept
+			label founded
+			`Stormhold pays tribute to your fleet. But tribute is what pirates take. Your government — the Freehold, with its capital and its flag and its patrols — offers something else: join, and be protected as citizens instead of milked as victims. The representatives do the arithmetic every fringe world does. Protection beats extortion, especially when the extortionist is offering to stop.`
+			choice
+				`(Bring Stormhold into the Freehold.)`
+					goto join
+				`(Not today. The tribute still pays.)`
+					goto tribute2
+			label join
+			action
+				set "fake id: freehold stormhold"
+				set "fake id: seized stormhold freehold"
+				event "fake id: freehold stormhold"
+				"fake id: freehold worlds" += 1
+			`Stormhold is Freehold territory now. The signing was suspicious, the flag-raising brief, and the first tax receipts look exactly like the last tribute receipts. Progress, of a kind.`
+				accept
+			label tribute2
+			`Tribute continues. The Freehold's flag stays folded. Some worlds are worth more as income than as citizens, and a ruler who cannot tell the difference does not rule long.`
+				accept
+		fail
+
+mission "Fake ID: Freehold Deadman's Cove"
+	landing
+	repeat
+	invisible
+	source
+		planet "Deadman's Cove"
+	to offer
+		"tribute: Deadman's Cove" >= 1
+		not "fake id: freehold deadmans-cove"
+		not "fake id: deadmans cove protected"
+	on offer
+		conversation
+			branch founded
+				has "fake id: freehold founded"
+			`They pay you at Deadman's Cove the way they paid every captain strong enough to demand it. Extortionists get rich and die. Founders get statues, eventually, if the state survives. A flag, a capital, patrols under your name: this could be the Freehold.`
+			choice
+				`(Found your government here. Deadman's Cove is the capital.)`
+					goto found
+				`(Keep it simple. Tribute is enough.)`
+					goto tribute
+			label found
+			action
+				set "fake id: freehold founded"
+				set "fake id: seized founded freehold"
+				clear "fake id: abdicated founded"
+				clear "fake id: identity changed"
+				set "fake id: freehold deadmans-cove"
+				set "fake id: seized deadmans-cove freehold"
+				clear "fake id: abdicated deadmans-cove"
+				event "fake id: freehold deadmans-cove"
+				"fake id: freehold worlds" += 1
+			`A flag, a proclamation, and patrols under new colors. Deadman's Cove is the capital of the Freehold, recognized by the people standing on it and nobody else. Every state in human space started with less.`
+				accept
+			label tribute
+			`Tribute it is. The money arrives daily, the world stays pirate, and no flag flies over Deadman's Cove but the old one. The thought does not entirely leave you. It rarely does, once a person has stood where you are standing.`
+				accept
+			label founded
+			`Deadman's Cove pays tribute to your fleet. But tribute is what pirates take. Your government — the Freehold, with its capital and its flag and its patrols — offers something else: join, and be protected as citizens instead of milked as victims. The representatives do the arithmetic every fringe world does. Protection beats extortion, especially when the extortionist is offering to stop.`
+			choice
+				`(Bring Deadman's Cove into the Freehold.)`
+					goto join
+				`(Collect and go. This world can wait.)`
+					goto tribute2
+			label join
+			action
+				set "fake id: freehold deadmans-cove"
+				set "fake id: seized deadmans-cove freehold"
+				event "fake id: freehold deadmans-cove"
+				"fake id: freehold worlds" += 1
+			`By evening the Freehold has another world. Deadman's Cove's patrols fly your colors, its payments have a new name, and its people have a government to blame. That last part matters more than it sounds.`
+				accept
+			label tribute2
+			`Tribute continues. The Freehold's flag stays folded. Some worlds are worth more as income than as citizens, and a ruler who cannot tell the difference does not rule long.`
+				accept
+		fail
+
+mission "Fake ID: Freehold Covert"
+	landing
+	repeat
+	invisible
+	source
+		planet "Covert"
+	to offer
+		"tribute: Covert" >= 1
+		not "fake id: freehold covert"
+		not "fake id: gienah protected"
+	on offer
+		conversation
+			branch founded
+				has "fake id: freehold founded"
+			`Covert pays tribute to a pilot. It could pay taxes to a government. The difference is a flag, a proclamation, and patrols flying under your name instead of nobody's. Every state in human space began as somebody's armed camp. This one could be yours.`
+			choice
+				`(Found your government here. Covert is the capital.)`
+					goto found
+				`(Keep it simple. Tribute is enough.)`
+					goto tribute
+			label found
+			action
+				set "fake id: freehold founded"
+				set "fake id: seized founded freehold"
+				clear "fake id: abdicated founded"
+				clear "fake id: identity changed"
+				set "fake id: freehold covert"
+				set "fake id: seized covert freehold"
+				clear "fake id: abdicated covert"
+				event "fake id: freehold covert"
+				"fake id: freehold worlds" += 1
+			`It takes a day, and most of that is finding a flag. Covert is a capital now, first world of the Freehold. The tribute ledger is closed. A tax ledger opens in its place.`
+				accept
+			label tribute
+			`Tribute it is. The money arrives daily, the world stays pirate, and no flag flies over Covert but the old one. The thought does not entirely leave you. It rarely does, once a person has stood where you are standing.`
+				accept
+			label founded
+			`Covert pays tribute to your fleet. But tribute is what pirates take. Your government — the Freehold, with its capital and its flag and its patrols — offers something else: join, and be protected as citizens instead of milked as victims. The representatives do the arithmetic every fringe world does. Protection beats extortion, especially when the extortionist is offering to stop.`
+			choice
+				`(Bring Covert into the Freehold.)`
+					goto join
+				`(Keep it simple: tribute, no occupation.)`
+					goto tribute2
+			label join
+			action
+				set "fake id: freehold covert"
+				set "fake id: seized covert freehold"
+				event "fake id: freehold covert"
+				"fake id: freehold worlds" += 1
+			`The representatives sign, the flag goes up over Covert, and the tribute office becomes a tax office overnight. The Freehold grows the way governments do: by being the best offer available.`
+				accept
+			label tribute2
+			`Tribute continues. The Freehold's flag stays folded. Some worlds are worth more as income than as citizens, and a ruler who cannot tell the difference does not rule long.`
+				accept
+		fail
+
+

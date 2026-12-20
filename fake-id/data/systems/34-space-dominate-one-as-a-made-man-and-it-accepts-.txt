@@ -1,0 +1,103 @@
+# space. Dominate one as a made man and it accepts the family's
+# protection — government, patrols, and all.
+
+government "Salieri Family"
+	swizzle 6
+	color 0.45 0.1 0.1
+	"player reputation" 0
+	"attitude toward"
+		"Republic" -.01
+		"Merchant" -.01
+		"Syndicate" .01
+		"Pirate" .01
+	"bribe" .05
+	"fine" 0
+	"friendly hail" "friendly pirate"
+	"hostile hail" "hostile pirate"
+
+fleet "Family Patrol"
+	government "Salieri Family"
+	names "family"
+	variant 10
+		"Fury" 1
+		"Argosy" 1
+	variant 10
+		"Argosy" 2
+
+event "fake id: stormhold protected"
+	system Alcyone
+		government "Salieri Family"
+		fleet "Family Patrol" 800
+	planet "Stormhold"
+		description `The fog over Stormhold still hides villages that answer, in practice, to no one, and the fugitives in the forests still live without electronics. What the Salieri family controls is the space between those villages: who may trade, whose feud gets settled, and which captain's word is final when two factions claim the same landing field. No one here has been disarmed. They have simply learned that shooting first now creates a debt, and debts here are collected.`
+
+event "fake id: deadmans cove protected"
+	system Almach
+		government "Salieri Family"
+		fleet "Family Patrol" 800
+	planet "Deadman's Cove"
+		description `The spaceport archipelago is still the only place a stranger can land without an invitation, but invitations are no longer issued by whichever pirate fleet happens to be staging on the next island. A quiet office by the docks keeps the list now, settles arguments over anchorage and salvage, and lends money for hull repairs at rates nobody negotiates twice. The deeps have not changed; if the serpents in the legends exist, they have shown no interest in the new arrangement.`
+
+event "fake id: gienah protected"
+	system Gienah
+		government "Salieri Family"
+		fleet "Family Patrol" 800
+	planet "Covert"
+		description `The mining cartel still runs Covert, and the enrichment plants still produce what no Republic inspector is allowed to see. What the Salieri family controls is everything around the cartel: the credit that buys its equipment, the arbitrators who settle its quarrels, and the captains who decide which ore shipments leave unmolested. The pirate fleet no longer needs to glower from the edge of the spaceport. A quiet word about an unpaid account is warning enough, and the labor gangs underground have noticed no improvement worth naming.`
+
+mission "Fake ID: Stormhold Protected"
+	landing
+	invisible
+	source
+		planet Stormhold
+	to offer
+		not "fake id: freehold stormhold"
+		has "fake id: salieri made man"
+		"tribute: Stormhold" >= 1
+		not "fake id: stormhold protected"
+	on offer
+		set "fake id: stormhold protected"
+		event "fake id: stormhold protected"
+		"reputation: Salieri Family" += 25
+		dialog `The pirate factions of Stormhold send their representatives within the day. They have done the arithmetic: the family protects this world now, tribute is official, and other pirates will be kept out by family patrols. Nobody calls it conquest. Everybody calls it an arrangement. Mr. Salieri's note arrives by courier: "A neighborhood. That is all I ever wanted. — S."`
+	on accept
+		fail
+
+mission "Fake ID: Deadman's Cove Protected"
+	landing
+	invisible
+	source
+		planet "Deadman's Cove"
+	to offer
+		not "fake id: freehold deadmans-cove"
+		has "fake id: salieri made man"
+		"tribute: Deadman's Cove" >= 1
+		not "fake id: deadmans cove protected"
+	on offer
+		set "fake id: deadmans cove protected"
+		event "fake id: deadmans cove protected"
+		"reputation: Salieri Family" += 25
+		dialog `Deadman's Cove accepts the family's protection with the enthusiasm of a world that has buried enough men. Tribute becomes official, patrols become family, and the sea serpents keep their own counsel. Mr. Salieri's note: "Even the dead pay their respects here. Appropriate. — S."`
+	on accept
+		fail
+
+mission "Fake ID: Gienah Protected"
+	landing
+	invisible
+	source
+		planet Covert
+	to offer
+		not "fake id: freehold covert"
+		has "fake id: salieri made man"
+		"tribute: Covert" >= 1
+		not "fake id: gienah protected"
+	on offer
+		set "fake id: gienah protected"
+		event "fake id: gienah protected"
+		"reputation: Salieri Family" += 25
+		dialog `Covert and Mutiny, two pirate worlds in one system, accept the family's protection together — separately, suspiciously, each watching the other sign. The system flips to family government, patrols and all. Mr. Salieri's note: "Two neighborhoods, one street. Empire Bay would approve. — S."`
+	on accept
+		fail
+
+
+# The player's own government: dominate a pirate world, land, and

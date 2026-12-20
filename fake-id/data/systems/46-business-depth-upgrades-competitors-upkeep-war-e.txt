@@ -1,0 +1,154 @@
+# Business depth: upgrades, competitors, upkeep, war effects.
+
+mission "Fake ID: Upgrade Business"
+	name "Upgrade your business operations"
+	description "Better ships, better staff, better security: invest 1,000,000 credits upgrading your routes, captains, and stations. Upgraded operations pay an extra dividend on their own schedule. They do not make pirates polite or markets kind — losses still happen at the old rates."
+	job
+	repeat
+	source
+		government "Merchant" "Syndicate" "Republic" "Free Worlds" "Neutral" "Independent" "Pirate"
+	to offer
+		credits >= 1000000
+		or
+			"fake id: trade routes" >= 1
+			"fake id: hired merchants" >= 1
+			"fake id: trading stations" >= 1
+	to accept
+		credits >= 1000000
+	on accept
+		payment -1000000
+		"fake id: business upgrades" += 1
+	on complete
+		dialog `New escorts, trained crews, redundant systems, insurance that actually insures. Your operation looks less like a pilot's side hustle and more like a company — because it is one now.`
+
+mission "Fake ID: Upgraded Returns"
+	landing
+	invisible
+	repeat
+	source
+		government "Merchant" "Syndicate" "Republic" "Free Worlds" "Neutral" "Independent" "Pirate"
+	to offer
+		"fake id: business upgrades" >= 1
+		random < 8
+		or
+			not "fake id: last passive income"
+			"days since start" - "fake id: last passive income" >= 7
+	on offer
+		"fake id: last passive income" = "days since start" + 1
+		payment 150000
+		dialog `Upgraded operations pay their dividend: 150,000 credits, flat, however many upgrades you have bought. Fewer delays, faster routes, customers who renew without being asked. Quality is a slow investment with a reliable return; it is not armor against the galaxy.`
+	on accept
+		fail
+
+mission "Fake ID: Competitor"
+	landing
+	invisible
+	repeat
+	source
+		government "Merchant" "Syndicate" "Republic"
+	to offer
+		or
+			"fake id: trade routes" >= 2
+			"fake id: trading stations" >= 1
+		random < 6
+		or
+			not "fake id: last passive income"
+			"days since start" - "fake id: last passive income" >= 7
+	on offer
+		"fake id: last passive income" = "days since start" + 1
+		conversation
+			`A competitor is undercutting your routes and poaching your customers with prices that cannot be profitable — which means someone is funding the losses to buy your market. Matching prices costs about 200,000 credits in margin. Competing on reliability is a coin toss worth 300,000 either way. Buying them out costs 1,500,000 and adds their routes to yours.`
+			choice
+				`(Match prices. Bleed a little to keep the market.)`
+					goto match
+				`(Compete on reliability. Let them burn money.)`
+					goto reliability
+				`(Buy them out. 1,500,000.)`
+					goto buyout
+			label match
+			action
+				payment -200000
+			`Price war, quarter of thin margins, customers kept. The competitor's funding eventually asks what it is buying. Financial report: market share held, cost 200,000 in margin.`
+				accept
+			label reliability
+			branch works
+				random < 40
+			action
+				payment 300000
+				"reputation: Merchant" += 5
+			`Customers try the cheap option, lose a shipment, and come back apologizing — with 300,000 credits of renewed contracts and better Merchant standing. Reliability wins slowly and then all at once. This time.`
+				accept
+			label works
+			action
+				payment -300000
+			`Cheap wins this quarter, and it costs you 300,000 credits in drifted customers and thinned routes. The competitor's backers smell blood. Reliability is a virtue; virtues are not always quarterly.`
+				accept
+			label buyout
+			branch canbuy
+				credits >= 1500000
+			`Your accounts cannot cover the buyout. The competitor remains, undercutting, patient as erosion.`
+				accept
+			label canbuy
+			action
+				payment -1500000
+				"fake id: trade routes" += 1
+			`You buy the competitor for 1,500,000 credits: its routes, its customer list, its suddenly unemployed price-cutters. Even if they came for your station traffic, what you own now is another trade route. Yesterday's price war is today's market share. Consolidation: the polite word for winning.`
+				accept
+	on accept
+		fail
+
+mission "Fake ID: Business Upkeep"
+	landing
+	invisible
+	repeat
+	source
+		government "Merchant" "Syndicate" "Republic" "Free Worlds" "Neutral" "Independent" "Pirate" "Freehold" "Salieri Family"
+	to offer
+		or
+			"fake id: trade routes" >= 3
+			"fake id: hired merchants" >= 3
+			"fake id: trading stations" >= 2
+		random < 10
+	on offer
+		payment -150000
+		dialog `Upkeep: 150,000 credits of payroll, docking contracts, maintenance, and insurance premiums — a flat cost of scale, however large the empire has grown. Empires are expensive to keep, which is why most people rent.`
+	on accept
+		fail
+
+mission "Fake ID: War Economy"
+	landing
+	invisible
+	repeat
+	source
+		government "Merchant" "Syndicate" "Republic" "Free Worlds" "Neutral" "Independent"
+	to offer
+		or
+			has "fake id: war glaze taken"
+			has "fake id: war quicksilver taken"
+			has "fake id: war thunder taken"
+			has "fake id: syndicate took sinter"
+		or
+			"fake id: trade routes" >= 1
+			"fake id: hired merchants" >= 1
+		random < 10
+		or
+			not "fake id: last passive income"
+			"days since start" - "fake id: last passive income" >= 7
+	on offer
+		"fake id: last passive income" = "days since start" + 1
+		conversation
+			branch profit
+				random < 50
+			action
+				payment -200000
+			`War disrupts your business, and it costs you 200,000 credits: routes rerouted around fighting, insurance repriced, customers in occupied systems paying late or not at all. The galaxy's arguments become your line items.`
+				accept
+			label profit
+			action
+				payment 300000
+			`War is good for your business — 300,000 credits good — which is an uncomfortable sentence with excellent margins: desperate customers, premium rates, contracts nobody else will fly. You do not start wars. You invoice them.`
+				accept
+
+	on accept
+		fail
+

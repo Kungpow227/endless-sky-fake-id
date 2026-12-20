@@ -1,0 +1,590 @@
+# Faction wars: every faction can take and retake border worlds.
+
+mission "Fake ID: War Syndicate Takes Glaze"
+	landing
+	invisible
+	repeat
+	source
+		government "Republic" "Syndicate" "Free Worlds" "Neutral" "Independent" "Pirate"
+	to offer
+		has "fake id: used clean slate"
+		or
+			"fake id: identities purchased" >= 1
+			"fake id: early jobs done" >= 3
+			credits >= 1000000
+			has "event: war begins"
+		not "fake id: mutiny undiscovered"
+		random < 2
+		not "fake id: war glaze taken"
+		not "fake id: freehold glaze"
+		not "fake id: glaze protected"
+		not "fake id: seized glaze"
+	on offer
+		set "fake id: war glaze taken"
+		clear "fake id: war glaze retaken"
+		event "fake id: war glaze syndicate"
+		conversation
+			`War news: Syndicate security has taken Glaze. Republic customs officers were escorted to their shuttles with corporate courtesy, the spaceport fees doubled before lunch, and the southern border moved one system closer to everyone who thought it was far away.`
+				accept
+	on accept
+		fail
+
+event "fake id: war glaze syndicate"
+	system "Aldhibain"
+		government "Syndicate"
+		fleet "Large Deep Security" 800
+	planet "Glaze"
+		description `Glaze has changed flags again, and Glaze is practiced at it. Syndicate signs are bolted over Republic ones, the old lettering showing through where the paint is thin. Port clerks stamp Syndicate forms with Republic stamps and apologize to no one. Beach towns, canyon guides, and xenobiologists keep working; loyalties here are weather, and everyone has learned to dress for it. This is the port that once watched a Navy frigate mutiny on its dock and filed the paperwork afterward.`
+
+mission "Fake ID: War Republic Retakes Glaze"
+	landing
+	invisible
+	repeat
+	source
+		government "Republic" "Syndicate" "Free Worlds" "Neutral" "Independent" "Pirate"
+	to offer
+		has "fake id: used clean slate"
+		or
+			"fake id: identities purchased" >= 1
+			"fake id: early jobs done" >= 3
+			credits >= 1000000
+			has "event: war begins"
+		not "fake id: mutiny undiscovered"
+		has "fake id: war glaze taken"
+		not "fake id: war glaze retaken"
+		not "fake id: freehold glaze"
+		not "fake id: glaze protected"
+		not "fake id: seized glaze"
+		random < 3
+	on offer
+		set "fake id: war glaze retaken"
+		clear "fake id: war glaze taken"
+		event "fake id: war glaze republic"
+		conversation
+			`The Republic has retaken Glaze. Navy patrols are back over the spaceport, Syndicate signage is coming down, and residents are quietly retrieving the flag they folded away when the fees doubled. The border is where the charts say it is again — for now.`
+				accept
+	on accept
+		fail
+
+event "fake id: war glaze republic"
+	system "Aldhibain"
+		government "Republic"
+		fleet "Large Republic" 800
+	planet "Glaze"
+		description `Glaze is Republic again, for however long that lasts. The flag over the spaceport is new; the flagpole has brackets for three. Syndicate signs came down, Republic signs went up over the same bolt holes, and the port authority — pragmatic people who survived a mutiny, an occupation, and a restoration by stamping whatever was put in front of them — stamps Republic forms now. Canyon guides tell tourists the flags change more often than the weather in the tundra.`
+
+mission "Fake ID: War Republic Takes Quicksilver"
+	landing
+	invisible
+	repeat
+	source
+		government "Republic" "Syndicate" "Free Worlds" "Neutral" "Independent" "Pirate"
+	to offer
+		has "fake id: used clean slate"
+		or
+			"fake id: identities purchased" >= 1
+			"fake id: early jobs done" >= 3
+			credits >= 1000000
+			has "event: war begins"
+		not "fake id: mutiny undiscovered"
+		random < 2
+		not "fake id: war quicksilver taken"
+		not "fake id: freehold quicksilver"
+		not "fake id: quicksilver protected"
+		not "fake id: seized quicksilver"
+	on offer
+		set "fake id: war quicksilver taken"
+		clear "fake id: war quicksilver retaken"
+		event "fake id: war quicksilver republic"
+		conversation
+			`War news: the Republic has seized Quicksilver from the Syndicate. This is not a homecoming; Quicksilver was a Syndicate world, and its refineries now answer to Navy inspectors who keep asking why the manifests never matched the cargo. The Syndicate calls it theft. The Republic calls it enforcement.`
+				accept
+	on accept
+		fail
+
+event "fake id: war quicksilver republic"
+	system "Algol"
+		government "Republic"
+		fleet "Large Republic" 800
+	planet "Quicksilver"
+		description `Quicksilver is Republic-occupied again, and the refinery crews have a routine for it: manifests in triplicate, smiles in duplicate, and the good stock where inspectors never look. Navy signs hang over Syndicate ones; nobody took the old ones down, because taking them down and putting them back is labor, and labor is money. The crews cooperate slowly, and remember everything.`
+
+mission "Fake ID: War Syndicate Retakes Quicksilver"
+	landing
+	invisible
+	repeat
+	source
+		government "Republic" "Syndicate" "Free Worlds" "Neutral" "Independent" "Pirate"
+	to offer
+		has "fake id: used clean slate"
+		or
+			"fake id: identities purchased" >= 1
+			"fake id: early jobs done" >= 3
+			credits >= 1000000
+			has "event: war begins"
+		not "fake id: mutiny undiscovered"
+		has "fake id: war quicksilver taken"
+		not "fake id: war quicksilver retaken"
+		not "fake id: freehold quicksilver"
+		not "fake id: quicksilver protected"
+		not "fake id: seized quicksilver"
+		random < 3
+	on offer
+		set "fake id: war quicksilver retaken"
+		clear "fake id: war quicksilver taken"
+		event "fake id: war quicksilver syndicate"
+		conversation
+			`The Syndicate has retaken Quicksilver. The Navy inspectors are gone, the manifests are creative again, and the refinery crews are pretending the occupation was a rumor. Corporate security does not forgive being embarrassed, and Quicksilver's new garrison is sized accordingly.`
+				accept
+	on accept
+		fail
+
+event "fake id: war quicksilver syndicate"
+	system "Algol"
+		government "Syndicate"
+		fleet "Large Deep Security" 800
+	planet "Quicksilver"
+		description `Quicksilver is Syndicate again. The Republic signs were not removed so much as covered, and everyone expects to uncover them someday. Refinery crews who slowed for Navy inspectors speed up for corporate ones, or perform speed, which amounts to the same ledger. The garrison is larger. So is the paint budget.`
+
+mission "Fake ID: War Pirate Takes Thunder"
+	landing
+	invisible
+	repeat
+	source
+		government "Republic" "Syndicate" "Free Worlds" "Neutral" "Independent" "Pirate"
+	to offer
+		has "fake id: used clean slate"
+		or
+			"fake id: identities purchased" >= 1
+			"fake id: early jobs done" >= 3
+			credits >= 1000000
+			has "event: war begins"
+		not "fake id: mutiny undiscovered"
+		random < 2
+		not "fake id: war thunder taken"
+		not "fake id: freehold thunder"
+		not "fake id: thunder protected"
+		not "fake id: seized thunder"
+	on offer
+		set "fake id: war thunder taken"
+		clear "fake id: war thunder retaken"
+		event "fake id: war thunder pirate"
+		conversation
+			`War news: pirates have taken Thunder. The Republic garrison fought, lost, and left its flag in the spaceport dust. Tribute is now collected at gunpoint, and every freighter captain in the south is recalculating which routes are worth dying on.`
+				accept
+	on accept
+		fail
+
+event "fake id: war thunder pirate"
+	system "Alkaid"
+		government "Pirate"
+		fleet "Large Southern Pirates" 800
+	planet "Thunder"
+		description `Thunder is pirate-held again. The spaceport flagpole has flown Republic colors, pirate colors, and once, briefly, a bedsheet. Shopkeepers keep two sets of prices and two sets of opinions, and produce the correct ones by looking at who just landed. The garrison buildings change tenants the way other worlds change seasons.`
+
+mission "Fake ID: War Republic Retakes Thunder"
+	landing
+	invisible
+	repeat
+	source
+		government "Republic" "Syndicate" "Free Worlds" "Neutral" "Independent" "Pirate"
+	to offer
+		has "fake id: used clean slate"
+		or
+			"fake id: identities purchased" >= 1
+			"fake id: early jobs done" >= 3
+			credits >= 1000000
+			has "event: war begins"
+		not "fake id: mutiny undiscovered"
+		has "fake id: war thunder taken"
+		not "fake id: war thunder retaken"
+		not "fake id: freehold thunder"
+		not "fake id: thunder protected"
+		not "fake id: seized thunder"
+		random < 3
+	on offer
+		set "fake id: war thunder retaken"
+		clear "fake id: war thunder taken"
+		event "fake id: war thunder republic"
+		conversation
+			`The Republic has retaken Thunder. The pirates scattered before the cruisers arrived, taking everything portable and several things that were not. Navy engineers are rebuilding the spaceport defenses while residents decide whether to unpack.`
+				accept
+	on accept
+		fail
+
+event "fake id: war thunder republic"
+	system "Alkaid"
+		government "Republic"
+		fleet "Large Republic" 800
+	planet "Thunder"
+		description `Thunder is Republic again, defenses half rebuilt, residents half unpacked — the other half of their belongings stays crated, by long habit. Pirate graffiti is painted over in Navy gray, thin enough to read through. Nobody here believes in permanent governments anymore; they believe in patrol schedules.`
+
+mission "Fake ID: War Republic Takes Greenrock"
+	landing
+	invisible
+	repeat
+	source
+		government "Republic" "Syndicate" "Free Worlds" "Neutral" "Independent" "Pirate"
+	to offer
+		has "fake id: used clean slate"
+		or
+			"fake id: identities purchased" >= 1
+			"fake id: early jobs done" >= 3
+			credits >= 1000000
+			has "event: war begins"
+		not "fake id: mutiny undiscovered"
+		random < 2
+		not "fake id: war greenrock taken"
+		not "fake id: freehold greenrock"
+		not "fake id: greenrock protected"
+		not "fake id: seized greenrock"
+	on offer
+		set "fake id: war greenrock taken"
+		clear "fake id: war greenrock retaken"
+		event "fake id: war greenrock republic"
+		conversation
+			`War news: Republic forces have seized Greenrock from the pirates. The quarries are under Navy guard, the tribute ledgers have been burned in the square, and Greenrock's shopkeepers are learning what taxes look like when they come with receipts.`
+				accept
+	on accept
+		fail
+
+event "fake id: war greenrock republic"
+	system "Shaula"
+		government "Republic"
+		fleet "Large Republic" 800
+	planet "Greenrock"
+		description `Greenrock is under Republic administration, and the quarries have seen this before. Navy guards stand where pirate toll-takers stood; taxes come with receipts now, which shopkeepers file carefully, in case the next government audits the last one. Signs are repainted, not replaced. Greenrock has learned that flags are a surface treatment.`
+
+mission "Fake ID: War Pirate Retakes Greenrock"
+	landing
+	invisible
+	repeat
+	source
+		government "Republic" "Syndicate" "Free Worlds" "Neutral" "Independent" "Pirate"
+	to offer
+		has "fake id: used clean slate"
+		or
+			"fake id: identities purchased" >= 1
+			"fake id: early jobs done" >= 3
+			credits >= 1000000
+			has "event: war begins"
+		not "fake id: mutiny undiscovered"
+		has "fake id: war greenrock taken"
+		not "fake id: war greenrock retaken"
+		not "fake id: freehold greenrock"
+		not "fake id: greenrock protected"
+		not "fake id: seized greenrock"
+		random < 3
+	on offer
+		set "fake id: war greenrock retaken"
+		clear "fake id: war greenrock taken"
+		event "fake id: war greenrock pirate"
+		conversation
+			`Pirates have retaken Greenrock. The Navy garrison withdrew in good order, which is more than the quarries managed, and the tribute ledgers are being rewritten from memory — generously, in the pirates' favor. Receipts are out of fashion again.`
+				accept
+	on accept
+		fail
+
+event "fake id: war greenrock pirate"
+	system "Shaula"
+		government "Pirate"
+		fleet "Large Southern Pirates" 800
+	planet "Greenrock"
+		description `Greenrock is pirate-held again. The Republic receipt books were not all burned — a few shopkeepers hid theirs, against the next restoration. Tribute is collected at the quarry gates by men who were quarry guards last year. Loyalty here is a coat worn for the weather, and the weather keeps changing.`
+
+mission "Fake ID: War Pirate Takes Moonshake"
+	landing
+	invisible
+	repeat
+	source
+		government "Republic" "Syndicate" "Free Worlds" "Neutral" "Independent" "Pirate"
+	to offer
+		has "fake id: used clean slate"
+		or
+			"fake id: identities purchased" >= 1
+			"fake id: early jobs done" >= 3
+			credits >= 1000000
+			has "event: war begins"
+		not "fake id: mutiny undiscovered"
+		random < 2
+		not "fake id: war moonshake taken"
+		not "fake id: freehold moonshake"
+		not "fake id: moonshake protected"
+		not "fake id: seized moonshake"
+	on offer
+		set "fake id: war moonshake taken"
+		clear "fake id: war moonshake retaken"
+		event "fake id: war moonshake pirate"
+		conversation
+			`War news: pirates have seized Moonshake from the Syndicate. Corporate security calculated the cost of holding it, found the number unprofitable, and left. The pirates are celebrating in offices that still have Syndicate letterhead in the drawers.`
+				accept
+	on accept
+		fail
+
+event "fake id: war moonshake pirate"
+	system "Alpheratz"
+		government "Pirate"
+		fleet "Large Southern Pirates" 800
+	planet "Moonshake"
+		description `Moonshake is pirate-held again; the Syndicate offices have been looted and re-furnished so many times the furniture has inventory tags from three owners. Dock crews keep corporate uniforms and pirate colors in the same locker. Business continues under whoever collects, and everyone is polite to everyone, provisionally.`
+
+mission "Fake ID: War Syndicate Retakes Moonshake"
+	landing
+	invisible
+	repeat
+	source
+		government "Republic" "Syndicate" "Free Worlds" "Neutral" "Independent" "Pirate"
+	to offer
+		has "fake id: used clean slate"
+		or
+			"fake id: identities purchased" >= 1
+			"fake id: early jobs done" >= 3
+			credits >= 1000000
+			has "event: war begins"
+		not "fake id: mutiny undiscovered"
+		has "fake id: war moonshake taken"
+		not "fake id: war moonshake retaken"
+		not "fake id: freehold moonshake"
+		not "fake id: moonshake protected"
+		not "fake id: seized moonshake"
+		random < 3
+	on offer
+		set "fake id: war moonshake retaken"
+		clear "fake id: war moonshake taken"
+		event "fake id: war moonshake syndicate"
+		conversation
+			`The Syndicate has retaken Moonshake. This time the cost-benefit analysis included embarrassment, and corporate security arrived in force. The pirates left through the same docks they celebrated in, considerably quieter.`
+				accept
+	on accept
+		fail
+
+event "fake id: war moonshake syndicate"
+	system "Alpheratz"
+		government "Syndicate"
+		fleet "Large Deep Security" 800
+	planet "Moonshake"
+		description `Moonshake is Syndicate again. Corporate signs are back up — bolted, not welded, a distinction the maintenance crews made without being asked. The garrison is larger, the fees are posted, and the dock crews who cheered the pirates last season now salute security with the same arms. Divided loyalties, professionally managed.`
+
+mission "Fake ID: War Syndicate Takes Albatross"
+	landing
+	invisible
+	repeat
+	source
+		government "Republic" "Syndicate" "Free Worlds" "Neutral" "Independent" "Pirate"
+	to offer
+		has "fake id: used clean slate"
+		or
+			"fake id: identities purchased" >= 1
+			"fake id: early jobs done" >= 3
+			credits >= 1000000
+			has "event: war begins"
+		not "fake id: mutiny undiscovered"
+		random < 2
+		not "fake id: war albatross taken"
+		not "fake id: freehold albatross"
+		not "fake id: albatross protected"
+		not "fake id: seized albatross"
+	on offer
+		set "fake id: war albatross taken"
+		clear "fake id: war albatross retaken"
+		event "fake id: war albatross syndicate"
+		conversation
+			`War news: Syndicate forces have taken Albatross from the pirates. Landing fees are posted, bribes have been replaced by invoices, and the old pirate captains are discovering that corporate security has no sense of humor about either.`
+				accept
+	on accept
+		fail
+
+event "fake id: war albatross syndicate"
+	system "Nunki"
+		government "Syndicate"
+		fleet "Large Deep Security" 800
+	planet "Albatross"
+		description `Albatross is Syndicate again, fees posted over pirate toll boards that were never taken down, just turned to face the wall. Farmers who paid captains last season pay invoices this season and keep both sets of receipts. The wind scours the fields; governments scour the letterhead.`
+
+mission "Fake ID: War Pirate Retakes Albatross"
+	landing
+	invisible
+	repeat
+	source
+		government "Republic" "Syndicate" "Free Worlds" "Neutral" "Independent" "Pirate"
+	to offer
+		has "fake id: used clean slate"
+		or
+			"fake id: identities purchased" >= 1
+			"fake id: early jobs done" >= 3
+			credits >= 1000000
+			has "event: war begins"
+		not "fake id: mutiny undiscovered"
+		has "fake id: war albatross taken"
+		not "fake id: war albatross retaken"
+		not "fake id: freehold albatross"
+		not "fake id: albatross protected"
+		not "fake id: seized albatross"
+		random < 3
+	on offer
+		set "fake id: war albatross retaken"
+		clear "fake id: war albatross taken"
+		event "fake id: war albatross pirate"
+		conversation
+			`Pirates have retaken Albatross. The invoices burned nicely, the landing fees are negotiable again at gunpoint, and corporate security's after-action report is mostly a list of ships it no longer owns.`
+				accept
+	on accept
+		fail
+
+event "fake id: war albatross pirate"
+	system "Nunki"
+		government "Pirate"
+		fleet "Large Southern Pirates" 800
+	planet "Albatross"
+		description `Albatross is pirate-held again. Corporate signs came down in an afternoon — they were only ever bolted — and landing fees are negotiable at gunpoint once more. Old security wrecks are stripped beside older pirate ones. The fields do not care who collects; the farmers have stopped pretending to.`
+
+mission "Fake ID: War Free Worlds Takes Mainsail"
+	landing
+	invisible
+	repeat
+	source
+		government "Republic" "Syndicate" "Free Worlds" "Neutral" "Independent" "Pirate"
+	to offer
+		has "fake id: used clean slate"
+		or
+			"fake id: identities purchased" >= 1
+			"fake id: early jobs done" >= 3
+			credits >= 1000000
+			has "event: war begins"
+		not "fake id: mutiny undiscovered"
+		has "event: war begins"
+		random < 2
+		not "fake id: war mainsail taken"
+		not "fake id: freehold mainsail"
+		not "fake id: mainsail protected"
+		not "fake id: seized mainsail"
+	on offer
+		set "fake id: war mainsail taken"
+		clear "fake id: war mainsail retaken"
+		event "fake id: war mainsail free-worlds"
+		conversation
+			`War news: Free Worlds militia have taken Mainsail from the Republic. The governor's council declared for independence before the Navy finished withdrawing, and Mainsail's docks are full of volunteers who have never held a rifle and intend to learn.`
+				accept
+	on accept
+		fail
+
+event "fake id: war mainsail free-worlds"
+	system "Alhena"
+		government "Free Worlds"
+		fleet "Large Free Worlds" 800
+	planet "Mainsail"
+		description `Mainsail has declared for the Free Worlds again. The independence banners were in storage, folded, labeled, ready. Militia patrols replace Navy ones on streets that have memorized both marching styles. Families are divided the way border families are: at the dinner table, carefully, with love and long memories.`
+
+mission "Fake ID: War Republic Retakes Mainsail"
+	landing
+	invisible
+	repeat
+	source
+		government "Republic" "Syndicate" "Free Worlds" "Neutral" "Independent" "Pirate"
+	to offer
+		has "fake id: used clean slate"
+		or
+			"fake id: identities purchased" >= 1
+			"fake id: early jobs done" >= 3
+			credits >= 1000000
+			has "event: war begins"
+		not "fake id: mutiny undiscovered"
+		has "event: war begins"
+		has "fake id: war mainsail taken"
+		not "fake id: war mainsail retaken"
+		not "fake id: freehold mainsail"
+		not "fake id: mainsail protected"
+		not "fake id: seized mainsail"
+		random < 3
+	on offer
+		set "fake id: war mainsail retaken"
+		clear "fake id: war mainsail taken"
+		event "fake id: war mainsail republic"
+		conversation
+			`The Republic has retaken Mainsail. The independence declaration lasted until the cruisers arrived; the council is under arrest, the volunteers have gone home, and the Navy is pretending this was a policing action. Nobody on Mainsail believes that, including the Navy.`
+				accept
+	on accept
+		fail
+
+event "fake id: war mainsail republic"
+	system "Alhena"
+		government "Republic"
+		fleet "Large Republic" 800
+	planet "Mainsail"
+		description `Mainsail is Republic again. The banners came down and were folded, labeled, stored — nobody here throws away a flag anymore. The council is arrested, the declaration filed as evidence, and dock crews stamp Republic forms while humming songs the Navy would not approve. The quiet is not agreement. It is practice.`
+
+mission "Fake ID: War Republic Takes Ada"
+	landing
+	invisible
+	repeat
+	source
+		government "Republic" "Syndicate" "Free Worlds" "Neutral" "Independent" "Pirate"
+	to offer
+		has "fake id: used clean slate"
+		or
+			"fake id: identities purchased" >= 1
+			"fake id: early jobs done" >= 3
+			credits >= 1000000
+			has "event: war begins"
+		not "fake id: mutiny undiscovered"
+		has "event: war begins"
+		random < 2
+		not "fake id: war ada taken"
+		not "fake id: freehold ada"
+		not "fake id: ada protected"
+		not "fake id: seized ada"
+	on offer
+		set "fake id: war ada taken"
+		clear "fake id: war ada retaken"
+		event "fake id: war ada republic"
+		conversation
+			`War news: Republic forces have seized Ada from the Free Worlds. Ada was not a Republic world being restored — it is a Free Worlds world being occupied, and its council said so on every channel before the jamming started. The Navy calls it securing the border.`
+				accept
+	on accept
+		fail
+
+event "fake id: war ada republic"
+	system "Aldebaran"
+		government "Republic"
+		fleet "Large Republic" 800
+	planet "Ada"
+		description `Ada is Republic-occupied again. Navy patrols walk streets that have been Free Worlds, Republic, and Free Worlds within living memory; the street signs have been repainted so often the letters are raised. The council is in custody, taxes flow to the capital, and Ada's loyalty is a thing families argue about in kitchens, not a thing governments settle.`
+
+mission "Fake ID: War Free Worlds Retakes Ada"
+	landing
+	invisible
+	repeat
+	source
+		government "Republic" "Syndicate" "Free Worlds" "Neutral" "Independent" "Pirate"
+	to offer
+		has "fake id: used clean slate"
+		or
+			"fake id: identities purchased" >= 1
+			"fake id: early jobs done" >= 3
+			credits >= 1000000
+			has "event: war begins"
+		not "fake id: mutiny undiscovered"
+		has "event: war begins"
+		has "fake id: war ada taken"
+		not "fake id: war ada retaken"
+		not "fake id: freehold ada"
+		not "fake id: ada protected"
+		not "fake id: seized ada"
+		random < 3
+	on offer
+		set "fake id: war ada retaken"
+		clear "fake id: war ada taken"
+		event "fake id: war ada free-worlds"
+		conversation
+			`Free Worlds militia have retaken Ada. The Republic garrison withdrew under fire, the council is broadcasting again, and Ada's brief occupation has become the recruiting story of the season. Borders drawn by cruisers rarely stay drawn.`
+				accept
+	on accept
+		fail
+
+event "fake id: war ada free-worlds"
+	system "Aldebaran"
+		government "Free Worlds"
+		fleet "Large Free Worlds" 800
+	planet "Ada"
+		description `Ada is Free Worlds again. The council broadcasts from the spaceport, militia patrols walk the Navy's old routes in the opposite direction, and Republic signs are stored, not destroyed — Ada has learned. Every household here has a relative on the wrong side of the last flag and the right side of this one.`
+

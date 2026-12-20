@@ -1,0 +1,793 @@
+# Two kinds of power: the Freehold governs, the family protects.
+# Internal threats scale with influence. Abandoned names send bills.
+
+mission "Fake ID: Freehold Administration"
+	name "Administer the Freehold"
+	description "Budgets, patrol schedules, trade disputes between your worlds, and a governor who wants a bigger office: administering the Freehold means traveling to <destination> and settling the arguments nobody else can. The work is unglamorous, and it is also the difference between a government and a flag."
+	job
+	repeat
+	source
+		government "Freehold"
+	destination
+		government "Freehold"
+		distance 1 6
+	to offer
+		has "fake id: freehold founded"
+	on complete
+		payment 300000
+		"reputation: Freehold" += 5
+		dialog `Signatures, budgets, and a trade dispute settled by splitting the difference and making both sides sign before they can reconsider. The clerks file it all under your current name, the patrol schedules go out on time, and the Freehold runs a little smoother for a while. Most of governing turns out to be this: paperwork, done before it becomes a crisis.`
+
+mission "Fake ID: Freehold Recognition"
+	landing
+	invisible
+	source
+		government "Republic" "Syndicate" "Free Worlds" "Neutral" "Independent"
+	to offer
+		"fake id: freehold worlds" >= 5
+		not "fake id: freehold recognized"
+	on offer
+		set "fake id: freehold recognized"
+		"reputation: Republic" += 25
+		"reputation: Merchant" += 25
+		conversation
+			`The message arrives through official channels, which is itself the message: the Republic recognizes the Freehold as a sovereign government. Not an ally, and not a friend, but a fact its clerks now have to file. Syndicate trade offices follow within the week, because merchants prefer dealing with governments they can invoice. Your flag flies over world after world, and the rest of human space has decided to treat that as normal.`
+				accept
+	on accept
+		fail
+
+mission "Fake ID: Freehold Revolt"
+	landing
+	invisible
+	repeat
+	source
+		government "Freehold"
+	to offer
+		"fake id: freehold worlds" >= 3
+		not "fake id: freehold autonomous"
+		random < 6
+	on offer
+		conversation
+			`The governor's message is terse: a separatist movement on one of your worlds has seized the spaceport and declared independence from the Freehold. They are quoting your own founding proclamation back at you, which the governor describes as either flattering or infuriating, depending on how the day goes.`
+			choice
+				`(Send the patrols. The Freehold holds together.)`
+					goto suppress
+				`(Negotiate. Autonomy within the Freehold.)`
+					goto negotiate
+			label suppress
+			branch failed
+				random < 30
+			action
+				payment -200000
+				set "fake id: freehold obedient"
+				set "fake id: seized obedient freehold"
+				"fake id: suppressions" += 1
+			`The revolt collapses in a day. The spaceport reopens, the ringleaders are exiled, and the other worlds take note of how quickly your patrols arrived. The governor calls it stability. The quieter clerks call it a warning you will have to keep paying to maintain.`
+				accept
+			label failed
+			action
+				payment -500000
+				"reputation: Freehold" -= 25
+			`It goes badly. The separatists fight like people defending a home, because they are. The spaceport burns, the patrols withdraw to orbit, and although the world is still yours on paper, everyone in the Freehold has seen how thin that paper can be. Repairs and compensation will cost more than the revolt would have.`
+				accept
+			label negotiate
+			action
+				payment -100000
+				"reputation: Freehold" += 10
+				set "fake id: freehold autonomous"
+				set "fake id: seized autonomous freehold"
+				"fake id: autonomies granted" += 1
+			`Autonomy, a local council, and taxes remitted at a reduced rate. The separatists declare victory, you declare unity, and both declarations are close enough to the truth to sign. The Freehold holds together, a little looser than before, and the spaceport reopens without anyone having to bury the people who seized it.`
+				accept
+		fail
+
+mission "Fake ID: Resistance Movement"
+	landing
+	invisible
+	repeat
+	source
+		government "Freehold" "Salieri Family"
+	to offer
+		or
+			"fake id: freehold worlds" >= 4
+			has "fake id: salieri made man"
+		random < 5
+	on offer
+		conversation
+			`A resistance cell has been sabotaging patrols and painting the old flag on walls at night. They are not an army, but they are organized, patient, and clearly getting help from people who smile at your officials during the day. Worlds taken by force remember it, and protection rackets breed the resentment they charge to prevent. Either way, this is now your problem.`
+			choice
+				`(Hunt the cell down.)`
+					goto hunt
+				`(Amnesty. Let them paint. Flags are cheap.)`
+					goto amnesty
+			label hunt
+			branch escaped
+				random < 40
+			`The cell is rolled up within the week, its safe houses raided and its paint supplies confiscated along with the explosives. The walls get repainted. Whether the resentment behind it has gone anywhere is a question your patrol captains are wise enough not to answer too quickly.`
+				accept
+			label escaped
+			action
+				payment -300000
+			`The cell slips the net and burns a patrol ship on the pad before vanishing into the city. Nobody is caught, the old flag appears on the wreckage by morning, and the repair bill arrives with a note from the governor asking whether amnesty might have been cheaper.`
+				accept
+			label amnesty
+			action
+				"reputation: Freehold" += 5
+				"reputation: Salieri Family" += 5
+			`Amnesty, announced publicly, with the old flag allowed to fly beneath the new one. Half the cell comes in from the cold and registers for work permits. The other half keeps painting, but smaller, and only where nobody important will see. Your officials call it a success, and for once the word seems to fit.`
+				accept
+		fail
+
+mission "Fake ID: Rival Organization"
+	landing
+	invisible
+	repeat
+	source
+		government "Syndicate" "Pirate"
+	to offer
+		has "fake id: salieri made man"
+		"fake id: family standing" >= 3
+		random < 6
+		or
+			not "fake id: last passive income"
+			"days since start" - "fake id: last passive income" >= 7
+	on offer
+		"fake id: last passive income" = "days since start" + 1
+		conversation
+			`A younger organization is testing the family's edges: a protection client approached, a courier followed, a message left where messages should not be. It may be the first time, or only the first time anyone reported it. Mr. Salieri's note is brief: "Remind them."`
+			choice
+				`(Remind them personally.)`
+					goto remind
+				`(Send word through channels. Quietly.)`
+					goto quiet
+			label remind
+			action
+				"fake id: family standing" += 1
+				payment 200000
+			`You remind them the way the family reminds people: in person, by name, with details about their lives they did not know were known. The testing stops, and the client they approached sends the family a payment that is larger than usual and noticeably early. Fear, properly maintained, is cheaper than violence.`
+				accept
+			label quiet
+			action
+				"fake id: family standing" += 1
+				"fake id: family neglect" += 1
+			`Word travels through channels and arrives exactly where it should. The testing stops without a scene, which is what you wanted, but nobody saw you do it, and in this business being unseen can look like being absent. Mr. Salieri approves of quiet results. He also notices who was not there to deliver them in person.`
+				accept
+	on accept
+		fail
+
+mission "Fake ID: Old Creditor"
+	landing
+	invisible
+	repeat
+	source
+		government "Republic" "Syndicate" "Free Worlds" "Neutral" "Independent" "Pirate"
+	to offer
+		"fake id: identities abandoned" >= 1
+		random < 5
+	on offer
+		conversation
+			`The man waiting by your ship knows a name you no longer wear. "You owe money," he says, "under a name you buried. Funny thing about debts: they do not care what you call yourself." He is patient. Creditors of abandoned identities always are; they have already waited through one of your lives.`
+			choice
+				`("That man is gone. So is his debt." [Pay 200,000 to settle it anyway.])`
+					goto pay
+				`("Prove it was me.")`
+					goto deny
+			label pay
+			branch canpay
+				credits >= 200000
+			`He looks at your empty accounts and shrugs. "Then I will wait for the next name too," he says, and walks away. Abandoned identities accumulate interest.`
+				accept
+			label canpay
+			action
+				payment -200000
+			`He counts it twice and nods. "Pleasure doing business with whoever you are now." The debt dies with the name, finally, at retail price.`
+				accept
+			label deny
+			branch believed
+				random < 50
+			action
+				payment -400000
+			`He produces photographs, signatures, and a voiceprint, all under the name you buried. "Proof," he says mildly, "is the one thing men like you always leave behind." The settlement, with interest and embarrassment, costs 400,000.`
+				accept
+			label believed
+			`He studies your face for a long moment, then shrugs. "Wrong man," he says, in the tone of someone filing the face away for later. He leaves without the money. Whether he believed you is another matter, and creditors have long memories.`
+				accept
+		fail
+
+mission "Fake ID: Autonomous Worlds"
+	landing
+	invisible
+	repeat
+	source
+		government "Freehold"
+	to offer
+		has "fake id: freehold autonomous"
+		random < 8
+		or
+			not "fake id: last passive income"
+			"days since start" - "fake id: last passive income" >= 7
+	on offer
+		"fake id: last passive income" = "days since start" + 1
+		conversation
+			branch tier3
+				"fake id: autonomies granted" >= 3
+			branch tier1
+				"fake id: autonomies granted" >= 1
+			action
+				payment 150000
+			`The autonomous worlds remit their reduced taxes, late and with a formal note explaining why. Trade is brisk, the councils argue loudly, and nobody is painting old flags on walls this month. Autonomy costs revenue, and some months the revenue is all you notice.`
+				accept
+			label tier3
+			action
+				payment 300000
+			`With several autonomous worlds remitting at once, the reduced rates add up to real money. Their councils send formal notes and informal complaints, their merchants fill your patrol routes, and their own flags fly beneath yours without anyone treating that as a defeat. These worlds would fight to stay in the Freehold, which is worth more than the taxes you gave up.`
+				accept
+			label tier1
+			action
+				payment 200000
+			`The autonomous worlds remit their reduced taxes with a formal note and a certain pride in paying on time. Trade is brisk, councils argue loudly, and the old flag flies beneath yours by agreement rather than in secret. Autonomy costs revenue. It also buys worlds that govern themselves without needing your patrols in their streets.`
+				accept
+	on accept
+		fail
+
+mission "Fake ID: Obedient Worlds"
+	landing
+	invisible
+	repeat
+	source
+		government "Freehold"
+	to offer
+		has "fake id: freehold obedient"
+		random < 8
+		or
+			not "fake id: last passive income"
+			"days since start" - "fake id: last passive income" >= 7
+	on offer
+		"fake id: last passive income" = "days since start" + 1
+		conversation
+			branch tier3
+				"fake id: suppressions" >= 3
+			branch tier1
+				"fake id: suppressions" >= 1
+			action
+				payment 250000
+			`The suppressed worlds remit full taxes, on time and without comment. The spaceports are quiet and the markets are quieter. Your administrators call it stability. The empty storefronts near the docks suggest a different word.`
+				accept
+			label tier3
+			action
+				payment 400000
+			`World after suppressed world remits full taxes, and the total is the largest your treasury has seen. It is also the most fragile: businesses are leaving, young people are leaving, and the officials who remain govern by reporting that nothing has happened. Obedience pays well right up until it stops paying at all.`
+				accept
+			label tier1
+			action
+				payment 300000
+			`The suppressed worlds remit full taxes, on time, without comment. Patrols report quiet streets, merchants report thin crowds, and both reports are accurate. A planet that pays and resents in equal measure is profitable, for as long as the resentment stays unorganized.`
+				accept
+	on accept
+		fail
+
+mission "Fake ID: Family Dependency"
+	landing
+	invisible
+	repeat
+	source
+		government "Salieri Family"
+	to offer
+		not "fake id: navy undercover"
+		has "fake id: salieri made man"
+		random < 8
+		or
+			not "fake id: last passive income"
+			"days since start" - "fake id: last passive income" >= 7
+	on offer
+		"fake id: last passive income" = "days since start" + 1
+		payment 200000
+		"fake id: family dependency" += 1
+		dialog `Business on family worlds is safe and orderly, and increasingly unable to imagine itself without the family. Loans come from family banks. Disputes go to family arbitrators. A shopkeeper tells you proudly that she has not locked her door in a year. She does not mention that the lock, the door, and increasingly the shop belong to Mr. Salieri. Nobody here would have it any other way, which is exactly what protection is for.`
+	on accept
+		fail
+
+mission "Fake ID: Freehold Taxes"
+	landing
+	invisible
+	repeat
+	source
+		government "Freehold"
+	to offer
+		has "fake id: freehold founded"
+		random < 12
+		or
+			not "fake id: last passive income"
+			"days since start" - "fake id: last passive income" >= 7
+	on offer
+		"fake id: last passive income" = "days since start" + 1
+		payment 400000
+		dialog `Tax revenue from the Freehold worlds, after patrol costs, clerks, and the governors' inevitable requests for bigger offices. What reaches you is yours outright: no don takes a cut, and no family ledger records a share. Running a government is expensive. Owning one still pays better than working for somebody else's.`
+	on accept
+		fail
+
+mission "Fake ID: Family Cut"
+	landing
+	invisible
+	repeat
+	source
+		government "Salieri Family"
+	to offer
+		not "fake id: navy undercover"
+		has "fake id: salieri made man"
+		random < 20
+		or
+			not "fake id: last passive income"
+			"days since start" - "fake id: last passive income" >= 7
+	on offer
+		"fake id: last passive income" = "days since start" + 1
+		conversation
+			branch neglected
+				"fake id: family neglect" >= 3
+			branch loyal
+				"fake id: family standing" >= 5
+			action
+				payment 150000
+			`Your cut of the protection money, counted twice and exact. The rest goes up to the family and to Mr. Salieri, whose name is what makes the money safe to collect in the first place. A made man earns well. He does not earn everything.`
+				accept
+			label loyal
+			action
+				payment 250000
+			`Your cut of the protection money, larger than usual. Clients who feel protected pay promptly, and the family remembers which of its made men actually show up. Loyalty, in Mr. Salieri's organization, is paid in cash and on time.`
+				accept
+			label neglected
+			action
+				payment 75000
+			`Your cut of the protection money, smaller than it should be. Clients who feel neglected pay late, pay less, or start listening to other protectors. The family notices, and so does Mr. Salieri. Protection is a promise, and promises have to be seen to be kept.`
+				accept
+	on accept
+		fail
+
+mission "Fake ID: A Made Man Disappears"
+	landing
+	invisible
+	source
+		government "Syndicate" "Pirate" "Neutral" "Independent" "Republic" "Free Worlds"
+	to offer
+		has "fake id: salieri made man"
+		has "fake id: identity changed"
+		not "fake id: salieri betrayed"
+		not "fake id: navy undercover"
+		not "fake id: navy hunted"
+	on offer
+		clear "fake id: buccaneer-bay protected"
+		clear "fake id: freedom protected"
+		clear "fake id: zenith protected"
+		clear "fake id: bloodsea protected"
+		clear "fake id: haven protected"
+		clear "fake id: thule protected"
+		clear "fake id: new-tortuga protected"
+		clear "fake id: albatross protected"
+		clear "fake id: greenrock protected"
+		clear "fake id: stormhold protected"
+		clear "fake id: deadmans cove protected"
+		clear "fake id: covert protected"
+		clear "fake id: gienah protected"
+		set "fake id: salieri betrayed"
+		clear "fake id: salieri made man"
+		conversation
+			action
+				"reputation: Salieri Family" <?= -100
+				"reputation: Pirate" -= 25
+				"reputation: Syndicate" -= 25
+			`A family courier meets you at the dock office with a sealed envelope and no interest in small talk. Inside is a photograph of you taken under your old name, and a note in Mr. Salieri's hand: "I gave you a name, and you threw it away. Made men do not disappear. Debtors do. Cowards do." The courier waits until you finish reading, then takes the photograph back. "The door is closed," he says. "Whatever you call yourself now, do not call yourself family."`
+				accept
+	on accept
+		fail
+
+mission "Fake ID: Identity Changed Clears"
+	landing
+	invisible
+	repeat
+	source
+		government "Republic" "Syndicate" "Free Worlds" "Neutral" "Independent" "Pirate"
+	to offer
+		has "fake id: identity changed"
+		not "fake id: freehold founded"
+		not "fake id: salieri made man"
+		not "fake id: navy hunted"
+		or
+			"fake id: debts paid" >= 3
+			has "fake id: salieri dinner"
+			has "fake id: salieri betrayed"
+			and
+				not "fake id: salieri courier done"
+				not "fake id: salieri intimidation done"
+				not "fake id: salieri heist done"
+	on offer
+		clear "fake id: identity changed"
+	on accept
+		fail
+
+mission "Fake ID: Dependency Teeth"
+	landing
+	invisible
+	repeat
+	source
+		government "Syndicate" "Pirate"
+	to offer
+		"fake id: family dependency" >= 5
+		not "fake id: salieri made man"
+		random < 10
+	on offer
+		conversation
+			action
+				"reputation: Syndicate" -= 10
+			`The worlds that rebuilt themselves around family protection have not forgotten who walked away from the structure that held them up. Businesses that once opened their doors to your name now check your papers twice and find reasons to be closed. Word travels, even in Syndicate and pirate space, and it rarely travels in your favor.`
+				accept
+		fail
+
+mission "Fake ID: Family Protection Buccaneer Bay"
+	landing
+	repeat
+	invisible
+	source
+		planet "Buccaneer Bay"
+	to offer
+		not "fake id: navy undercover"
+		has "fake id: salieri made man"
+		"tribute: Buccaneer Bay" > 0
+		not "fake id: buccaneer-bay protected"
+		not "fake id: freehold buccaneer-bay"
+	on offer
+		conversation
+			`Buccaneer Bay is yours by force of arms: warm oceans, island towns, and the descendants of pirates who built a regional government of their own. As a made man, you can offer them the family's protection instead of tribute. Patrols in the shipping lanes, order in the ports, and collectors who answer to Mr. Salieri rather than to whoever won the last fight.`
+			choice
+				`(Offer Buccaneer Bay the family's protection.)`
+					goto protect
+				`(Keep the tribute. Business is business.)`
+					goto tribute
+			label protect
+			action
+				set "fake id: buccaneer-bay protected"
+				set "fake id: seized buccaneer-bay family"
+				"fake id: family worlds" += 1
+				"fake id: family standing" += 1
+				event "fake id: buccaneer-bay family"
+			`The regional government accepts the family's protection after a short negotiation about port fees and a long one about pride. Buccaneer Bay flies the family flag now, over harbors that have seen plenty of flags before.`
+				accept
+			label tribute
+			`You keep the tribute and leave Buccaneer Bay's island towns to their own government. The family understands. Money is money, and this money arrives without patrols to pay for.`
+				accept
+		fail
+
+event "fake id: buccaneer-bay family"
+	system "Algenib"
+		government "Salieri Family"
+		fleet "Family Patrol" 1200
+	planet "Buccaneer Bay"
+		description `Buccaneer Bay is under the family's protection. The island towns keep their regional government, their harbors, and their opinions, while family patrols work the shipping lanes and family arbitrators settle disputes that used to end in gunfire. The police, such as they are, take their coffee at the same cafe as the family's men, and the coffee is always free.`
+
+mission "Fake ID: Family Protection Freedom"
+	landing
+	repeat
+	invisible
+	source
+		planet "Freedom"
+	to offer
+		not "fake id: navy undercover"
+		has "fake id: salieri made man"
+		"tribute: Freedom" > 0
+		not "fake id: freedom protected"
+		not "fake id: freehold freedom"
+	on offer
+		conversation
+			`Freedom is yours by force of arms, which its anarchist colonies have noticed and object to on principle. As a made man, you can offer the family's protection instead of tribute: patrols, order, and a flag over a world that has spent centuries avoiding flags. Whether that is an offer or a threat depends on which colony you ask.`
+			choice
+				`(Offer Freedom the family's protection.)`
+					goto protect
+				`(Keep the tribute. Business is business.)`
+					goto tribute
+			label protect
+			action
+				set "fake id: freedom protected"
+				set "fake id: seized freedom family"
+				"fake id: family worlds" += 1
+				"fake id: family standing" += 1
+				event "fake id: freedom family"
+			`The colonies accept the family's protection the way Freedom accepts anything: loudly, in factions, and with several speeches about how temporary it will be. The family flag flies over the spaceport. Almost nobody salutes it, which the family men decide to find charming.`
+				accept
+			label tribute
+			`You keep the tribute and leave Freedom's colonies to their arguments. The family understands, and privately agrees that governing anarchists sounds like work nobody should volunteer for.`
+				accept
+		fail
+
+event "fake id: freedom family"
+	system "Almaaz"
+		government "Salieri Family"
+		fleet "Family Patrol" 1200
+	planet "Freedom"
+		description `Freedom is under the family's protection, a phrase its anarchist colonies repeat with varying degrees of irony. Family patrols keep raiders off the trade routes, family banks hold the loans, and local leaders compete to explain that none of this makes them a government. Shopkeepers leave their doors unlocked and their opinions very much spoken.`
+
+mission "Fake ID: Family Protection Zenith"
+	landing
+	repeat
+	invisible
+	source
+		planet "Zenith"
+	to offer
+		not "fake id: navy undercover"
+		has "fake id: salieri made man"
+		"tribute: Zenith" > 0
+		not "fake id: zenith protected"
+		not "fake id: freehold zenith"
+	on offer
+		conversation
+			`Zenith is yours by force of arms: a cold, foggy world of flooded lowlands and equatorial villages, far enough out that the Republic never bothered to control it. As a made man, you can offer the family's protection instead of tribute. Patrols overhead, order in the ports, and someone to call when the storms cut a village off.`
+			choice
+				`(Offer Zenith the family's protection.)`
+					goto protect
+				`(Keep the tribute. Business is business.)`
+					goto tribute
+			label protect
+			action
+				set "fake id: zenith protected"
+				set "fake id: seized zenith family"
+				"fake id: family worlds" += 1
+				"fake id: family standing" += 1
+				event "fake id: zenith family"
+			`Zenith accepts the family's protection with the enthusiasm of people who have learned not to expect much from anyone. The family flag goes up over the spaceport, where the fog hides it most days, and the patrols start flying routes the Republic never thought worth the fuel.`
+				accept
+			label tribute
+			`You keep the tribute and leave Zenith to its fog and its tides. The family understands. Some worlds are worth protecting, and some are only worth billing.`
+				accept
+		fail
+
+event "fake id: zenith family"
+	system "Alnilam"
+		government "Salieri Family"
+		fleet "Family Patrol" 1200
+	planet "Zenith"
+		description `Zenith is under the family's protection. In the equatorial villages, family loans repair flood damage, family arbitrators settle boundary disputes in the lowlands, and patrols fly through fog that grounded every previous authority. People here still leave their doors unlocked, mostly because the weather is a better lock than most.`
+
+mission "Fake ID: Family Protection Bloodsea"
+	landing
+	repeat
+	invisible
+	source
+		planet "Bloodsea"
+	to offer
+		not "fake id: navy undercover"
+		has "fake id: salieri made man"
+		"tribute: Bloodsea" > 0
+		not "fake id: bloodsea protected"
+		not "fake id: freehold bloodsea"
+	on offer
+		conversation
+			`Bloodsea is yours by force of arms, though there is barely anyone here to notice: a few pirate outposts on a world of blood-red oceans and white beaches, living by reselling stolen cargo. As a made man, you can offer the family's protection instead of tribute, which would make those outposts a family harbor rather than a hiding place.`
+			choice
+				`(Offer Bloodsea the family's protection.)`
+					goto protect
+				`(Keep the tribute. Business is business.)`
+					goto tribute
+			label protect
+			action
+				set "fake id: bloodsea protected"
+				set "fake id: seized bloodsea family"
+				"fake id: family worlds" += 1
+				"fake id: family standing" += 1
+				event "fake id: bloodsea family"
+			`The outpost captains accept the family's protection quickly, once they understand it means buyers who pay on time and patrols that warn them about Navy movements. Bloodsea flies the family flag over beaches nobody swims from.`
+				accept
+			label tribute
+			`You keep the tribute and leave Bloodsea's outposts to their stolen cargo and red oceans. The family understands. A harbor nobody admits to using is still a harbor.`
+				accept
+		fail
+
+event "fake id: bloodsea family"
+	system "Antares"
+		government "Salieri Family"
+		fleet "Family Patrol" 1200
+	planet "Bloodsea"
+		description `Bloodsea is under the family's protection. The pirate outposts still resell cargo of uncertain origin, but now they do it through family brokers, at family prices, with patrols overhead and arbitrators for the disputes that used to be settled on the beach. The red oceans look the same. The bookkeeping is better.`
+
+mission "Fake ID: Family Protection Haven"
+	landing
+	repeat
+	invisible
+	source
+		planet "Haven"
+	to offer
+		not "fake id: navy undercover"
+		has "fake id: salieri made man"
+		"tribute: Haven" > 0
+		not "fake id: haven protected"
+		not "fake id: freehold haven"
+	on offer
+		conversation
+			`Haven is yours by force of arms: a privateers' world that has changed hands fourteen times, full of small shops selling outfits that cannot be bought legally and a shipyard building customized ships. As a made man, you can offer the family's protection instead of tribute. Order for the workshops, patrols for the docks, and a flag that has never yet been the Republic's.`
+			choice
+				`(Offer Haven the family's protection.)`
+					goto protect
+				`(Keep the tribute. Business is business.)`
+					goto tribute
+			label protect
+			action
+				set "fake id: haven protected"
+				set "fake id: seized haven family"
+				"fake id: family worlds" += 1
+				"fake id: family standing" += 1
+				event "fake id: haven family"
+			`Haven accepts the family's protection after the workshop owners negotiate their fees down and the shipyard negotiates its privacy up. The family flag flies over the docks of a world that has outlasted fourteen owners, which everyone agrees is a promising start.`
+				accept
+			label tribute
+			`You keep the tribute and leave Haven's workshops and shipyard to their own arrangements. The family understands. Fourteen changes of ownership suggest the place knows how to look after itself.`
+				accept
+		fail
+
+event "fake id: haven family"
+	system "Arneb"
+		government "Salieri Family"
+		fleet "Family Patrol" 1200
+	planet "Haven"
+		description `Haven is under the family's protection. The workshops still sell outfits that cannot be bought legally, the shipyard still builds ships to order, and the docks run on a schedule set by family harbormasters. Nobody asks whose schedule it is. After fourteen owners, Haven knows better than to ask questions with obvious answers.`
+
+mission "Fake ID: Family Protection Thule"
+	landing
+	repeat
+	invisible
+	source
+		planet "Thule"
+	to offer
+		not "fake id: navy undercover"
+		has "fake id: salieri made man"
+		"tribute: Thule" > 0
+		not "fake id: thule protected"
+		not "fake id: freehold thule"
+	on offer
+		conversation
+			`Thule is yours by force of arms, and the icebound docks know it. As a made man, you can offer something better than tribute: the family's protection. Patrols overhead, disputes settled before they become funerals, and a flag that means outside collectors stay away — because the collectors now work for the flag. Your standing with the family will rise if they accept.`
+			choice
+				`(Offer Thule the family's protection.)`
+					goto protect
+				`(Keep the tribute. Business is business.)`
+					goto tribute
+			label protect
+			action
+				set "fake id: thule protected"
+				set "fake id: seized thule family"
+				"fake id: family worlds" += 1
+				"fake id: family standing" += 1
+				event "fake id: thule family"
+			`The offer is accepted the way such offers are by dock crews who have buried better men than the last tribute collector: gratefully, and with full understanding of what refusal would have meant. Thule flies the family flag now.`
+				accept
+			label tribute
+			`Tribute it is — for now. The family understands; money is money. But the offer stays open, and it will be put to Thule again the next time you land.`
+				accept
+		fail
+
+event "fake id: thule family"
+	system "Men"
+		government "Salieri Family"
+		fleet "Family Patrol" 1200
+	planet "Thule"
+		description `Thule is under the family's protection. Business is orderly, debts are collected, and the Salieri name is on the loans, the arbitrators, and the patrols overhead. Protection, given long enough, becomes ownership. Thule's docks run on family time now, and the cold keeps anyone from arguing about the schedule for long.`
+
+mission "Fake ID: Family Protection New Tortuga"
+	landing
+	repeat
+	invisible
+	source
+		planet "New Tortuga"
+	to offer
+		not "fake id: navy undercover"
+		has "fake id: salieri made man"
+		"tribute: New Tortuga" > 0
+		not "fake id: new-tortuga protected"
+		not "fake id: freehold new-tortuga"
+	on offer
+		conversation
+			`New Tortuga is yours by force of arms, and streets that used to settle arguments with knives know it. As a made man, you can offer something better than tribute: the family's protection. Patrols overhead, disputes settled before they become funerals, and a flag that means outside collectors stay away — because the collectors now work for the flag. Your standing with the family will rise if they accept.`
+			choice
+				`(Offer New Tortuga the family's protection.)`
+					goto protect
+				`(Keep the tribute. Business is business.)`
+					goto tribute
+			label protect
+			action
+				set "fake id: new-tortuga protected"
+				set "fake id: seized new-tortuga family"
+				"fake id: family worlds" += 1
+				"fake id: family standing" += 1
+				event "fake id: new-tortuga family"
+			`The offer is accepted the way such offers are by street captains who know exactly what an unprotected port invites: gratefully, and with full understanding of what refusal would have meant. New Tortuga flies the family flag now.`
+				accept
+			label tribute
+			`Tribute it is — for now. The family understands; money is money. But the offer stays open, and it will be put to New Tortuga again the next time you land.`
+				accept
+		fail
+
+event "fake id: new-tortuga family"
+	system "Misam"
+		government "Salieri Family"
+		fleet "Family Patrol" 1200
+	planet "New Tortuga"
+		description `New Tortuga is under the family's protection. Business is orderly, debts are collected, and the Salieri name is on the loans, the arbitrators, and the patrols overhead. Protection, given long enough, becomes ownership. New Tortuga's streets are safe enough for children to play in, which the old-timers call the family's finest advertisement and its sharpest hook.`
+
+mission "Fake ID: Family Protection Albatross"
+	landing
+	repeat
+	invisible
+	source
+		planet "Albatross"
+	to offer
+		not "fake id: navy undercover"
+		has "fake id: salieri made man"
+		"tribute: Albatross" > 0
+		not "fake id: albatross protected"
+		not "fake id: freehold albatross"
+	on offer
+		conversation
+			`Albatross is yours by force of arms, and wind-scoured landing fields know it. As a made man, you can offer something better than tribute: the family's protection. Patrols overhead, disputes settled before they become funerals, and a flag that means outside collectors stay away — because the collectors now work for the flag. Your standing with the family will rise if they accept.`
+			choice
+				`(Offer Albatross the family's protection.)`
+					goto protect
+				`(Keep the tribute. Business is business.)`
+					goto tribute
+			label protect
+			action
+				set "fake id: albatross protected"
+				set "fake id: seized albatross family"
+				"fake id: family worlds" += 1
+				"fake id: family standing" += 1
+				event "fake id: albatross family"
+			`The offer is accepted the way such offers are by pilots who would rather pay one predictable family than every passing pirate: gratefully, and with full understanding of what refusal would have meant. Albatross flies the family flag now.`
+				accept
+			label tribute
+			`Tribute it is — for now. The family understands; money is money. But the offer stays open, and it will be put to Albatross again the next time you land.`
+				accept
+		fail
+
+event "fake id: albatross family"
+	system "Nunki"
+		government "Salieri Family"
+		fleet "Family Patrol" 1200
+	planet "Albatross"
+		description `Albatross is under the family's protection. Business is orderly, debts are collected, and the Salieri name is on the loans, the arbitrators, and the patrols overhead. Protection, given long enough, becomes ownership. Albatross still smells of salt, fuel, and weather, but the landing fees are predictable now and so is the punishment for stealing from them.`
+
+mission "Fake ID: Family Protection Greenrock"
+	landing
+	repeat
+	invisible
+	source
+		planet "Greenrock"
+	to offer
+		not "fake id: navy undercover"
+		has "fake id: salieri made man"
+		"tribute: Greenrock" > 0
+		not "fake id: greenrock protected"
+		not "fake id: freehold greenrock"
+	on offer
+		conversation
+			`Greenrock is yours by force of arms, and quarries and company stores know it. As a made man, you can offer something better than tribute: the family's protection. Patrols overhead, disputes settled before they become funerals, and a flag that means outside collectors stay away — because the collectors now work for the flag. Your standing with the family will rise if they accept.`
+			choice
+				`(Offer Greenrock the family's protection.)`
+					goto protect
+				`(Keep the tribute. Business is business.)`
+					goto tribute
+			label protect
+			action
+				set "fake id: greenrock protected"
+				set "fake id: seized greenrock family"
+				"fake id: family worlds" += 1
+				"fake id: family standing" += 1
+				event "fake id: greenrock family"
+			`The offer is accepted the way such offers are by foremen who have seen what happens when protection is only a word: gratefully, and with full understanding of what refusal would have meant. Greenrock flies the family flag now.`
+				accept
+			label tribute
+			`Tribute it is — for now. The family understands; money is money. But the offer stays open, and it will be put to Greenrock again the next time you land.`
+				accept
+		fail
+
+event "fake id: greenrock family"
+	system "Shaula"
+		government "Salieri Family"
+		fleet "Family Patrol" 1200
+	planet "Greenrock"
+		description `Greenrock is under the family's protection. Business is orderly, debts are collected, and the Salieri name is on the loans, the arbitrators, and the patrols overhead. Protection, given long enough, becomes ownership. Greenrock's shopkeepers leave their doors unlocked and their opinions unspoken; the family prefers both habits.`
+

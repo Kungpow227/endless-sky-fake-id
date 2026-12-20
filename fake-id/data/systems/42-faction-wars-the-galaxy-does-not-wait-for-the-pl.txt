@@ -1,0 +1,62 @@
+# Faction wars: the galaxy does not wait for the player.
+
+mission "Fake ID: Syndicate Seizure"
+	landing
+	invisible
+	repeat
+	source
+		government "Republic" "Syndicate" "Free Worlds" "Neutral" "Independent"
+	to offer
+		not "fake id: seized sinter"
+		not "fake id: freehold sinter"
+		has "fake id: used clean slate"
+		not "fake id: mutiny undiscovered"
+		random < 3
+		not "fake id: syndicate took sinter"
+	on offer
+		set "fake id: syndicate took sinter"
+		clear "fake id: republic retook sinter"
+		event "fake id: sinter syndicate"
+		conversation
+			`News travels faster than fleets: Syndicate corporate security has seized Sinter, citing unpaid debts, expired charters, and a legal theory nobody outside a boardroom finds convincing. The Republic calls it piracy with letterhead. The Syndicate calls it asset recovery. Sinter's miners call it Tuesday, and keep working, because the new owners pay on time and the old ones are suddenly very far away.`
+				accept
+	on accept
+		fail
+
+event "fake id: sinter syndicate"
+	system "Albireo"
+		government "Syndicate"
+		fleet "Large Deep Security" 800
+	planet "Sinter"
+		description `Sinter now answers to Syndicate corporate security. The new administration is efficient, well-funded, and entirely uninterested in being loved. The mines keep producing; they simply report to a different board now.`
+
+mission "Fake ID: Republic Retakes"
+	landing
+	invisible
+	repeat
+	source
+		government "Republic" "Syndicate" "Free Worlds" "Neutral" "Independent"
+	to offer
+		not "fake id: seized sinter"
+		not "fake id: freehold sinter"
+		has "fake id: used clean slate"
+		has "fake id: syndicate took sinter"
+		not "fake id: republic retook sinter"
+		random < 4
+	on offer
+		set "fake id: republic retook sinter"
+		clear "fake id: syndicate took sinter"
+		event "fake id: sinter republic"
+		conversation
+			`The Navy has retaken Sinter. Officially it was a liberation; unofficially, a negotiation conducted with cruisers. The Syndicate withdraws with its ledgers intact and its dignity itemized as a loss. Sinter's workers, who have now been liberated and recovered in the same season, ask only which payroll office is open.`
+				accept
+	on accept
+		fail
+
+event "fake id: sinter republic"
+	system "Albireo"
+		government "Republic"
+		fleet "Large Republic" 800
+	planet "Sinter"
+		description `Sinter is back under Republic administration, its brief Syndicate occupation already being rewritten in official reports. Navy patrols fly overhead, and residents keep two sets of paperwork folded in a drawer, just in case.`
+

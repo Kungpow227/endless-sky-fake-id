@@ -1,0 +1,920 @@
+# Business improvements: money making money, with pirates.
+
+mission "Fake ID: Buy Trade Route"
+	name "Buy a trade route"
+	description "An established trade route between here and <destination> is for sale for 1,000,000 credits: contracts, customers, a schedule that works. The first settlement, 400,000, is paid when you arrive to take ownership. After that the route remits profits on its own schedule — until pirates notice a route worth ruining."
+	job
+	repeat
+	source
+		government "Republic" "Syndicate" "Free Worlds" "Merchant" "Neutral" "Independent"
+	destination
+		distance 2 8
+	to offer
+		credits >= 1000000
+	to accept
+		credits >= 1000000
+	on accept
+		payment -1000000
+		"fake id: trade routes" += 1
+	on complete
+		payment 400000
+		dialog `The route is yours: manifests, contracts, a schedule with your name on it. The sellers remit the first settlement — 400,000 credits — before their ship has even cleared the dock. Trade, systematized. Further profits will arrive as long as the freighters do, and freighters, in this galaxy, are a promise pirates love to break.`
+
+mission "Fake ID: Trade Route Income"
+	landing
+	invisible
+	repeat
+	source
+		government "Republic" "Syndicate" "Free Worlds" "Merchant" "Neutral" "Independent" "Pirate" "Freehold" "Salieri Family"
+	to offer
+		"fake id: trade routes" >= 1
+		"fake id: routes disrupted" == 0
+		random < 12
+		or
+			not "fake id: last passive income"
+			"days since start" - "fake id: last passive income" >= 7
+	on offer
+		"fake id: last passive income" = "days since start" + 1
+		conversation
+			branch ruined
+				random < 20
+			action
+				payment 300000
+			`Trade route profits, remitted on schedule: 300,000 credits, whether you own one route or a dozen — each remittance is a flat settlement, not a per-route dividend. Contracts honored, cargo delivered, customers satisfied. Somewhere out there a freighter with your name on its manifest is making you money while you sleep, which is the entire point of owning anything.`
+				accept
+			label ruined
+			action
+				"fake id: routes disrupted" += 1
+			`Pirates hit your route — not a freighter, the route itself: waystations looted, schedules burned, customers scattering to competitors who answer their comms. No remittance this cycle, and none coming until the route is put back together in person. The repair contract is on the job boards: travel to the route office, pay to rebuild, escort the first convoy yourself at a discount, or write the route off. Leave it too long and there will be nothing left to repair. This is the tax piracy levies on everyone who owns anything worth taking.`
+				accept
+	on accept
+		fail
+
+
+mission "Fake ID: Repair Trade Route"
+	name "Repair your disrupted trade route"
+	description "Pirates disrupted one of your trade routes and its income has stopped. Travel to the route office at <destination> within 30 days: pay 450,000 to rebuild it, escort the first convoy yourself for 200,000, or write the route off. Miss the deadline and the route is lost."
+	job
+	repeat
+	source
+		government "Republic" "Syndicate" "Free Worlds" "Merchant" "Neutral" "Independent" "Pirate" "Freehold" "Salieri Family"
+	destination
+		distance 2 6
+	deadline 30
+	to offer
+		"fake id: routes disrupted" >= 1
+		"fake id: trade routes" >= 1
+	on complete
+		conversation
+			`The route office is a rented desk, a wall of dead schedules, and a manager who has been apologizing to customers for a week. "We can rebuild," she says. "New waystation crews, new insurance, customers bribed back with discounts. Four hundred fifty thousand, and the remittances resume. Or you fly escort on the first convoy yourself — two hundred thousand for the rest, and your guns where the pirates can see them. Or we close the books. Your route, your call — but every week it sits dead, it is worth less."`
+			choice
+				`(Pay 450,000. Rebuild the route properly.)`
+					goto repairpay
+				`(Escort the first convoy yourself. Pay 200,000.)`
+					goto repairescort
+				`(Write the route off. Close the books.)`
+					goto repairwriteoff
+			label repairpay
+			branch repaircantpay
+				credits < 450000
+			action
+				payment -450000
+				"fake id: routes disrupted" -= 1
+			`Money moves, crews sign, customers are wooed back with discounts and apologies. Within the week the first freighter flies the route again under your name, and the remittances resume. Expensive, unglamorous, and exactly what owning a route means: it is yours on the bad weeks too.`
+				accept
+			label repairescort
+			branch repaircantpay
+				credits < 200000
+			action
+				payment -200000
+				"fake id: routes disrupted" -= 1
+			`You fly the first convoy yourself, guns hot, close enough to the freighters that any pirate scout gets the message personally. Nobody tests it. The customers hear the owner showed up in person, which buys back more goodwill than the discounts would have. The route lives, and so does its schedule.`
+				accept
+			label repaircantpay
+			`You cannot cover the rebuild. The manager closes the schedule book gently. "Then it stays dead until you can — and dead routes do not wait forever." The contract stays open a little longer; the deadline does not care about your balance.`
+				decline
+			label repairwriteoff
+			action
+				"fake id: routes disrupted" -= 1
+				"fake id: trade routes" -= 1
+			`Books closed. The route — contracts, customers, schedule — is sold for scrap value that does not cover the apology letters. One less thing pirates can take from you, because you gave it up first. The manager wishes you luck with the routes you still own, in the tone of a woman who has closed books before.`
+				accept
+	on fail
+		"fake id: routes disrupted" -= 1
+		"fake id: trade routes" -= 1
+		dialog `The deadline passed and the route died of neglect: customers gone, crews signed elsewhere, the schedule worth less than the paper. A disrupted route left unrepaired is not an asset. It is a memory with invoices.`
+
+mission "Fake ID: Buy Stocks"
+	name "Invest in stocks"
+	description "Spare cash sitting idle is money refusing to work. Invest 500,000 in Syndicate and Merchant stocks through a broker on <planet> and let the market decide what your patience is worth. Brokers sell at most ten blocks to one client; the weekly market report pays — and, in a correction, charges — per block held."
+	job
+	repeat
+	source
+		government "Syndicate" "Merchant" "Republic"
+	to offer
+		credits >= 500000
+		"fake id: stock holdings" <= 9
+	to accept
+		credits >= 500000
+		"fake id: stock holdings" <= 9
+	on accept
+		payment -500000
+		"fake id: stock holdings" += 1
+	on complete
+		dialog `Shares purchased for 500,000 credits, certificates filed under your current name. The market will do what markets do: pay modest dividends, surge without warning, or correct through your savings. Paper wealth is a story people agree to believe — check back on a later landing to see which chapter you are in.`
+
+mission "Fake ID: Stock Market"
+	landing
+	invisible
+	repeat
+	source
+		government "Syndicate" "Merchant" "Republic" "Free Worlds" "Neutral" "Independent"
+	to offer
+		"fake id: stock holdings" >= 1
+		random < 10
+		or
+			not "fake id: last passive income"
+			"days since start" - "fake id: last passive income" >= 7
+	on offer
+		"fake id: last passive income" = "days since start" + 1
+		conversation
+			branch crash
+				random < 30
+			branch boom
+				random < 25
+			branch div10
+				"fake id: stock holdings" >= 10
+			branch div9
+				"fake id: stock holdings" >= 9
+			branch div8
+				"fake id: stock holdings" >= 8
+			branch div7
+				"fake id: stock holdings" >= 7
+			branch div6
+				"fake id: stock holdings" >= 6
+			branch div5
+				"fake id: stock holdings" >= 5
+			branch div4
+				"fake id: stock holdings" >= 4
+			branch div3
+				"fake id: stock holdings" >= 3
+			branch div2
+				"fake id: stock holdings" >= 2
+			action
+				payment 150000
+			`Your portfolio ticks upward, modestly: 150,000 credits in dividends and gains. The broker's note says "hold," which is what brokers say in every season. Your holdings stay invested; sell them through a broker if you want the principal back.`
+				accept
+			label div2
+			action
+				payment 300000
+			`Your portfolio ticks upward, modestly: 300,000 credits in dividends and gains across your 2 blocks. The broker's note says "hold," which is what brokers say in every season. Your holdings stay invested; sell them through a broker if you want the principal back.`
+				accept
+			label div3
+			action
+				payment 450000
+			`Your portfolio ticks upward, modestly: 450,000 credits in dividends and gains across your 3 blocks. The broker's note says "hold," which is what brokers say in every season. Your holdings stay invested; sell them through a broker if you want the principal back.`
+				accept
+			label div4
+			action
+				payment 600000
+			`Your portfolio ticks upward, modestly: 600,000 credits in dividends and gains across your 4 blocks. The broker's note says "hold," which is what brokers say in every season. Your holdings stay invested; sell them through a broker if you want the principal back.`
+				accept
+			label div5
+			action
+				payment 750000
+			`Your portfolio ticks upward, modestly: 750,000 credits in dividends and gains across your 5 blocks. The broker's note says "hold," which is what brokers say in every season. Your holdings stay invested; sell them through a broker if you want the principal back.`
+				accept
+			label div6
+			action
+				payment 900000
+			`Your portfolio ticks upward, modestly: 900,000 credits in dividends and gains across your 6 blocks. The broker's note says "hold," which is what brokers say in every season. Your holdings stay invested; sell them through a broker if you want the principal back.`
+				accept
+			label div7
+			action
+				payment 1050000
+			`Your portfolio ticks upward, modestly: 1,050,000 credits in dividends and gains across your 7 blocks. The broker's note says "hold," which is what brokers say in every season. Your holdings stay invested; sell them through a broker if you want the principal back.`
+				accept
+			label div8
+			action
+				payment 1200000
+			`Your portfolio ticks upward, modestly: 1,200,000 credits in dividends and gains across your 8 blocks. The broker's note says "hold," which is what brokers say in every season. Your holdings stay invested; sell them through a broker if you want the principal back.`
+				accept
+			label div9
+			action
+				payment 1350000
+			`Your portfolio ticks upward, modestly: 1,350,000 credits in dividends and gains across your 9 blocks. The broker's note says "hold," which is what brokers say in every season. Your holdings stay invested; sell them through a broker if you want the principal back.`
+				accept
+			label div10
+			action
+				payment 1500000
+			`Your portfolio ticks upward, modestly: 1,500,000 credits in dividends and gains across your 10 blocks. The broker's note says "hold," which is what brokers say in every season. Your holdings stay invested; sell them through a broker if you want the principal back.`
+				accept
+			label boom
+			branch boom10
+				"fake id: stock holdings" >= 10
+			branch boom9
+				"fake id: stock holdings" >= 9
+			branch boom8
+				"fake id: stock holdings" >= 8
+			branch boom7
+				"fake id: stock holdings" >= 7
+			branch boom6
+				"fake id: stock holdings" >= 6
+			branch boom5
+				"fake id: stock holdings" >= 5
+			branch boom4
+				"fake id: stock holdings" >= 4
+			branch boom3
+				"fake id: stock holdings" >= 3
+			branch boom2
+				"fake id: stock holdings" >= 2
+			action
+				payment 600000
+			`A boom quarter: 600,000 credits in gains, on news you half understand and profits you fully accept. The broker's note is smug. You let him be smug; smug brokers are cheaper than honest ones. The shares themselves remain in your portfolio.`
+				accept
+			label boom2
+			action
+				payment 1200000
+			`A boom quarter: 1,200,000 credits in gains across your 2 blocks, on news you half understand and profits you fully accept. The broker's note is smug. You let him be smug; smug brokers are cheaper than honest ones. The shares themselves remain in your portfolio.`
+				accept
+			label boom3
+			action
+				payment 1800000
+			`A boom quarter: 1,800,000 credits in gains across your 3 blocks, on news you half understand and profits you fully accept. The broker's note is smug. You let him be smug; smug brokers are cheaper than honest ones. The shares themselves remain in your portfolio.`
+				accept
+			label boom4
+			action
+				payment 2400000
+			`A boom quarter: 2,400,000 credits in gains across your 4 blocks, on news you half understand and profits you fully accept. The broker's note is smug. You let him be smug; smug brokers are cheaper than honest ones. The shares themselves remain in your portfolio.`
+				accept
+			label boom5
+			action
+				payment 3000000
+			`A boom quarter: 3,000,000 credits in gains across your 5 blocks, on news you half understand and profits you fully accept. The broker's note is smug. You let him be smug; smug brokers are cheaper than honest ones. The shares themselves remain in your portfolio.`
+				accept
+			label boom6
+			action
+				payment 3600000
+			`A boom quarter: 3,600,000 credits in gains across your 6 blocks, on news you half understand and profits you fully accept. The broker's note is smug. You let him be smug; smug brokers are cheaper than honest ones. The shares themselves remain in your portfolio.`
+				accept
+			label boom7
+			action
+				payment 4200000
+			`A boom quarter: 4,200,000 credits in gains across your 7 blocks, on news you half understand and profits you fully accept. The broker's note is smug. You let him be smug; smug brokers are cheaper than honest ones. The shares themselves remain in your portfolio.`
+				accept
+			label boom8
+			action
+				payment 4800000
+			`A boom quarter: 4,800,000 credits in gains across your 8 blocks, on news you half understand and profits you fully accept. The broker's note is smug. You let him be smug; smug brokers are cheaper than honest ones. The shares themselves remain in your portfolio.`
+				accept
+			label boom9
+			action
+				payment 5400000
+			`A boom quarter: 5,400,000 credits in gains across your 9 blocks, on news you half understand and profits you fully accept. The broker's note is smug. You let him be smug; smug brokers are cheaper than honest ones. The shares themselves remain in your portfolio.`
+				accept
+			label boom10
+			action
+				payment 6000000
+			`A boom quarter: 6,000,000 credits in gains across your 10 blocks, on news you half understand and profits you fully accept. The broker's note is smug. You let him be smug; smug brokers are cheaper than honest ones. The shares themselves remain in your portfolio.`
+				accept
+			label crash
+			branch crash10
+				"fake id: stock holdings" >= 10
+			branch crash9
+				"fake id: stock holdings" >= 9
+			branch crash8
+				"fake id: stock holdings" >= 8
+			branch crash7
+				"fake id: stock holdings" >= 7
+			branch crash6
+				"fake id: stock holdings" >= 6
+			branch crash5
+				"fake id: stock holdings" >= 5
+			branch crash4
+				"fake id: stock holdings" >= 4
+			branch crash3
+				"fake id: stock holdings" >= 3
+			branch crash2
+				"fake id: stock holdings" >= 2
+			action
+				payment -300000
+			`The market corrects, which is the polite word for other people's money evaporating: 300,000 credits gone from your account to cover the fall. Your holdings bleed value on a screen while you watch, helpless as a passenger. They are still yours, for whatever that is worth this quarter. It will recover. Probably. That word is doing a lot of work.`
+				accept
+			label crash2
+			action
+				payment -600000
+			`The market corrects, which is the polite word for other people's money evaporating: 600,000 credits gone from your account to cover the fall across your 2 blocks. Your holdings bleed value on a screen while you watch, helpless as a passenger. They are still yours, for whatever that is worth this quarter. It will recover. Probably. That word is doing a lot of work.`
+				accept
+			label crash3
+			action
+				payment -900000
+			`The market corrects, which is the polite word for other people's money evaporating: 900,000 credits gone from your account to cover the fall across your 3 blocks. Your holdings bleed value on a screen while you watch, helpless as a passenger. They are still yours, for whatever that is worth this quarter. It will recover. Probably. That word is doing a lot of work.`
+				accept
+			label crash4
+			action
+				payment -1200000
+			`The market corrects, which is the polite word for other people's money evaporating: 1,200,000 credits gone from your account to cover the fall across your 4 blocks. Your holdings bleed value on a screen while you watch, helpless as a passenger. They are still yours, for whatever that is worth this quarter. It will recover. Probably. That word is doing a lot of work.`
+				accept
+			label crash5
+			action
+				payment -1500000
+			`The market corrects, which is the polite word for other people's money evaporating: 1,500,000 credits gone from your account to cover the fall across your 5 blocks. Your holdings bleed value on a screen while you watch, helpless as a passenger. They are still yours, for whatever that is worth this quarter. It will recover. Probably. That word is doing a lot of work.`
+				accept
+			label crash6
+			action
+				payment -1800000
+			`The market corrects, which is the polite word for other people's money evaporating: 1,800,000 credits gone from your account to cover the fall across your 6 blocks. Your holdings bleed value on a screen while you watch, helpless as a passenger. They are still yours, for whatever that is worth this quarter. It will recover. Probably. That word is doing a lot of work.`
+				accept
+			label crash7
+			action
+				payment -2100000
+			`The market corrects, which is the polite word for other people's money evaporating: 2,100,000 credits gone from your account to cover the fall across your 7 blocks. Your holdings bleed value on a screen while you watch, helpless as a passenger. They are still yours, for whatever that is worth this quarter. It will recover. Probably. That word is doing a lot of work.`
+				accept
+			label crash8
+			action
+				payment -2400000
+			`The market corrects, which is the polite word for other people's money evaporating: 2,400,000 credits gone from your account to cover the fall across your 8 blocks. Your holdings bleed value on a screen while you watch, helpless as a passenger. They are still yours, for whatever that is worth this quarter. It will recover. Probably. That word is doing a lot of work.`
+				accept
+			label crash9
+			action
+				payment -2700000
+			`The market corrects, which is the polite word for other people's money evaporating: 2,700,000 credits gone from your account to cover the fall across your 9 blocks. Your holdings bleed value on a screen while you watch, helpless as a passenger. They are still yours, for whatever that is worth this quarter. It will recover. Probably. That word is doing a lot of work.`
+				accept
+			label crash10
+			action
+				payment -3000000
+			`The market corrects, which is the polite word for other people's money evaporating: 3,000,000 credits gone from your account to cover the fall across your 10 blocks. Your holdings bleed value on a screen while you watch, helpless as a passenger. They are still yours, for whatever that is worth this quarter. It will recover. Probably. That word is doing a lot of work.`
+				accept
+	on accept
+		fail
+
+mission "Fake ID: Gambling Den"
+	name "Try your luck"
+	description "A gambling den on <planet> runs honest games, by local standards. Stake 100,000 credits: a good night pays 200,000, a jackpot 750,000 — and winning too conspicuously can cost you your stake and another 100,000 besides, collected in an alley."
+	job
+	repeat
+	source
+		government "Pirate" "Syndicate" "Neutral" "Independent" "Free Worlds"
+	to offer
+		credits >= 1000000
+		credits >= 100000
+	to accept
+		credits >= 1000000
+	on accept
+		payment -100000
+	on complete
+		conversation
+			branch dumpster
+				random < 15
+			branch jackpot
+				random < 8
+			branch win
+				random < 35
+			`The cards are unkind, the dice are worse, and the house — as houses do — keeps your stake and your dignity in roughly equal measure. You leave poorer and wiser, in that order.`
+				accept
+			label win
+			action
+				payment 200000
+			`A good night. Not a legendary one, but the chips stack your way and you cash out 200,000 credits on a 100,000 stake, which puts you in the small minority of gamblers who can say so honestly.`
+				accept
+			label jackpot
+			action
+				payment 750000
+			`The table goes quiet, then loud. Jackpot: 750,000 credits. The den pays with a smile that costs them visible effort, and regulars will tell this story wrong for years, each version larger.`
+				accept
+			label dumpster
+			action
+				payment -100000
+			`You win too much, too fast, from men who do not lose gracefully. The evening ends in an alley, then a dumpster, with a thorough education in local customs. They keep your 100,000 stake and take another 100,000 from your pockets for the insult. Your ribs will remember the lesson longer than your wallet will.`
+				accept
+
+mission "Fake ID: Hire Merchant"
+	name "Hire a merchant captain"
+	description "Tired of hauling cargo planet to planet yourself? Hire a merchant captain on <planet> for 750,000 credits to run routes in your name. You take a share of the profits — as long as pirates do not take the rest, and the captain."
+	job
+	repeat
+	source
+		government "Merchant" "Republic" "Syndicate" "Free Worlds" "Neutral" "Independent"
+	to offer
+		credits >= 750000
+	to accept
+		credits >= 750000
+	on accept
+		payment -750000
+		"fake id: hired merchants" += 1
+	on complete
+		conversation
+			`The captain signs, then asks the second question again, slower: "How much escort — and whose risk?" The contract has three shapes, and the shape is your choice. Standard routes, standard danger. Insured, for 150,000 more, and a robbery costs the insurers instead of the contract. Or safe routes only — Republic and Merchant lanes, smaller profits, far fewer pirates. "Your money," the captain says. "Your appetite."`
+			choice
+				`(Standard routes. Full profit, full risk.)`
+					goto merchantstandard
+				`(Insured. Pay 150,000 more; robbery does not end the contract.)`
+					goto merchantinsured
+				`(Safe routes only. Smaller profit, far fewer pirates.)`
+					goto merchantsafe
+			label merchantstandard
+			action
+				"fake id: merchant policy" = 0
+			`Standard it is. His profits are your profits now. So are his risks — all of them, uninsured, on lanes pirates also read.`
+				accept
+			label merchantinsured
+			branch merchantcantinsure
+				credits < 150000
+			action
+				payment -150000
+				"fake id: merchant policy" = 1
+			`The insurance rider is signed in triplicate. If pirates take the cargo, the insurers rebuild the contract instead of burying it. It costs money every hire, which is how you know it is real insurance.`
+				accept
+			label merchantcantinsure
+			`You cannot cover the insurance rider, so the contract defaults to standard routes and standard danger. The captain shrugs: "Then we both pray to the same pirates."`
+				accept
+			label merchantsafe
+			action
+				"fake id: merchant policy" = 2
+			`Safe lanes only: Republic patrols, Merchant convoys, boring space. The profits will be smaller and the captain will live to remit them, which is its own kind of yield.`
+				accept
+
+mission "Fake ID: Merchant Profits"
+	landing
+	invisible
+	repeat
+	source
+		government "Merchant" "Republic" "Syndicate" "Free Worlds" "Neutral" "Independent" "Pirate"
+	to offer
+		"fake id: hired merchants" >= 1
+		random < 12
+		or
+			not "fake id: last passive income"
+			"days since start" - "fake id: last passive income" >= 7
+	on offer
+		"fake id: last passive income" = "days since start" + 1
+		conversation
+			branch merchantsafepolicy
+				"fake id: merchant policy" == 2
+			branch robbed
+				random < 25
+			action
+				payment 250000
+			`Your merchant captain's report: routes run, cargo sold, your 250,000-credit share remitted. Delegation, working as advertised. Somewhere between the buying and the selling, money became more money, and you were not even aboard.`
+				accept
+			label robbed
+			branch robbedinsured
+				"fake id: merchant policy" == 1
+			action
+				"fake id: hired merchants" -= 1
+			`Your merchant was robbed. Pirates took the cargo, the profits, and very nearly the ship. The captain survived, apologized with the hollow eyes of a man who watched your money burn, and resigned on the spot — that contract is finished. Hiring merchants means hiring their luck, too, unless you insured it.`
+				accept
+			label robbedinsured
+			`Your merchant was robbed — cargo gone, profits gone, ship barely flown home. But the insurance rider you paid for does its one job: the insurers rebuild the contract, replace the cargo float, and the captain stays hired. No remittance this cycle. The contract lives. That is what the 150,000 bought.`
+				accept
+			label merchantsafepolicy
+			branch robbedsafe
+				random < 10
+			action
+				payment 180000
+			`Safe-lane report: boring routes, honest customers, your 180,000-credit share remitted without a single pirate in the story. Smaller money, steadier sleep. The captain sends regards and a manifest with no scorch marks.`
+				accept
+			label robbedsafe
+			action
+				"fake id: hired merchants" -= 1
+			`Even safe lanes are only safer. Pirates hit your merchant on a Republic lane, took everything, and the captain resigned from a hospital bed. The contract is finished. Risk reduced is not risk removed — that sentence should be printed on every contract you sign.`
+				accept
+	on accept
+		fail
+
+mission "Fake ID: Hire Mercenaries"
+	name "Hire mercenary escort"
+	description "Buying ships and hiring pilots is expensive. Mercenaries on <planet> will fly escort for 300,000 — professional, expendable, and loyal exactly as long as the contract."
+	job
+	repeat
+	source
+		government "Pirate" "Syndicate" "Neutral" "Independent" "Free Worlds" "Republic"
+	to offer
+		credits >= 1000000
+		credits >= 300000
+	to accept
+		credits >= 1000000
+	on accept
+		payment -300000
+		"fake id: mercenary contracts" += 1
+	on complete
+		dialog `Contract signed. The mercenaries check their weapons, your ship, and your credit rating, in that order. For the duration, your problems are their problems — a sentence that has ended more arguments than any treaty.`
+
+mission "Fake ID: Mercenary Work"
+	landing
+	invisible
+	repeat
+	source
+		government "Pirate" "Syndicate" "Neutral" "Independent" "Free Worlds" "Republic"
+	to offer
+		"fake id: mercenary contracts" >= 1
+		random < 10
+		or
+			not "fake id: last passive income"
+			"days since start" - "fake id: last passive income" >= 7
+	on offer
+		"fake id: last passive income" = "days since start" + 1
+		conversation
+			branch elitework
+				"fake id: elite mercenary" >= 1
+			branch betrayed
+				random < 15
+			action
+				payment 200000
+			`Your mercenaries earned their pay: a convoy escorted, a pirate discouraged, a debt collected with professional courtesy, and 200,000 credits of contract fees flowing back to you. Hired guns, properly managed, are just employees with louder tools.`
+				accept
+			label elitework
+			branch elitebetrayed
+				random < 5
+			action
+				payment 350000
+			`Captain Vex earned the salary and then some: contracts closed, pirates discouraged at a professional standard, and 350,000 credits of fees flowing back. Legends, properly contracted, are just employees with better references and worse enemies.`
+				accept
+			label elitebetrayed
+			action
+				payment -100000
+			`Even Vex has bad weeks: a contract went sideways and settling it costs 100,000. Vex's report is three sentences long and somehow still an apology. The salary, as ever, is due regardless.`
+				accept
+			label betrayed
+			action
+				payment -200000
+			`Some of your mercenaries took a better offer — from the people they were hired to discourage — and settling the breach costs you 200,000 credits. The contract itself survives, filled by replacements who swear they are more loyal. Loyalty, it turns out, was a line item, and someone outbid you once already.`
+				accept
+	on accept
+		fail
+
+
+mission "Fake ID: Hire Elite Mercenary"
+	name "Hire Captain Vex, elite mercenary"
+	description "Captain Vex does not advertise. Vex is the name other mercenaries lower their voices for: 1,500,000 to sign, 5,000 a day in salary, and problems that stop being problems. The contract is with the name you are wearing — burn that identity and Vex walks, salary and all. Dismissal is available at pirate and Syndicate ports."
+	job
+	repeat
+	source
+		government "Pirate" "Syndicate" "Freehold" "Salieri Family"
+	to offer
+		credits >= 2000000
+		"fake id: mercenary contracts" >= 1
+		"fake id: elite mercenary" == 0
+	to accept
+		credits >= 1500000
+	on accept
+		payment -1500000
+		set "fake id: elite mercenary"
+		"salary: Captain Vex" = -5000
+	on complete
+		dialog `Captain Vex reviews your ship, your crew, and your enemies list with the same flat expression. "Five thousand a day," Vex says. "I do not die for you, I do not lie for you, and if the name on the contract stops existing, neither does the contract." It is the most honest employment agreement in the galaxy, and it is yours — for exactly as long as this identity is.`
+
+mission "Fake ID: Dismiss Elite Mercenary"
+	name "Dismiss Captain Vex"
+	description "End Captain Vex's contract cleanly: salary stops, no hard feelings, no severance ambush. Available at pirate and Syndicate ports."
+	job
+	repeat
+	source
+		government "Pirate" "Syndicate" "Freehold" "Salieri Family"
+	to offer
+		"fake id: elite mercenary" >= 1
+	on accept
+		clear "fake id: elite mercenary"
+		"salary: Captain Vex" = 0
+	on complete
+		dialog `Vex counts the final settlement, nods once, and is gone before the dock crew finishes gossiping about it. The salary stops today. Clean contracts end cleanly; that, too, is a reputation worth having.`
+
+mission "Fake ID: Give Loan"
+	name "Lend to a new pilot"
+	description "When you started, some shady businessman lent you money and changed your life. Now the desk is yours: lend 400,000 credits to a new pilot on <planet>. Repayments come back in 200,000-credit installments for as long as they survive and keep flying — which is the worrying part."
+	job
+	repeat
+	source
+		government "Republic" "Syndicate" "Free Worlds" "Merchant" "Neutral" "Independent" "Pirate"
+	to offer
+		credits >= 1000000
+		credits >= 400000
+	to accept
+		credits >= 1000000
+	on accept
+		payment -400000
+		"fake id: loans outstanding" += 1
+	on complete
+		dialog `The pilot signs with a hand that only shakes a little. You remember that signature from the other side of the desk. Now you are the shady businessman in someone else's story, and their survival is, financially speaking, your problem.`
+
+mission "Fake ID: Loan Repayment"
+	landing
+	invisible
+	repeat
+	source
+		government "Republic" "Syndicate" "Free Worlds" "Merchant" "Neutral" "Independent" "Pirate"
+	to offer
+		"fake id: loans outstanding" >= 1
+		random < 12
+		or
+			not "fake id: last passive income"
+			"days since start" - "fake id: last passive income" >= 7
+	on offer
+		"fake id: last passive income" = "days since start" + 1
+		conversation
+			branch blownup
+				random < 10
+			branch defaulted
+				random < 18
+			action
+				payment 200000
+			`An installment arrives: 200,000 credits, with a short note — still alive, still flying, thanks. The loan stays on your books and the pilot stays in your thoughts, financially speaking. Somewhere out there, someone you financed is becoming the kind of person who pays debts, one installment at a time.`
+				accept
+			label blownup
+			action
+				"fake id: loans outstanding" -= 1
+			`The pilot you financed is dead. Pirates, probably; the report is brief and the wreckage briefer. The loan dies with them, as loans do, and you are left holding paper that meant a person. This is the other side of the desk. It is not warmer.`
+				accept
+			label defaulted
+			action
+				"fake id: loans outstanding" -= 1
+				"fake id: loans defaulted" += 1
+			`No installment. No note. The pilot you financed has stopped paying and started avoiding — alive, flying, and suddenly very hard to reach. The loan is in default, and defaulted paper has exactly three fates: collect it in person, sell it to people who collect professionally, or forgive it and eat the loss. The collection contract is on the job boards. Welcome to the other side of the desk; the Collector sends his regards, professionally.`
+				accept
+	on accept
+		fail
+
+
+mission "Fake ID: Collect Defaulted Loan"
+	name "Collect a defaulted loan"
+	description "A pilot you financed defaulted on 400,000 credits and is lying low at <destination>. Collect in person, sell the debt to the forger's network for 200,000, or forgive it. You have 30 days before the trail goes cold."
+	job
+	repeat
+	source
+		government "Republic" "Syndicate" "Free Worlds" "Merchant" "Neutral" "Independent" "Pirate" "Freehold" "Salieri Family"
+	destination
+		distance 2 8
+	deadline 30
+	to offer
+		"fake id: loans defaulted" >= 1
+	on complete
+		conversation
+			`You find your pilot in a dockside bar, spending money that has your name on the loan behind it. The recognition is instant and mutual. "I was going to pay," they say, in the universal tense of people who were not. Four hundred thousand credits of your money is standing between you and the door, wearing a face you financed.`
+			choice
+				`(Collect. All 400,000, now, or the ship is collateral.)`
+					goto collecthard
+				`(Sell the debt to the forger's network for 200,000.)`
+					goto collectsell
+				`(Forgive it. Walk away.)`
+					goto collectforgive
+			label collecthard
+			branch collectfail
+				random < 35
+			action
+				payment 400000
+				"fake id: loans defaulted" -= 1
+			`The threat of losing the ship concentrates the mind wonderfully. Credits move, the debt closes, and your pilot learns the lesson every borrower learns eventually: the desk always finds you. You leave with your 400,000 and a reputation, in small circles, as someone whose paper is real.`
+				accept
+			label collectfail
+			action
+				payment -50000
+				"fake id: loans defaulted" -= 1
+			`It goes badly — a thrown bottle, dock security, a pilot who runs better than they borrow. You lose 50,000 to fines and stitches, and the debt evaporates with its owner into the lanes. Collection is a profession for a reason, and tonight you were an amateur at it.`
+				accept
+			label collectsell
+			action
+				payment 200000
+				"fake id: loans defaulted" -= 1
+				"reputation: Pirate" += 2
+			`The forger's network buys defaulted paper at half face, no questions, because they are the questions. Two hundred thousand credits, clean and immediate, and somewhere a professional is now having the conversation you declined to have. Your pilot will pay someone. It just will not be you.`
+				accept
+			label collectforgive
+			action
+				"fake id: loans defaulted" -= 1
+				"reputation: Merchant" += 3
+			`You tear up the paper — metaphorically; the ledger copy stays, because you are not a saint — and watch a pilot realize they have been forgiven by the shady businessman in their story. Word travels in small circles. Merchant standing rises a little. The 400,000 does not come back. Some debts are tuition.`
+				accept
+	on fail
+		"fake id: loans defaulted" -= 1
+		dialog `Thirty days, no collection, and the trail is cold: your defaulted pilot has changed lanes, names, or both, and the paper is worthless. No payout, no recovery — a loan uncollected is a gift you did not mean to give.`
+
+mission "Fake ID: Build Station"
+	name "Build a spacestation"
+	description "Commission a station in orbit over <planet>: an entertainment hub, a trading hub, or a diplomatic hub. Stations cost 5,000,000 and pay in money, influence, or both — choose what kind of power you are building."
+	job
+	repeat
+	source
+		government "Republic" "Syndicate" "Free Worlds" "Neutral" "Independent" "Freehold" "Salieri Family"
+	to offer
+		credits >= 5000000
+	to accept
+		credits >= 5000000
+	on accept
+		payment -5000000
+	on complete
+		conversation
+			`The station rises ring by ring over <planet>, lights coming on deck by deck. What kind of hub will it be?`
+			choice
+				`(Entertainment hub. Money and morale.)`
+					goto entertainment
+				`(Trading hub. Money and merchants.)`
+					goto trading
+				`(Diplomatic hub. Republic and Merchant standing +10.)`
+					goto diplomatic
+			label entertainment
+			action
+				"fake id: entertainment stations" += 1
+			`Casinos, theaters, a bar with a view of the planet turning below. Your entertainment station becomes the place crews spend their shore leave and their pay — much of it, now, with you. No government is impressed yet; the crews are, and crews talk.`
+				accept
+			label trading
+			action
+				"fake id: trading stations" += 1
+			`Docks, warehouses, a market floor that never quite closes. Merchants route through your trading station because it is easier than not, and ease, taxed lightly, is a fortune. The consortiums will notice the traffic before they notice you.`
+				accept
+			label diplomatic
+			action
+				"fake id: diplomatic stations" += 1
+				"reputation: Republic" += 10
+				"reputation: Merchant" += 10
+			`Conference rooms, neutral ground, flags of a dozen governments in the atrium. Your diplomatic station becomes where disputes get settled before they become wars, and every settlement remembers who hosted it: Republic and Merchant standing both rise by 10.`
+				accept
+
+
+mission "Fake ID: Station Policy"
+	name "Set station policy"
+	description "Your station needs a governing style: Military, Economic, or Research. Setting or changing policy costs 250,000 in refits and retraining, and shapes what the station pays and how it weathers problems."
+	job
+	repeat
+	source
+		government "Republic" "Syndicate" "Free Worlds" "Merchant" "Neutral" "Independent" "Freehold" "Salieri Family"
+	to offer
+		or
+			"fake id: entertainment stations" >= 1
+			"fake id: trading stations" >= 1
+			"fake id: diplomatic stations" >= 1
+		credits >= 250000
+	to accept
+		credits >= 250000
+	on accept
+		payment -250000
+	on complete
+		conversation
+			`Your station administrator lays out three folders. "Military: guns, patrols, problems get solved before they invoice us. Economic: markets, fees, every dock a toll booth. Research: labs and licenses, Merchant consortiums paying for what we learn." She taps the folders. "Pick the station you want to own. Changing your mind later costs the same 250,000, so pick like you mean it."`
+			choice
+				`(Military policy. Fewer, cheaper problems.)`
+					goto policymilitary
+				`(Economic policy. Higher revenue.)`
+					goto policyeconomic
+				`(Research policy. Merchant standing and licensing income.)`
+					goto policyresearch
+			label policymilitary
+			action
+				"fake id: station policy" = 1
+			`Patrols, point defense, and a station that solves problems at gunpoint before they become invoices. Revenue stays standard; trouble gets cheaper. Ruling style: armed.`
+				accept
+			label policyeconomic
+			action
+				"fake id: station policy" = 2
+			`Every dock a toll, every warehouse a fee, every market stall a percentage. The station becomes a machine for turning traffic into money. Ruling style: profitable.`
+				accept
+			label policyresearch
+			action
+				"fake id: station policy" = 3
+			`Labs, licenses, and consortiums paying for discoveries with your station's name on them. Merchant standing climbs with every settlement. Ruling style: clever.`
+				accept
+
+mission "Fake ID: Station Income"
+	landing
+	invisible
+	repeat
+	source
+		government "Republic" "Syndicate" "Free Worlds" "Neutral" "Independent" "Pirate" "Freehold" "Salieri Family"
+	to offer
+		or
+			"fake id: entertainment stations" >= 1
+			"fake id: trading stations" >= 1
+			"fake id: diplomatic stations" >= 1
+		random < 12
+		or
+			not "fake id: last passive income"
+			"days since start" - "fake id: last passive income" >= 7
+	on offer
+		"fake id: last passive income" = "days since start" + 1
+		conversation
+			branch policyeconomicincome
+				"fake id: station policy" == 2
+			branch policyresearchincome
+				"fake id: station policy" == 3
+			branch problem
+				random < 25
+			action
+				payment 200000
+				"reputation: Merchant" += 2
+			`Station revenues: 200,000 credits in docking fees, rents, and a percentage of everything under your lights — a flat settlement, whatever kind of station earned it and however many you own. Merchant standing improves a little with every clean settlement. Building a place people need is the oldest business there is, and it still works in orbit, but orbit sends invoices.`
+				accept
+			label policyeconomicincome
+			branch problem
+				random < 25
+			action
+				payment 275000
+				"reputation: Merchant" += 2
+			`Economic policy pays: tolls, fees, percentages, 275,000 credits of station revenue. The administrator's report is mostly graphs going up. Traffic, taxed lightly and relentlessly, is a fortune with a schedule.`
+				accept
+			label policyresearchincome
+			branch problem
+				random < 25
+			action
+				payment 200000
+				"reputation: Merchant" += 5
+			`Research licensing: 200,000 credits and a noticeable climb in Merchant standing, as consortiums pay for what your labs learn. The station is becoming a name in journals as well as ledgers.`
+				accept
+			label problem
+			branch problemmilitary
+				"fake id: station policy" == 1
+			action
+				payment -250000
+				"reputation: Merchant" -= 2
+			`A reactor hiccup, a docking accident, a labor dispute — stations are cities, and cities have problems with price tags. This time it costs you 250,000 credits and a little Merchant goodwill. The engineers call it routine. The accountants call it a warning.`
+				accept
+			label problemmilitary
+			action
+				payment -100000
+			`Trouble arrived at your station and met the military policy head-on: patrols, point defense, and a problem solved for 100,000 instead of a quarter million. Armed stations have cheaper emergencies. The administrator files it under deterrence, working as intended.`
+				accept
+	on accept
+		fail
+
+mission "Fake ID: Commercial Standing"
+	landing
+	invisible
+	repeat
+	source
+		government "Merchant" "Syndicate" "Republic"
+	to offer
+		or
+			"fake id: trade routes" >= 2
+			"fake id: hired merchants" >= 2
+			"fake id: trading stations" >= 1
+		random < 8
+		or
+			not "fake id: last passive income"
+			"days since start" - "fake id: last passive income" >= 7
+	on offer
+		"fake id: last passive income" = "days since start" + 1
+		payment 250000
+		"reputation: Merchant" += 5
+		dialog `Merchants know your name now — the good version of knowing. Contracts arrive before they are posted, credit terms improve, and a trade consortium pays 250,000 credits for a larger commercial contract simply because your businesses keep not failing. Merchant standing rises. In commerce, reliability is a currency, and yours is appreciating.`
+	on accept
+		fail
+
+mission "Fake ID: Entertainment Diplomacy"
+	landing
+	invisible
+	repeat
+	source
+		government "Republic" "Syndicate" "Free Worlds" "Neutral" "Independent" "Pirate"
+	to offer
+		"fake id: entertainment stations" >= 1
+		random < 8
+		or
+			not "fake id: last passive income"
+			"days since start" - "fake id: last passive income" >= 7
+	on offer
+		"fake id: last passive income" = "days since start" + 1
+		payment 150000
+		dialog `Your entertainment station has become neutral ground of a different kind: crews who would shoot at each other in space buy each other drinks under your lights, and 150,000 credits of bar tabs, table fees, and quiet settlements find their way to you. Incidents get settled over cards instead of cannons. Morale, it turns out, is infrastructure — and infrastructure can charge admission.`
+	on accept
+		fail
+
+mission "Fake ID: Business Empire"
+	landing
+	invisible
+	source
+		government "Merchant" "Syndicate" "Republic" "Neutral" "Independent"
+	to offer
+		"fake id: trade routes" >= 3
+		or
+			"fake id: trading stations" >= 1
+			"fake id: entertainment stations" >= 1
+			"fake id: diplomatic stations" >= 1
+		not "fake id: business empire"
+	on offer
+		set "fake id: business empire"
+		payment 2000000
+		"reputation: Merchant" += 25
+		conversation
+			`The consortium's letter is formal, which means it matters: taken together — routes, stations, captains, whatever combination you actually built — you are no longer a pilot with investments. You are a commercial power, and the galaxy's merchants have decided to treat you as one. A founding contract worth 2,000,000 credits accompanies the recognition, and Merchant standing jumps. Empires are built from ledgers as often as from fleets.`
+				accept
+	on accept
+		fail
+
+mission "Fake ID: Station Synergy"
+	landing
+	invisible
+	repeat
+	source
+		government "Merchant" "Syndicate" "Republic" "Free Worlds" "Neutral" "Independent"
+	to offer
+		"fake id: trading stations" >= 1
+		"fake id: hired merchants" >= 1
+		random < 10
+		or
+			not "fake id: last passive income"
+			"days since start" - "fake id: last passive income" >= 7
+	on offer
+		"fake id: last passive income" = "days since start" + 1
+		payment 200000
+		dialog `Your merchant captains dock at your trading station, sell at your market, and pay your docking fees — 200,000 credits circulating inside your own economy, taxed at every turn by you. Specialization is just synergy with a ledger.`
+	on accept
+		fail
+

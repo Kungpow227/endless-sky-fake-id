@@ -1,0 +1,67 @@
+# Alternative start: straight into the content
+start "dead man walking"
+	name "Dead Man Walking"
+	thumbnail "scene/lobby"
+	description `Three weeks ago, you were nobody the Republic would have bothered remembering. Then you took a cargo you were explicitly told not to inspect, for people who paid far too well to be asking questions. The Navy patrol waiting on the other end of that flight turned out to be considerably more interested in its contents than you were supposed to be. Now your name is circulating through Republic security networks. Your accounts have been frozen, your pilot's license flagged, and every port under Republic jurisdiction has become another place where someone is waiting to arrest you.`
+	description `	The people who hired you have gone silent. No explanations. No payment. Not even the courtesy of a threat. In their business, silence is rarely a good sign.`
+	description `	You need to disappear. Not hide, not lay low, but become someone else entirely. And that means buying a dead person's life: their identity, their papers, their ship, and the debts they left behind. One of those debts carries the name Mr. Salieri.`
+	description `	It isn't a clean slate. It isn't even a particularly good deal. But your old life has become a liability, and this is the only way out.`
+	date 16 11 3013
+	system "Antares"
+	planet "Bloodsea"
+	conversation "dead man walking intro"
+	account
+		credits 150000
+		score 400
+	ship "Sparrow"
+		name "Second Chance"
+		sprite "ship/sparrow"
+		thumbnail "thumbnail/sparrow"
+		attributes
+			category "Interceptor"
+			"cost" 225000
+			"shields" 1400
+			"hull" 300
+			"required crew" 1
+			"bunks" 3
+			"mass" 50
+			"drag" .9
+			"heat dissipation" .8
+			"fuel capacity" 300
+			"cargo space" 15
+			"outfit space" 130
+			"weapon capacity" 25
+			"engine capacity" 40
+			weapon
+				"blast radius" 16
+				"shield damage" 160
+				"hull damage" 80
+				"hit force" 240
+		outfits
+			"Beam Laser" 2
+			"nGVF-BB Fuel Cell"
+			"LP036a Battery Pack"
+			"D14-RN Shield Generator"
+			"Chipmunk Plasma Thruster"
+			"Chipmunk Plasma Steering"
+			"Hyperdrive"
+		engine -5 35
+		engine 5 35
+		gun -7 -10
+		gun 7 -10
+		gun -10.5 -8.5
+		gun 10.5 -8.5
+		leak "flame" 60 80
+		explode "tiny explosion" 15
+		explode "small explosion" 5
+	set "license: Pilot's"
+	set "fake id: forged identity active"
+		clear "fake id: identity hot"
+	set "fake id: used clean slate"
+	set "fake id: dead man baggage"
+	set "fake id: dead man nobody"
+	set "fake id: early campaign started"
+	"reputation: Syndicate" = 25
+	"reputation: Pirate" = 25
+
+

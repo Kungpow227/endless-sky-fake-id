@@ -1,0 +1,221 @@
+# Hai and Unfettered give and take.
+
+mission "Fake ID: War Hai (Unfettered) Takes Frostmark"
+	landing
+	invisible
+	repeat
+	source
+		government "Hai" "Hai (Unfettered)" "Republic" "Syndicate" "Neutral" "Independent"
+	to offer
+		has "fake id: used clean slate"
+		or
+			"fake id: identities purchased" >= 1
+			"fake id: early jobs done" >= 3
+			credits >= 1000000
+			has "event: war begins"
+		not "fake id: mutiny undiscovered"
+		random < 2
+		not "fake id: war frostmark taken"
+		not "fake id: freehold frostmark"
+		not "fake id: frostmark protected"
+		not "fake id: seized frostmark"
+	on offer
+		set "fake id: war frostmark taken"
+		clear "fake id: war frostmark retaken"
+		event "fake id: war frostmark atk"
+		conversation
+			`Word from Hai space: the Unfettered have taken Frostmark. The elders withdrew rather than burn their own children's homes, and the young now hold the spaceport and sing the old songs with new verses. Among the Hai, wars are family arguments conducted with starships.`
+				accept
+	on accept
+		fail
+
+event "fake id: war frostmark atk"
+	system "Da Lest"
+		government "Hai (Unfettered)"
+		fleet "Large Plundering Unfettered" 800
+	planet "Frostmark"
+		description `Frostmark has thrown off the elders and declared itself unfettered. The young hold the spaceport, the old songs have new verses, and freedom here smells of woodsmoke and defiance.`
+
+mission "Fake ID: War Hai Retakes Frostmark"
+	landing
+	invisible
+	repeat
+	source
+		government "Hai" "Hai (Unfettered)" "Republic" "Syndicate" "Neutral" "Independent"
+	to offer
+		has "fake id: used clean slate"
+		or
+			"fake id: identities purchased" >= 1
+			"fake id: early jobs done" >= 3
+			credits >= 1000000
+			has "event: war begins"
+		not "fake id: mutiny undiscovered"
+		has "fake id: war frostmark taken"
+		not "fake id: war frostmark retaken"
+		not "fake id: freehold frostmark"
+		not "fake id: frostmark protected"
+		not "fake id: seized frostmark"
+		random < 3
+	on offer
+		set "fake id: war frostmark retaken"
+		clear "fake id: war frostmark taken"
+		event "fake id: war frostmark dfn"
+		conversation
+			`Frostmark has returned to the Hai elders. The Unfettered season there is over, for now; amnesties are being sung, grudges are being memorized, and the planet itself simply continues, older than both arguments.`
+				accept
+	on accept
+		fail
+
+event "fake id: war frostmark dfn"
+	system "Da Lest"
+		government "Hai"
+		fleet "Large Hai" 800
+	planet "Frostmark"
+		description `Frostmark is Hai again, its unfettered season closed like a door in winter. The elders have resumed their seats and the songs their order; the young are watched the way one watches weather.`
+
+mission "Fake ID: War Hai Takes Snowfeather"
+	landing
+	invisible
+	repeat
+	source
+		government "Hai" "Hai (Unfettered)" "Republic" "Syndicate" "Neutral" "Independent"
+	to offer
+		has "fake id: used clean slate"
+		or
+			"fake id: identities purchased" >= 1
+			"fake id: early jobs done" >= 3
+			credits >= 1000000
+			has "event: war begins"
+		not "fake id: mutiny undiscovered"
+		random < 2
+		not "fake id: war snowfeather taken"
+		not "fake id: freehold snowfeather"
+		not "fake id: snowfeather protected"
+		not "fake id: seized snowfeather"
+	on offer
+		set "fake id: war snowfeather taken"
+		clear "fake id: war snowfeather retaken"
+		event "fake id: war snowfeather atk"
+		conversation
+			`Word from Hai space: Hai elders have retaken Snowfeather from the Unfettered. The young captains scattered to the outer systems rather than surrender their ships, and Snowfeather's docks are quiet in the way of a house after an argument.`
+				accept
+	on accept
+		fail
+
+event "fake id: war snowfeather atk"
+	system "Bore Fah"
+		government "Hai"
+		fleet "Large Hai" 800
+	planet "Snowfeather"
+		description `Snowfeather is Hai again. The elders hold the docks, the young captains are scattered to the outer systems, and the quiet here is the quiet of a house after an argument.`
+
+mission "Fake ID: War Hai (Unfettered) Retakes Snowfeather"
+	landing
+	invisible
+	repeat
+	source
+		government "Hai" "Hai (Unfettered)" "Republic" "Syndicate" "Neutral" "Independent"
+	to offer
+		has "fake id: used clean slate"
+		or
+			"fake id: identities purchased" >= 1
+			"fake id: early jobs done" >= 3
+			credits >= 1000000
+			has "event: war begins"
+		not "fake id: mutiny undiscovered"
+		has "fake id: war snowfeather taken"
+		not "fake id: war snowfeather retaken"
+		not "fake id: freehold snowfeather"
+		not "fake id: snowfeather protected"
+		not "fake id: seized snowfeather"
+		random < 3
+	on offer
+		set "fake id: war snowfeather retaken"
+		clear "fake id: war snowfeather taken"
+		event "fake id: war snowfeather dfn"
+		conversation
+			`Snowfeather has thrown off the elders again and declared for the Unfettered. The young captains came home with prizes and stories, and the old songs have new verses whether the elders approve or not.`
+				accept
+	on accept
+		fail
+
+event "fake id: war snowfeather dfn"
+	system "Bore Fah"
+		government "Hai (Unfettered)"
+		fleet "Large Plundering Unfettered" 800
+	planet "Snowfeather"
+		description `Snowfeather has thrown off the elders and declared itself unfettered. Returning captains fill the docks with prizes, and the new verses are sung loudly enough for the councils to hear.`
+
+mission "Fake ID: War Hai (Unfettered) Takes Stonebreak"
+	landing
+	invisible
+	repeat
+	source
+		government "Hai" "Hai (Unfettered)" "Republic" "Syndicate" "Neutral" "Independent"
+	to offer
+		has "fake id: used clean slate"
+		or
+			"fake id: identities purchased" >= 1
+			"fake id: early jobs done" >= 3
+			credits >= 1000000
+			has "event: war begins"
+		not "fake id: mutiny undiscovered"
+		random < 2
+		not "fake id: war stonebreak taken"
+		not "fake id: freehold stonebreak"
+		not "fake id: stonebreak protected"
+		not "fake id: seized stonebreak"
+	on offer
+		set "fake id: war stonebreak taken"
+		clear "fake id: war stonebreak retaken"
+		event "fake id: war stonebreak atk"
+		conversation
+			`Word from Hai space: the Unfettered have seized Stonebreak. Its quarries now supply young captains instead of elder councils, and every Hai trader in the region is deciding which Stonebreak they are willing to dock at.`
+				accept
+	on accept
+		fail
+
+event "fake id: war stonebreak atk"
+	system "Imo Dep"
+		government "Hai (Unfettered)"
+		fleet "Large Plundering Unfettered" 800
+	planet "Stonebreak"
+		description `Stonebreak has thrown off the elders and declared itself unfettered. Its quarries supply young captains now, and traders must decide which Stonebreak they are willing to dock at.`
+
+mission "Fake ID: War Hai Retakes Stonebreak"
+	landing
+	invisible
+	repeat
+	source
+		government "Hai" "Hai (Unfettered)" "Republic" "Syndicate" "Neutral" "Independent"
+	to offer
+		has "fake id: used clean slate"
+		or
+			"fake id: identities purchased" >= 1
+			"fake id: early jobs done" >= 3
+			credits >= 1000000
+			has "event: war begins"
+		not "fake id: mutiny undiscovered"
+		has "fake id: war stonebreak taken"
+		not "fake id: war stonebreak retaken"
+		not "fake id: freehold stonebreak"
+		not "fake id: stonebreak protected"
+		not "fake id: seized stonebreak"
+		random < 3
+	on offer
+		set "fake id: war stonebreak retaken"
+		clear "fake id: war stonebreak taken"
+		event "fake id: war stonebreak dfn"
+		conversation
+			`Stonebreak is Hai again. The elders resumed their seats, the quarries resumed their quotas, and the young who tasted freedom are being watched the way one watches weather — respectfully, and from a distance.`
+				accept
+	on accept
+		fail
+
+event "fake id: war stonebreak dfn"
+	system "Imo Dep"
+		government "Hai"
+		fleet "Large Hai" 800
+	planet "Stonebreak"
+		description `Stonebreak is Hai again. Quotas resumed, councils reseated, and the young who tasted freedom are watched respectfully, and from a distance.`
+

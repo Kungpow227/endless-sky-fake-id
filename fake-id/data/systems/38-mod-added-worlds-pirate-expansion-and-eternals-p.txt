@@ -1,0 +1,1578 @@
+# Mod-added worlds: Pirate Expansion and Eternals planets join the
+# same systems. Absent mods simply never trigger these.
+
+event "fake id: freehold tartarus"
+	system Alzirr
+		government "Freehold"
+		fleet "Freehold Patrol" 800
+
+event "fake id: family tartarus"
+	system Alzirr
+		government "Salieri Family"
+		fleet "Family Patrol" 800
+
+event "fake id: freehold avalanche"
+	system Atlas
+		government "Freehold"
+		fleet "Freehold Patrol" 800
+
+event "fake id: family avalanche"
+	system Atlas
+		government "Salieri Family"
+		fleet "Family Patrol" 800
+
+event "fake id: freehold liberty-port"
+	system Felis
+		government "Freehold"
+		fleet "Freehold Patrol" 800
+
+event "fake id: family liberty-port"
+	system Felis
+		government "Salieri Family"
+		fleet "Family Patrol" 800
+
+event "fake id: freehold damocles"
+	system Lich
+		government "Freehold"
+		fleet "Freehold Patrol" 800
+
+event "fake id: family damocles"
+	system Lich
+		government "Salieri Family"
+		fleet "Family Patrol" 800
+
+event "fake id: freehold albion"
+	system Sadalbari
+		government "Freehold"
+		fleet "Freehold Patrol" 800
+
+event "fake id: family albion"
+	system Sadalbari
+		government "Salieri Family"
+		fleet "Family Patrol" 800
+
+event "fake id: freehold nowhere-paradise"
+	system Charybdis
+		government "Freehold"
+		fleet "Freehold Patrol" 800
+
+event "fake id: family nowhere-paradise"
+	system Charybdis
+		government "Salieri Family"
+		fleet "Family Patrol" 800
+
+event "fake id: seize saa freehold"
+	system Nileem
+		government "Freehold"
+		fleet "Freehold Patrol" 1200
+
+event "fake id: seize saa family"
+	system Nileem
+		government "Salieri Family"
+		fleet "Family Patrol" 1200
+
+event "fake id: seize saa republic"
+	system Nileem
+		government "Republic"
+		fleet "Small Republic" 1200
+	planet "Saa"
+		description `Saa is held in the Republic's name, a human flag planted where the Valuut once administered in their own fashion. Navy officers run the port through translators and intermediaries, unsure which local customs are law and which are courtesy. The occupation is polite, heavily armed, and aware that it is very far from home.`
+
+event "fake id: seize saa free worlds"
+	system Nileem
+		government "Free Worlds"
+		fleet "Small Free Worlds" 1200
+	planet "Saa"
+		description `Saa is held in the name of the Free Worlds, whose Militia garrison is learning that liberating a Valuut world and administering one are different skills. Volunteer patrols hold the pads, translators hold everything else together, and the flag over the port is the clearest statement anyone has managed so far.`
+
+event "fake id: seize new-salvation freehold"
+	system Ogygia
+		government "Freehold"
+		fleet "Freehold Patrol" 1200
+
+event "fake id: seize new-salvation family"
+	system Ogygia
+		government "Salieri Family"
+		fleet "Family Patrol" 1200
+
+event "fake id: seize new-salvation republic"
+	system Ogygia
+		government "Republic"
+		fleet "Small Republic" 1200
+	planet "New Salvation"
+		description `New Salvation is administered in the Republic's name now, its strange quiet replaced by Navy patrols, registry offices, and questions nobody local asked for. The Republic calls it bringing a lost world back into the fold. The fold, from the surface, looks a great deal like an occupation with good stationery.`
+
+event "fake id: seize new-salvation free worlds"
+	system Ogygia
+		government "Free Worlds"
+		fleet "Small Free Worlds" 1200
+	planet "New Salvation"
+		description `New Salvation flies the Free Worlds flag, held by a Militia garrison that came to liberate and stayed to administer. Patrols walk streets that were quiet for a reason, and every proclamation about freedom is read aloud to people who did not ask to be found. The Free Worlds mean well. Meaning well is how occupations describe themselves.`
+
+event "fake id: seize nyy freehold"
+	system Pirtaal
+		government "Freehold"
+		fleet "Freehold Patrol" 1200
+
+event "fake id: seize nyy family"
+	system Pirtaal
+		government "Salieri Family"
+		fleet "Family Patrol" 1200
+
+event "fake id: seize nyy republic"
+	system Pirtaal
+		government "Republic"
+		fleet "Small Republic" 1200
+	planet "Nyy"
+		description `Nyy is held in the Republic's name, a human flag planted where the Valuut once administered in their own fashion. Navy officers run the port through translators and intermediaries, unsure which local customs are law and which are courtesy. The occupation is polite, heavily armed, and aware that it is very far from home.`
+
+event "fake id: seize nyy free worlds"
+	system Pirtaal
+		government "Free Worlds"
+		fleet "Small Free Worlds" 1200
+	planet "Nyy"
+		description `Nyy is held in the name of the Free Worlds, whose Militia garrison is learning that liberating a Valuut world and administering one are different skills. Volunteer patrols hold the pads, translators hold everything else together, and the flag over the port is the clearest statement anyone has managed so far.`
+
+event "fake id: seize valuutia freehold"
+	system Valiit
+		government "Freehold"
+		fleet "Freehold Patrol" 1200
+
+event "fake id: seize valuutia family"
+	system Valiit
+		government "Salieri Family"
+		fleet "Family Patrol" 1200
+
+event "fake id: seize valuutia republic"
+	system Valiit
+		government "Republic"
+		fleet "Small Republic" 1200
+	planet "Valuutia"
+		description `Valuutia is held in the Republic's name, a human flag planted where the Valuut once administered in their own fashion. Navy officers run the port through translators and intermediaries, unsure which local customs are law and which are courtesy. The occupation is polite, heavily armed, and aware that it is very far from home.`
+
+event "fake id: seize valuutia free worlds"
+	system Valiit
+		government "Free Worlds"
+		fleet "Small Free Worlds" 1200
+	planet "Valuutia"
+		description `Valuutia is held in the name of the Free Worlds, whose Militia garrison is learning that liberating a Valuut world and administering one are different skills. Volunteer patrols hold the pads, translators hold everything else together, and the flag over the port is the clearest statement anyone has managed so far.`
+
+event "fake id: seize luu freehold"
+	system Wanool
+		government "Freehold"
+		fleet "Freehold Patrol" 1200
+
+event "fake id: seize luu family"
+	system Wanool
+		government "Salieri Family"
+		fleet "Family Patrol" 1200
+
+event "fake id: seize luu republic"
+	system Wanool
+		government "Republic"
+		fleet "Small Republic" 1200
+	planet "Luu"
+		description `Luu is held in the Republic's name, a human flag planted where the Valuut once administered in their own fashion. Navy officers run the port through translators and intermediaries, unsure which local customs are law and which are courtesy. The occupation is polite, heavily armed, and aware that it is very far from home.`
+
+event "fake id: seize luu free worlds"
+	system Wanool
+		government "Free Worlds"
+		fleet "Small Free Worlds" 1200
+	planet "Luu"
+		description `Luu is held in the name of the Free Worlds, whose Militia garrison is learning that liberating a Valuut world and administering one are different skills. Volunteer patrols hold the pads, translators hold everything else together, and the flag over the port is the clearest statement anyone has managed so far.`
+
+mission "Fake ID: Freehold Tartarus"
+	landing
+	repeat
+	invisible
+	source
+		planet "Tartarus"
+	to offer
+		"tribute: Tartarus" >= 1
+		not "fake id: freehold tartarus"
+		not "fake id: family tartarus done"
+	on offer
+		conversation
+			branch founded
+				has "fake id: freehold founded"
+			branch made
+				has "fake id: salieri made man"
+			`Tartarus pays tribute because its defense fleet lost, but fifty million people do not become a country just because the shooting stopped. The warlord who held this world is dead, her would-be successors are still armed, and every family with a factory or a mansion is waiting to see whether you are another claimant. You could collect tribute and leave them to it. Or you could offer them a government that is not simply the strongest family with a new flag.`
+			choice
+				`(Found your government here. Tartarus is the capital.)`
+					goto found
+				`(Keep it simple. Tribute is enough.)`
+					goto tribute
+			label made
+			`Tartarus pays tribute to your fleet, and its great families are already sending gifts to whoever they think will win the succession. Found your Freehold here and you end that contest by entering it. Hand the world to Mr. Salieri and his people will settle it their way. Understand what founding means, though: a made man with his own capital is not an ambitious employee. To the family, he is a rival with fifty million subjects.`
+			choice
+				`(Found the Freehold here.)`
+					goto found
+				`(Bring Tartarus under family protection.)`
+					goto family
+				`(Keep collecting tribute.)`
+					goto tribute
+			label founded
+			`Tartarus pays tribute while its families watch your Freehold and calculate whether citizenship under your flag beats another decade of succession wars. You can bring the planet into the Freehold, sell its future to Mr. Salieri's protection, or keep taking tribute from people who have no government to appeal to. The families will adapt to any of the three. That is how they have survived this long.`
+			choice
+				`(Bring Tartarus into the Freehold.)`
+					goto join
+				`(Bring Tartarus under family protection.)`
+					goto family
+				`(Keep the tribute. Income over empire, for now.)`
+					goto tribute
+			label found
+			action
+				set "fake id: freehold founded"
+				set "fake id: seized founded freehold"
+				clear "fake id: abdicated founded"
+				clear "fake id: identity changed"
+				set "fake id: freehold tartarus"
+				set "fake id: seized tartarus freehold"
+				clear "fake id: abdicated tartarus"
+				event "fake id: freehold tartarus"
+				"fake id: freehold worlds" += 1
+			`The proclamation is read in the spaceport, then broadcast to cities that have heard promises from every claimant in the succession war. This time the patrols overhead are yours, the taxes have a published rate, and no family militia is allowed to collect its own. Tartarus is the capital of the Freehold. Whether fifty million people believe that will depend on what happens next month, not on the ceremony.`
+				accept
+			label join
+			action
+				set "fake id: freehold tartarus"
+				set "fake id: seized tartarus freehold"
+				event "fake id: freehold tartarus"
+				"fake id: freehold worlds" += 1
+			`Freehold patrols take station over Tartarus, and the great families send representatives to negotiate before the flag is even raised over the spaceport. They want guarantees for their factories, their mansions, and their private guards. You give them citizenship and a tax schedule instead. Some of them smile as if that were the same thing.`
+				accept
+			label family
+			action
+				set "fake id: family tartarus done"
+				event "fake id: family tartarus"
+				"reputation: Salieri Family" += 25
+			`Family men arrive with ledgers, lawyers, and a list of Tartarus families who owe money to someone. Within a week the succession war is being settled in back rooms rather than in orbit, which the locals agree is an improvement. Mr. Salieri's note is short: "Fifty million people, and you gave them to me. I do not forget arithmetic like that."`
+				accept
+			label tribute
+			`You take the tribute and leave Tartarus to its families. The money is good. So, for the claimants still fighting over the succession, is the news that you do not intend to govern them.`
+				accept
+		fail
+
+mission "Fake ID: Freehold Avalanche"
+	landing
+	repeat
+	invisible
+	source
+		planet "Avalanche"
+	to offer
+		"tribute: Avalanche" >= 1
+		not "fake id: freehold avalanche"
+		not "fake id: family avalanche done"
+	on offer
+		conversation
+			branch founded
+				has "fake id: freehold founded"
+			branch made
+				has "fake id: salieri made man"
+			`Avalanche pays tribute because you beat the ships guarding it, which is a grand way to describe a few dozen families, a small village, and thousands of contraband crates buried under the ice. There is barely a settlement here to govern. That is also the opportunity: found your government on Avalanche and its capital will be a village that nobody else wanted, guarding cargo nobody admits to owning.`
+			choice
+				`(Found your government here. Avalanche is the capital.)`
+					goto found
+				`(Keep it simple. Tribute is enough.)`
+					goto tribute
+			label made
+			`Avalanche pays tribute from a village of a few dozen families, most of whom would rather talk about the weather than about the crates buried around them. You could found the Freehold here, in a capital small enough to fit in one heated hall, or let Mr. Salieri's people take over the depot and its secrets. If you found it, do not expect the family to be amused by the size of the place. A rival government is a rival government, even with snow on the roof.`
+			choice
+				`(Found the Freehold here.)`
+					goto found
+				`(Bring Avalanche under family protection.)`
+					goto family
+				`(Leave the flag folded. Tribute is enough.)`
+					goto tribute
+			label founded
+			`Avalanche pays tribute, and the village council, such as it is, wants to know whether joining your Freehold means patrols, taxes, or questions about what is buried under the ice. Mr. Salieri's protection would mean no questions and a family man counting crates. Tribute means everyone keeps pretending the crates are not there.`
+			choice
+				`(Bring Avalanche into the Freehold.)`
+					goto join
+				`(Bring Avalanche under family protection.)`
+					goto family
+				`(Not today. The tribute still pays.)`
+					goto tribute
+			label found
+			action
+				set "fake id: freehold founded"
+				set "fake id: seized founded freehold"
+				clear "fake id: abdicated founded"
+				clear "fake id: identity changed"
+				set "fake id: freehold avalanche"
+				set "fake id: seized avalanche freehold"
+				clear "fake id: abdicated avalanche"
+				event "fake id: freehold avalanche"
+				"fake id: freehold worlds" += 1
+			`The founding ceremony takes place in the village hall, with the whole population present and the heating turned up for the occasion. Avalanche is now the capital of the Freehold: a few dozen families, a landing field half-ruined by ice, and more buried contraband than any customs service could catalogue. Every government starts somewhere. Yours starts with people asking whether citizenship comes with fuel rations.`
+				accept
+			label join
+			action
+				set "fake id: freehold avalanche"
+				set "fake id: seized avalanche freehold"
+				event "fake id: freehold avalanche"
+				"fake id: freehold worlds" += 1
+			`The Freehold flag goes up over the village, and patrols begin flying over ice fields that officially contain nothing at all. The families accept citizenship, a tax rate they can afford, and your assurance that buried property will be registered rather than confiscated. Nobody registers anything.`
+				accept
+			label family
+			action
+				set "fake id: family avalanche done"
+				event "fake id: family avalanche"
+				"reputation: Salieri Family" += 25
+			`A family accountant lands, looks at the village, then looks at the ice for a long time. By evening he has bought three warehouses that do not officially exist. Mr. Salieri's message arrives with the next courier: "A cold place to keep warm money. Good thinking."`
+				accept
+			label tribute
+			`You collect the tribute and leave Avalanche to its families and its buried crates. The village goes back to being easy to overlook, which is exactly how it prefers things.`
+				accept
+		fail
+
+mission "Fake ID: Freehold Liberty Port"
+	landing
+	repeat
+	invisible
+	source
+		planet "Liberty Port"
+	to offer
+		"tribute: Liberty Port" >= 1
+		not "fake id: freehold liberty-port"
+		not "fake id: family liberty-port done"
+	on offer
+		conversation
+			branch founded
+				has "fake id: freehold founded"
+			branch made
+				has "fake id: salieri made man"
+			`Liberty Port pays tribute because its defense ships lost. It is not really a planet at all, but a mining asteroid that pirates hijacked a century ago, fitted with a hyperdrive, and turned into a trading hub. Its docks are crowded, its maintenance is uneven, and half the modules attached to the hull belong to people who claim they are only visiting. A government here would not rule territory. It would rule docking rights, air, and who gets thrown off the station.`
+			choice
+				`(Found your government here. Liberty Port is the capital.)`
+					goto found
+				`(Keep it simple. Tribute is enough.)`
+					goto tribute
+			label made
+			`Liberty Port pays tribute, and its merchants are already asking whether your flag or Mr. Salieri's would mean lower docking fees. Found the Freehold here and the capital is a stolen asteroid with patched hull plating. Give it to the family and every trader in the north learns a new address for protection money. Founding it, however small the place looks on a chart, makes you a rival in Mr. Salieri's eyes, not a made man with a hobby.`
+			choice
+				`(Found the Freehold here.)`
+					goto found
+				`(Bring Liberty Port under family protection.)`
+					goto family
+				`(Collect and go. This world can wait.)`
+					goto tribute
+			label founded
+			`Liberty Port pays tribute while its dockmasters wait to hear whose rules will govern the station. Freehold citizenship would mean inspections, published fees, and repairs to sections that have been 'scheduled for maintenance' for years. Family protection would mean the fees stay negotiable and the questions stay unasked. Tribute leaves the asteroid exactly as patched together as you found it.`
+			choice
+				`(Bring Liberty Port into the Freehold.)`
+					goto join
+				`(Bring Liberty Port under family protection.)`
+					goto family
+				`(Keep it simple: tribute, no occupation.)`
+					goto tribute
+			label found
+			action
+				set "fake id: freehold founded"
+				set "fake id: seized founded freehold"
+				clear "fake id: abdicated founded"
+				clear "fake id: identity changed"
+				set "fake id: freehold liberty-port"
+				set "fake id: seized liberty-port freehold"
+				clear "fake id: abdicated liberty-port"
+				event "fake id: freehold liberty-port"
+				"fake id: freehold worlds" += 1
+			`The proclamation is posted at every airlock, which on Liberty Port counts as a national broadcast. Docking fees are published, the worst hull patches are marked for repair, and patrols take station around an asteroid that was stolen before anyone here was born. It is an odd capital for the Freehold. It is also, the merchants point out, already used to changing owners.`
+				accept
+			label join
+			action
+				set "fake id: freehold liberty-port"
+				set "fake id: seized liberty-port freehold"
+				event "fake id: freehold liberty-port"
+				"fake id: freehold worlds" += 1
+			`Freehold patrols take station around Liberty Port, and for the first time in years someone with authority walks the docking ring checking airlocks and fire doors. The merchants complain about inspections and then, quietly, about how long it has been since anyone bothered. The station joins the Freehold with its hull, its debts, and its attached modules all intact.`
+				accept
+			label family
+			action
+				set "fake id: family liberty-port done"
+				event "fake id: family liberty-port"
+				"reputation: Salieri Family" += 25
+			`Family men take over two docking offices and a bar with a view of the approach lanes. Within days, traders who used to pay three different protectors are paying one, and calling it a saving. Mr. Salieri sends no note this time, only a bottle of something expensive and a card that says: "For the harbor master."`
+				accept
+			label tribute
+			`You take the tribute and leave Liberty Port to its dockmasters and its patched hull. Ships keep arriving, fees keep changing hands, and nobody has to decide who is actually in charge.`
+				accept
+		fail
+
+mission "Fake ID: Freehold Damocles"
+	landing
+	repeat
+	invisible
+	source
+		planet "Damocles"
+	to offer
+		"tribute: Damocles" >= 1
+		not "fake id: freehold damocles"
+		not "fake id: family damocles done"
+	on offer
+		conversation
+			branch founded
+				has "fake id: freehold founded"
+			branch made
+				has "fake id: salieri made man"
+			`Damocles pays tribute because its defense fleet lost, but there is no planetary government here to surrender. The farms are enormous, isolated, and used to surviving on their own; the few spaceport cities handle trade and otherwise leave people alone. Pirate warlords have tried to rule this world before and failed. You could keep collecting tribute from the cities, or try to build a government that farmers scattered across a continent might actually accept.`
+			choice
+				`(Found your government here. Damocles is the capital.)`
+					goto found
+				`(Keep it simple. Tribute is enough.)`
+					goto tribute
+			label made
+			`Damocles pays tribute through its spaceport cities, while farm families inland wait to see whether you are another warlord with a shorter attention span. Found your Freehold here and you will have to persuade people who have never needed a capital. Hand the world to Mr. Salieri and his collectors will learn how far apart the farms are. Either way, founding your own government ends your standing as a made man. The family does not share its people with new states.`
+			choice
+				`(Found the Freehold here.)`
+					goto found
+				`(Bring Damocles under family protection.)`
+					goto family
+				`(Keep collecting tribute.)`
+					goto tribute
+			label founded
+			`Damocles pays tribute, and word is spreading inland that your Freehold might mean patrols against raiders without a warlord's tax on every harvest. Mr. Salieri's protection would mean family collectors on roads that barely exist. Keeping the tribute means the cities pay and the farms go on ignoring everyone, as they have for generations.`
+			choice
+				`(Bring Damocles into the Freehold.)`
+					goto join
+				`(Bring Damocles under family protection.)`
+					goto family
+				`(Keep the tribute. Income over empire, for now.)`
+					goto tribute
+			label found
+			action
+				set "fake id: freehold founded"
+				set "fake id: seized founded freehold"
+				clear "fake id: abdicated founded"
+				clear "fake id: identity changed"
+				set "fake id: freehold damocles"
+				set "fake id: seized damocles freehold"
+				clear "fake id: abdicated damocles"
+				event "fake id: freehold damocles"
+				"fake id: freehold worlds" += 1
+			`The proclamation goes out from the lake city spaceport to farmsteads that may not hear it for a week. There is no capital crowd, no cheering square, only a new flag over the customs house and patrols promised to districts that have never seen one. Damocles is the first world of the Freehold. Governing it will mean earning, farm by farm, what the ceremony just claimed.`
+				accept
+			label join
+			action
+				set "fake id: freehold damocles"
+				set "fake id: seized damocles freehold"
+				event "fake id: freehold damocles"
+				"fake id: freehold worlds" += 1
+			`The Freehold flag rises over the spaceport cities, and your administrators start with the only promises that matter here: patrols on the trade routes, a fixed tax, and no conscription of farm labor. Inland families send cautious representatives to hear the terms twice. Damocles joins the Freehold slowly, which on this world counts as enthusiasm.`
+				accept
+			label family
+			action
+				set "fake id: family damocles done"
+				event "fake id: family damocles"
+				"reputation: Salieri Family" += 25
+			`Family collectors discover that Damocles is mostly distance. They set up in the spaceport cities, tax the trade that passes through, and leave the inland farms to a protection arrangement conducted largely by radio. Mr. Salieri's note reads: "A quiet world. Quiet is underrated."`
+				accept
+			label tribute
+			`You collect tribute from the spaceport cities and leave the farms alone. On Damocles, that may be the most popular form of government available.`
+				accept
+		fail
+
+mission "Fake ID: Freehold Albion"
+	landing
+	repeat
+	invisible
+	source
+		planet "Albion"
+	to offer
+		"tribute: Albion" >= 1
+		not "fake id: freehold albion"
+		not "fake id: family albion done"
+	on offer
+		conversation
+			branch founded
+				has "fake id: freehold founded"
+			branch made
+				has "fake id: salieri made man"
+			`Albion pays tribute because its defense fleet lost. The factories that build pirate ships here run on slave labor, and everyone at the spaceport knows it, from the foremen to the shipwrights fitting illegal modifications. Founding a government on Albion would make you responsible for that, whether your proclamation mentions it or not. Collecting tribute would make you merely another customer of the arrangement.`
+			choice
+				`(Found your government here. Albion is the capital.)`
+					goto found
+				`(Keep it simple. Tribute is enough.)`
+					goto tribute
+			label made
+			`Albion pays tribute, and its factory owners are eager to know whose protection will keep the shipyards running. Found your Freehold here and you inherit an industrial world built on slavery, along with the question of what your new government intends to do about it. Give Albion to Mr. Salieri and the family will run the yards as a business, with no awkward questions. But a made man who founds a state, even on a world like this, is a rival to the family, not its representative.`
+			choice
+				`(Found the Freehold here.)`
+					goto found
+				`(Bring Albion under family protection.)`
+					goto family
+				`(Leave the flag folded. Tribute is enough.)`
+					goto tribute
+			label founded
+			`Albion pays tribute while factory owners calculate whether Freehold citizenship, family protection, or simple extortion is cheapest. Your Freehold would have to decide what its laws say about the slave labor in the shipyards. The family would not. That difference is worth considering before you choose whose name goes on the spaceport.`
+			choice
+				`(Bring Albion into the Freehold.)`
+					goto join
+				`(Bring Albion under family protection.)`
+					goto family
+				`(Not today. The tribute still pays.)`
+					goto tribute
+			label found
+			action
+				set "fake id: freehold founded"
+				set "fake id: seized founded freehold"
+				clear "fake id: abdicated founded"
+				clear "fake id: identity changed"
+				set "fake id: freehold albion"
+				set "fake id: seized albion freehold"
+				clear "fake id: abdicated albion"
+				event "fake id: freehold albion"
+				"fake id: freehold worlds" += 1
+			`The proclamation is read at the spaceport, under hangars as fine as anything in the Republic. It promises citizenship, courts, and an end to forced labor, and by nightfall three factory owners have fled, two have offered bribes, and the shipyard workers are waiting to see whether the patrols enforce the words. Albion is the capital of the Freehold. It will be a harder capital to govern than to take.`
+				accept
+			label join
+			action
+				set "fake id: freehold albion"
+				set "fake id: seized albion freehold"
+				event "fake id: freehold albion"
+				"fake id: freehold worlds" += 1
+			`Freehold patrols take station over Albion, and your first administrators go straight to the shipyards with emancipation orders and wage ledgers. The factory owners call it ruin. The workers call it overdue. Albion joins the Freehold with its industry intact and its old labor system condemned, which means the next few months will be neither quiet nor cheap.`
+				accept
+			label family
+			action
+				set "fake id: family albion done"
+				event "fake id: family albion"
+				"reputation: Salieri Family" += 25
+			`The family takes Albion the way it takes a business: auditors first, enforcers second, and no speeches about the labor in the yards. Production continues, protection fees replace tribute, and the owners sleep better than they would under your flag. Mr. Salieri's note says: "Industry understands me. I understand industry."`
+				accept
+			label tribute
+			`You take the tribute and leave Albion's factories as you found them. The shipyards keep building, the foremen keep their ledgers, and your money spends the same as anyone else's.`
+				accept
+		fail
+
+mission "Fake ID: Freehold Nowhere Paradise"
+	landing
+	repeat
+	invisible
+	source
+		planet "Nowhere Paradise"
+	to offer
+		"tribute: Nowhere Paradise" >= 1
+		not "fake id: freehold nowhere-paradise"
+		not "fake id: family nowhere-paradise done"
+	on offer
+		conversation
+			branch founded
+				has "fake id: freehold founded"
+			branch made
+				has "fake id: salieri made man"
+			`Nowhere Paradise pays tribute because the ships defending it lost. The people in its coastal towns, human and Valuutian alike, came here to live without a government, among coves full of fugitives and failed attempts at a barter economy. Founding your state here would mean persuading people who chose this place precisely because nobody ruled it. That does not make it impossible. It makes the sales pitch important.`
+			choice
+				`(Found your government here. Nowhere Paradise is the capital.)`
+					goto found
+				`(Keep it simple. Tribute is enough.)`
+					goto tribute
+			label made
+			`Nowhere Paradise pays tribute, though half the towns deny there is anyone authorized to pay it. You could found the Freehold among people who fled governments, hand their coves to Mr. Salieri's protection, or keep collecting from the merchants who can afford it. If you found it, understand the family will not care how reluctant your citizens are. A made man with a flag of his own is a rival, even if the flag flies over a beach.`
+			choice
+				`(Found the Freehold here.)`
+					goto found
+				`(Bring Nowhere Paradise under family protection.)`
+					goto family
+				`(Collect and go. This world can wait.)`
+					goto tribute
+			label founded
+			`Nowhere Paradise pays tribute while its towns argue about whether your Freehold is a government or just a better-organized protection racket. Citizenship would mean patrols, courts, and taxes in places that have managed without all three. Family protection would mean Mr. Salieri's men in the coves. Tribute means the argument can continue without you.`
+			choice
+				`(Bring Nowhere Paradise into the Freehold.)`
+					goto join
+				`(Bring Nowhere Paradise under family protection.)`
+					goto family
+				`(Keep it simple: tribute, no occupation.)`
+					goto tribute
+			label found
+			action
+				set "fake id: freehold founded"
+				set "fake id: seized founded freehold"
+				clear "fake id: abdicated founded"
+				clear "fake id: identity changed"
+				set "fake id: freehold nowhere-paradise"
+				set "fake id: seized nowhere-paradise freehold"
+				clear "fake id: abdicated nowhere-paradise"
+				event "fake id: freehold nowhere-paradise"
+				"fake id: freehold worlds" += 1
+			`The founding ceremony is held in a clearing by the spaceport, between merchant stalls selling goods of uncertain origin. Some towns send representatives. Others send observers, which they insist is different. Nowhere Paradise becomes the capital of the Freehold, a government founded in a place named by people who wanted to be left alone. The patrols, at least, are popular with the fishing boats.`
+				accept
+			label join
+			action
+				set "fake id: freehold nowhere-paradise"
+				set "fake id: seized nowhere-paradise freehold"
+				event "fake id: freehold nowhere-paradise"
+				"fake id: freehold worlds" += 1
+			`The Freehold flag goes up over the spaceport clearing, and your administrators begin the slow work of convincing each cove and town that citizenship is not a trap. Patrols against raiders help. So does a tax rate lower than what the local strongmen charged. Nowhere Paradise joins the Freehold town by town, with several towns reserving the right to argue about it forever.`
+				accept
+			label family
+			action
+				set "fake id: family nowhere-paradise done"
+				event "fake id: family nowhere-paradise"
+				"reputation: Salieri Family" += 25
+			`Family men settle into the larger towns, open a bank that actually keeps records, and start charging for protection the coves used to improvise. The fugitives who came here to disappear begin looking at maps again. Mr. Salieri's note arrives by courier: "Paradise, with paperwork. You have a sense of humor."`
+				accept
+			label tribute
+			`You collect what tribute the merchants can pay and leave Nowhere Paradise ungoverned. The towns prefer it that way, and say so at length.`
+				accept
+		fail
+
+mission "Fake ID: Seize Saa"
+	landing
+	repeat
+	invisible
+	source
+		planet "Saa"
+	to offer
+		"tribute: Saa" >= 1
+		not "fake id: seized saa"
+		"fake id: freehold worlds" / 3 + "fake id: salieri made man" + "fake id: navy undercover" * "fake id: undercover routes" + "fake id: undercover salieri" + "license: Militia" * "event: joined the free worlds" >= 1
+	on offer
+		conversation
+			branch both
+				"fake id: salieri made man" * "fake id: freehold worlds" >= 3
+			branch freehold
+				"fake id: freehold worlds" >= 3
+			branch service
+				not "fake id: salieri made man"
+			`Saa's mining towns pay you tribute, but the Valuut flag still flies over a colony less than half a century old. As a made man, you could end the pretense and seize the planet for the Salieri Family, which would mean war with Valuut over mountain minerals that are vanishingly rare on Valuutia. The domed ship villages, half of them ghost towns, would become family property along with the mines. Mr. Salieri would call that an investment. Valuut would call it theft, and answer accordingly.`
+			choice
+				`(Seize Saa for the Salieri Family.)`
+					goto family
+				`(Seize Saa in the name of the Republic.)`
+					goto republicseize
+				`(Seize Saa in the name of the Free Worlds.)`
+					goto freeworldsseize
+				`(Leave the flag folded. Tribute is enough.)`
+					goto tribute
+			label service
+			`Saa pays you tribute, and its flag still flies over the port. You hold no Freehold charter here and no Family standing to plant either banner — but a flag raised in service is another matter. If you serve the Republic or the Free Worlds, their colors can go up by your order, and their governments will record who delivered this world.`
+			choice
+				`(Seize Saa in the name of the Republic.)`
+					goto republicseize
+				`(Seize Saa in the name of the Free Worlds.)`
+					goto freeworldsseize
+				`(Keep collecting tribute. No flag today.)`
+					goto tribute
+			label freehold
+			`Your Freehold draws tribute from Saa, but annexation would still be war with Valuut, whose second colony this is and whose most developed one it is rapidly becoming. The mining towns are booming, the domed ship villages beside them are half empty, and a young colony built in a mineral rush will fight like a prospector who has just struck it rich, because that is what it is.`
+			choice
+				`(Seize Saa for the Freehold.)`
+					goto freeholdseize
+				`(Seize Saa in the name of the Republic.)`
+					goto republicseize
+				`(Seize Saa in the name of the Free Worlds.)`
+					goto freeworldsseize
+				`(Not today. The tribute still pays.)`
+					goto tribute
+			label both
+			`Saa pays tribute, keeps the Valuut flag, and keeps its population surging toward the mineral-rich mountains. A seizure means war with Valuut and ruling boomtowns beside empty domed ship villages. If your name must replace Valuut's on this young world, choose which name: the Family's or the Freehold's.`
+			choice
+				`(Seize Saa for the Freehold.)`
+					goto freeholdseize
+				`(Seize Saa for the Salieri Family.)`
+					goto family
+				`(Seize Saa in the name of the Republic.)`
+					goto republicseize
+				`(Seize Saa in the name of the Free Worlds.)`
+					goto freeworldsseize
+				`(Collect and go. This world can wait.)`
+					goto tribute
+			label freeholdseize
+			action
+				set "fake id: seized saa"
+				"fake id: family worlds" -= "fake id: seized saa family"
+				"fake id: family worlds" >?= 0
+				clear "fake id: seized saa family"
+				"fake id: republic worlds" -= "fake id: seized saa republic"
+				"fake id: republic worlds" >?= 0
+				clear "fake id: seized saa republic"
+				"fake id: free worlds worlds" -= "fake id: seized saa free worlds"
+				"fake id: free worlds worlds" >?= 0
+				clear "fake id: seized saa free worlds"
+				set "fake id: seized saa freehold"
+				"fake id: freehold worlds" += 1
+				clear "fake id: abdicated saa"
+				event "fake id: seize saa freehold"
+				"reputation: Valuut" <?= -200
+			`The Freehold flag flies over Saa, and Valuut is at war to recover its prized colony. The mines keep producing minerals rare enough to justify the fight, while the ghost-town ship villages remind everyone how recently this world was empty. You have seized a boom in progress, and booms attract claim-jumpers with fleets.`
+				accept
+			label family
+			action
+				set "fake id: seized saa"
+				"fake id: freehold worlds" -= "fake id: seized saa freehold"
+				"fake id: freehold worlds" >?= 0
+				clear "fake id: seized saa freehold"
+				"fake id: republic worlds" -= "fake id: seized saa republic"
+				"fake id: republic worlds" >?= 0
+				clear "fake id: seized saa republic"
+				"fake id: free worlds worlds" -= "fake id: seized saa free worlds"
+				"fake id: free worlds worlds" >?= 0
+				clear "fake id: seized saa free worlds"
+				set "fake id: seized saa family"
+				"fake id: family worlds" += 1
+				clear "fake id: abdicated saa"
+				event "fake id: seize saa family"
+				"reputation: Salieri Family" += 25
+				"reputation: Valuut" <?= -200
+			`Saa now belongs to the Salieri Family, and Valuut has answered with war. The Family gains mountain wealth beyond anything on Valuutia, along with settlers who arrived in a rush and see no reason to rush out. A colony under fifty years old has no old loyalties to buy, only new ones to defend.`
+				accept
+			label republicseize
+			branch dorepublic
+				"fake id: navy undercover" * "fake id: undercover routes" + "fake id: undercover salieri" >= 1
+			`You cannot plant the Republic flag on Saa on your own say-so. That flag is raised by officers in Navy service — undercover work delivered, a handler who trusts your reports, a record the Republic itself wrote. Good standing and forged licenses do not make you the Republic. The flag stays folded, and the tribute arrangement stands.`
+				goto tribute
+			label dorepublic
+			action
+				set "fake id: seized saa"
+				set "fake id: seized saa republic"
+				"fake id: freehold worlds" -= "fake id: seized saa freehold"
+				"fake id: freehold worlds" >?= 0
+				clear "fake id: seized saa freehold"
+				"fake id: family worlds" -= "fake id: seized saa family"
+				"fake id: family worlds" >?= 0
+				clear "fake id: seized saa family"
+				"fake id: free worlds worlds" -= "fake id: seized saa free worlds"
+				"fake id: free worlds worlds" >?= 0
+				clear "fake id: seized saa free worlds"
+				set "fake id: seized saa republic"
+				"fake id: republic worlds" += 1
+				clear "fake id: abdicated saa"
+				event "fake id: seize saa republic"
+				"reputation: Republic" += 25
+				"reputation: Valuut" <?= -200
+			`The Republic flag rises over Saa, raised by your order and recorded in Navy channels as your work. Patrols take the docks, registry offices reopen under guard, and your handler hears of it before the locals finish reading the proclamation. Whatever Saa paid you before, it pays the Republic now — and the Republic remembers who delivered it.`
+				accept
+			label freeworldsseize
+			branch dofreeworlds
+				"license: Militia" * "event: joined the free worlds" >= 1
+			`You cannot plant the Free Worlds flag on Saa on your own say-so. That flag is raised by pilots in Militia service — joined, sworn, and carried on the Free Worlds' own rolls. A license bought from a forger is paper, not service, and the Militia would be the first to say so. The flag stays folded, and the tribute arrangement stands.`
+				goto tribute
+			label dofreeworlds
+			action
+				set "fake id: seized saa"
+				set "fake id: seized saa free worlds"
+				"fake id: freehold worlds" -= "fake id: seized saa freehold"
+				"fake id: freehold worlds" >?= 0
+				clear "fake id: seized saa freehold"
+				"fake id: family worlds" -= "fake id: seized saa family"
+				"fake id: family worlds" >?= 0
+				clear "fake id: seized saa family"
+				"fake id: republic worlds" -= "fake id: seized saa republic"
+				"fake id: republic worlds" >?= 0
+				clear "fake id: seized saa republic"
+				set "fake id: seized saa free worlds"
+				"fake id: free worlds worlds" += 1
+				clear "fake id: abdicated saa"
+				event "fake id: seize saa free worlds"
+				"reputation: Free Worlds" += 25
+				"reputation: Valuut" <?= -200
+			`The Free Worlds flag rises over Saa, raised by a Militia pilot in service and recorded that way in Free Worlds channels. Volunteer patrols take the docks, the old offices change their letterhead, and every broadcast calls it liberation. Whatever Saa paid you before, it answers to the Free Worlds now — and the Council remembers who delivered it.`
+				accept
+			label tribute
+			`You decline and keep the tribute. Saa's mines keep booming under the Valuut flag, the settlements keep growing, and your share of the rare minerals arrives without a war. A young colony in a hurry pays well to be left to its hurry.`
+				accept
+		fail
+
+mission "Fake ID: Seize New Salvation"
+	landing
+	repeat
+	invisible
+	source
+		planet "New Salvation"
+	to offer
+		"tribute: New Salvation" >= 1
+		not "fake id: seized new-salvation"
+		"fake id: freehold worlds" / 3 + "fake id: salieri made man" + "fake id: navy undercover" * "fake id: undercover routes" + "fake id: undercover salieri" + "license: Militia" * "event: joined the free worlds" >= 1
+	on offer
+		conversation
+			branch both
+				"fake id: salieri made man" * "fake id: freehold worlds" >= 3
+			branch freehold
+				"fake id: freehold worlds" >= 3
+			branch service
+				not "fake id: salieri made man"
+			`New Salvation pays you tribute through human merchants and young Valuutian partners who have built industries with frightening speed on ocean barges and small continents. The flag of the Lost Ones still flies here, on the first world where another government has existed in Valuutian space. Seizing it for the Salieri Family would mean war with the Lost Ones, and a symbolic blow that expansionist Valuutians would remember long after the shooting stopped.`
+			choice
+				`(Seize New Salvation for the Salieri Family.)`
+					goto family
+				`(Seize New Salvation in the name of the Republic.)`
+					goto republicseize
+				`(Seize New Salvation in the name of the Free Worlds.)`
+					goto freeworldsseize
+				`(Keep it simple: tribute, no occupation.)`
+					goto tribute
+			label service
+			`New Salvation pays you tribute, and its flag still flies over the port. You hold no Freehold charter here and no Family standing to plant either banner — but a flag raised in service is another matter. If you serve the Republic or the Free Worlds, their colors can go up by your order, and their governments will record who delivered this world.`
+			choice
+				`(Seize New Salvation in the name of the Republic.)`
+					goto republicseize
+				`(Seize New Salvation in the name of the Free Worlds.)`
+					goto freeworldsseize
+				`(Keep collecting tribute. No flag today.)`
+					goto tribute
+			label freehold
+			`Tribute from New Salvation gives the Freehold a share of massive manufacturing barges, distribution fleets, and towns rapidly becoming cities. The planet still flies the flag of the Lost Ones, whose independence from the Valuutian government made this world a turning point in their history. Claiming New Salvation for the Freehold would mean war with the Lost Ones and inserting your banner into an argument between peoples that predates your arrival.`
+			choice
+				`(Seize New Salvation for the Freehold.)`
+					goto freeholdseize
+				`(Seize New Salvation in the name of the Republic.)`
+					goto republicseize
+				`(Seize New Salvation in the name of the Free Worlds.)`
+					goto freeworldsseize
+				`(Take the money. Leave the governing to them.)`
+					goto tribute
+			label both
+			`Barge captains, city builders, and Valuutian settlers ask whether their tribute buys protection from the Salieri Family or a future under the Freehold. New Salvation still flies the flag of the Lost Ones, and replacing it under either of your banners would mean war with them on ground heavy with symbolism. Choose whose name would replace a hard-won independence if you intend to take this world.`
+			choice
+				`(Seize New Salvation for the Freehold.)`
+					goto freeholdseize
+				`(Seize New Salvation for the Salieri Family.)`
+					goto family
+				`(Seize New Salvation in the name of the Republic.)`
+					goto republicseize
+				`(Seize New Salvation in the name of the Free Worlds.)`
+					goto freeworldsseize
+				`(Tribute, not territory. Not yet.)`
+					goto tribute
+			label freeholdseize
+			action
+				set "fake id: seized new-salvation"
+				"fake id: family worlds" -= "fake id: seized new-salvation family"
+				"fake id: family worlds" >?= 0
+				clear "fake id: seized new-salvation family"
+				"fake id: republic worlds" -= "fake id: seized new-salvation republic"
+				"fake id: republic worlds" >?= 0
+				clear "fake id: seized new-salvation republic"
+				"fake id: free worlds worlds" -= "fake id: seized new-salvation free worlds"
+				"fake id: free worlds worlds" >?= 0
+				clear "fake id: seized new-salvation free worlds"
+				set "fake id: seized new-salvation freehold"
+				"fake id: freehold worlds" += 1
+				clear "fake id: abdicated new-salvation"
+				event "fake id: seize new-salvation freehold"
+				"reputation: Lost Ones" <?= -200
+			`The Freehold flag rises over a coastal city while manufacturing barges continue their work on the expansive oceans and cranes raise new towers behind the ceremony. You gain fast-growing industry and a mixed population of humans and young Valuutians who chose this frontier for reasons of their own. The Lost Ones will fight for the world that proved they could exist, and Valuutian expansionists will watch every move you make.`
+				accept
+			label family
+			action
+				set "fake id: seized new-salvation"
+				"fake id: freehold worlds" -= "fake id: seized new-salvation freehold"
+				"fake id: freehold worlds" >?= 0
+				clear "fake id: seized new-salvation freehold"
+				"fake id: republic worlds" -= "fake id: seized new-salvation republic"
+				"fake id: republic worlds" >?= 0
+				clear "fake id: seized new-salvation republic"
+				"fake id: free worlds worlds" -= "fake id: seized new-salvation free worlds"
+				"fake id: free worlds worlds" >?= 0
+				clear "fake id: seized new-salvation free worlds"
+				set "fake id: seized new-salvation family"
+				"fake id: family worlds" += 1
+				clear "fake id: abdicated new-salvation"
+				event "fake id: seize new-salvation family"
+				"reputation: Salieri Family" += 25
+				"reputation: Lost Ones" <?= -200
+			`Family overseers take positions on the great ocean barges and in the distribution offices, and New Salvation's frightening industrial growth acquires a criminal partner. Towns keep becoming cities, young Valuutians keep arriving, and Salieri fees ride every shipment between barge and shore. The Lost Ones have lost their symbol of independence to organized crime, and they will not treat that as a business dispute.`
+				accept
+			label republicseize
+			branch dorepublic
+				"fake id: navy undercover" * "fake id: undercover routes" + "fake id: undercover salieri" >= 1
+			`You cannot plant the Republic flag on New Salvation on your own say-so. That flag is raised by officers in Navy service — undercover work delivered, a handler who trusts your reports, a record the Republic itself wrote. Good standing and forged licenses do not make you the Republic. The flag stays folded, and the tribute arrangement stands.`
+				goto tribute
+			label dorepublic
+			action
+				set "fake id: seized new-salvation"
+				set "fake id: seized new-salvation republic"
+				"fake id: freehold worlds" -= "fake id: seized new-salvation freehold"
+				"fake id: freehold worlds" >?= 0
+				clear "fake id: seized new-salvation freehold"
+				"fake id: family worlds" -= "fake id: seized new-salvation family"
+				"fake id: family worlds" >?= 0
+				clear "fake id: seized new-salvation family"
+				"fake id: free worlds worlds" -= "fake id: seized new-salvation free worlds"
+				"fake id: free worlds worlds" >?= 0
+				clear "fake id: seized new-salvation free worlds"
+				set "fake id: seized new-salvation republic"
+				"fake id: republic worlds" += 1
+				clear "fake id: abdicated new-salvation"
+				event "fake id: seize new-salvation republic"
+				"reputation: Republic" += 25
+				"reputation: Lost Ones" <?= -200
+			`Your order is read aloud in New Salvation's spaceport, then broadcast, then printed and posted where the old notices were. Navy patrols walk in pairs. The Republic has a province again, and you have a handler who now owes you a conversation.`
+				accept
+			label freeworldsseize
+			branch dofreeworlds
+				"license: Militia" * "event: joined the free worlds" >= 1
+			`You cannot plant the Free Worlds flag on New Salvation on your own say-so. That flag is raised by pilots in Militia service — joined, sworn, and carried on the Free Worlds' own rolls. A license bought from a forger is paper, not service, and the Militia would be the first to say so. The flag stays folded, and the tribute arrangement stands.`
+				goto tribute
+			label dofreeworlds
+			action
+				set "fake id: seized new-salvation"
+				set "fake id: seized new-salvation free worlds"
+				"fake id: freehold worlds" -= "fake id: seized new-salvation freehold"
+				"fake id: freehold worlds" >?= 0
+				clear "fake id: seized new-salvation freehold"
+				"fake id: family worlds" -= "fake id: seized new-salvation family"
+				"fake id: family worlds" >?= 0
+				clear "fake id: seized new-salvation family"
+				"fake id: republic worlds" -= "fake id: seized new-salvation republic"
+				"fake id: republic worlds" >?= 0
+				clear "fake id: seized new-salvation republic"
+				set "fake id: seized new-salvation free worlds"
+				"fake id: free worlds worlds" += 1
+				clear "fake id: abdicated new-salvation"
+				event "fake id: seize new-salvation free worlds"
+				"reputation: Free Worlds" += 25
+				"reputation: Lost Ones" <?= -200
+			`Your order is read aloud in New Salvation's spaceport and argued about before the echo fades — very Free Worlds. Militia volunteers take the docks, the old offices repaint their signs, and the Council sends thanks with your name spelled right.`
+				accept
+			label tribute
+			`You accept the tribute and leave the flag of the Lost Ones flying over New Salvation, letting its barges manufacture and its cities grow without a war over symbolism. Humans and young Valuutians keep building the future they chose, and your share arrives from the docks. Some worlds are too meaningful to seize cheaply, and this one pays you to leave its meaning intact.`
+				accept
+		fail
+
+mission "Fake ID: Seize Nyy"
+	landing
+	repeat
+	invisible
+	source
+		planet "Nyy"
+	to offer
+		"tribute: Nyy" >= 1
+		not "fake id: seized nyy"
+		"fake id: freehold worlds" / 3 + "fake id: salieri made man" + "fake id: navy undercover" * "fake id: undercover routes" + "fake id: undercover salieri" + "license: Militia" * "event: joined the free worlds" >= 1
+	on offer
+		conversation
+			branch both
+				"fake id: salieri made man" * "fake id: freehold worlds" >= 3
+			branch freehold
+				"fake id: freehold worlds" >= 3
+			branch service
+				not "fake id: salieri made man"
+			`Nyy pays you tribute through corporate survey teams, while the Valuut flag still flies over fewer than a dozen domed towns on an almost entirely ocean world. The atmosphere is toxic to several Valuutian races, so the domes filter the air while settlers wait years for a breathable sky. Seizing Nyy for the family would mean war with Valuut over unfinished colonies and oceans nobody has finished surveying.`
+			choice
+				`(Seize Nyy for the Salieri Family.)`
+					goto family
+				`(Seize Nyy in the name of the Republic.)`
+					goto republicseize
+				`(Seize Nyy in the name of the Free Worlds.)`
+					goto freeworldsseize
+				`(Keep collecting tribute. No war today.)`
+					goto tribute
+			label service
+			`Nyy pays you tribute, and its flag still flies over the port. You hold no Freehold charter here and no Family standing to plant either banner — but a flag raised in service is another matter. If you serve the Republic or the Free Worlds, their colors can go up by your order, and their governments will record who delivered this world.`
+			choice
+				`(Seize Nyy in the name of the Republic.)`
+					goto republicseize
+				`(Seize Nyy in the name of the Free Worlds.)`
+					goto freeworldsseize
+				`(Keep collecting tribute. No flag today.)`
+					goto tribute
+			label freehold
+			`Your Freehold receives tribute from Nyy, though the Valuut flag still flies over domed towns too small and new to support a Colony Ship landing. Corporate survey craft speckle the ocean, hunting the safest way to exploit resources beneath a toxic atmosphere. Seizing Nyy would mean war with the Valuut and responsibility for settlers who cannot yet breathe outside their domes.`
+			choice
+				`(Seize Nyy for the Freehold.)`
+					goto freeholdseize
+				`(Seize Nyy in the name of the Republic.)`
+					goto republicseize
+				`(Seize Nyy in the name of the Free Worlds.)`
+					goto freeworldsseize
+				`(Keep the tribute. Income over empire, for now.)`
+					goto tribute
+			label both
+			`Nyy pays tribute under the Valuut flag, from domed ocean towns where the air itself must be filtered before settlers can breathe it. Keep taking corporate money, or seize the newest colony world and accept war with the Valuut. Decide whose name goes on the dome controls: the Salieri Family's or the Freehold's.`
+			choice
+				`(Seize Nyy for the Freehold.)`
+					goto freeholdseize
+				`(Seize Nyy for the Salieri Family.)`
+					goto family
+				`(Seize Nyy in the name of the Republic.)`
+					goto republicseize
+				`(Seize Nyy in the name of the Free Worlds.)`
+					goto freeworldsseize
+				`(Leave the flag folded. Tribute is enough.)`
+					goto tribute
+			label freeholdseize
+			action
+				set "fake id: seized nyy"
+				"fake id: family worlds" -= "fake id: seized nyy family"
+				"fake id: family worlds" >?= 0
+				clear "fake id: seized nyy family"
+				"fake id: republic worlds" -= "fake id: seized nyy republic"
+				"fake id: republic worlds" >?= 0
+				clear "fake id: seized nyy republic"
+				"fake id: free worlds worlds" -= "fake id: seized nyy free worlds"
+				"fake id: free worlds worlds" >?= 0
+				clear "fake id: seized nyy free worlds"
+				set "fake id: seized nyy freehold"
+				"fake id: freehold worlds" += 1
+				clear "fake id: abdicated nyy"
+				event "fake id: seize nyy freehold"
+				"reputation: Valuut" <?= -200
+			`The Freehold flag rises over Nyy's domed towns, and settlers demand guarantees that atmospheric filtering will continue without interruption. Corporate survey craft keep mapping the ocean under new licenses, each crew angling for exclusive rights to whatever lies below. You own a world of water and promises, where a failed dome seal could turn occupation into catastrophe.`
+				accept
+			label family
+			action
+				set "fake id: seized nyy"
+				"fake id: freehold worlds" -= "fake id: seized nyy freehold"
+				"fake id: freehold worlds" >?= 0
+				clear "fake id: seized nyy freehold"
+				"fake id: republic worlds" -= "fake id: seized nyy republic"
+				"fake id: republic worlds" >?= 0
+				clear "fake id: seized nyy republic"
+				"fake id: free worlds worlds" -= "fake id: seized nyy free worlds"
+				"fake id: free worlds worlds" >?= 0
+				clear "fake id: seized nyy free worlds"
+				set "fake id: seized nyy family"
+				"fake id: family worlds" += 1
+				clear "fake id: abdicated nyy"
+				event "fake id: seize nyy family"
+				"reputation: Salieri Family" += 25
+				"reputation: Valuut" <?= -200
+			`Family enforcers take Nyy's dome controls and landing fields, and Valuutian settlers who cannot breathe the outside air become hostages to whoever runs the filters. Survey corporations bid for protection and exclusive ocean rights, hiding their best findings from the Salieris. You gain a new colony world, but its wealth is still underwater and its people cannot safely leave their domes.`
+				accept
+			label republicseize
+			branch dorepublic
+				"fake id: navy undercover" * "fake id: undercover routes" + "fake id: undercover salieri" >= 1
+			`You cannot plant the Republic flag on Nyy on your own say-so. That flag is raised by officers in Navy service — undercover work delivered, a handler who trusts your reports, a record the Republic itself wrote. Good standing and forged licenses do not make you the Republic. The flag stays folded, and the tribute arrangement stands.`
+				goto tribute
+			label dorepublic
+			action
+				set "fake id: seized nyy"
+				set "fake id: seized nyy republic"
+				"fake id: freehold worlds" -= "fake id: seized nyy freehold"
+				"fake id: freehold worlds" >?= 0
+				clear "fake id: seized nyy freehold"
+				"fake id: family worlds" -= "fake id: seized nyy family"
+				"fake id: family worlds" >?= 0
+				clear "fake id: seized nyy family"
+				"fake id: free worlds worlds" -= "fake id: seized nyy free worlds"
+				"fake id: free worlds worlds" >?= 0
+				clear "fake id: seized nyy free worlds"
+				set "fake id: seized nyy republic"
+				"fake id: republic worlds" += 1
+				clear "fake id: abdicated nyy"
+				event "fake id: seize nyy republic"
+				"reputation: Republic" += 25
+				"reputation: Valuut" <?= -200
+			`Nyy wakes to Republic patrols in orbit and a proclamation on every public screen. Liberation, restoration, occupation — the word depends on who paid tribute last season. The Navy's word is 'secured,' and your name is in the report.`
+				accept
+			label freeworldsseize
+			branch dofreeworlds
+				"license: Militia" * "event: joined the free worlds" >= 1
+			`You cannot plant the Free Worlds flag on Nyy on your own say-so. That flag is raised by pilots in Militia service — joined, sworn, and carried on the Free Worlds' own rolls. A license bought from a forger is paper, not service, and the Militia would be the first to say so. The flag stays folded, and the tribute arrangement stands.`
+				goto tribute
+			label dofreeworlds
+			action
+				set "fake id: seized nyy"
+				set "fake id: seized nyy free worlds"
+				"fake id: freehold worlds" -= "fake id: seized nyy freehold"
+				"fake id: freehold worlds" >?= 0
+				clear "fake id: seized nyy freehold"
+				"fake id: family worlds" -= "fake id: seized nyy family"
+				"fake id: family worlds" >?= 0
+				clear "fake id: seized nyy family"
+				"fake id: republic worlds" -= "fake id: seized nyy republic"
+				"fake id: republic worlds" >?= 0
+				clear "fake id: seized nyy republic"
+				set "fake id: seized nyy free worlds"
+				"fake id: free worlds worlds" += 1
+				clear "fake id: abdicated nyy"
+				event "fake id: seize nyy free worlds"
+				"reputation: Free Worlds" += 25
+				"reputation: Valuut" <?= -200
+			`Nyy wakes to Militia patrols in orbit and a proclamation that uses the word 'liberation' four times. The old government calls it theft. The new one calls it Tuesday. The Council's message to you is short: 'We remember our friends.'`
+				accept
+			label tribute
+			`You keep the tribute and leave the Valuut flag flying over Nyy's domed towns. The survey corporations pay promptly, mostly because they want your patrols between them and their competitors, and the town councils send a formal note about dome-filter costs with the money attached. On a world where the air is poison, a predictable extortionist is apparently preferable to an unpredictable government.`
+				accept
+		fail
+
+mission "Fake ID: Seize Valuutia"
+	landing
+	repeat
+	invisible
+	source
+		planet "Valuutia"
+	to offer
+		"tribute: Valuutia" >= 1
+		not "fake id: seized valuutia"
+		"fake id: freehold worlds" / 3 + "fake id: salieri made man" + "fake id: navy undercover" * "fake id: undercover routes" + "fake id: undercover salieri" + "license: Militia" * "event: joined the free worlds" >= 1
+	on offer
+		conversation
+			branch both
+				"fake id: salieri made man" * "fake id: freehold worlds" >= 3
+			branch freehold
+				"fake id: freehold worlds" >= 3
+			branch service
+				not "fake id: salieri made man"
+			`Valuutia pays you a carefully negotiated tribute, while the Valuut flag still flies over a homeworld shaped by customs older than human spaceflight. Orbiting bands of micro machines tailor its temperature zones and atmosphere for races that can survive only in specific regions. Seizing Valuutia for the Salieri Family would mean war with Valuut, and an occupation of a people who have never lived anywhere else.`
+			choice
+				`(Seize Valuutia for the Salieri Family.)`
+					goto family
+				`(Seize Valuutia in the name of the Republic.)`
+					goto republicseize
+				`(Seize Valuutia in the name of the Free Worlds.)`
+					goto freeworldsseize
+				`(Not today. The tribute still pays.)`
+					goto tribute
+			label service
+			`Valuutia pays you tribute, and its flag still flies over the port. You hold no Freehold charter here and no Family standing to plant either banner — but a flag raised in service is another matter. If you serve the Republic or the Free Worlds, their colors can go up by your order, and their governments will record who delivered this world.`
+			choice
+				`(Seize Valuutia in the name of the Republic.)`
+					goto republicseize
+				`(Seize Valuutia in the name of the Free Worlds.)`
+					goto freeworldsseize
+				`(Keep collecting tribute. No flag today.)`
+					goto tribute
+			label freehold
+			`Your Freehold receives tribute from Valuutia, yet the Valuut flag still flies above a planet neither overcrowded nor polluted despite holding nearly all their people. Ancient customs govern population and waste as firmly as law, and engineered air suits each race's physiology. Formal seizure would be war with the Valuut, and governing their homeworld without breaking its delicate balance would be harder than taking it.`
+			choice
+				`(Seize Valuutia for the Freehold.)`
+					goto freeholdseize
+				`(Seize Valuutia in the name of the Republic.)`
+					goto republicseize
+				`(Seize Valuutia in the name of the Free Worlds.)`
+					goto freeworldsseize
+				`(Collect and go. This world can wait.)`
+					goto tribute
+			label both
+			`Valuutia pays you under either name, and the Valuut flag still flies over its engineered climates and the crowded, careful cities beneath them. If you seize the homeworld, choose whether the family claims it as a protected asset or the Freehold annexes an entire alien civilization. Either name means war with Valuut, and neither banner will make its customs or micro machines obey you easily.`
+			choice
+				`(Seize Valuutia for the Freehold.)`
+					goto freeholdseize
+				`(Seize Valuutia for the Salieri Family.)`
+					goto family
+				`(Seize Valuutia in the name of the Republic.)`
+					goto republicseize
+				`(Seize Valuutia in the name of the Free Worlds.)`
+					goto freeworldsseize
+				`(Keep it simple: tribute, no occupation.)`
+					goto tribute
+			label freeholdseize
+			action
+				set "fake id: seized valuutia"
+				"fake id: family worlds" -= "fake id: seized valuutia family"
+				"fake id: family worlds" >?= 0
+				clear "fake id: seized valuutia family"
+				"fake id: republic worlds" -= "fake id: seized valuutia republic"
+				"fake id: republic worlds" >?= 0
+				clear "fake id: seized valuutia republic"
+				"fake id: free worlds worlds" -= "fake id: seized valuutia free worlds"
+				"fake id: free worlds worlds" >?= 0
+				clear "fake id: seized valuutia free worlds"
+				set "fake id: seized valuutia freehold"
+				"fake id: freehold worlds" += 1
+				clear "fake id: abdicated valuutia"
+				event "fake id: seize valuutia freehold"
+				"reputation: Valuut" <?= -200
+			`The Freehold flag replaces the Valuut banner over Valuutia, and your administrators inherit temperature zones, atmospheric chemistry, and population customs refined over their whole history. Daily life continues under ancient rules because the alternative is ecological and social collapse, but sovereignty now answers to you. The Valuut will fight for their only homeworld with everything they have.`
+				accept
+			label family
+			action
+				set "fake id: seized valuutia"
+				"fake id: freehold worlds" -= "fake id: seized valuutia freehold"
+				"fake id: freehold worlds" >?= 0
+				clear "fake id: seized valuutia freehold"
+				"fake id: republic worlds" -= "fake id: seized valuutia republic"
+				"fake id: republic worlds" >?= 0
+				clear "fake id: seized valuutia republic"
+				"fake id: free worlds worlds" -= "fake id: seized valuutia free worlds"
+				"fake id: free worlds worlds" >?= 0
+				clear "fake id: seized valuutia free worlds"
+				set "fake id: seized valuutia family"
+				"fake id: family worlds" += 1
+				clear "fake id: abdicated valuutia"
+				event "fake id: seize valuutia family"
+				"reputation: Salieri Family" += 25
+				"reputation: Valuut" <?= -200
+			`Valuutia is Family territory now, its own flag lowered over a world custom-built for diverse races that cannot all live in the same air. Micro machine bands keep adjusting the atmosphere and customs keep limiting waste and population, because survival depends on both. The Valuut will treat a criminal seizure of their homeworld as total war, and they have nowhere else to retreat.`
+				accept
+			label republicseize
+			branch dorepublic
+				"fake id: navy undercover" * "fake id: undercover routes" + "fake id: undercover salieri" >= 1
+			`You cannot plant the Republic flag on Valuutia on your own say-so. That flag is raised by officers in Navy service — undercover work delivered, a handler who trusts your reports, a record the Republic itself wrote. Good standing and forged licenses do not make you the Republic. The flag stays folded, and the tribute arrangement stands.`
+				goto tribute
+			label dorepublic
+			action
+				set "fake id: seized valuutia"
+				set "fake id: seized valuutia republic"
+				"fake id: freehold worlds" -= "fake id: seized valuutia freehold"
+				"fake id: freehold worlds" >?= 0
+				clear "fake id: seized valuutia freehold"
+				"fake id: family worlds" -= "fake id: seized valuutia family"
+				"fake id: family worlds" >?= 0
+				clear "fake id: seized valuutia family"
+				"fake id: free worlds worlds" -= "fake id: seized valuutia free worlds"
+				"fake id: free worlds worlds" >?= 0
+				clear "fake id: seized valuutia free worlds"
+				set "fake id: seized valuutia republic"
+				"fake id: republic worlds" += 1
+				clear "fake id: abdicated valuutia"
+				event "fake id: seize valuutia republic"
+				"reputation: Republic" += 25
+				"reputation: Valuut" <?= -200
+			`The flag over Valuutia changes at dawn, with a Marine honor guard and a crowd that watches the way people watch weather. Republic law arrives in crates: registries, tariffs, patrol schedules. Somewhere in Navy channels, your name is attached to all of it.`
+				accept
+			label freeworldsseize
+			branch dofreeworlds
+				"license: Militia" * "event: joined the free worlds" >= 1
+			`You cannot plant the Free Worlds flag on Valuutia on your own say-so. That flag is raised by pilots in Militia service — joined, sworn, and carried on the Free Worlds' own rolls. A license bought from a forger is paper, not service, and the Militia would be the first to say so. The flag stays folded, and the tribute arrangement stands.`
+				goto tribute
+			label dofreeworlds
+			action
+				set "fake id: seized valuutia"
+				set "fake id: seized valuutia free worlds"
+				"fake id: freehold worlds" -= "fake id: seized valuutia freehold"
+				"fake id: freehold worlds" >?= 0
+				clear "fake id: seized valuutia freehold"
+				"fake id: family worlds" -= "fake id: seized valuutia family"
+				"fake id: family worlds" >?= 0
+				clear "fake id: seized valuutia family"
+				"fake id: republic worlds" -= "fake id: seized valuutia republic"
+				"fake id: republic worlds" >?= 0
+				clear "fake id: seized valuutia republic"
+				set "fake id: seized valuutia free worlds"
+				"fake id: free worlds worlds" += 1
+				clear "fake id: abdicated valuutia"
+				event "fake id: seize valuutia free worlds"
+				"reputation: Free Worlds" += 25
+				"reputation: Valuut" <?= -200
+			`The flag over Valuutia changes at dawn, raised by local hands under Militia guard. The broadcasts call it liberation; the clerks call it new letterhead; the people who paid tribute call it, cautiously, an improvement. The Council records who delivered it.`
+				accept
+			label tribute
+			`You keep the tribute and leave Valuutia's councils to their ancient customs, engineered atmosphere, and orbiting micro machines. The payment arrives with a formal protest noting that diverting it violates rules older than any human government. They pay anyway. Even a homeworld that has never been conquered understands what a dominated planet's tribute is for.`
+				accept
+		fail
+
+mission "Fake ID: Seize Luu"
+	landing
+	repeat
+	invisible
+	source
+		planet "Luu"
+	to offer
+		"tribute: Luu" >= 1
+		not "fake id: seized luu"
+		"fake id: freehold worlds" / 3 + "fake id: salieri made man" + "fake id: navy undercover" * "fake id: undercover routes" + "fake id: undercover salieri" + "license: Militia" * "event: joined the free worlds" >= 1
+	on offer
+		conversation
+			branch both
+				"fake id: salieri made man" * "fake id: freehold worlds" >= 3
+			branch freehold
+				"fake id: freehold worlds" >= 3
+			branch service
+				not "fake id: salieri made man"
+			`Luu pays you tribute, and its mining towns, industrial districts, and wealthy corporate enclaves would rather keep paying than hire rival protectors. The Valuut flag still flies over the first Valuutian colony, where pockets of alien vegetation mark the old domed Colony Ships. Replacing that flag with the family's banner would mean war with Valuut. Four centuries of settlement will not be surrendered as a business expense.`
+			choice
+				`(Seize Luu for the Salieri Family.)`
+					goto family
+				`(Seize Luu in the name of the Republic.)`
+					goto republicseize
+				`(Seize Luu in the name of the Free Worlds.)`
+					goto freeworldsseize
+				`(Take the money. Leave the governing to them.)`
+					goto tribute
+			label service
+			`Luu pays you tribute, and its flag still flies over the port. You hold no Freehold charter here and no Family standing to plant either banner — but a flag raised in service is another matter. If you serve the Republic or the Free Worlds, their colors can go up by your order, and their governments will record who delivered this world.`
+			choice
+				`(Seize Luu in the name of the Republic.)`
+					goto republicseize
+				`(Seize Luu in the name of the Free Worlds.)`
+					goto freeworldsseize
+				`(Keep collecting tribute. No flag today.)`
+					goto tribute
+			label freehold
+			`The Freehold collects tribute from Luu's varied industries, from mines to the corporate districts of wealthier Valuutians. Raising your standard over the Valuutians' first colony would still be seizure by force, and war against a people who crossed space in domed ships to plant this world. The district councils are waiting to learn whether tribute was the whole of your ambition.`
+			choice
+				`(Seize Luu for the Freehold.)`
+					goto freeholdseize
+				`(Seize Luu in the name of the Republic.)`
+					goto republicseize
+				`(Seize Luu in the name of the Free Worlds.)`
+					goto freeworldsseize
+				`(Tribute, not territory. Not yet.)`
+					goto tribute
+			label both
+			`Luu pays tribute while its district councils ask whether they face Family protection or Freehold annexation, and whether either understands Valuutian pride. The Valuut flag still flies over the out-of-place vegetation of the first colony, and taking it down under either name would be an act of war. Choose whose banner must replace four centuries of history.`
+			choice
+				`(Seize Luu for the Freehold.)`
+					goto freeholdseize
+				`(Seize Luu for the Salieri Family.)`
+					goto family
+				`(Seize Luu in the name of the Republic.)`
+					goto republicseize
+				`(Seize Luu in the name of the Free Worlds.)`
+					goto freeworldsseize
+				`(Keep collecting tribute. No war today.)`
+					goto tribute
+			label freeholdseize
+			action
+				set "fake id: seized luu"
+				"fake id: family worlds" -= "fake id: seized luu family"
+				"fake id: family worlds" >?= 0
+				clear "fake id: seized luu family"
+				"fake id: republic worlds" -= "fake id: seized luu republic"
+				"fake id: republic worlds" >?= 0
+				clear "fake id: seized luu republic"
+				"fake id: free worlds worlds" -= "fake id: seized luu free worlds"
+				"fake id: free worlds worlds" >?= 0
+				clear "fake id: seized luu free worlds"
+				set "fake id: seized luu freehold"
+				"fake id: freehold worlds" += 1
+				clear "fake id: abdicated luu"
+				event "fake id: seize luu freehold"
+				"reputation: Valuut" <?= -200
+			`The Freehold flag rises over Luu and the mining towns and corporate districts keep working under protest. Valuutian settlers treat the seizure of their first colony as a wound, trade with Valuut worlds collapses, and every pocket of alien vegetation becomes a memorial to what was taken. You hold Luu, but its people remember exactly whose it was.`
+				accept
+			label family
+			action
+				set "fake id: seized luu"
+				"fake id: freehold worlds" -= "fake id: seized luu freehold"
+				"fake id: freehold worlds" >?= 0
+				clear "fake id: seized luu freehold"
+				"fake id: republic worlds" -= "fake id: seized luu republic"
+				"fake id: republic worlds" >?= 0
+				clear "fake id: seized luu republic"
+				"fake id: free worlds worlds" -= "fake id: seized luu free worlds"
+				"fake id: free worlds worlds" >?= 0
+				clear "fake id: seized luu free worlds"
+				set "fake id: seized luu family"
+				"fake id: family worlds" += 1
+				clear "fake id: abdicated luu"
+				event "fake id: seize luu family"
+				"reputation: Salieri Family" += 25
+				"reputation: Valuut" <?= -200
+			`The Family banner flies over Luu and Valuutian corporate districts learn to pay gangsters where their ancestors landed colony ships. Mines and factories keep producing through Family channels, while Valuut patriots call the occupation desecration and plan accordingly. The Family has seized a founding world, and founding worlds inspire revenge.`
+				accept
+			label republicseize
+			branch dorepublic
+				"fake id: navy undercover" * "fake id: undercover routes" + "fake id: undercover salieri" >= 1
+			`You cannot plant the Republic flag on Luu on your own say-so. That flag is raised by officers in Navy service — undercover work delivered, a handler who trusts your reports, a record the Republic itself wrote. Good standing and forged licenses do not make you the Republic. The flag stays folded, and the tribute arrangement stands.`
+				goto tribute
+			label dorepublic
+			action
+				set "fake id: seized luu"
+				set "fake id: seized luu republic"
+				"fake id: freehold worlds" -= "fake id: seized luu freehold"
+				"fake id: freehold worlds" >?= 0
+				clear "fake id: seized luu freehold"
+				"fake id: family worlds" -= "fake id: seized luu family"
+				"fake id: family worlds" >?= 0
+				clear "fake id: seized luu family"
+				"fake id: free worlds worlds" -= "fake id: seized luu free worlds"
+				"fake id: free worlds worlds" >?= 0
+				clear "fake id: seized luu free worlds"
+				set "fake id: seized luu republic"
+				"fake id: republic worlds" += 1
+				clear "fake id: abdicated luu"
+				event "fake id: seize luu republic"
+				"reputation: Republic" += 25
+				"reputation: Valuut" <?= -200
+			`Luu wakes to Republic patrols in orbit and a proclamation on every public screen. Liberation, restoration, occupation — the word depends on who paid tribute last season. The Navy's word is 'secured,' and your name is in the report.`
+				accept
+			label freeworldsseize
+			branch dofreeworlds
+				"license: Militia" * "event: joined the free worlds" >= 1
+			`You cannot plant the Free Worlds flag on Luu on your own say-so. That flag is raised by pilots in Militia service — joined, sworn, and carried on the Free Worlds' own rolls. A license bought from a forger is paper, not service, and the Militia would be the first to say so. The flag stays folded, and the tribute arrangement stands.`
+				goto tribute
+			label dofreeworlds
+			action
+				set "fake id: seized luu"
+				set "fake id: seized luu free worlds"
+				"fake id: freehold worlds" -= "fake id: seized luu freehold"
+				"fake id: freehold worlds" >?= 0
+				clear "fake id: seized luu freehold"
+				"fake id: family worlds" -= "fake id: seized luu family"
+				"fake id: family worlds" >?= 0
+				clear "fake id: seized luu family"
+				"fake id: republic worlds" -= "fake id: seized luu republic"
+				"fake id: republic worlds" >?= 0
+				clear "fake id: seized luu republic"
+				set "fake id: seized luu free worlds"
+				"fake id: free worlds worlds" += 1
+				clear "fake id: abdicated luu"
+				event "fake id: seize luu free worlds"
+				"reputation: Free Worlds" += 25
+				"reputation: Valuut" <?= -200
+			`Luu wakes to Militia patrols in orbit and a proclamation that uses the word 'liberation' four times. The old government calls it theft. The new one calls it Tuesday. The Council's message to you is short: 'We remember our friends.'`
+				accept
+			label tribute
+			`You keep the tribute and leave the Valuut flag over Luu. The mining towns and corporate enclaves pay their shares with a formal protest that a first colony should be taxed with more respect, which you file with the payment. Four centuries of history remain Valuutian, and your income remains yours, without a war over either.`
+				accept
+		fail
+
+
+phrase "Republic patrol"
+	word
+		"Republic Patrol"
+		"Patrol Cutter"
+		"Lawful Order"
+		"Watchful Eye"
+		"Civic Duty"
+
+phrase "defector admiral"
+	word
+		"The Defector"
+		"Exile's Flag"
+		"Broken Oath"
+		"Last Command"
+		"Stolen Secrets"
+
+phrase "executive detail"
+	word
+		"Executive Detail"
+		"Corporate Shield"
+		"Boardroom Guard"
+		"Golden Parachute"
+		"Hostile Takeover"
+
+phrase "friendly merchant"
+	word
+		"Friendly Merchant"
+		"Honest Trader"
+		"Fair Price"
+		"Good Neighbors"
+		"Open Market"
+
+phrase "fringe militia"
+	word
+		"Fringe Militia"
+		"Local Defense"
+		"Home Guard"
+		"Border Watch"
+		"Citizen's Pride"
+
+phrase "hostile merchant"
+	word
+		"Hostile Merchant"
+		"Armed Trader"
+		"No Refunds"
+		"Caveat Emptor"
+		"Predatory Pricing"
+
+phrase "rival captain"
+	word
+		"The Rival Captain"
+		"Old Grudge"
+		"Second Family"
+		"Empire Bay Ghost"
+		"Unfinished Business"
+
+phrase "rival family"
+	word
+		"Rival Family"
+		"The Other Table"
+		"Old Territory"
+		"Blood Debt"
+		"No Respect"
+
+phrase "warlord"
+	word
+		"The Warlord"
+		"Iron Tax"
+		"Pirate King"
+		"Tribute Collector"
+		"Burning Horizon"
+
+phrase "family"
+	word
+		"Regards"
+		"Empire Bay"
+		"The Restaurant"
+		"Old Neighborhood"
+		"Family Business"
+		"Respect"
+		"The Sit-Down"
+		"Made Man"
+		"Protection"
+		"The Envelope"
+
+phrase "freehold"
+	word
+		"Capital"
+		"First World"
+		"Proclamation"
+		"The Flag"
+		"Freehold"
+		"New Beginning"
+		"Citizen"
+		"The Arrangement"
+
+phrase "pirate raiders"
+	word
+		"Lane Tax"
+		"Salvage Rights"
+		"Boarding Party"
+		"Toll Collector"
+		"Bad Neighborhood"
+
+phrase "free worlds raiders"
+	word
+		"Liberation Tax"
+		"People's Toll"
+		"Captured Colors"
+		"Requisition"
+		"Freedom's Price"
+
+mission "Fake ID: A Government of Your Own"
+	landing
+	invisible
+	source
+		government "Syndicate" "Pirate" "Neutral" "Independent" "Republic" "Free Worlds"
+	to offer
+		has "fake id: salieri made man"
+		has "fake id: freehold founded"
+		not "fake id: salieri betrayed"
+		not "fake id: navy undercover"
+	on offer
+		clear "fake id: buccaneer-bay protected"
+		clear "fake id: freedom protected"
+		clear "fake id: zenith protected"
+		clear "fake id: bloodsea protected"
+		clear "fake id: haven protected"
+		clear "fake id: thule protected"
+		clear "fake id: new-tortuga protected"
+		clear "fake id: albatross protected"
+		clear "fake id: greenrock protected"
+		clear "fake id: stormhold protected"
+		clear "fake id: deadmans cove protected"
+		clear "fake id: covert protected"
+		clear "fake id: gienah protected"
+		set "fake id: salieri betrayed"
+		clear "fake id: salieri made man"
+		conversation
+			`The collector is waiting by your ship. His coat is unbuttoned. "Mr. Salieri made you family," he says. "He gave you a name no database could flag. And you went and founded a government." He shakes his head slowly. "A made man does not build his own empire inside the family's streets. That is not ambition. That is betrayal with a flag on it." His hand moves toward his coat. "Mr. Salieri sends his regards. He wanted you to know your little state will be treated like any other rival — and you know how the family treats rivals."`
+			choice
+				`(Run for the ship.)`
+					goto run
+				`("Tell him the Freehold stands with the family, not against it.")`
+					goto plead
+			label run
+			action
+				"reputation: Salieri Family" <?= -100
+				"reputation: Pirate" -= 50
+				"reputation: Syndicate" -= 50
+			`The first shot takes a chunk out of the landing strut. You lift with the hatch still cycling and two bounty-hunter Furies already burning toward the spaceport. You have a government now, and governments have enemies. The first one is the family that made you.`
+				launch
+			label plead
+			action
+				"reputation: Salieri Family" <?= -100
+				"reputation: Pirate" -= 25
+				"reputation: Syndicate" -= 25
+			`The collector almost smiles. "Standing with the family is what made men do," he says. "Founding governments is what rivals do. Mr. Salieri has buried rivals before. He is very good at it." He walks away, which is worse than the gun. The family contracts are closed to you, its doors are closed to you, and somewhere an old man is deciding what to do about your flag.`
+				accept
+	on accept
+		fail
+	npc
+		government "Bounty Hunter"
+		personality nemesis
+		fleet
+			names "bounty hunter"
+			variant
+				"Fury" 2
+
+
+
