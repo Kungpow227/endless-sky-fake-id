@@ -1,15 +1,15 @@
-# Fake ID 1.0.3 beta
+# Fake ID 1.0.4 beta
 
 An identity-forgery plugin for **Endless Sky 0.11.4** (also loads on 0.10.4). Buy a new name,
 inherit a dead person's life, cover a stolen military hull, work for
 Mr. Salieri, go undercover for the Navy, found a Freehold, seize
-worlds, or build a business empire on forged paper. 597 missions, two
+worlds, or build a business empire on forged paper. 752 missions, two
 alternative starts, two governments (the Freehold and the Salieri
 Family).
 
 ## Install
 
-1. Extract `fake-id-v1.0.3-beta.zip` **into your Endless Sky `plugins` folder
+1. Extract `fake-id-v1.0.4-beta.zip` **into your Endless Sky `plugins` folder
    itself**. The zip already contains a `fake-id/` folder, so you
    should end up with:
 
@@ -324,8 +324,8 @@ space for the load:
 | Run | Route | Cargo | Pays | Caught |
 |---|---|---|---|---|
 | Short hop | pirate port → pirate port, 1–5 jumps | 10t | 200,000 | 10%: −50,000, Pirate −5 |
-| Customs run | → Syndicate / Free Worlds, 2–14 jumps | 10t | 450,000 | 15%: −150,000, Syndicate −10, Free Worlds −5 |
-| Republic run | → Republic, 2–8 jumps | 10t | 800,000 | 20%: −300,000, Republic −10 |
+| Customs run | → Syndicate / Free Worlds, 2–14 jumps | 10t | 450,000 | customs, below |
+| Republic run | → Republic, 2–8 jumps | 10t | 800,000 | customs, below |
 | Long haul | pirate port → pirate port, 12–19 jumps | 20t | 1,000,000 | 25%: −350,000, Pirate −10 |
 | Cross-map | pirate port → pirate port, 20–30 jumps | 20t | 1,400,000 | 30%: −500,000, Pirate −15 |
 
@@ -336,6 +336,33 @@ game — the Free Worlds end of that route opens up as the campaign
 changes the map. The long pirate-to-pirate hauls pay the most because
 the route itself is the danger: the longer you fly, the more crews
 hear about the cargo.
+
+### Customs
+
+Every landing with illegal goods aboard rolls customs — smuggling cargo
+(any tier), captives or slaves in the brig, nerve gas. Base chance by
+government: Republic 15%, Syndicate 10%, Free Worlds 8%,
+Merchant/Militia/Deep 5%, pirate and neutral ports 0%. Poisonwood
+always catches you, at double fines. Your identity moves the odds:
+real name clean −5%, real name with the Republic hostile +15% at
+Republic ports, assumed name +5%, Immaculate Identity −10%,
+Transponder Spoof −5%, floor 1%, cap 40%. Route choice is the game:
+pirate and neutral fuel stops are safe but slow; Republic shortcuts
+gamble at every landing.
+
+Detected, you can bluff (40%, better with standing or an Immaculate
+name, worse with a record), bribe the officer (scaled to the cargo,
+no receipt), run (−15 standing, and they remember), or submit: goods
+seized, fine of half the job's pay, −10 standing. At a Republic port
+under an assumed name, submitting means a papers check — fail it and
+the identity burns, forfeiting everything titled to it.
+
+Each catch adds +2% scrutiny, capped at +6%, decaying 1% per clean
+month. It belongs to the name: burning the identity wipes the rap
+sheet completely, and the rolls stay independent — scrutiny never
+makes capture inevitable. The identity ledger shows your catches and
+scrutiny band. (Loose illegal commodities in the hold are the vanilla
+scan's business; the engine doesn't expose them to plugins.)
 
 Businesses can go wrong in ways you have to travel to fix. Trade routes
 get disrupted: income pauses until you fly out and pay to rebuild
