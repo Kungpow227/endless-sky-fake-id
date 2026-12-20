@@ -3,7 +3,7 @@
 An identity-forgery plugin for **Endless Sky 0.11.4** (also loads on 0.10.4). Buy a new name,
 inherit a dead person's life, cover a stolen military hull, work for
 Mr. Salieri, go undercover for the Navy, found a Freehold, seize
-worlds, or build a business empire on forged paper. 763 missions, two
+worlds, or build a business empire on forged paper. 818 missions, two
 alternative starts, two governments (the Freehold and the Salieri
 Family).
 
@@ -16,6 +16,7 @@ Family).
   each claim. Rank is not paperwork: the commanders carry standing, not
   licenses. Every persona also holds property in the name — a ship or an
   account at a named port, claimed in person like any inheritance.
+- **Identity work:** every Dead Man profile and every Pristine persona now draws its own job-board work — three jobs each, gated on wearing the name (the explorer surveys, the bounty hunter collects, the surgeon flies the vaccine run; Gunther Wachenstein's name draws a specimen job of its own). Burn the name, lose the work.
 - **Claims come to you:** hold identity papers and land at a pirate or
   Freehold port, and the forger's claim conversation opens on landing —
   no more hunting the job board. Same for the captured captain: the
