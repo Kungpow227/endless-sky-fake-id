@@ -36,21 +36,34 @@ arc.
 
 ## Renaming your pilot to match new papers
 
-Endless Sky sets your pilot name at creation; no plugin can change it
-or ask you for a new one. In Stolen Colors, the name you enter at
-creation **is** your real name — the one on your Navy record and the
-treason dispatch. When you buy an assumed name, the fiction changes
-but the save name cannot. If you want them to match:
+Your pilot name changes in-game now. When you take new papers — a
+clean slate with a Forged Identity or First Papers, an Immaculate
+Identity, or a dead man's name — a registry form follows at your next
+landing, and you type the name yourself:
 
-1. Quit the game.
-2. Find your save file (in the Endless Sky saves folder; it is named
-   after your pilot).
-3. Rename the file to the new name, and edit the first `pilot ...`
-   line inside it to match.
-4. Relaunch and load it.
+- **Forged / First Papers / Immaculate:** the name is yours to invent.
+  Type whatever first and last name the new papers should carry.
+- **Dead Man's Papers:** the name is already written. The claim scene
+  shows it, and the identity ledger's dossier repeats it — copy it
+  letter for letter.
+- **After a forced burn** (a failed papers check): the form asks for
+  the name you were born with. That is who the registry falls back to.
 
-The forger will remind you in-game. This is optional flavor; nothing
-mechanical depends on it.
+You can always answer "Not yet" — the form waits at the next port.
+
+Two paper trails survive every rename, and the fiction knows it: the
+game writes your pilot to a save file named after the new name (the
+old file stays in your saves folder until you delete it), and every
+save keeps an `"original name"` line recording the name you started
+the game under. A name change fools patrols and port clerks. It does
+not fool your own save folder.
+
+The old manual method still works if you ever want it: quit, rename
+the save file to the new name, edit the first `pilot ...` line inside
+to match, relaunch. In Stolen Colors, the name you enter at creation
+**is** your real name — the one on your Navy record and the treason
+dispatch. Optional flavor either way; nothing mechanical depends on
+the displayed name.
 
 ## The clean slate
 
@@ -408,8 +421,22 @@ the same as safety; Freehold magistrates may make it a legitimacy
 crisis; the Salieri Family taxes it. The genuine exit is liberation:
 free them in a lawful port, with passage money if you can cover it,
 and Republic and Hai standing rise because that story can be told in
-daylight. If you also run Pirate Expansion, its "Slave" outfit is a
-separate system — the two do not feed each other.
+daylight.
+
+**With Pirate Expansion installed, the two systems merge.** PE's
+"Slave" outfit — bought at PE outfitters — feeds the brig population
+above: once the outfit is detected aboard, the people it represents
+count in the ratio warnings, the tension and the mutiny, customs
+inspections (fines scaled to the count), and the liberation path, and
+this mod's own job-board market and captive-keeping close down, so the
+outfit stays the single source of supply. PE's own rebellion counter
+is held at zero while the outfit is aboard — one ship, one mutiny
+system. The limits, honestly: only Slaves on your **flagship** are
+counted (escorts are invisible to the ledger), the count syncs when
+you land, and outfit-bought people are not Brig prisoners for capacity
+or wage-offset purposes — PE already works them as crew. Without PE,
+nothing changes: the market and the brig work exactly as described
+above.
 
 ## Alternative starts
 
@@ -454,6 +481,22 @@ is regularized under your real name, and no security check follows.
 What amnesty does not give you is the forger's world: licenses, the
 broker, and the rest stay shut until a first clean slate, because you
 never bought a name.
+
+## Playing with other mods
+
+Fake ID is built to sit alongside other plugins. Load-tested together
+on the current build: Pirate Expansion (merged, above), Boarding
+Enhancements, Lost in Midnight, Better Vanilla Pirates, Shields Up,
+Becca's Endless Expansion, Czartrak's Ship Pack, Human Ship
+Expansion, Hand to Hand Outfits, and Animated Stars — no name
+collisions with anything in this mod, and no Fake ID data errors.
+Boarding gear from Boarding Enhancements and Hand to Hand Outfits
+feeds the same vanilla boarding that produces this mod's captives;
+the two gear mods overlap each other's outfit names (last loaded
+wins), which is theirs to sort out, not a conflict with anything
+here. Fake ID uses only standard screens — planet panel, job board,
+conversations — so UI and graphics mods have nothing of its to
+overlap.
 
 ## Credits
 
