@@ -1,0 +1,52 @@
+Fake ID 1.0
+
+Buy a Forged Identity outfit from a pirate outfitter (1,000,000 credits),
+then take the "A clean slate" job on a pirate world. The moment you
+accept, a forger burns your old identity: reputation with Republic,
+Free Worlds, Syndicate, Merchant, Militia, Deep, and Pirate resets to
+0. Good reputation is wiped too. Alien governments are not fooled.
+
+A new name does not disguise a stolen military hull. Hull checks are
+owner-specific: unlicensed Navy hulls risk recognition in Republic
+space (50% per landing, 15% with a Transponder Spoof installed, less
+with premium papers or credentials); unlicensed Militia hulls
+(Dreadnought, Skein) risk it in Free Worlds space. The Free Worlds do
+not care about Republic frigates, and the Republic does not police
+Militia hulls. Pirate, neutral, Syndicate, and alien ports run no hull
+checks. Park the ship elsewhere, hold its license, or register it.
+
+Also in the forger's world: Dead Man's Papers and inherited lives, the
+Collector, forged licenses and registrations, faction credentials, a
+reputation broker, bounty manipulation, wholesale identities, the
+Identity Operation, Mr. Salieri and his Family, a Navy undercover path,
+Freehold founding and world seizure, captives, and a full business
+layer (trade routes that get disrupted and need repair trips, stocks,
+gambling, hired merchants under risk policies you choose, mercenaries
+including Captain Vex on salary, loans that default into collection
+contracts, stations run by policy, smuggling, competitors, upkeep).
+And the brig: enslaved people can be bought, kept, sold, or freed —
+Brig outfit required, ratio-driven mutiny risk, inspections, and a
+genuine liberation exit. Dark, narrow, and consequential by design.
+
+Two alternative starts: Dead Man Walking (Bloodsea, a dead man's
+Sparrow, his debts) and Stolen Colors (a Republic frigate, a mutiny,
+your real name — the pilot name you enter at creation — wanted by the
+Republic until you buy your first assumed name, or earn amnesty by
+deeds: rebuild Republic reputation to 0 or better under your real name
+and the warrant is withdrawn on your next Republic landing, though the
+forger's doors stay shut until a first clean slate; Bloodsea's pirates
+recognize and welcome the mutineer).
+
+Install: extract the zip into your Endless Sky plugins folder so you
+get plugins/fake-id/ with data/, about.txt, and images/ inside it.
+Do NOT create plugins/fake-id/ yourself and extract into it — that
+double-nests the folder (plugins/fake-id/fake-id/) and the game will
+not load it. See README.md in the zip for full details, odds, prices,
+and how to rename your pilot save to match new papers.
+
+With thanks to Evan, creator of the Businessman Mod (2016): the
+million-credit new-identity reset and the shape of the business layer
+(route disruption and repair, merchant risk, loan defaults and
+collection, elite mercenaries, station policy) began there. Adapted
+and rewritten here with credit, per its license; no Businessman
+sprites or map data are included.

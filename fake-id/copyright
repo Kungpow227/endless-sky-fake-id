@@ -1,0 +1,7 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: Fake ID
+Upstream-Contact: Austin Forbes
+
+Files: *
+Copyright: 2026 Austin Forbes
+License: GPL-3.0-or-later

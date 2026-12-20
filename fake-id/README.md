@@ -1,0 +1,385 @@
+# Fake ID 1.0
+
+An identity-forgery plugin for **Endless Sky 0.10.4**. Buy a new name,
+inherit a dead person's life, cover a stolen military hull, work for
+Mr. Salieri, go undercover for the Navy, found a Freehold, seize
+worlds, or build a business empire on forged paper. 586 missions, two
+alternative starts, two governments (the Freehold and the Salieri
+Family).
+
+## Install
+
+1. Extract `fake-id-v2.zip` **into your Endless Sky `plugins` folder
+   itself**. The zip already contains a `fake-id/` folder, so you
+   should end up with:
+
+   ```
+   plugins/fake-id/data/fake-id.txt
+   plugins/fake-id/about.txt
+   plugins/fake-id/README.md
+   plugins/fake-id/images/...
+   ```
+
+2. **Folder-nesting pitfall:** do not create `plugins/fake-id/`
+   yourself and extract into it. That produces
+   `plugins/fake-id/fake-id/...`, the game does not load it, and
+   nothing in this README will happen. If the mod seems absent, check
+   for the double folder first.
+3. Start the game. Fake ID appears in the plugin list; the two
+   alternative starts (Dead Man Walking, Stolen Colors) appear under
+   New Pilot.
+
+Saves started under older builds keep their old flags — fixes are not
+retroactive. In particular, a Stolen Colors save begun before 1.0 may
+carry a forged identity it never bought; start fresh for the real-name
+arc.
+
+## Renaming your pilot to match new papers
+
+Endless Sky sets your pilot name at creation; no plugin can change it
+or ask you for a new one. In Stolen Colors, the name you enter at
+creation **is** your real name — the one on your Navy record and the
+treason dispatch. When you buy an assumed name, the fiction changes
+but the save name cannot. If you want them to match:
+
+1. Quit the game.
+2. Find your save file (in the Endless Sky saves folder; it is named
+   after your pilot).
+3. Rename the file to the new name, and edit the first `pilot ...`
+   line inside it to match.
+4. Relaunch and load it.
+
+The forger will remind you in-game. This is optional flavor; nothing
+mechanical depends on it.
+
+## The clean slate
+
+Buy a **Forged Identity** (1,000,000 credits) from a pirate outfitter,
+then take the **"A clean slate"** job on a pirate world. Accepting
+consumes the outfit and resets reputation with Republic, Free Worlds,
+Syndicate, Merchant, Militia, Deep, and Pirate to 0 — good reputation
+is wiped too. Alien governments are not reset. Tribute from dominated
+worlds is cleared: worlds that feared your old name no longer know
+you. (In 0.10.4 the tribute clearing may only fully register after a
+save/reload.)
+
+Other identity outfits, all at pirate outfitters:
+
+| Outfit | Price | Notes |
+|---|---|---|
+| Forged Identity | 1,000,000 | The standard clean slate |
+| First Papers | 250,000 | Not sold; earned via the forger's apprentice path (below) |
+| Dead Man's Papers | 400,000 | Inherit a dead person's life (below) |
+| Immaculate Identity | 2,500,000 | Premium papers; needs Syndicate reputation ≥ 50 to buy |
+| Transponder Spoof | 100,000 | Scan interference + radar jamming; cuts inspection odds |
+
+Broke pilots: land on a pirate world holding under 2,000,000 credits
+and the forger may take you on as a courier (jobs pay 60k/90k/120k).
+Earn his trust (3+ jobs) and your first papers cost 250,000 instead
+of a million.
+
+## Hull recognition — owner-specific
+
+Your papers say civilian. A military hull says otherwise, but only to
+its owners:
+
+- **Republic space:** unlicensed **Navy** hulls (Rainmaker, Gunboat,
+  Lance, Combat Drone, Surveillance Drone, Dropship, Frigate,
+  Auxiliary, Cruiser, Carrier) risk recognition.
+- **Free Worlds space:** unlicensed **Militia** hulls (Dreadnought,
+  Skein) risk recognition. **The Free Worlds do not care about
+  Republic frigates** — no check, no warning, before or after an
+  assumed name. They don't extradite mutineers and they don't police
+  the Republic's stolen property.
+- **Republic space** likewise ignores Militia hulls.
+- Pirate, neutral, Syndicate, and alien ports run no hull checks.
+
+The first eligible landing is a warning only, no roll. After that,
+each landing rolls independently (no accumulating suspicion):
+
+| Papers | Recognition chance |
+|---|---|
+| Forged Identity | 50% |
+| + Transponder Spoof | 15% |
+| Immaculate Identity | 10% |
+| Immaculate + Spoof | 2% |
+| Faction credentials | 10% |
+| Credentials + Spoof | 1% |
+
+Recognition burns the identity and drops standing with the hull's
+owners to hostile. Ways out: park the ship elsewhere and land without
+it (no hull, no roll), hold the license for that hull (permanent
+peace for that hull), or buy a one-shot clean registration.
+
+**Forged licenses** (pirate job board, after your first clean slate;
+chain prerequisites apply): Navy 3,000,000; Navy Auxiliary 8,000,000
+(needs Navy); Navy Cruiser 10,000,000; Navy Carrier 15,000,000;
+Militia 2,000,000 (standalone).
+
+**Clean registrations** (one-shot, re-buyable; consumed when they
+answer an inspection): Navy 500,000; Militia 750,000; Auxiliary
+1,500,000; Cruiser 2,000,000; Carrier 3,000,000. Registration rolls
+are 50% / 15% spoofed / 10% premium.
+
+A ship you bought legitimately is assumed registered to you. The
+problem is only ever a hull that is not yours on paper.
+
+## Living under a false name
+
+- **Papers Please** (Republic space): base 3% per landing, 2% spoofed,
+  1% premium or credentialed, 0% premium+spoof or credentialed+spoof.
+  A pirate-rigged ship adds attention (7%, or 3% spoofed, stacking
+  with the base). A hot identity raises it to 8%. Caught: bluff (60%),
+  bribe (100,000), or walk away (50%).
+- **Pirate signature:** pirate hulls (Modified Argosy, Scrapper,
+  Scavenger, Warbird) and pirate outfits draw attention — 15% in
+  Republic or Free Worlds space, 2% spoofed; Free Worlds credentialed
+  5%/1%. Premium papers don't help. Your identity never burns from
+  this alone.
+- Old friends, widows, enemies, and investigators: people who knew
+  the name you wear, or the one you buried.
+
+## Dead Man's Papers
+
+400,000 credits buys a dead person's life — and it is a gamble. One of
+360 names (182 male / 178 female; pronouns follow the draw). The first time you claim papers — bought, looted, or in Dead Man Walking — the forger asks once what kind of name fits your face (a man's, a woman's, or doesn't matter) and remembers it; the identity ledger shows the preference and lets you change it for future draws, a biography,
+relationship residue, a keepsake, and reputation jitter (±10). The
+forger reads the whole dossier aloud when you claim the name — who they
+were, how they died, who their friends and enemies are, what they owed
+or left behind — and the identity ledger will read it back any time.
+Nine profiles: nobody (22%), wanted (14%, +300,000 stash, Republic
+warrants), runner (14%, −500,000 lien, Syndicate wants the name erased),
+officer (10%, −250,000), heir (8%, +200,000 estate), defector (10%),
+explorer (8%, +150,000 chart cache, friends everywhere), bounty hunter
+(9%, +200,000 bounties owed, pirates want the name dead), and
+aristocrat (5%, +500,000 inheritance, doors open). Sometimes you draw
+a really good name. Sometimes you draw a bad one. Names never repeat
+in a save until a profile's pool is exhausted.
+
+Before the folder opens, the forger explains the gamble — reputation
+is somewhat randomized and comes with the name, friends and enemies
+alike. Walk away and the papers stay unused in your hold; resell them
+at the outfitter (100,000 back on the 400,000) if the gamble isn't
+for you. Identity documents take no outfit space and no mass, so a
+fully kitted ship can always carry papers; the Transponder Spoof is
+hardware and still takes space.
+
+**Rare inheritances.** Most dead people own nothing of consequence,
+and the dossier says so plainly. Sometimes the name owns property:
+a ship at a dock (~21% of draws overall; aristocrat 45% including a
+10% two-ship draw and a rare Argosy, heir 35% including 8% two-ship,
+explorer/bounty hunter 30%, runner 25%, wanted 20%, officer 15%,
+defector 12%, nobody 8%), a small locker/account (8–15%), and/or a
+limited business stake (~12% overall; heir/aristocrat 25% down to
+nobody 5%). Ship and business together: ~2.5%. Ownership is not
+possession: each asset gets its own claim mission to its dock, and
+you must travel and claim it in person, paying storage fees/liens
+(10,000–400,000). Claim scenes vary: sometimes a private garage and
+a key that still turns (no fees, no questions — commonest at pirate
+docks), sometimes a dockmaster who may remember the original owner
+(25% recognition; bluff, bribe 50,000, or walk away into a dispute
+that adds 50,000 once), sometimes an impound lot with a 25,000
+surcharge, 50% recognition, and a warned choice to push a failed
+bluff at the risk of burning the identity itself. Aristocrat yachts
+dock at luxury worlds (Martini). Selling a title as-is pays a fifth
+of hull value, warned and permanent. Business stakes pay weekly for
+a fixed term only while you wear the name (2,000×6 nobody up to
+30,000×8 aristocrat; max 12,000–240,000), claimed in person from a
+manager who may recognize the face; disputes pause payments until
+settled in person (30,000 audit fee or bluff). Burn or abandon the
+identity before claiming and everything titled to it — ships, locker,
+stake — is forfeited permanently; the dossier, ledger, and burn
+confirmation all warn you first. An identity can hold two ships at
+different docks plus a stake, each claimed or lost independently;
+the ledger lists them all.
+
+Baggage has teeth. The **Collector** comes for the dead person's debt:
+4% per landing at first, 12% on repeats, guaranteed by the 8th baggage
+landing (6th on repeats). Only paying 400,000 or working three debt
+jobs for Mr. Salieri settles it; running or fighting (40% to win)
+brings repeat hunters. **Dead Man's Debts** (8%) clears baggage after
+two settlements and a landing; refusing costs Merchant −25 / Syndicate
+−10 but never burns the identity.
+
+## The forger's other services
+
+- **Faction credentials:** Republic 3,000,000 (needs ≥1 identity bought
+  or broker standing), Free Worlds 750,000, Syndicate 1,500,000
+  (Syndicate reputation ≥ 25; +25 reputation), pirate alias 250,000
+  (repeatable while Pirate reputation ≤ 75; +25), Hai authorization
+  1,000,000 (repeatable while Hai reputation ≤ 75; +25).
+- **Reputation broker:** 1,000,000 per +10 reputation, usable while
+  your reputation is 0–40 (so 50 is the ceiling). Unlocks via the
+  broker's ledger job (pays 600,000) or by holding 2,000,000 credits.
+  Retire the broker for 2,000,000 after 5+ purchases (+10 with all
+  four brokered factions).
+- **Bounty manipulation:** bounty information 100,000; fabricate a
+  bounty 500,000 (15% backfire: Republic −25; otherwise Pirate +10);
+  transfer a bounty 750,000; prove-him-dead fee 250,000.
+- **Wholesale identities:** buy-back at 950,000; factory wholesale at
+  2,000,000 once you control the operation (below).
+- **The Identity Operation:** after 2+ broker purchases the architect
+  finds you. Sell the operation (+5,000,000), destroy it (Pirate −50),
+  or run it: passive income (250,000) and factory wholesale. Selling
+  or destroying closes the forger's whole job network to you.
+- **Identity ledger:** "Review your identity ledger" appears on pirate
+  boards only after you have bought a first identity (or inherited
+  one), and never while you hold unclaimed identity papers — so it
+  cannot override a clean-slate or dead-man dossier. It reports where
+  your ship's story doesn't match your papers, your name preference,
+  and every unclaimed asset/stake with its dock.
+
+## Mr. Salieri, the Family, and the Navy
+
+Debt jobs for Mr. Salieri pay nothing — they settle the Collector.
+The questline (Dinner 100,000; Rival 400,000; War 750,000; Sit-Down
+1,000,000; Made Man) and contracts (1.5M/2M/2.5M/3M) build Family
+standing. Family protection covers 12 named worlds. Abdication:
+changing identity abandons worlds held under the old name — Freehold
+worlds revert, Family collectors quietly close their ledgers.
+
+**Navy undercover:** after the war begins (or as a made man), the Navy
+may approach you (20% per landing). Agreeing needs Republic reputation
+≥ 200 and clears your forged identity. Reports pay allowances at 80%
+of forged-license prices (2.4M/6.4M/8M/12M) or grant the licenses. The
+final arrest transfers the Cruiser *Second Verdict* with legitimate
+registry history.
+
+## Worlds: founding, seizure, protection
+
+- **Freehold founding:** 18 named pirate worlds can be founded as
+  Freehold worlds once you dominate them.
+- **Seizure:** 123 dominated worlds can be seized under four banners —
+  Freehold, Salieri Family, Republic (Navy service standing), or Free
+  Worlds (Militia license + joined the Free Worlds) — depending on
+  your standing. Seizing pays +25 with the banner's government; Free
+  Worlds and Family seizures drop the original government to hostile.
+  Owner flags and per-banner counters track every world; re-landing
+  does not re-offer, and counts do not duplicate.
+- Domination itself is the engine's: demand tribute, defeat the
+  defense fleet, collect. The mod reads real tribute state.
+
+## The business layer
+
+Forger-adjacent money, mostly gated on credits held rather than clean
+slates: trade routes (1,000,000 to buy in), stocks (500,000; sell at
+300,000/550,000), gambling (1,000,000 held, 100,000 stake), hired
+merchants (750,000) and mercenaries, loans, stations (5,000,000, three
+types), upgrades, smuggling contraband into Republic space (800,000 delivery;
+300,000 fines if caught), witness protection pickups on Republic
+worlds delivered to pirate forgers (400,000), competitors, upkeep, market shocks, and war-economy effects.
+Passive income shares one cooldown (~8 days): one payout per window,
+flat regardless of how much you own. Captives from boarding (10%)
+feed a captives economy: sell tiers 150k/320k/550k/1M, or ransom.
+
+Note: the 800,000 smuggle job gates on Pirate reputation ≥ 25 or made
+man — which the Stolen Colors start meets on day one. Whether that
+early availability stands is pending the author's call.
+
+Businesses can go wrong in ways you have to travel to fix. Trade routes
+get disrupted: income pauses until you fly out and pay to rebuild
+(450,000), escort the first convoy yourself (200,000), or write the
+route off — miss the 30-day deadline and the route is simply lost.
+Hired merchant captains work under a risk policy you choose when you
+hire them: standard routes (full profit, full risk), insured (150,000
+more; a robbery costs the remittance, not the contract), or safe routes
+only (smaller profit, far fewer pirates). Loans sometimes default
+instead of repaying; the collection contract that follows lets you
+collect hard, sell the debt to the forger's network, or forgive it.
+Captain Vex, an elite mercenary, can be hired for 1,500,000 plus
+5,000 a day — the contract is with the name you are wearing, so burning
+that identity ends it, salary and all; dismissing her does too.
+Stations take a policy (military, economic, or research; 250,000 to
+set or change) that bends their income and problem costs. None of this
+prints money: passive income still shares the one cooldown, every
+purchase checks you can afford it, and failure never pays out.
+
+## The brig
+
+Captives are not the only people who can end up in your brig. At pirate
+and Salieri ports you can buy enslaved people (35,000 a head), keep
+captives instead of ransoming them, or sell people on (25,000 a head —
+the market always wins). This is deliberately narrow and deliberately
+dark. A **Brig outfit is required to acquire and to keep them** — four
+people per Brig, flagship only — and if the Brig is sold, removed, or
+outgrown, the next landing forces the choice in person: free them or
+sell them at distress prices. There is no silent third option. Their
+labor offsets crew wages at 100 credits a day per person, capped at
+your crew size; at 35,000 a head that is roughly 350 days to break
+even, before anything goes wrong. Things go wrong by ratio: past half
+your crew number the chief warns you, past your crew number the
+tension builds at every landing with escalating signs, and ignored
+long enough it becomes a mutiny you must fight, surrender to, or bribe
+your way out of. The identity ledger always shows the brig population
+band. Burning your identity frees no one — they stay in the brig under
+a name that no longer exists. Republic, Merchant, and Free Worlds
+inspections can discover them (freed, fined, standing lost, and a
+forged identity goes hot); Poisonwood, liberated from a slave cartel
+in 2985, is far worse. Pirate ports tolerate the trade, which is not
+the same as safety; Freehold magistrates may make it a legitimacy
+crisis; the Salieri Family taxes it. The genuine exit is liberation:
+free them in a lawful port, with passage money if you can cover it,
+and Republic and Hai standing rise because that story can be told in
+daylight. If you also run Pirate Expansion, its "Slave" outfit is a
+separate system — the two do not feed each other.
+
+## Alternative starts
+
+**Dead Man Walking.** Bloodsea, a dead man's Sparrow, 150,000 credits
+(450,000 with the wanted profile's stash), and his debts — including
+to Mr. Salieri. You start wearing the name; the ledger job is
+available because the identity is inherited.
+
+**Stolen Colors.** A Republic frigate docked at Glaze (Aldhibain, on
+the Republic's southern fringe — pirate Bloodsea is two jumps
+south-west via Alniyat; the Free Worlds are not adjacent and do not
+exist as a government yet in 3013), captain in the brig, 250,000 credits, no loan — and **your real name**. The pilot
+name you enter at creation is the name on your Navy record. Docked,
+nobody knows. Lift off without clearance and the mutiny is discovered:
+Republic reputation −100, and the Republic is at war with your real
+name. Every Republic landing you manage ends in a security check —
+every time, no roll, spoof or no spoof (bluff at long odds, bribe
+250,000, or run). Free Worlds ports don't extradite mutineers and
+don't care about the frigate; pirate, neutral, and Syndicate ports run
+no Republic checks. South is Bloodsea, where the pirates recognize the
+mutineer on sight and welcome you among their ranks — and where names
+are bought. Your first assumed name ends the war; after that the
+frigate is a paperwork problem (hull inspection) instead of a treason
+problem. Sell the captain (1,500,000; Republic −50, Pirate +25),
+release him (Republic +10), or keep him in the brig. There is no
+ransom path for the captain. Takeoff is not free: a Navy frigate —
+your ship's own sister — with a gunboat on her flank is waiting in
+Aldhibain. Running south immediately escapes with damage; standing
+to fight a mirror match plus escort is costly and uncertain, and
+capturing either ship is earned the hard way. Repairing and hiring
+crew at Glaze before takeoff is allowed — nobody knows until you
+lift.
+
+There is a second way out, and it is the hard one: earn it back. If
+your Republic reputation under your real name climbs back to 0 or
+better before you ever buy papers — hours of pirate hunting on Republic
+lanes while both sides shoot at you — the next Republic landing ends
+the war by deeds: the warrant is withdrawn, the frigate's registration
+is regularized under your real name, and no security check follows.
+What amnesty does not give you is the forger's world: licenses, the
+broker, and the rest stay shut until a first clean slate, because you
+never bought a name.
+
+## Credits
+
+Fake ID 1.0 by Austin Forbes, 2026. GPL-3.0 (see `copyright`).
+Endless Sky is by Michael Zahniser and contributors.
+
+**With thanks to Evan, creator of the Businessman Mod** (2016), whose
+work seeded this whole plugin: the original idea that a million credits
+could buy you a new identity and a clean reputation came from
+Businessman, and so did the shape of the business layer built on top of
+it here — trade routes that can be disrupted and must be repaired in
+person, merchant captains whose risk you can insure or route around,
+loans that default and debts you can collect, sell, or forgive, named
+elite mercenaries on salary, and stations run by policy. Those
+mechanics were adapted and rewritten for Fake ID (affordability gates,
+no payout on failure, identity-burn interactions), but the ideas are
+Evan's, and this mod would not exist without his. Businessman's license
+permits use and redistribution with credit; no sprites or map data from
+it are included here.
