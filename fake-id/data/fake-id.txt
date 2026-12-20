@@ -138482,6 +138482,132 @@ mission "Fake ID: Smuggle Contraband"
 			`The delivery goes wrong at the last checkpoint: an inspector with a dog, a scanner, and no sense of humor. The cargo is seized, the buyer vanishes, and fines of 300,000 credits eat the profit and part of the principal. The Republic hears about it, too; your standing there drops.`
 				accept
 
+
+mission "Fake ID: Smuggle Local"
+	name "Run contraband to <destination> (short hop)"
+	description "A pirate crew at <destination> needs ten tons of unregistered machine parts moved quietly between pirate ports — no Republic checkpoints, no corporate customs, just dock bosses who all know each other. The buyer pays 200,000 credits on delivery. If the wrong crew takes an interest, expect to lose the cargo, pay about 50,000 credits in harbor taxes and apologies, and hear about it in every pirate bar for a month."
+	job
+	repeat
+	source
+		government "Pirate" "Salieri Family"
+	destination
+		government "Pirate"
+		distance 1 5
+	cargo "unregistered machine parts" 10
+	to offer
+		"cargo space" >= 10
+		or
+			"reputation: Pirate" >= 25
+			has "fake id: salieri made man"
+	on complete
+		conversation
+			branch caught
+				random < 10
+			action
+				payment 200000
+			`The parts come off your ship under a tarp, in daylight, while the dock crew argues about whose cousin owes whom a drink. The buyer counts out 200,000 credits and shrugs: pirate ports run on favors, and today the favor was yours. Nobody scanned anything. Nobody here owns a scanner they admit to.`
+				accept
+			label caught
+			action
+				payment -50000
+				"reputation: Pirate" -= 5
+			`The dockmaster at <destination> turns out to be the seller's rival, and he has opinions about unregistered parts crossing his dock. The cargo stays. You pay 50,000 credits in harbor taxes, dock fees, and apologies, and leave with an empty hold and a story that will reach the next pirate port before you do.`
+				accept
+
+mission "Fake ID: Smuggle Customs"
+	name "Smuggle contraband to <destination> (customs run)"
+	description "Ten tons of contraband electronics need to reach <destination> without a customs stamp ever touching them. The buyers pay 450,000 credits on delivery — less than a Republic run, because the inspectors here can be reasoned with, bribed, or occasionally just tired. Getting caught costs about 150,000 credits in fines, and customs databases talk to each other: your standing with the Syndicate and the Free Worlds both take the hit."
+	job
+	repeat
+	source
+		government "Pirate" "Salieri Family" "Syndicate"
+	destination
+		government "Syndicate" "Free Worlds"
+		distance 2 14
+	cargo "contraband electronics" 10
+	to offer
+		"cargo space" >= 10
+		or
+			"reputation: Pirate" >= 25
+			has "fake id: salieri made man"
+	on complete
+		conversation
+			branch caught
+				random < 15
+			action
+				payment 450000
+			`A customs officer walks your hold with a scanner that beeps at everything except, somehow, the ten tons that matter. The buyer pays 450,000 credits in a bonded warehouse, in cash, with the calm of people who do this every week and expense the bribes.`
+				accept
+			label caught
+			action
+				payment -150000
+				"reputation: Syndicate" -= 10
+				"reputation: Free Worlds" -= 5
+			`The scanner finds the electronics on the second pass, and this inspector cannot be reasoned with, bribed, or tired. The cargo is seized, the fine is 150,000 credits, and your name goes into a customs database that the Syndicate and the Free Worlds both read. The buyer sends condolences. Condolences are not legal tender.`
+				accept
+
+mission "Fake ID: Smuggle Long Haul"
+	name "Long-haul contraband to <destination> (12+ jumps)"
+	description "Twenty tons of sealed contraband crates, a buyer at <destination> at least twelve jumps away, and a route that crosses half the map through space where nobody enforces anything except grudges. The buyer pays 1,000,000 credits on delivery. The longer the route, the more crews hear about it: if the run goes wrong, expect to lose the cargo, pay about 350,000 credits to get clear, and lose standing with the pirates who vouched for you."
+	job
+	repeat
+	source
+		government "Pirate" "Salieri Family"
+	destination
+		government "Pirate"
+		distance 12 19
+	cargo "sealed contraband crates" 20
+	to offer
+		"cargo space" >= 20
+		or
+			"reputation: Pirate" >= 25
+			has "fake id: salieri made man"
+	on complete
+		conversation
+			branch caught
+				random < 25
+			action
+				payment 1000000
+			`Twelve-plus jumps, three false transponder pings, and one long night running dark past a patrol that never knew your name. The crates come off at <destination> still sealed, and the buyer pays 1,000,000 credits without counting it twice. Long hauls pay because almost nobody finishes them.`
+				accept
+			label caught
+			action
+				payment -350000
+				"reputation: Pirate" -= 10
+			`You were made three systems out — a rival crew, a talkative dockhand, a route too many people had heard about. The interception on approach to <destination> is polite, heavily armed, and final: the crates change ships, and 350,000 credits in ransom and repairs buys your way clear. The pirates who vouched for you will want that explained in person.`
+				accept
+
+mission "Fake ID: Smuggle Cross Map"
+	name "Cross-map contraband to <destination> (20+ jumps)"
+	description "The far run: twenty tons of sealed contraband crates to <destination>, twenty jumps or more across the map, through hostile space the whole way. The buyer pays 1,400,000 credits on delivery, because at that distance the cargo is the least dangerous thing aboard — your route is. If the run goes wrong, expect to lose the cargo, pay about 500,000 credits to get clear, and burn serious standing with the pirates who vouched for you."
+	job
+	repeat
+	source
+		government "Pirate" "Salieri Family"
+	destination
+		government "Pirate"
+		distance 20 30
+	cargo "sealed contraband crates" 20
+	to offer
+		"cargo space" >= 20
+		or
+			"reputation: Pirate" >= 25
+			has "fake id: salieri made man"
+	on complete
+		conversation
+			branch caught
+				random < 30
+			action
+				payment 1400000
+			`Twenty jumps of hostile space, and the crates arrive at <destination> with their seals unbroken and your ship only mostly intact. The buyer pays 1,400,000 credits and looks at you the way people look at weather that should have killed someone. Cross-map runs are how smugglers become stories.`
+				accept
+			label caught
+			action
+				payment -500000
+				"reputation: Pirate" -= 15
+			`Somewhere past the midpoint, the route stops being yours. A rival crew that had been shadowing the rumor of your cargo makes its move on approach to <destination>, and twenty tons of sealed crates change ownership at gunpoint. Half a million credits in ransom, repairs, and apologies gets you clear. The pirates who vouched for you are done vouching.`
+				accept
+
 mission "Fake ID: Captives for Ransom"
 	name "Ransom captives at <destination>"
 	description "Your brig holds captives worth money to someone. <destination> has brokers who arrange ransoms discreetly: families pay, captives walk, everyone pretends it was a rescue. Requires a Brig, captives in it, and enough pirate standing for the brokers to take your call. One broker, one meeting, every captive in the brig — the price is for the whole hold, not per head."
@@ -142027,7 +142153,7 @@ conversation "stolen colors intro"
 # Discovery patrol: a Republic nemesis fleet (Frigate + Gunboat;
 # buffed Dec 19 playtest — Gunboat+Lance was an easy double kill)
 # lies in wait in Aldhibain, placed when the frigate lifts
-# off Glaze -- the same moment the mutiny is discovered. (No
+# off Glaze — the same moment the mutiny is discovered. (No
 # to-spawn gate on the discovered flag: NPC placement runs on
 # system entry, before the on-enter conversation sets it, so a
 # gated patrol would never appear.) Balance target (Austin): a
