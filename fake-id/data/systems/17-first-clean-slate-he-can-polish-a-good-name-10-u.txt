@@ -1,0 +1,108 @@
+# first clean slate. He can polish a good name (+10, up to +50) but
+# cannot dig anyone out of a hole: below 0, only a new identity helps.
+
+mission "Fake ID: Broker Republic"
+	name "A better reputation: Republic"
+	description "The broker plants stories, pays the right people, and gets your name into the right records. For 1,000,000 credits he will raise your standing with the Republic by 10 — donations in your name and favors called in. He will not work for someone the Republic already distrusts: if your reputation there is below neutral, he cannot help you. He also stops once your standing there reaches 50. There is a limit to what money can plausibly explain."
+	job
+	repeat
+	source
+		government "Pirate"
+	to offer
+		or
+			has "fake id: broker ledger done"
+			credits >= 2000000
+		not "fake id: broker retired"
+		not "fake id: operation sold"
+		not "fake id: operation destroyed"
+		has "fake id: used clean slate"
+		"reputation: Republic" >= 0
+		"reputation: Republic" <= 40
+		credits >= 1000000
+	to complete
+		credits >= 1000000
+	on complete
+		payment -1000000
+		"reputation: Republic" += 10
+		"fake id: broker purchases" += 1
+		dialog `The broker does not count the money in front of you. "Done," he says. "A charity gala, a donor list, and two port officials who now remember you fondly. Do not expect miracles. I polish names. I do not canonize people."`
+
+mission "Fake ID: Broker Free Worlds"
+	name "A better reputation: Free Worlds"
+	description "The broker plants stories, pays the right people, and gets your name into the right records. For 1,000,000 credits he will raise your standing with the Free Worlds by 10 — relief-fund donations and favors called in. He will not work for someone the Free Worlds already distrusts: if your reputation there is below neutral, he cannot help you. He also stops once your standing there reaches 50. There is a limit to what money can plausibly explain."
+	job
+	repeat
+	source
+		government "Pirate"
+	to offer
+		or
+			has "fake id: broker ledger done"
+			credits >= 2000000
+		not "fake id: broker retired"
+		not "fake id: operation sold"
+		not "fake id: operation destroyed"
+		has "fake id: used clean slate"
+		"reputation: Free Worlds" >= 0
+		"reputation: Free Worlds" <= 40
+		credits >= 1000000
+	to complete
+		credits >= 1000000
+	on complete
+		payment -1000000
+		"reputation: Free Worlds" += 10
+		"fake id: broker purchases" += 1
+		dialog `The broker does not count the money in front of you. "Done," he says. "A relief fund, a few quartermasters, and dock crews who will say you delivered on time. It is not heroism. It is better: it is paperwork."`
+
+mission "Fake ID: Broker Syndicate"
+	name "A better reputation: Syndicate"
+	description "The broker plants stories, pays the right people, and gets your name into the right records. For 1,000,000 credits he will raise your standing with the Syndicate by 10 — charitable donations and favors called in. He will not work for someone the Syndicate already distrusts: if your reputation there is below neutral, he cannot help you. He also stops once your standing there reaches 50. There is a limit to what money can plausibly explain."
+	job
+	repeat
+	source
+		government "Pirate"
+	to offer
+		or
+			has "fake id: broker ledger done"
+			credits >= 2000000
+		not "fake id: broker retired"
+		not "fake id: operation sold"
+		not "fake id: operation destroyed"
+		has "fake id: used clean slate"
+		"reputation: Syndicate" >= 0
+		"reputation: Syndicate" <= 40
+		credits >= 1000000
+	to complete
+		credits >= 1000000
+	on complete
+		payment -1000000
+		"reputation: Syndicate" += 10
+		"fake id: broker purchases" += 1
+		dialog `The broker does not count the money in front of you. "Done," he says. "A scholarship fund, some middle managers, and shipping clerks who remember your name correctly. The Syndicate respects a man whose file is in order."`
+
+mission "Fake ID: Broker Merchant"
+	name "A better reputation: Merchant"
+	description "The broker plants stories, pays the right people, and gets your name into the right records. For 1,000,000 credits he will raise your standing with the merchants by 10 — guild donations and favors called in. He will not work for someone the merchants already distrusts: if your reputation there is below neutral, he cannot help you. He also stops once your standing there reaches 50. There is a limit to what money can plausibly explain."
+	job
+	repeat
+	source
+		government "Pirate"
+	to offer
+		or
+			has "fake id: broker ledger done"
+			credits >= 2000000
+		not "fake id: broker retired"
+		not "fake id: operation sold"
+		not "fake id: operation destroyed"
+		has "fake id: used clean slate"
+		"reputation: Merchant" >= 0
+		"reputation: Merchant" <= 40
+		credits >= 1000000
+	to complete
+		credits >= 1000000
+	on complete
+		payment -1000000
+		"reputation: Merchant" += 10
+		"fake id: broker purchases" += 1
+		dialog `The broker does not count the money in front of you. "Done," he says. "A widows' fund, two guild factors, and an insurance adjuster who owes me a favor. Merchants trust a name they have seen on a donor list."`
+
+

@@ -1,0 +1,143 @@
+# Made-man contracts: high-paying work against powerful targets,
+# offered through the family on Syndicate and pirate job boards.
+
+mission "Fake ID: Contract (Rival Captain)"
+	name "Family contract: the rival captain"
+	description "The family has work for a made man. A rival captain who survived the war is hiring crews again two systems over, and Mr. Salieri does not intend to fight the same war twice. Find him near <destination> and end it. 1,500,000 credits. No questions before, no questions after. That is the whole contract."
+	job
+	repeat
+	source
+		government "Syndicate" "Pirate"
+	destination
+		government "Pirate" "Neutral" "Independent"
+		distance 3 10
+	to offer
+		not "fake id: navy undercover"
+		has "fake id: salieri made man"
+		not "fake id: salieri betrayed"
+	on complete
+		payment 1500000
+		dialog `He never rebuilds anything. The payment, 1,500,000 credits, arrives routed through three shipping firms, with a note in elegant handwriting: "Clean. — S."`
+	npc kill
+		government "Pirate"
+		personality nemesis
+		fleet
+			names "rival captain"
+			variant
+				"Fury" 1
+				"Argosy" 2
+
+mission "Fake ID: Contract (Defector Admiral)"
+	name "Family contract: the defector admiral"
+	description "A Republic admiral defected with secrets half the galaxy wants and a bounty the other half is afraid to collect. The family is not afraid. He is hiding near <destination> behind military hardware and old loyalties. 2,500,000 credits for a made man who can get close. Mr. Salieri sends his regards, and means them as encouragement."
+	job
+	repeat
+	source
+		government "Syndicate" "Pirate"
+	destination
+		government "Neutral" "Independent" "Free Worlds" "Republic"
+		distance 3 10
+	to offer
+		not "fake id: navy undercover"
+		has "fake id: salieri made man"
+		not "fake id: salieri betrayed"
+	on complete
+		payment 2500000
+		dialog `His escort holds formation longer than sense allows. It does not save him. The 2,500,000 credits arrive with a note: "The Republic will send flowers. We send this. — S."`
+	npc kill
+		government "Republic"
+		personality nemesis
+		fleet
+			names "defector admiral"
+			variant
+				"Frigate" 1
+				"Gunboat" 2
+
+mission "Fake ID: Contract (Syndicate Executive)"
+	name "Family contract: the executive"
+	description "A Syndicate executive has been skimming from accounts the family considers its own, and corporate discipline moves too slowly for Mr. Salieri's taste. She travels near <destination> with a private security detail. 2,000,000 credits. Make it look like business, because it is."
+	job
+	repeat
+	source
+		government "Syndicate" "Pirate"
+	destination
+		government "Syndicate"
+		distance 3 10
+	to offer
+		not "fake id: navy undercover"
+		has "fake id: salieri made man"
+		not "fake id: salieri betrayed"
+	on complete
+		payment 2000000
+		dialog `Syndicate security calls it an accident in its report and a warning in private. Your 2,000,000 credits come with a note: "She stole from the family. The family has collected. — S."`
+	npc kill
+		government "Syndicate"
+		personality nemesis
+		fleet
+			names "executive detail"
+			variant
+				"Splinter" 2
+				"Argosy" 1
+
+mission "Fake ID: Contract (Pirate Warlord)"
+	name "Family contract: the warlord"
+	description "A pirate warlord has started taxing routes the family considers its own, and his fleet grows bolder every month. Mr. Salieri believes in early retirement for such men. He is near <destination>. 3,000,000 credits — the largest contract the family offers, for the largest problem it has."
+	job
+	repeat
+	source
+		government "Syndicate" "Pirate"
+	destination
+		government "Pirate"
+		distance 3 10
+	to offer
+		not "fake id: navy undercover"
+		has "fake id: salieri made man"
+		not "fake id: salieri betrayed"
+	on complete
+		payment 3000000
+		dialog `Without him, his captains start taxing each other within a month. The family pays 3,000,000 credits and sends a note: "Empire Bay had men like him. It does not anymore. — S."`
+	npc kill
+		government "Pirate"
+		personality nemesis
+		fleet
+			names "warlord"
+			variant
+				"Dreadnought" 1
+				"Fury" 2
+
+mission "Fake ID: Mr. Salieri Knows"
+	landing
+	invisible
+	source
+		government "Syndicate" "Pirate" "Neutral" "Independent"
+	to offer
+		not "fake id: mutiny undiscovered"
+		not "fake id: salieri dinner"
+		or
+			has "fake id: salieri courier done"
+			has "fake id: salieri intimidation done"
+			has "fake id: salieri heist done"
+		not "fake id: salieri knows"
+		random < 25
+	on offer
+		set "fake id: salieri knows"
+		conversation
+			`The collector is waiting by your ship, but his hands are empty and his coat is buttoned. "Mr. Salieri would like a word," he says. "Not about the debt." The restaurant is empty except for one table. Mr. Salieri pours two glasses and studies you the way a man studies a painting he suspects is a forgery — with admiration. "I buried the man whose name you are wearing," he says. "Two years ago. Quietly, because he owed me money and I do not advertise my losses." He slides a photograph across the table: a grave, unmarked. "So. Who are you, really?"`
+			`Now, listen carefully. You're doing business under a dead man's name, and you're doing it for my family. Sooner or later, trouble is going to find you. The police, the collectors, old enemies. It happens. That's part of this life.`
+			`When it does, you come to me. You understand? Not some two-bit forger selling you another name. Not some stranger promising to make you disappear. You come to me.`
+			`A man who changes his name every time things get difficult is a coward, and I have no use for cowards. But a man who brings his troubles to his family? That's a man worth protecting. And when one of my own needs help, I take care of it. Whatever it takes.`
+			`You come to me, and we'll find a way. That's what family is for. Are we clear?`
+			choice
+				`("Nobody. I bought his papers because I needed to disappear.")`
+					goto truth
+				`("I'm the man who has been paying his debt. That's who I am.")`
+					goto debt
+			label truth
+			`He is quiet for a long moment. Then he laughs, genuinely, and refills your glass. "A man buys a dead man's name to escape his own life, and the first thing he does is work off the dead man's debt." He shakes his head. "Do you know how many men would have run? All of them. You are either the most honest fraud I have ever met, or the worst liar. Either way—" he raises his glass "—the debt stands, and so does my respect. Finish the work. We will see what you become."`
+				accept
+			label debt
+			`Something in his face softens, which on Mr. Salieri looks like a glacier deciding to be a river. "That," he says, "is the first true thing anyone has said in this restaurant all year." He raises his glass. "The name is dead. The debt is alive. And you—" he gestures at you with the glass "—you are whoever pays it. Finish the work. We will see what you become."`
+				accept
+	on accept
+		fail
+

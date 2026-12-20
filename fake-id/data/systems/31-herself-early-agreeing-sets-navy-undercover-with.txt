@@ -1,0 +1,46 @@
+# herself early. Agreeing sets navy undercover WITHOUT the instant
+# name-clearing of the late approach (that reward waits for actual
+# infiltration: report jobs gate on salieri war / made man, and the
+# late Navy Approach still fires, adapted, as the clearance moment).
+# Refusing costs nothing yet; she has no leverage. Does not fire if
+# already approached/undercover/inside the family/betrayed/hunted.
+mission "Fake ID: The Officer Introduces Herself"
+	landing
+	invisible
+	source
+		government "Republic" "Free Worlds" "Neutral" "Independent" "Pirate" "Syndicate" "Merchant"
+	to offer
+		not "fake id: mutiny undiscovered"
+		"fake id: good deeds" >= 5
+		not "fake id: navy introduced"
+		not "fake id: navy approached"
+		not "fake id: navy undercover"
+		not "fake id: salieri war"
+		not "fake id: salieri made man"
+		not "fake id: salieri betrayed"
+		not "fake id: navy hunted"
+	on offer
+		conversation
+			`The woman waiting by your ship wears no uniform, which is how you know she is Navy. "We have a file on you," she says, without preamble. "Mutiny, theft, a name that may or may not be yours. And then, lately, a second column: pirates hunted on Republic lanes, a witness handed to authorities instead of a forger, good deeds done by a wanted captain who had every reason not to bother." She lets that sit. "The Navy notices patterns. Yours says you might be reachable."`
+			`The offer, laid out plainly: go undercover. Get close to the people who sell names and move witnesses — the forgers, and behind them Mr. Salieri's family, who own more of that trade than anyone admits. Feed the Navy what you learn, when you have something worth feeding. In return, when you deliver, your name — your real name, whichever one that is — is cleared completely, and the Navy licenses you its ships tier by tier as you go. "Not today," she says. "Today you have a short second column and a stolen frigate to explain. Clearance is earned inside, not at the dock. But the door is open, and it does not open for many people with your file."`
+			choice
+				`("I'll do it. When I get inside, you'll hear from me.")`
+					goto agree
+				`("I did those deeds for my own reasons. Not for the Navy.")`
+					goto refuse
+			label agree
+			action
+				set "fake id: navy introduced"
+				set "fake id: navy undercover"
+			`She nods once, like a woman checking a box she expected to check. "Then we understand each other. Get close to them. Work their jobs, earn their trust, sit at their table if they invite you. When you are inside — really inside — I will find you, and we will talk about reports, licenses, and clearing your name. Until then, you are a wanted captain who does good deeds, and I am nobody you have met." She walks away into the spaceport crowd and is gone before the hatch cycles.`
+				accept
+			label refuse
+			action
+				set "fake id: navy introduced"
+				set "fake id: navy introduction declined"
+			`"Your own reasons," she repeats, without heat. "Keep them. They are working better than our warrants did." She leaves a card with no name on it, only a frequency. "If the family ever opens its door to you, remember we asked first, and asked nicely. We do not always ask nicely." Then she is gone into the crowd, and the card weighs more than paper should.`
+				accept
+	on accept
+		fail
+
+# The Navy approach: an alternative branch. Go undercover in

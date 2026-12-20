@@ -1,0 +1,173 @@
+# Broker story missions
+
+mission "Fake ID: The Broker's Ledger"
+	name "The broker's ledger"
+	description "Someone stole the broker's ledger: every client, every planted story, every official on the take. A fence on <destination> has it and is shopping it around. Go there and get it back. The broker is paying 600,000 credits. He would prefer you not open it. He is realistic enough to know that is a request, not a control."
+	job
+	source
+		government "Pirate"
+	destination
+		government "Syndicate" "Neutral" "Independent"
+		distance 3 14
+	to offer
+		not "fake id: operation sold"
+		not "fake id: operation destroyed"
+		or
+			"fake id: broker purchases" >= 1
+			credits >= 1000000
+		has "fake id: used clean slate"
+	on complete
+		payment 600000
+		set "fake id: broker ledger done"
+		conversation
+			`The fence looks at your ship, your face, and the quality of your silence, and decides the ledger is more trouble than it is worth. It is encrypted. Your name is in there. So is everyone else's.`
+			choice
+				`(Return it unopened, as agreed.)`
+					goto return
+				`(Open it. Knowledge is leverage.)`
+					goto open
+			label return
+			action
+				set "fake id: broker trust"
+			`The broker weighs the ledger in his hands. "Unopened," he says, with genuine surprise. "Do you know how rare that is?" He pays you. Then, rarer still, he remembers it.`
+				accept
+			label open
+			action
+				set "fake id: broker distrust"
+			`The encryption is good. It is not that good. By the time you hand the ledger over, you know which officials take money and what your own good name cost. The broker looks at the broken seal, then at you. "I see," he says. He pays you. He will also remember this.`
+				accept
+
+mission "Fake ID: A Favor for the Broker"
+	name "A favor for the broker"
+	description "The broker has a dossier that needs to reach an official on <destination>, in Republic space, without passing through any system that records names. It is not illegal, exactly. It is merely the kind of truth that ruins careers. Carry it there, hand it over, ask nothing. 500,000 credits. The broker calls it appreciation. It is payment."
+	job
+	repeat
+	source
+		government "Pirate"
+	destination
+		government "Republic"
+		distance 4 12
+	cargo "sealed dossier" 1 1
+	to offer
+		"cargo space" >= 1
+		not "fake id: operation sold"
+		not "fake id: operation destroyed"
+		or
+			"fake id: early jobs done" >= 3
+			credits >= 800000
+			"fake id: broker purchases" >= 1
+		has "fake id: used clean slate"
+	on complete
+		payment 500000
+		dialog `The official takes the dossier with two fingers. By tomorrow someone's career will be over and someone else's reputation will be spotless, and neither will know your name. That is the broker's business. You were the transport.`
+
+mission "Fake ID: A Good Deed, In Someone Else's Name"
+	name "A good deed, in someone else's name"
+	description "The broker's client needs to look like a hero. Deliver medical supplies to <destination> — five to fifteen tons, real supplies for a real need — and every manifest and news story will carry the client's name, not yours. 450,000 credits for being someone else's conscience, at one remove."
+	job
+	repeat
+	source
+		government "Pirate"
+	destination
+		government "Free Worlds" "Neutral" "Independent" "Republic"
+		distance 3 10
+	cargo "medical supplies" 5 15
+	to offer
+		"cargo space" >= 5
+		not "fake id: operation sold"
+		not "fake id: operation destroyed"
+		or
+			"fake id: early jobs done" >= 2
+			credits >= 700000
+			"fake id: broker purchases" >= 1
+		has "fake id: used clean slate"
+	on complete
+		payment 450000
+		dialog `The clinic staff at <destination> ask who to thank. You give them the client's name and watch the gratitude land where the broker aimed it. Somewhere, a man who has never left his office is now a hero. You did the flying.`
+
+mission "Fake ID: A Story Too Good"
+	landing
+	invisible
+	repeat
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	to offer
+		not "fake id: mutiny undiscovered"
+		"fake id: broker purchases" >= 1
+		random < 4
+	on offer
+		conversation
+			`The journalist finds you in the spaceport bar. "I have been looking into your charitable donations," she says, sitting down uninvited. "Galas. Relief funds. Scholarships. It reads like someone designed your reputation." She smiles. "Care to comment?"`
+			choice
+				`(Buy the story. 300,000 credits for her silence.)`
+					goto pay
+				`(Bluff. Outrage, wounded dignity, a speech about giving back.)`
+					goto bluff
+				`("No comment." Walk away.)`
+					goto walk
+			label pay
+			branch canpay
+				credits >= 300000
+			action
+				"reputation: Republic" -= 15
+				"reputation: Free Worlds" -= 15
+				"reputation: Syndicate" -= 15
+				"reputation: Merchant" -= 15
+			`You cannot afford her silence, and she can tell. "Interesting," she says, making a note. The story runs within the week. Not proof — questions. Your standing with the Republic, Free Worlds, Syndicate, and merchants all take the same small hit, whether the broker worked on all of them or not.`
+				accept
+			label canpay
+			action
+				payment -300000
+			`Three hundred thousand credits, and the story dies in her notebook. "You know this confirms it," she says. "Of course it does," you say. "That is why it costs 300,000."`
+				accept
+			label bluff
+			branch believed
+				random < 50
+			action
+				"reputation: Republic" -= 15
+				"reputation: Free Worlds" -= 15
+				"reputation: Syndicate" -= 15
+				"reputation: Merchant" -= 15
+			`Your speech about giving back is moving. It is also, apparently, the third version she has heard this year. The story runs. Your standing with the Republic, Free Worlds, Syndicate, and merchants drops a little across the board.`
+				accept
+			label believed
+			`You give her wounded dignity and a childhood anecdote, and she puts the notebook away. "Huh," she says. "Maybe you are the real thing." You are not. But the performance held.`
+				accept
+			label walk
+			branch shrugged
+				random < 50
+			action
+				"reputation: Republic" -= 15
+				"reputation: Free Worlds" -= 15
+				"reputation: Syndicate" -= 15
+				"reputation: Merchant" -= 15
+			`"No comment," you say, and walk. Behind you, a notebook opens. The story runs within the week, and your standing with the Republic, Free Worlds, Syndicate, and merchants drops a little across the board.`
+				accept
+			label shrugged
+			`"No comment," you say, and walk. After a moment, you hear the notebook close. A man with nothing to say is not much of a story. This time.`
+				accept
+		fail
+
+mission "Fake ID: The Broker Retires"
+	name "The broker retires"
+	description "The broker says he is getting out of the business: too many ledgers, too many journalists. Before he goes, he is offering a final polish to a good customer — your standing with the Republic, Free Worlds, Syndicate, and merchants each improved by 10, for 2,000,000 credits. He has not said what happens to the forger, the ledgers, or his other customers. Brokers rarely do."
+	job
+	source
+		government "Pirate"
+	to offer
+		not "fake id: operation sold"
+		not "fake id: operation destroyed"
+		has "fake id: used clean slate"
+		"fake id: broker purchases" >= 5
+		credits >= 2000000
+	to complete
+		credits >= 2000000
+	on complete
+		payment -2000000
+		set "fake id: broker retired"
+		"reputation: Republic" += 10
+		"reputation: Free Worlds" += 10
+		"reputation: Syndicate" += 10
+		"reputation: Merchant" += 10
+		dialog `He shakes your hand at the dock, which he has never done before. "You understood what you were buying," he says. "Most people think reputation is who they are. You knew it was a story other people tell." He boards a ship under a name you have never heard. Whether he stays retired is another matter.`
+

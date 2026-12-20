@@ -1,0 +1,60 @@
+# Betraying Mr. Salieri: buying a new identity mid-debt ends the
+# questline. He buried the dead man; he will notice the name change.
+
+mission "Fake ID: Salieri Betrayed"
+	landing
+	invisible
+	source
+		government "Syndicate" "Pirate" "Neutral" "Independent" "Republic" "Free Worlds"
+	to offer
+		not "fake id: mutiny undiscovered"
+		or
+			has "fake id: salieri courier done"
+			has "fake id: salieri intimidation done"
+			has "fake id: salieri heist done"
+		has "fake id: identity changed"
+		"fake id: debts paid" < 3
+		not "fake id: salieri dinner"
+		not "fake id: salieri betrayed"
+	on offer
+		set "fake id: salieri betrayed"
+		conversation
+			`The collector is waiting by your ship. His coat is unbuttoned this time. "Mr. Salieri buried the man whose name you were wearing," he says. "He watched you work off the debt like an honest man. And then you bought a new name and disappeared, like every other debtor who ever ran." He shakes his head slowly. "He is not angry. That is the worst part. He is disappointed. Disappointed men make examples." His hand moves toward his coat. "Mr. Salieri sends his regards. He wanted you to know they are the last ones."`
+			choice
+				`(Run for the ship.)`
+					goto run
+				`("Tell him I'll pay double. Whatever it takes." [Offer 1,000,000 credits.])`
+					goto pay
+			label run
+			action
+				"reputation: Pirate" -= 50
+				"reputation: Syndicate" -= 50
+			`The first shot takes a chunk out of the landing strut. You lift with the hatch still cycling and the bounty hunters are already in orbit, patient as debt. Whatever name you bought, Mr. Salieri's family will remember the man underneath it.`
+				launch
+			label pay
+			branch canpay
+				credits >= 1000000
+			action
+				"reputation: Pirate" -= 50
+				"reputation: Syndicate" -= 50
+			`The collector looks at your empty accounts and almost smiles. "You cannot even pay for the insult," he says, and reaches for his coat.`
+				launch
+			label canpay
+			action
+				payment -1000000
+				"reputation: Pirate" -= 25
+				"reputation: Syndicate" -= 25
+			`The collector counts the credits twice. "Mr. Salieri will accept this," he says at last. "Not as payment. As an apology. The debt is closed, the door is closed, and if you ever wear another of his dead men's names, there will not be a conversation." He walks away. The family will never trust you again, and somewhere in Syndicate space an old man pours one glass instead of two.`
+				accept
+	npc
+		government "Bounty Hunter"
+		personality nemesis
+		fleet
+			names "bounty hunter"
+			variant
+				"Fury" 2
+
+	on accept
+		fail
+
+# Navy discovery route: after 2 good deeds (captain surrender counts double), the handler introduces

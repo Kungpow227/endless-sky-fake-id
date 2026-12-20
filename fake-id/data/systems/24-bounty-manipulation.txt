@@ -1,0 +1,292 @@
+# Bounty manipulation
+
+mission "Fake ID: Bounty Information"
+	name "Bounty information"
+	description "A broker in the forger's network sells what he knows about outstanding bounties: who is wanted, by whom, and for how much. 100,000 credits. For a client wearing a dead man's name, he can say whether the name still draws attention. He cannot make it stop. That costs extra, elsewhere."
+	job
+	repeat
+	source
+		government "Pirate" "Freehold" "Salieri Family"
+	to offer
+		not "fake id: operation sold"
+		not "fake id: operation destroyed"
+		or
+			"fake id: identities purchased" >= 1
+			"fake id: early jobs done" >= 3
+		has "fake id: used clean slate"
+		credits >= 100000
+	to complete
+		credits >= 100000
+	on complete
+		payment -100000
+		conversation
+			branch baggage
+				has "fake id: dead man baggage"
+			`The broker slides a list across the table: names, prices, last known systems. Yours is not on it. "Clean," he says. "Enjoy it while it lasts. Everyone on this list was clean once."`
+				accept
+			label baggage
+			`The broker taps one name on the list: the dead man's. Yours, now. "Still drawing attention," he says. "Not the biggest price I have seen. Big enough that collectors do the arithmetic." He shrugs. "Pay what is owed, prove him dead, or keep running."`
+				accept
+
+mission "Fake ID: Fabricate a Bounty"
+	name "Fabricate a bounty"
+	description "For 500,000 credits, intermediaries will plant a bounty on a rival: forged warrants, a plausible crime, a price that makes bounty hunters curious. You do not name the rival to anyone who writes it down. If it works, your pirate standing improves by 10. If the trail leads back, your Republic standing drops by 25. The forger's network handles everything, including the risk."
+	job
+	repeat
+	source
+		government "Pirate" "Freehold" "Salieri Family"
+	to offer
+		not "fake id: operation sold"
+		not "fake id: operation destroyed"
+		or
+			"fake id: identities purchased" >= 1
+			"fake id: early jobs done" >= 3
+		has "fake id: used clean slate"
+		credits >= 500000
+	to complete
+		credits >= 500000
+	on complete
+		conversation
+			branch backfire
+				random < 15
+			action
+				payment -500000
+				"reputation: Pirate" += 10
+			`Within a month, your rival has stopped showing his face in civilized space. Bounty hunters ask questions in bars he used to drink in. He knows someone did this to him. He does not know it was you. Pirates, who hear everything eventually, think a little better of you for it.`
+				accept
+			label backfire
+			action
+				payment -500000
+				"reputation: Republic" -= 25
+			`The forged warrant was good. The clerk who filed it was honest, with a long memory, and the trail of bribes leads back to a name that looks a great deal like yours. Republic investigators have questions, and your standing there pays for the answers.`
+				accept
+
+mission "Fake ID: Transfer the Bounty"
+	name "Transfer the bounty"
+	description "For 750,000 credits, intermediaries will transfer the dead man's bounty to an identity with no body attached: a ghost who can be hunted forever and never caught. It settles one piece of what follows the name. It does not settle his other debts, and it does not make the name yours. It is expensive. So is being hunted."
+	job
+	source
+		government "Pirate" "Freehold" "Salieri Family"
+	to offer
+		not "fake id: operation sold"
+		not "fake id: operation destroyed"
+		has "fake id: dead man baggage"
+		credits >= 750000
+	to complete
+		credits >= 750000
+	on complete
+		payment -750000
+		"fake id: debts paid" += 1
+		dialog `The intermediaries work for a week. Warrants are reissued under a name that belongs to nobody. Somewhere, a collector receives new instructions and a face that is not yours. The bounty hunts a ghost now. The rest of the dead man's life is still your problem.`
+
+mission "Fake ID: Prove Him Dead"
+	name "Prove him dead"
+	description "The forger has prepared a death certificate, medical records, and a witness statement: genuine documents describing a genuine death, filed under the name you are wearing. Carry them to <destination> and file them. Once the wanted man is officially dead, the people looking for him stop looking. The forger's fee is 250,000 credits. Your other arrangements under the name are your own affair — though a dead man's debts, widow, and enemies tend to stop knocking once the state agrees he is dead."
+	job
+	source
+		government "Pirate" "Freehold" "Salieri Family"
+	destination
+		government "Republic"
+		distance 3 10
+	cargo "death certificate" 1 1
+	to offer
+		"cargo space" >= 1
+		not "fake id: operation sold"
+		not "fake id: operation destroyed"
+		has "fake id: dead man baggage"
+		credits >= 250000
+	on accept
+		conversation
+			`The forger looks up from his desk as you come in, one hand already on a folder.`
+			branch salieriwarn
+				"fake id: dead man baggage" > "fake id: collector settled"
+			`The forger slides the folder across the desk. A new name, clean and unremarkable, waiting for a face.`
+				accept
+			label salieriwarn
+			`The forger does not reach for the folder yet. "One thing first. The name you are wearing owes Mr. Salieri, and that account is not settled. Burn this identity and his collectors stop finding you — but so does every door that debt would have opened. His work, his table, his protection. Gone, because as far as his people are concerned, you were never the man who owed him."`
+			`"Your choice. I sell disappearances. I do not talk men out of them."`
+			choice
+				`(Burn it anyway. Disappearing is the point.)`
+					accept
+				`(Not yet. Keep the name, and the debt.)`
+					decline
+	on complete
+		payment -250000
+		clear "fake id: dead man baggage"
+		"fake id: dead man name" = 0
+		"fake id: dead man gender" = 0
+		"fake id: dead man bio" = 0
+		"fake id: dead man residue" = 0
+		"fake id: dead man keepsake" = 0
+		"fake id: dead man jitter" = 0
+		dialog `The clerk stamps the certificate, files the records, and closes the file with the bored efficiency of a woman who ends wanted men's stories every day. "Deceased," she says, to the screen. You walk out wearing a dead man's name that nobody is hunting anymore.`
+
+mission "Fake ID: Hull Recognized (Credentialed)"
+	landing
+	invisible
+	repeat
+	source
+		government "Republic"
+	to offer
+		"fake id: customs day" != "days since start"
+		has "fake id: hull warning seen"
+		not "fake id: mutiny undiscovered"
+		has "fake id: forged identity active"
+		has "fake id: republic credentials"
+		or
+			and
+				or
+					"ship model: Rainmaker" >= 1
+					"ship model: Gunboat" >= 1
+					"ship model: Lance" >= 1
+					"ship model: Combat Drone" >= 1
+					"ship model: Surveillance Drone" >= 1
+					"ship model: Dropship" >= 1
+					"ship model: Frigate" >= 1
+				not "license: Navy"
+				not "fake id: registration navy"
+			and
+				"ship model: Auxiliary" >= 1
+				not "license: Navy Auxiliary"
+				not "fake id: registration navy auxiliary"
+			and
+				"ship model: Cruiser" >= 1
+				not "license: Navy Cruiser"
+				not "fake id: registration navy cruiser"
+			and
+				"ship model: Carrier" >= 1
+				not "license: Navy Carrier"
+				not "fake id: registration navy carrier"
+		"outfit (installed): Transponder Spoof" == 0
+		random < 10
+	on offer
+		"fake id: security day" = "days since start"
+		"reputation: Republic" <?= -200
+		clear "fake id: forged identity active"
+		"fake id: identities compromised" += 1
+		"fake id: rename kind" = 3
+		"fake id: rename pending" = 1
+		set "fake id: identity hot"
+		clear "fake id: republic credentials"
+		clear "fake id: free worlds credentials"
+		clear "fake id: syndicate credentials"
+		clear "fake id: dead man baggage"
+		"fake id: dead man name" = 0
+		"fake id: dead man gender" = 0
+		"fake id: dead man bio" = 0
+		"fake id: dead man residue" = 0
+		"fake id: dead man keepsake" = 0
+		"fake id: dead man jitter" = 0
+		"reputation: Republic" = "reputation: Republic" * ( 1 - "fake id: premium identity" )
+		"reputation: Free Worlds" = "reputation: Free Worlds" * ( 1 - "fake id: premium identity" )
+		"reputation: Syndicate" = "reputation: Syndicate" * ( 1 - "fake id: premium identity" )
+		"reputation: Merchant" = "reputation: Merchant" * ( 1 - "fake id: premium identity" )
+		"reputation: Militia" = "reputation: Militia" * ( 1 - "fake id: premium identity" )
+		"reputation: Deep" = "reputation: Deep" * ( 1 - "fake id: premium identity" )
+		"reputation: Pirate" = "reputation: Pirate" * ( 1 - "fake id: premium identity" )
+		clear "fake id: premium identity"
+		"fake id: customs record" = 0
+		"fake id: customs scrutiny" = 0
+		conversation
+			branch firsttime
+				not "fake id: burned before"
+			`Again. A pause, a screen turned away, a hand near a button. The service record has stopped working.`
+			`Different officer, different world. Same arithmetic.`
+			`Retired officers do not fly unlicensed Navy hulls either. The identity and the credentials are burned, and your Republic standing drops to hostile if it was not there already.`
+				accept
+			label firsttime
+			action
+				set "fake id: burned before"
+			`The officer salutes first, out of habit. Then she checks the hull registry, and the salute is not repeated.`
+			`No alarms. She says the old name in a small office on <planet>, and the photograph of you in uniform stops being evidence and starts being a problem.`
+			`A service record explains a man. It does not explain the ship. An unlicensed Navy hull in Republic space needs a license, not a career.`
+			`The identity and credentials are burned, and your Republic standing drops to hostile if it was not there already.`
+				accept
+	on accept
+		fail
+
+mission "Fake ID: Hull Recognized (Spoofed) (Credentialed)"
+	landing
+	invisible
+	repeat
+	source
+		government "Republic"
+	to offer
+		"fake id: customs day" != "days since start"
+		has "fake id: hull warning seen"
+		not "fake id: mutiny undiscovered"
+		has "fake id: forged identity active"
+		has "fake id: republic credentials"
+		or
+			and
+				or
+					"ship model: Rainmaker" >= 1
+					"ship model: Gunboat" >= 1
+					"ship model: Lance" >= 1
+					"ship model: Combat Drone" >= 1
+					"ship model: Surveillance Drone" >= 1
+					"ship model: Dropship" >= 1
+					"ship model: Frigate" >= 1
+				not "license: Navy"
+				not "fake id: registration navy"
+			and
+				"ship model: Auxiliary" >= 1
+				not "license: Navy Auxiliary"
+				not "fake id: registration navy auxiliary"
+			and
+				"ship model: Cruiser" >= 1
+				not "license: Navy Cruiser"
+				not "fake id: registration navy cruiser"
+			and
+				"ship model: Carrier" >= 1
+				not "license: Navy Carrier"
+				not "fake id: registration navy carrier"
+		"outfit (installed): Transponder Spoof" >= 1
+		random < 1
+	on offer
+		"fake id: security day" = "days since start"
+		"reputation: Republic" <?= -200
+		clear "fake id: forged identity active"
+		"fake id: identities compromised" += 1
+		"fake id: rename kind" = 3
+		"fake id: rename pending" = 1
+		set "fake id: identity hot"
+		clear "fake id: republic credentials"
+		clear "fake id: free worlds credentials"
+		clear "fake id: syndicate credentials"
+		clear "fake id: dead man baggage"
+		"fake id: dead man name" = 0
+		"fake id: dead man gender" = 0
+		"fake id: dead man bio" = 0
+		"fake id: dead man residue" = 0
+		"fake id: dead man keepsake" = 0
+		"fake id: dead man jitter" = 0
+		"reputation: Republic" = "reputation: Republic" * ( 1 - "fake id: premium identity" )
+		"reputation: Free Worlds" = "reputation: Free Worlds" * ( 1 - "fake id: premium identity" )
+		"reputation: Syndicate" = "reputation: Syndicate" * ( 1 - "fake id: premium identity" )
+		"reputation: Merchant" = "reputation: Merchant" * ( 1 - "fake id: premium identity" )
+		"reputation: Militia" = "reputation: Militia" * ( 1 - "fake id: premium identity" )
+		"reputation: Deep" = "reputation: Deep" * ( 1 - "fake id: premium identity" )
+		"reputation: Pirate" = "reputation: Pirate" * ( 1 - "fake id: premium identity" )
+		clear "fake id: premium identity"
+		"fake id: customs record" = 0
+		"fake id: customs scrutiny" = 0
+		conversation
+			branch firsttime
+				not "fake id: burned before"
+			`Again. The spoof, the service record, and one person who looked at the ship.`
+			`The officer reaches for the comm. The uniform photograph will not help this time.`
+			`The identity and credentials are burned, and your Republic standing drops to hostile if it was not there already.`
+				accept
+			label firsttime
+			action
+				set "fake id: burned before"
+			`The spoof passes the automated checks and the service record passes the human ones. Briefly.`
+			`Then an old officer with Navy ink on his forearm looks at the hull and knows it, whatever your discharge papers say.`
+			`Competent, punctual, forgettable. None of that explains an unlicensed Navy ship.`
+			`The identity and credentials are burned, and your Republic standing drops to hostile if it was not there already.`
+				accept
+	on accept
+		fail
+
+# Forged licenses: the vanilla game defines Navy licenses but provides

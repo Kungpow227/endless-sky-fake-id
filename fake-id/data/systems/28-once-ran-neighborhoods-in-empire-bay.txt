@@ -1,0 +1,253 @@
+# once ran neighborhoods in Empire Bay.
+
+mission "Fake ID: Dinner with Mr. Salieri"
+	name "Dinner with Mr. Salieri"
+	description "An invitation, handwritten, on paper: Mr. Salieri would like you to join him for dinner on <destination>, in Syndicate space. No business. No collectors. Just dinner, and gratitude, and — knowing Mr. Salieri — the beginning of something. Men like him do not invite debtors to dinner. They invite family."
+	job
+	source
+		government "Pirate" "Syndicate"
+	destination
+		government "Syndicate"
+		distance 2 8
+	to offer
+		not "fake id: salieri betrayed"
+		has "fake id: salieri courier done"
+		has "fake id: salieri intimidation done"
+		has "fake id: salieri heist done"
+		not "fake id: salieri dinner"
+	on complete
+		set "fake id: salieri dinner"
+		payment 100000
+		conversation
+			branch dinnerrecruited
+				and
+					has "fake id: salieri recruited"
+					not "fake id: collector met"
+			`The restaurant is small, perfect, and empty except for one table. Mr. Salieri is older than his voice, warmer than his reputation, and he pours the wine himself. "You wore a dead man's name," he says, "and you paid a dead man's debt. In my business, that makes you more honest than most living men." He talks about the old days, about Empire Bay, about families and respect and how the Syndicate thinks it owns this territory. "The Syndicate owns the buildings," he says. "I own the streets. There is a difference, and lately, someone has been forgetting it." He refills your glass. "Eat. We will talk about work tomorrow."`
+				accept
+
+			label dinnerrecruited
+			`The restaurant is small, perfect, and empty except for one table. Mr. Salieri is older than his voice, warmer than his reputation, and he pours the wine himself. "Three jobs," he says, "and not one question about the cargo, the debtor, or the payroll. In my business, a man who delivers and does not talk is rarer than a man who can shoot."`
+			`He talks about the old days, about Empire Bay, about families and respect and how the Syndicate thinks it owns this territory. "The Syndicate owns the buildings," he says. "I own the streets. There is a difference, and lately, someone has been forgetting it." He refills your glass. "Eat. We will talk about work tomorrow."`
+				accept
+
+mission "Fake ID: The Rival Family"
+	name "The rival family"
+	description "The someone forgetting the difference is a rival organization moving into Mr. Salieri's Syndicate territory: younger, louder, selling on his corners and collecting debts he never approved. Mr. Salieri wants a message delivered on <destination>. Not violence. Presence. You are good at presence. 400,000 credits, and his appreciation."
+	job
+	source
+		government "Syndicate" "Pirate"
+	destination
+		government "Syndicate"
+		distance 2 8
+	to offer
+		not "fake id: salieri betrayed"
+		has "fake id: salieri dinner"
+		not "fake id: salieri rival"
+	on complete
+		set "fake id: salieri rival"
+		payment 400000
+		conversation
+			`The rival's lieutenant listens to your message with the smile of a man who has already decided not to hear it. "Salieri is old," he says. "Empire Bay is gone. Tell him the territory belongs to whoever takes it." You deliver the reply exactly as given. Mr. Salieri is quiet for a long moment. "Empire Bay is gone," he agrees at last. "I am not." He folds his hands. "Prepare yourself. There will be a war, and wars are won by men who show up."`
+				accept
+
+mission "Fake ID: Salieri Recruiter"
+	landing
+	invisible
+	repeat
+	source
+		government "Pirate" "Syndicate" "Salieri Family"
+	to offer
+		"fake id: smuggling runs" >= 3
+		not "fake id: collector met"
+		not "fake id: salieri recruited"
+		not "fake id: salieri betrayed"
+		not "fake id: salieri made man"
+		or
+			not "fake id: recruiter last day"
+			"days since start" - "fake id: recruiter last day" >= 21
+	on offer
+		"fake id: recruiter last day" = "days since start"
+		conversation
+			`The man who joins you at the bar is well-dressed, patient, and drinking something he clearly did not order for the taste. "You move cargo that other captains will not touch," he says, "and you deliver. That combination is rarer than you would think, and my employer collects rare things." He turns a card over on the bar. No name on it. Just an address, in handwriting too good for this port. "Mr. Salieri is always looking for captains who deliver. His work pays in money, not forgiveness — you owe him nothing, which puts you ahead of most men who sit at his table. Interested?"`
+			choice
+				`(Take the card.)`
+					goto recruited
+				`(Finish your drink and walk away.)`
+					goto declined
+			label recruited
+			action
+				set "fake id: salieri recruited"
+			`He nods, once, the way men confirm weather. "Then watch the board. When there is work, it will carry his name, and it will be paid like anyone's. Deliver, and the introductions get warmer." He leaves the card. Men like him do not say goodbye; the conversation simply becomes a thing that happened.`
+				accept
+			label declined
+			`He shrugs and pockets the card. "The offer keeps. Men who deliver usually come around to being paid for it." He is gone before your drink is. If you change your mind, it will not be tomorrow — men like him do not ask twice in the same season.`
+				decline
+
+mission "Fake ID: A Job for Mr. Salieri (Courier, Recruited)"
+	name "A job for Mr. Salieri: the courier"
+	description "Mr. Salieri's people have work for a captain who delivers: carry a crate to <destination>, ask no questions, and be paid 200,000 credits. The crate is unmarked, military-sealed, and stenciled with handling warnings in three languages. It is nerve gas. In Syndicate space, Mr. Salieri's people move what the corporations pretend not to sell, and nerve gas is on that list. If a patrol scans you, the fine is yours. Mr. Salieri regrets this in advance."
+	job
+	source
+		government "Pirate" "Syndicate"
+	destination
+		government "Syndicate" "Neutral" "Independent"
+		distance 3 10
+	cargo "nerve gas" 1 1
+	to offer
+		"cargo space" >= 1
+		has "fake id: salieri recruited"
+		not "fake id: salieri betrayed"
+		not "fake id: salieri courier done"
+	on complete
+		set "fake id: salieri courier done"
+		payment 200000
+
+mission "Fake ID: A Job for Mr. Salieri (Intimidation, Recruited)"
+	name "A job for Mr. Salieri: a conversation"
+	description "Mr. Salieri has a debtor on <destination> who has stopped answering his calls. You will visit. You will be polite. You will mention Mr. Salieri's name exactly once, the way his people mention it. 250,000 credits on your return. Mr. Salieri does not ask for violence. He asks for presence."
+	job
+	source
+		government "Pirate" "Syndicate"
+	destination
+		government "Syndicate" "Neutral" "Independent"
+		distance 3 10
+	to offer
+		has "fake id: salieri recruited"
+		not "fake id: salieri betrayed"
+		not "fake id: salieri intimidation done"
+	on complete
+		set "fake id: salieri intimidation done"
+		payment 250000
+
+mission "Fake ID: A Job for Mr. Salieri (Heist, Recruited)"
+	name "A job for Mr. Salieri: the driver"
+	description "Mr. Salieri's people are robbing a Syndicate payroll transfer, and they need a driver with a clean record and a ship nobody looks at twice. That is you. Fly them to <destination> and wait with the engines warm. 300,000 credits. What could go wrong is a longer list than Mr. Salieri is willing to discuss."
+	job
+	source
+		government "Pirate" "Syndicate"
+	destination
+		government "Syndicate" "Neutral" "Independent"
+		distance 3 10
+	passengers 4
+	to offer
+		has "fake id: salieri recruited"
+		not "fake id: salieri betrayed"
+		not "fake id: salieri heist done"
+	on complete
+		set "fake id: salieri heist done"
+		payment 300000
+
+mission "Fake ID: Salieri's War"
+	name "Salieri's war"
+	description "The rival family has made its move: Mr. Salieri's people are pinned down on <destination> and the rival's ships are coming to finish it. Mr. Salieri asks — asks, which for him is new — for your ship and your guns. 750,000 credits, and something money does not usually buy from men like him: he will owe you."
+	job
+	source
+		government "Syndicate" "Pirate"
+	destination
+		government "Syndicate"
+		distance 2 8
+	to offer
+		not "fake id: salieri betrayed"
+		has "fake id: salieri rival"
+		not "fake id: salieri war"
+	on complete
+		set "fake id: salieri war"
+		payment 750000
+		conversation
+			`It starts at the docks and spills into the traffic lanes, freighters scattering as the shooting starts. You fly it the way you flew the heist, except that now there is something to lose, and you know it. When it ends, the rival's ships are burning or running, and Mr. Salieri's people are alive. The old man looks at the wreckage and then at you. "In Empire Bay," he says, "we had a word for men who show up. Family."`
+				accept
+	npc kill
+		government "Pirate"
+		personality nemesis
+		fleet
+			names "rival family"
+			variant
+				"Fury" 2
+				"Argosy" 1
+
+mission "Fake ID: The Sit-Down"
+	name "The sit-down"
+	description "The rival family wants to talk. A sit-down, on neutral ground at <destination>, the old way: one table, no weapons, words instead of guns. Mr. Salieri wants you at his right hand — the man who wore a dead man's name and paid his debt, who showed up for the war. What is decided at that table will shape Syndicate space for years. Choose your words like they matter. They do."
+	job
+	source
+		government "Syndicate" "Pirate"
+	destination
+		government "Neutral" "Independent" "Republic"
+		distance 2 8
+	to offer
+		not "fake id: navy undercover"
+		not "fake id: salieri betrayed"
+		has "fake id: salieri war"
+		not "fake id: salieri sitdown"
+	on complete
+		set "fake id: salieri sitdown"
+		conversation
+			`The rival boss is younger than Mr. Salieri by thirty years and tired in a way that has nothing to do with age. "We can keep bleeding," he says, "or we can divide the territory like businessmen." Mr. Salieri looks at you. The whole table looks at you. The dead man's name, the debt, the war — all of it led to this chair, at this table, with an old man's trust in your hands.`
+			choice
+				`("Divide it. Peace is good for business — everyone's business.")`
+					goto peace
+				`("Mr. Salieri's territory is not negotiable. Leave, or bleed.")`
+					goto war
+			label peace
+			action
+				set "fake id: salieri peace"
+				payment 1000000
+				"reputation: Syndicate" += 50
+				"reputation: Pirate" += 25
+			`You draw the lines on the tablecloth with a fingertip, and somehow, they hold. Territory divided, corners respected, debts collected by the book — Mr. Salieri's book. The rival boss shakes the old man's hand, then yours, with the respect of a man who knows he was beaten by something older than guns. On the flight home, Mr. Salieri pours two glasses. "Empire Bay is gone," he says. "But this? This we built."`
+				accept
+			label war
+			action
+				set "fake id: salieri total war"
+				payment 1000000
+				"reputation: Pirate" += 50
+				"reputation: Syndicate" -= 25
+			`The rival boss stands so fast his chair falls. "Then bleed," he says, and walks out. The war that follows is short, ugly, and total — and when it ends, there is one family in Syndicate space, and it is Mr. Salieri's. He does not celebrate. He pours two glasses and looks at the empty chair across the table. "Empire Bay is gone," he says. "Now I know why. We never learned to share." He drinks. "But we won. That is also a kind of answer."`
+				accept
+
+mission "Fake ID: A Made Man"
+	name "A made man"
+	description "Mr. Salieri has one more invitation for you, and this one is not dinner. On <destination>, in a small room with no windows, the family gathers. You know what this is. Every man who ever wore a false name dreams of a real one, given by people who mean it."
+	job
+	source
+		government "Syndicate" "Pirate"
+	destination
+		government "Syndicate"
+		distance 2 8
+	to offer
+		not "fake id: navy undercover"
+		not "fake id: salieri betrayed"
+		has "fake id: salieri sitdown"
+		not "fake id: salieri made man"
+	on complete
+		set "fake id: salieri made man"
+		"reputation: Pirate" += 25
+		"reputation: Syndicate" += 25
+		conversation
+			`The room has no windows, no records, and no names that appear in any database. These are the men who decide which Syndicate ports look the other way, and which debts get collected. Mr. Salieri stands at the head of the table. He does not raise his voice. He has never needed to.`
+			`"When this man came to me," he says, "he was wearing a dead man's name and owing a dead man's debt. He could have run. Men run every day; it is the most common thing in the galaxy. Instead he worked. He carried what I asked him to carry. He stood where I asked him to stand. He showed up for the war." He looks around the table. "That is the whole of the law. Everything else is paperwork."`
+			`The ceremony is old, older than spaceflight, older than Empire Bay. Words are spoken that are never written down. Promises are made that outlive the men who make them. Mr. Salieri's hand is steady on your shoulder, and when he speaks again it is only to you. "Every name you have ever worn was printed by someone else. This one is yours. No customs officer can flag it. No database can kill it. It lives where we live." He touches his chest, then yours. "Welcome to the family."`
+				accept
+
+mission "Fake ID: Family Income"
+	landing
+	invisible
+	repeat
+	source
+		government "Syndicate" "Pirate" "Neutral" "Independent"
+	to offer
+		not "fake id: navy undercover"
+		has "fake id: salieri made man"
+		not "fake id: salieri betrayed"
+		random < 10
+		or
+			not "fake id: last passive income"
+			"days since start" - "fake id: last passive income" >= 7
+	on offer
+		"fake id: last passive income" = "days since start" + 1
+		payment 150000
+		dialog `A dockworker you have never seen leaves an envelope in your airlock and is gone before you cycle it open. A made man's cut: 150,000 credits, no note, no signature. The family does not put its name on money.`
+	on accept
+		fail
+

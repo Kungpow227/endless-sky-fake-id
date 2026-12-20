@@ -1,0 +1,256 @@
+# Working for Mr. Salieri: an alternative to paying the dead man's
+# debt. Each job counts toward settling it; three settle it for good.
+# A nod to a certain restaurant in Empire Bay.
+
+mission "Fake ID: A Job for Mr. Salieri (Courier)"
+	name "A job for Mr. Salieri: the courier"
+	description "Mr. Salieri has heard you cannot pay. Mr. Salieri is a reasonable man. He offers work instead: carry a crate to <destination>, ask no questions, and a third of the dead man's debt is forgiven. The crate is unmarked, military-sealed, and stenciled with handling warnings in three languages. It is nerve gas. In Syndicate space, Mr. Salieri's people move what the corporations pretend not to sell, and nerve gas is on that list. If a patrol scans you, the fine is yours. Mr. Salieri regrets this in advance. Work like this is how the debt gets settled; running from his collectors is not."
+	job
+	source
+		government "Pirate" "Syndicate"
+	destination
+		government "Syndicate" "Neutral" "Independent"
+		distance 3 10
+	cargo "nerve gas" 1 1
+	to offer
+		"cargo space" >= 1
+		has "fake id: dead man baggage"
+		not "fake id: collector settled"
+		has "fake id: collector met"
+		not "fake id: salieri betrayed"
+		not "fake id: salieri courier done"
+	on complete
+		set "fake id: salieri courier done"
+		"fake id: debts paid" += 1
+		conversation
+			branch settled
+				"fake id: debts paid" >= 3
+			`The recipient takes the package without a word and hands you an envelope. Inside: a receipt, stamped PAID IN PART, and a note in elegant handwriting. "Mr. Salieri appreciates a man who works. Continue."`
+				accept
+			label settled
+			action
+				clear "fake id: dead man baggage"
+				"fake id: dead man name" = 0
+				"fake id: dead man gender" = 0
+				"fake id: dead man bio" = 0
+				"fake id: dead man residue" = 0
+				"fake id: dead man keepsake" = 0
+				"fake id: dead man jitter" = 0
+			`The recipient takes the package and hands you an envelope. Inside: a receipt stamped PAID IN FULL, and a note in elegant handwriting. "The debt is settled. The dead man owed me money. You owed me nothing, and paid anyway. That is remembered. — S." The baggage is gone. Mr. Salieri's regards, this time, are genuine.`
+				accept
+
+mission "Fake ID: A Job for Mr. Salieri (Intimidation)"
+	name "A job for Mr. Salieri: a conversation"
+	description "Mr. Salieri has a debtor on <destination> who has stopped answering his calls. You will visit. You will be polite. You will mention Mr. Salieri's name exactly once, the way his collector mentioned it to you. A third of the dead man's debt is forgiven. Mr. Salieri does not ask for violence. He asks for presence."
+	job
+	source
+		government "Pirate" "Syndicate"
+	destination
+		government "Republic" "Free Worlds" "Syndicate"
+		distance 3 10
+	to offer
+		has "fake id: dead man baggage"
+		not "fake id: collector settled"
+		has "fake id: collector met"
+		not "fake id: salieri betrayed"
+		not "fake id: salieri intimidation done"
+	on complete
+		set "fake id: salieri intimidation done"
+		"fake id: debts paid" += 1
+		conversation
+			branch settled
+				"fake id: debts paid" >= 3
+			`The debtor goes pale at the name, exactly as you once did. By evening, Mr. Salieri has his money, and you have a receipt stamped PAID IN PART. "You have a gift," the note says. "Presence. Continue."`
+				accept
+			label settled
+			action
+				clear "fake id: dead man baggage"
+				"fake id: dead man name" = 0
+				"fake id: dead man gender" = 0
+				"fake id: dead man bio" = 0
+				"fake id: dead man residue" = 0
+				"fake id: dead man keepsake" = 0
+				"fake id: dead man jitter" = 0
+			`He pays before you finish your coffee. The receipt that reaches you is stamped PAID IN FULL, and under it, in that elegant hand: "The debt is settled. You work like a man who understands consequences. Empire Bay would have suited you. — S." Nobody will come collecting for the dead man again.`
+				accept
+
+mission "Fake ID: A Job for Mr. Salieri (Heist)"
+	name "A job for Mr. Salieri: the driver"
+	description "Mr. Salieri's people are robbing a Syndicate payroll transfer, and they need a driver with a clean record and a ship nobody looks at twice. That is you, wearing a dead man's name. Fly them to <destination> and wait with the engines warm. A third of the debt is forgiven. What could go wrong is a longer list than Mr. Salieri is willing to discuss."
+	job
+	source
+		government "Pirate" "Syndicate"
+	destination
+		government "Syndicate"
+		distance 3 10
+	to offer
+		has "fake id: dead man baggage"
+		not "fake id: collector settled"
+		has "fake id: collector met"
+		not "fake id: salieri betrayed"
+		not "fake id: salieri heist done"
+	on complete
+		set "fake id: salieri heist done"
+		"fake id: debts paid" += 1
+		conversation
+			branch settled
+				"fake id: debts paid" >= 3
+			branch alarm
+				random < 30
+			`The crew comes out walking, not running, which is how you know it went perfectly. Nobody speaks during the flight. At the drop, the leader hands you a receipt stamped PAID IN PART. "Mr. Salieri says you drive like a professional," he says. "He does not say that about anyone."`
+				accept
+			label alarm
+			`The alarm goes up as the crew comes out running. You lift before the hatch seals, burn hard for the jump point, and lose the patrol in the traffic lanes by flying like a man with nothing to lose — which, wearing a dead man's name, you are. The receipt still arrives: PAID IN PART, with a note. "Exciting. Mr. Salieri prefers boring. But he pays his debts, and so, now, do you."`
+				accept
+			label settled
+			action
+				clear "fake id: dead man baggage"
+				"fake id: dead man name" = 0
+				"fake id: dead man gender" = 0
+				"fake id: dead man bio" = 0
+				"fake id: dead man residue" = 0
+				"fake id: dead man keepsake" = 0
+				"fake id: dead man jitter" = 0
+			`No alarm, no running. At the drop the leader counts out nothing, explains nothing, and gives you a receipt stamped PAID IN FULL. The note reads: "The debt is settled. You came to me wearing a dead man's name and you leave wearing your own. Whatever that is worth. — S." For once, the regards are not a threat.`
+				accept
+
+mission "Fake ID: Flagged as Deceased"
+	landing
+	invisible
+	repeat
+	source
+		government "Republic"
+	to offer
+		not "fake id: mutiny undiscovered"
+		has "fake id: dead man baggage"
+		has "fake id: forged identity active"
+		not "fake id: deceased flag cleared"
+		random < 8
+	on offer
+		conversation
+			`The customs officer runs your papers, looks at the screen, looks at you, and laughs. Not unkindly. The laugh of a man who has found the one interesting thing in his shift. He turns the screen around. Your name. Your photograph — the dead man's photograph, close enough. And beneath it, in cheerful red letters: DECEASED. "This isn't you," he says, still smiling. "Your name is flagged in the system as deceased. So." The smile fades. "Who are you really?"`
+			choice
+				`("Clearly a system error. I'm standing right here, aren't I?")`
+					goto bluff
+				`("Mistakes happen. Perhaps we can correct it quietly." [Offer 150,000 credits.])`
+					goto bribe
+				`(Run for the ship.)`
+					goto run
+			label bluff
+			branch believed
+				random < 50
+			action
+				"reputation: Republic" <?= -100
+				clear "fake id: forged identity active"
+				"fake id: identities compromised" += 1
+				"fake id: rename kind" = 3
+				"fake id: rename pending" = 1
+				set "fake id: identity hot"
+				clear "fake id: republic credentials"
+				clear "fake id: free worlds credentials"
+				clear "fake id: syndicate credentials"
+				"reputation: Republic" = "reputation: Republic" * ( 1 - "fake id: premium identity" )
+				"reputation: Free Worlds" = "reputation: Free Worlds" * ( 1 - "fake id: premium identity" )
+				"reputation: Syndicate" = "reputation: Syndicate" * ( 1 - "fake id: premium identity" )
+				"reputation: Merchant" = "reputation: Merchant" * ( 1 - "fake id: premium identity" )
+				"reputation: Militia" = "reputation: Militia" * ( 1 - "fake id: premium identity" )
+				"reputation: Deep" = "reputation: Deep" * ( 1 - "fake id: premium identity" )
+				"reputation: Pirate" = "reputation: Pirate" * ( 1 - "fake id: premium identity" )
+				clear "fake id: premium identity"
+				"fake id: customs record" = 0
+				"fake id: customs scrutiny" = 0
+				clear "fake id: dead man baggage"
+				"fake id: dead man name" = 0
+				"fake id: dead man gender" = 0
+				"fake id: dead man bio" = 0
+				"fake id: dead man residue" = 0
+				"fake id: dead man keepsake" = 0
+				"fake id: dead man jitter" = 0
+			`"Standing right here," he repeats. "So is the death certificate. Filed, stamped, witnessed." He reaches for the alarm with the air of a man whose interesting shift just got better. "You are either a ghost or a fraud, and the Republic does not issue landing permits to either."`
+				launch
+			label believed
+			action
+				set "fake id: deceased flag cleared"
+			`He stares at the screen. He stares at you. He sighs the sigh of a man who has seen the Republic's databases do stranger things. "System error," he mutters, typing. "Third one this month. Some clerk in records owes you an apology." The red letters vanish. DECEASED becomes ACTIVE. Somewhere in the system, a dead man officially comes back to life — and the bounty attached to his name quietly closes, because the Republic does not hunt men its own records say are alive and standing in customs. "Welcome to <planet>," the officer says. "Try not to die again. The paperwork is murder."`
+				accept
+			label bribe
+			branch canpay
+				credits >= 150000
+			action
+				"reputation: Republic" <?= -100
+				clear "fake id: forged identity active"
+				"fake id: identities compromised" += 1
+				"fake id: rename kind" = 3
+				"fake id: rename pending" = 1
+				set "fake id: identity hot"
+				clear "fake id: republic credentials"
+				clear "fake id: free worlds credentials"
+				clear "fake id: syndicate credentials"
+				"reputation: Republic" = "reputation: Republic" * ( 1 - "fake id: premium identity" )
+				"reputation: Free Worlds" = "reputation: Free Worlds" * ( 1 - "fake id: premium identity" )
+				"reputation: Syndicate" = "reputation: Syndicate" * ( 1 - "fake id: premium identity" )
+				"reputation: Merchant" = "reputation: Merchant" * ( 1 - "fake id: premium identity" )
+				"reputation: Militia" = "reputation: Militia" * ( 1 - "fake id: premium identity" )
+				"reputation: Deep" = "reputation: Deep" * ( 1 - "fake id: premium identity" )
+				"reputation: Pirate" = "reputation: Pirate" * ( 1 - "fake id: premium identity" )
+				clear "fake id: premium identity"
+				"fake id: customs record" = 0
+				"fake id: customs scrutiny" = 0
+				clear "fake id: dead man baggage"
+				"fake id: dead man name" = 0
+				"fake id: dead man gender" = 0
+				"fake id: dead man bio" = 0
+				"fake id: dead man residue" = 0
+				"fake id: dead man keepsake" = 0
+				"fake id: dead man jitter" = 0
+			`He looks at the credits. He looks at the screen. He looks at you, and something in his face closes like a door. "You just made this interesting," he says, and reaches for the alarm.`
+				launch
+			label canpay
+			action
+				payment -150000
+				set "fake id: deceased flag cleared"
+			`He does not count the credits where the cameras can see. "Clerical mistake," he says, typing. DECEASED becomes ACTIVE, and the bounty attached to the name closes with it. "Welcome to <planet>. Try not to die again."`
+				accept
+			label run
+			action
+				"reputation: Republic" <?= -100
+				clear "fake id: forged identity active"
+				"fake id: identities compromised" += 1
+				"fake id: rename kind" = 3
+				"fake id: rename pending" = 1
+				set "fake id: identity hot"
+				clear "fake id: republic credentials"
+				clear "fake id: free worlds credentials"
+				clear "fake id: syndicate credentials"
+				"reputation: Republic" = "reputation: Republic" * ( 1 - "fake id: premium identity" )
+				"reputation: Free Worlds" = "reputation: Free Worlds" * ( 1 - "fake id: premium identity" )
+				"reputation: Syndicate" = "reputation: Syndicate" * ( 1 - "fake id: premium identity" )
+				"reputation: Merchant" = "reputation: Merchant" * ( 1 - "fake id: premium identity" )
+				"reputation: Militia" = "reputation: Militia" * ( 1 - "fake id: premium identity" )
+				"reputation: Deep" = "reputation: Deep" * ( 1 - "fake id: premium identity" )
+				"reputation: Pirate" = "reputation: Pirate" * ( 1 - "fake id: premium identity" )
+				clear "fake id: premium identity"
+				"fake id: customs record" = 0
+				"fake id: customs scrutiny" = 0
+				clear "fake id: dead man baggage"
+				"fake id: dead man name" = 0
+				"fake id: dead man gender" = 0
+				"fake id: dead man bio" = 0
+				"fake id: dead man residue" = 0
+				"fake id: dead man keepsake" = 0
+				"fake id: dead man jitter" = 0
+			`You run. The alarm is already sounding before you reach the hatch, and the officer's laugh follows you up the ramp — he is enjoying this. Republic patrol ships are waiting when you lift. Whatever name you were wearing, the Republic has decided it belongs to a dead man, and they intend to make the records accurate.`
+				launch
+		fail
+	npc
+		government "Republic"
+		personality nemesis
+		fleet
+			names "Republic patrol"
+			variant
+				"Gunboat" 2
+				"Frigate" 1
+
+
+# The Salieri questline: unlocks after working off the debt.
+# A family operating out of Syndicate space, the way families

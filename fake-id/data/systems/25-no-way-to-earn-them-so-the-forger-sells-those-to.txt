@@ -1,0 +1,359 @@
+# no way to earn them, so the forger sells those too. Each is a one-time
+# job-board purchase on a pirate world that sets the license condition
+# permanently. A licensed hull never triggers the landing inspection,
+# and the license also lets you buy those ships at Navy shipyards.
+
+mission "Fake ID: Papers Please (Credentialed)"
+	landing
+	invisible
+	repeat
+	source
+		government "Republic"
+	to offer
+		"fake id: customs day" != "days since start"
+		not "fake id: mutiny undiscovered"
+		has "fake id: forged identity active"
+		or
+			has "fake id: republic credentials"
+			has "fake id: syndicate credentials"
+		"outfit (installed): Transponder Spoof" == 0
+		random < 1
+	on offer
+		"fake id: security day" = "days since start"
+		conversation
+			`The officer checks your credentials, spits on the dock plates, and checks them again. "We don't take kindly to strangers round these parts," she says, "and I like a file this tidy even less. Let me see your papers." Everything is in order. "Clean," she says. "Very clean."`
+			choice
+				`(Bluff. Smile like a man with nothing to hide.)`
+					goto bluff
+				`(Offer her a reason to stop asking questions. 100,000 credits.)`
+					goto bribe
+				`(Walk away fast, before she decides to care.)`
+					goto run
+			label bluff
+			branch bluffworks
+				random < 60
+			action
+				payment -50000
+				"reputation: Republic" -= 25
+			`She fines you 50,000 credits for registry irregularities and files a report. Your Republic standing drops. The credentials survive, which is more than can be said for your afternoon.`
+				accept
+			label bluffworks
+			`You mention your service, or your employer, in the flat tone of a man reciting a file. She waves you through. Boredom is a credential of its own.`
+				accept
+			label bribe
+			branch canpay
+				credits >= 100000
+			action
+				payment -50000
+				"reputation: Republic" -= 25
+			`You come up short of a bribe. The fine is 50,000 credits and your Republic standing drops.`
+				accept
+			label canpay
+			action
+				payment -100000
+			`Credits change hands invisibly. "Registry looks fine," she says, to the ceiling. "Welcome to <planet>."`
+				accept
+			label run
+			branch escaped
+				random < 50
+			action
+				clear "fake id: forged identity active"
+				"fake id: identities compromised" += 1
+				"fake id: rename kind" = 3
+				"fake id: rename pending" = 1
+				set "fake id: identity hot"
+				clear "fake id: republic credentials"
+				clear "fake id: free worlds credentials"
+				clear "fake id: syndicate credentials"
+				clear "fake id: dead man baggage"
+				"fake id: dead man name" = 0
+				"fake id: dead man gender" = 0
+				"fake id: dead man bio" = 0
+				"fake id: dead man residue" = 0
+				"fake id: dead man keepsake" = 0
+				"fake id: dead man jitter" = 0
+				"reputation: Republic" = "reputation: Republic" * ( 1 - "fake id: premium identity" )
+				"reputation: Free Worlds" = "reputation: Free Worlds" * ( 1 - "fake id: premium identity" )
+				"reputation: Syndicate" = "reputation: Syndicate" * ( 1 - "fake id: premium identity" )
+				"reputation: Merchant" = "reputation: Merchant" * ( 1 - "fake id: premium identity" )
+				"reputation: Militia" = "reputation: Militia" * ( 1 - "fake id: premium identity" )
+				"reputation: Deep" = "reputation: Deep" * ( 1 - "fake id: premium identity" )
+				"reputation: Pirate" = "reputation: Pirate" * ( 1 - "fake id: premium identity" )
+				clear "fake id: premium identity"
+				"fake id: customs record" = 0
+				"fake id: customs scrutiny" = 0
+				"reputation: Republic" <?= -200
+			`You make it eleven steps. "Stop him." The identity and credentials are burned, and your Republic standing drops to hostile if it was not there already.`
+				accept
+			label escaped
+			`You walk away at a normal pace. Let her wonder. Your file, after all, is in perfect order.`
+				accept
+		fail
+
+mission "Fake ID: Militia Hull Recognized (Credentialed)"
+	landing
+	invisible
+	repeat
+	source
+		government "Free Worlds"
+	to offer
+		"fake id: customs day" != "days since start"
+		has "fake id: hull warning seen"
+		not "fake id: mutiny undiscovered"
+		has "fake id: forged identity active"
+		has "fake id: free worlds credentials"
+		or
+			"ship model: Dreadnought" >= 1
+			"ship model: Skein" >= 1
+		not "license: Militia"
+		not "fake id: registration militia"
+		"outfit (installed): Transponder Spoof" == 0
+		random < 10
+	on offer
+		"fake id: security day" = "days since start"
+		"reputation: Free Worlds" <?= -200
+		clear "fake id: forged identity active"
+		"fake id: identities compromised" += 1
+		"fake id: rename kind" = 3
+		"fake id: rename pending" = 1
+		set "fake id: identity hot"
+		clear "fake id: republic credentials"
+		clear "fake id: free worlds credentials"
+		clear "fake id: syndicate credentials"
+		clear "fake id: dead man baggage"
+		"fake id: dead man name" = 0
+		"fake id: dead man gender" = 0
+		"fake id: dead man bio" = 0
+		"fake id: dead man residue" = 0
+		"fake id: dead man keepsake" = 0
+		"fake id: dead man jitter" = 0
+		"reputation: Republic" = "reputation: Republic" * ( 1 - "fake id: premium identity" )
+		"reputation: Free Worlds" = "reputation: Free Worlds" * ( 1 - "fake id: premium identity" )
+		"reputation: Syndicate" = "reputation: Syndicate" * ( 1 - "fake id: premium identity" )
+		"reputation: Merchant" = "reputation: Merchant" * ( 1 - "fake id: premium identity" )
+		"reputation: Militia" = "reputation: Militia" * ( 1 - "fake id: premium identity" )
+		"reputation: Deep" = "reputation: Deep" * ( 1 - "fake id: premium identity" )
+		"reputation: Pirate" = "reputation: Pirate" * ( 1 - "fake id: premium identity" )
+		clear "fake id: premium identity"
+		"fake id: customs record" = 0
+		"fake id: customs scrutiny" = 0
+		conversation
+			branch firsttime
+				not "fake id: burned before"
+			`Again. Contractor permits do not impress people who know the ship.`
+			`Different dock, same recognition.`
+			`The identity and the contractor credentials are burned, and your Free Worlds standing drops to hostile if it was not there already.`
+				accept
+			label firsttime
+			action
+				set "fake id: burned before"
+			`The Militia officer looks at the ship, not the permits. "I know that hull," she says. "I served on her sister. Where did you get her?"`
+			`A supply contract explains cargo. It does not explain a Militia hull in civilian hands without a Militia license.`
+			`The identity and credentials are burned, and your Free Worlds standing drops to hostile if it was not there already.`
+				accept
+	on accept
+		fail
+
+mission "Fake ID: Militia Hull Recognized (Spoofed) (Credentialed)"
+	landing
+	invisible
+	repeat
+	source
+		government "Free Worlds"
+	to offer
+		"fake id: customs day" != "days since start"
+		has "fake id: hull warning seen"
+		not "fake id: mutiny undiscovered"
+		has "fake id: forged identity active"
+		has "fake id: free worlds credentials"
+		or
+			"ship model: Dreadnought" >= 1
+			"ship model: Skein" >= 1
+		not "license: Militia"
+		not "fake id: registration militia"
+		"outfit (installed): Transponder Spoof" >= 1
+		random < 1
+	on offer
+		"fake id: security day" = "days since start"
+		"reputation: Free Worlds" <?= -200
+		clear "fake id: forged identity active"
+		"fake id: identities compromised" += 1
+		"fake id: rename kind" = 3
+		"fake id: rename pending" = 1
+		set "fake id: identity hot"
+		clear "fake id: republic credentials"
+		clear "fake id: free worlds credentials"
+		clear "fake id: syndicate credentials"
+		clear "fake id: dead man baggage"
+		"fake id: dead man name" = 0
+		"fake id: dead man gender" = 0
+		"fake id: dead man bio" = 0
+		"fake id: dead man residue" = 0
+		"fake id: dead man keepsake" = 0
+		"fake id: dead man jitter" = 0
+		"reputation: Republic" = "reputation: Republic" * ( 1 - "fake id: premium identity" )
+		"reputation: Free Worlds" = "reputation: Free Worlds" * ( 1 - "fake id: premium identity" )
+		"reputation: Syndicate" = "reputation: Syndicate" * ( 1 - "fake id: premium identity" )
+		"reputation: Merchant" = "reputation: Merchant" * ( 1 - "fake id: premium identity" )
+		"reputation: Militia" = "reputation: Militia" * ( 1 - "fake id: premium identity" )
+		"reputation: Deep" = "reputation: Deep" * ( 1 - "fake id: premium identity" )
+		"reputation: Pirate" = "reputation: Pirate" * ( 1 - "fake id: premium identity" )
+		clear "fake id: premium identity"
+		"fake id: customs record" = 0
+		"fake id: customs scrutiny" = 0
+		conversation
+			branch firsttime
+				not "fake id: burned before"
+			`Again. The spoof fools the systems and the permits fool the office. The dock is another matter.`
+			`Somebody here knows that ship. Somebody usually does.`
+			`The identity and credentials are burned, and your Free Worlds standing drops to hostile if it was not there already.`
+				accept
+			label firsttime
+			action
+				set "fake id: burned before"
+			`Automated checks: satisfied. Permits: stamped. Coffee stains: convincing.`
+			`Then a dockworker stops and stares. "That is her," he says. "That is the ship my brother served on."`
+			`No permit covers that. The identity and credentials are burned, and your Free Worlds standing drops to hostile if it was not there already.`
+				accept
+	on accept
+		fail
+
+mission "Fake ID: Pirate Signature (Free Worlds) (Credentialed)"
+	landing
+	invisible
+	repeat
+	source
+		government "Free Worlds"
+	to offer
+		not "fake id: mutiny undiscovered"
+		has "fake id: forged identity active"
+		has "fake id: free worlds credentials"
+		or
+			"ship model: Modified Argosy" >= 1
+			"ship model: Scrapper" >= 1
+			"outfit (installed): Twin Blaster" >= 1
+			"outfit (installed): Twin Modified Blaster" >= 1
+			"outfit (installed): Interference Plating" >= 1
+			"ship model: Scavenger" >= 1
+			"ship model: Warbird" >= 1
+			"outfit (installed): Active Radar Jammer" >= 1
+			"outfit (installed): Barrage Turret" >= 1
+			"outfit (installed): Javelin Turret" >= 1
+			"outfit (installed): Large Interference Emitter" >= 1
+			"outfit (installed): Small Interference Emitter" >= 1
+			"outfit (installed): Intelligent Rocket Cap-Up" >= 1
+			"outfit (installed): RT-II Radiothermal" >= 1
+		"outfit (installed): Transponder Spoof" == 0
+		random < 5
+	on offer
+		conversation
+			`The Militia dockhand looks at your ship, then at your contractor permits, then back at the ship. "That is pirate-yard equipment," she says. "Contractors do not usually need that. Explain."`
+			choice
+				`(Talk. Salvage rights, a cousin in the south, a story for every rivet.)`
+					goto talk
+				`(Pay for the trouble. 75,000 credits.)`
+					goto pay
+				`("I don't have to explain my ship to you.")`
+					goto refuse
+			label talk
+			branch believed
+				random < 60
+			action
+				payment -75000
+				"reputation: Free Worlds" -= 25
+			`She listens without interrupting. "Sure," she says. The fine is 75,000 credits, your Free Worlds standing drops, and the permits do not prevent a note in the records.`
+				accept
+			label believed
+			`Salvage rights, a cousin, a fire, and a quartermaster who will swear you delivered on time. She shrugs. "Get it painted, at least."`
+				accept
+			label pay
+			branch canpay
+				credits >= 75000
+			action
+				payment -150000
+				"reputation: Free Worlds" -= 50
+			`You cannot cover it. The fine is 150,000 credits instead, payable whether you have it or not.`
+				accept
+			label canpay
+			action
+				payment -75000
+			`Seventy-five thousand credits to the port fund. The permits made the conversation shorter, not cheaper.`
+				accept
+			label refuse
+			action
+				payment -150000
+				"reputation: Free Worlds" -= 50
+			`Wrong answer, in the wrong port. The fine is 150,000 credits and your Free Worlds standing drops. The permits survive. Your welcome does not.`
+				accept
+		fail
+
+mission "Fake ID: Pirate Signature (Free Worlds, Spoofed) (Credentialed)"
+	landing
+	invisible
+	repeat
+	source
+		government "Free Worlds"
+	to offer
+		not "fake id: mutiny undiscovered"
+		has "fake id: forged identity active"
+		has "fake id: free worlds credentials"
+		or
+			"ship model: Modified Argosy" >= 1
+			"ship model: Scrapper" >= 1
+			"outfit (installed): Twin Blaster" >= 1
+			"outfit (installed): Twin Modified Blaster" >= 1
+			"outfit (installed): Interference Plating" >= 1
+			"ship model: Scavenger" >= 1
+			"ship model: Warbird" >= 1
+			"outfit (installed): Active Radar Jammer" >= 1
+			"outfit (installed): Barrage Turret" >= 1
+			"outfit (installed): Javelin Turret" >= 1
+			"outfit (installed): Large Interference Emitter" >= 1
+			"outfit (installed): Small Interference Emitter" >= 1
+			"outfit (installed): Intelligent Rocket Cap-Up" >= 1
+			"outfit (installed): RT-II Radiothermal" >= 1
+		"outfit (installed): Transponder Spoof" >= 1
+		random < 1
+	on offer
+		conversation
+			`The spoof fools the systems. The dockhand looks at the pirate-yard equipment, then at your permits. "Contractors," she says, "do not usually fly that."`
+			choice
+				`(Talk. Salvage rights, a cousin in the south, a story for every rivet.)`
+					goto talk
+				`(Pay for the trouble. 75,000 credits.)`
+					goto pay
+				`("I don't have to explain my ship to you.")`
+					goto refuse
+			label talk
+			branch believed
+				random < 60
+			action
+				payment -75000
+				"reputation: Free Worlds" -= 25
+			`She listens without interrupting. "Sure," she says. Fine: 75,000 credits, your Free Worlds standing drops, and a note in the records longer than the fine.`
+				accept
+			label believed
+			`Salvage rights, a cousin, a fire. She shrugs. "Get it painted, at least."`
+				accept
+			label pay
+			branch canpay
+				credits >= 75000
+			action
+				payment -150000
+				"reputation: Free Worlds" -= 50
+			`You cannot cover it. The fine is 150,000 credits instead, payable whether you have it or not.`
+				accept
+			label canpay
+			action
+				payment -75000
+			`Seventy-five thousand credits to the port fund, and the conversation ends.`
+				accept
+			label refuse
+			action
+				payment -150000
+				"reputation: Free Worlds" -= 50
+			`Wrong answer, wrong port. The fine is 150,000 credits and your Free Worlds standing drops.`
+				accept
+		fail
+
+# The Identity Operation: a storyline in five movements.

@@ -1,0 +1,254 @@
+# Mr. Salieri's operation, or refuse and run to him for protection.
+
+mission "Fake ID: The Navy Approach"
+	landing
+	invisible
+	source
+		government "Republic" "Free Worlds" "Neutral" "Independent"
+	to offer
+		not "fake id: mutiny undiscovered"
+		or
+			has "fake id: salieri war"
+			has "fake id: salieri made man"
+		not "fake id: navy approached"
+		not "fake id: salieri betrayed"
+		random < 20
+	on offer
+		set "fake id: navy approached"
+		conversation
+			branch earlyrecruit
+				has "fake id: navy undercover"
+			`The woman waiting by your ship wears no uniform, which is how you know she is Navy. "You are close to Mr. Salieri," she says. "Closer than anyone we have ever placed. We are not here to arrest you. We are here to hire you." The offer, laid out plainly: go undercover inside the family. Feed the Navy what you learn. In return, your name — your real name, whichever one that is — is cleared completely. No flags, no bounties, no dead men. Republic reputation beyond reproach. And as you deliver, the Navy will license you its ships, tier by tier, all the way up — or issue a service allowance for any license you already hold. Finish it, and a decommissioned Cruiser, struck from the Navy list and registered in your cleared name, is yours outright. "Or," she says, "you refuse, and we make sure every Republic port in the galaxy knows exactly who you have been working for. Choose carefully. We do not ask twice."`
+				goto approachchoice
+			label earlyrecruit
+			`The woman waiting by your ship wears no uniform, and this time you recognize her. "You did what I asked," she says. "Good deeds first, then the family table. You are close to Mr. Salieri now — closer than anyone we have ever placed, and you placed yourself." The offer she made at a dock, back when you were only a wanted captain with a second column in your file, is now due: go undercover inside the family, feed the Navy what you learn, and your name is cleared completely. Licenses tier by tier as you deliver, a decommissioned Cruiser at the end of it. "Or," she says, "you decide the family is home now, and we make sure every Republic port knows exactly who you have been working for. You kept your word this far. Choose carefully."`
+			label approachchoice
+			choice
+				`("I'll do it. Clear my name.")`
+					goto agree
+				`("I don't betray family. Do your worst.")`
+					goto refuse
+			label agree
+			action
+				set "fake id: navy undercover"
+				"reputation: Republic" >?= 200
+				clear "fake id: dead man baggage"
+				"fake id: dead man name" = 0
+				"fake id: dead man gender" = 0
+				"fake id: dead man bio" = 0
+				"fake id: dead man residue" = 0
+				"fake id: dead man keepsake" = 0
+				"fake id: dead man jitter" = 0
+				clear "fake id: forged identity active"
+				clear "fake id: republic credentials"
+				clear "fake id: free worlds credentials"
+				clear "fake id: syndicate credentials"
+				"fake id: identities abandoned" += 1
+				"reputation: Republic" = "reputation: Republic" * ( 1 - "fake id: premium identity" )
+				"reputation: Free Worlds" = "reputation: Free Worlds" * ( 1 - "fake id: premium identity" )
+				"reputation: Syndicate" = "reputation: Syndicate" * ( 1 - "fake id: premium identity" )
+				"reputation: Merchant" = "reputation: Merchant" * ( 1 - "fake id: premium identity" )
+				"reputation: Militia" = "reputation: Militia" * ( 1 - "fake id: premium identity" )
+				"reputation: Deep" = "reputation: Deep" * ( 1 - "fake id: premium identity" )
+				"reputation: Pirate" = "reputation: Pirate" * ( 1 - "fake id: premium identity" )
+				clear "fake id: premium identity"
+				"fake id: customs record" = 0
+				"fake id: customs scrutiny" = 0
+			`She almost smiles. "Then welcome back to the living." The paperwork moves faster than you believed possible: flags cleared, bounties closed, your record scrubbed to a shine. Republic officers will salute your name now. All you have to do is betray the old man who poured your wine, one report at a time. The first assignment arrives before you reach your ship.`
+				accept
+			label refuse
+			action
+				set "fake id: navy hunted"
+				clear "fake id: identity changed"
+				"reputation: Republic" <?= -200
+			`"Family," she repeats, like a word in a foreign language. "Then run to your family." By the time you lift, your name is flagged in every Republic system: associate of organized crime, wanted for questioning, reputation in ruins. Every Republic port is hostile ground now. There is exactly one place in the galaxy where that does not matter: Mr. Salieri's world, in Syndicate space, where the old man can make problems disappear. Get there. And whatever you do, don't buy another identity.`
+			`Mr. Salieri buried the last man whose name you wore. If you disappear behind another name now, he'll know exactly what you've done. He'll see it as you abandoning him and the family.`
+			`You have a way out, but it requires you to come to him as yourself. He's the only man who can make this problem disappear.`
+			`Don't run from the people offering to protect you.`
+				launch
+	on accept
+		fail
+
+mission "Fake ID: Undercover Report (Routes)"
+	name "Undercover report: the routes"
+	description "Your Navy handler wants Mr. Salieri's smuggling routes through Syndicate space: schedules, ports, cargo. You know them because you flew them. Deliver the report to <destination> and the Navy grants you a Navy license — legal access to Republic military hulls, earned the hard way. If you already hold that license, the Navy issues a 2,400,000-credit service allowance instead. The old man's trust, converted to tonnage."
+	job
+	source
+		government "Republic" "Neutral" "Independent"
+	destination
+		government "Republic"
+		distance 2 8
+	to offer
+		has "fake id: navy undercover"
+		or
+			has "fake id: salieri war"
+			has "fake id: salieri made man"
+		not "fake id: undercover routes"
+	on complete
+		set "fake id: undercover routes"
+		"reputation: Republic" += 25
+		conversation
+			branch allowance
+				has "license: Navy"
+			action
+				set "license: Navy"
+			`The handler reads the report without expression. "Routes, schedules, cargo. This will hurt him." She slides the license across the table: Navy, in your cleared name, legal as sunlight. "Keep delivering, and the ships get bigger." You try not to think about the restaurant, or the wine.`
+				accept
+			label allowance
+			action
+				payment 2400000
+			`The handler reads the report without expression. "Routes, schedules, cargo. This will hurt him." She checks your file and pauses. "Hold on. You already have a Navy operating license?" A beat. "Well, that saves us some paperwork. Since you're already licensed, we'll issue a service allowance instead." 2,400,000 credits, transferred before you stand up. "Keep delivering, and the ships get bigger." You try not to think about the restaurant, or the wine.`
+				accept
+
+mission "Fake ID: Undercover Report (Accounts)"
+	name "Undercover report: the accounts"
+	description "The Navy wants the family's accounts: which Syndicate executives take Mr. Salieri's money, which ports look the other way. Deliver it to <destination> and earn an Auxiliary license — or, if you already hold one, a 6,400,000-credit service allowance. Each report is a knife. Each license is a bigger ship. That is the exchange rate of betrayal, and you agreed to it."
+	job
+	source
+		government "Republic" "Neutral" "Independent"
+	destination
+		government "Republic"
+		distance 2 8
+	to offer
+		has "fake id: undercover routes"
+		not "fake id: undercover accounts"
+	on complete
+		set "fake id: undercover accounts"
+		"reputation: Republic" += 25
+		conversation
+			branch allowance
+				has "license: Navy Auxiliary"
+			action
+				set "license: Navy Auxiliary"
+			`Names, accounts, bribes. The handler nods slowly. "Executives will fall for this." The Auxiliary license changes hands. You do not ask whether anyone in Syndicate space has noticed your absence. You already know the answer.`
+				accept
+			label allowance
+			action
+				payment 6400000
+			`Names, accounts, bribes. The handler nods slowly. "Executives will fall for this." She checks your file and pauses. "Hold on. You already have a Navy Auxiliary operating license?" A beat. "Well, that saves us some paperwork. Since you're already licensed, we'll issue a service allowance instead." 6,400,000 credits, no duplicate paper. You do not ask whether anyone in Syndicate space has noticed your absence. You already know the answer.`
+				accept
+
+mission "Fake ID: Undercover Report (The Family)"
+	name "Undercover report: the family"
+	description "The Navy wants the family itself: names, structure, the sit-down, the war, who stood where and who ordered what. Everything you were trusted with, written down for the people Mr. Salieri spent forty years outrunning. Deliver it to <destination> for a Cruiser license — or, if you already hold one, an 8,000,000-credit service allowance. There is no version of this where you are still family afterward."
+	job
+	source
+		government "Republic" "Neutral" "Independent"
+	destination
+		government "Republic"
+		distance 2 8
+	to offer
+		has "fake id: undercover accounts"
+		not "fake id: undercover family"
+	on complete
+		set "fake id: undercover family"
+		"reputation: Republic" += 25
+		conversation
+			branch allowance
+				has "license: Navy Cruiser"
+			action
+				set "license: Navy Cruiser"
+			`The handler reads it twice. "This ends him," she says quietly. "You understand that." The Cruiser license is heavy in your hand. You think about a small restaurant, and an old man touching his chest, then yours. It is all in a Navy file now.`
+				accept
+			label allowance
+			action
+				payment 8000000
+			`The handler reads it twice. "This ends him," she says quietly. "You understand that." She checks your file and pauses. "Hold on. You already have a Navy Cruiser operating license?" A beat. "Well, that saves us some paperwork. Since you're already licensed, we'll issue a service allowance instead." 8,000,000 credits. The money is heavy in a different way. You think about a small restaurant, and an old man touching his chest, then yours. It is all in a Navy file now.`
+				accept
+
+mission "Fake ID: Undercover Report (Salieri)"
+	name "Undercover report: Salieri"
+	description "The final report. Everything: Mr. Salieri's movements, his restaurant, his habits, the hour he pours the wine and the chair he leaves empty. The Navy will move within the week. Deliver it to <destination> and earn a Carrier license — the largest hull the Republic licenses to anyone — or, if you already hold one, a 12,000,000-credit service allowance. Either way, the primary reward is a ship: a decommissioned Navy Cruiser, struck from the fleet list and transferred to you outright, registered in your cleared name with her whole service history intact. Your name is clear, your reputation is spotless, and the price was an old man who trusted you."
+	job
+	source
+		government "Republic" "Neutral" "Independent"
+	destination
+		government "Republic"
+		distance 2 8
+	to offer
+		has "fake id: undercover family"
+		not "fake id: undercover salieri"
+	on complete
+		clear "fake id: buccaneer-bay protected"
+		clear "fake id: freedom protected"
+		clear "fake id: zenith protected"
+		clear "fake id: bloodsea protected"
+		clear "fake id: haven protected"
+		clear "fake id: thule protected"
+		clear "fake id: new-tortuga protected"
+		clear "fake id: albatross protected"
+		clear "fake id: greenrock protected"
+		clear "fake id: stormhold protected"
+		clear "fake id: deadmans cove protected"
+		clear "fake id: covert protected"
+		clear "fake id: gienah protected"
+		set "fake id: undercover salieri"
+		"reputation: Republic" += 50
+		clear "fake id: salieri made man"
+		set "fake id: salieri betrayed"
+		"reputation: Pirate" <?= -100
+		"reputation: Syndicate" <?= -100
+		"reputation: Salieri Family" <?= -100
+		conversation
+			branch allowance
+				has "license: Navy Carrier"
+			action
+				set "license: Navy Carrier"
+			`It is done within the week, the way she promised. The restaurant is raided at dinner. The family scatters. Mr. Salieri is taken alive, because men like him are worth more alive, and the last thing the cameras catch is his face, calm, unsurprised — a man who buried a dead debtor and watched a living one choose. Your Carrier license arrives by courier. Republic officers salute your name. Pirates cross the street to avoid it. You are exactly who your papers say you are, and it cost exactly what it cost.`
+				goto transfer
+			label allowance
+			action
+				payment 12000000
+			`It is done within the week, the way she promised. The restaurant is raided at dinner. The family scatters. Mr. Salieri is taken alive, because men like him are worth more alive, and the last thing the cameras catch is his face, calm, unsurprised — a man who buried a dead debtor and watched a living one choose. Your handler checks your file and pauses. "Hold on. You already have a Navy Carrier operating license?" A beat. "Well, that saves us some paperwork. Since you're already licensed, we'll issue a service allowance instead." 12,000,000 credits. Republic officers salute your name. Pirates cross the street to avoid it. You are exactly who your papers say you are, and it cost exactly what it cost.`
+			label transfer
+			action
+				give ship "Cruiser" "Second Verdict"
+				set "fake id: second verdict"
+			`Then the handler takes you down to the docks, where the real payment is waiting under floodlights: a Cruiser, decommissioned and struck from the Navy list, her name freshly painted on the hull — Second Verdict. "Surplus disposal," she says. "Perfectly legal, and perfectly yours." The transfer papers are the opposite of everything you used to buy: no forged entry, no cousin in a licensing office, no story that needs telling. Her registry shows the whole chain in the open — commissioned, served, decommissioned, sold out of service, and now registered in your cleared name. Any officer in any Republic port can run her history and find exactly what happened, because for once, exactly what happened is allowed. "She is not a license," the handler says. "She is a ship. Try to deserve her."`
+				accept
+
+mission "Fake ID: Salieri's Protection"
+	landing
+	invisible
+	source
+		government "Syndicate"
+	to offer
+		not "fake id: mutiny undiscovered"
+		has "fake id: navy hunted"
+		not "fake id: identity changed"
+		not "fake id: salieri betrayed"
+	on offer
+		clear "fake id: navy hunted"
+		"reputation: Republic" >?= 0
+		conversation
+			`The restaurant is small, perfect, and guarded like a mint. Mr. Salieri pours two glasses before you say a word. "The Navy asked you to betray me," he says. It is not a question. "And you refused, and ran to me with their flag on your name." He studies you the way he studied you across this table the first time. "Do you know what that makes you?" He slides a phone across the table and makes one call. You catch only his side: a name, a file number — yours — and then, almost gently, a second name. A Navy admiral's. A debt from thirty years ago, a scandal buried, a favor banked when both men were young and the admiral was nobody. Ninety seconds. He hangs up. By morning, the flag is gone: the file closed by an admiral's own hand, the questioning order withdrawn, your name scrubbed from every Republic system as a clerical error. The Navy does not forget. But it can be reminded of what it owes. "Family," he says, refilling your glass. "That is what it makes you. Eat. You look like a man who has been running."`
+				accept
+	on accept
+		fail
+
+mission "Fake ID: Runner to Salieri"
+	landing
+	invisible
+	source
+		government "Syndicate" "Pirate" "Neutral" "Independent" "Republic" "Free Worlds"
+	to offer
+		not "fake id: mutiny undiscovered"
+		has "fake id: navy hunted"
+		has "fake id: identity changed"
+		not "fake id: salieri runner"
+	on offer
+		set "fake id: salieri runner"
+		set "fake id: salieri betrayed"
+		clear "fake id: salieri made man"
+		clear "fake id: navy hunted"
+		conversation
+			`So you chose to disappear.`
+			`All you had to do was come to him as yourself. Instead, you bought another name and walked away.`
+			`Mr. Salieri knows. He isn't going to chase you, and he isn't going to offer you another chance. The family's door is closed.`
+			`Your old debts may be gone, and the Navy may no longer know who you are, but don't mistake that for forgiveness.`
+			`He would have made everything disappear. That's what family does.`
+			`But you've made it clear you don't want to be family.`
+				accept
+	on accept
+		fail
+

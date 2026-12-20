@@ -1,0 +1,317 @@
+# Ship registration: a clean registry entry for one hull class,
+# bought from the forger's network. If a landing inspection would
+# recognize that hull, the registration answers for you once, then
+# it is spent. Cheaper than a license, because it does not last.
+
+mission "Fake ID: Registration Navy"
+	name "Clean registration: Navy"
+	description "The forger's network can enter a Navy hull into the Republic registry under your name: a real entry in the real database. 500,000 credits. If a landing inspection in Republic space would recognize that hull, the registration answers for you once, and is then flagged and spent. It does not cover any other unlicensed hull in your fleet, and it is not a license. A license is permanent. This works one time."
+	job
+	repeat
+	source
+		government "Pirate"
+	to offer
+		or
+			"ship model: Rainmaker" >= 1
+			"ship model: Gunboat" >= 1
+			"ship model: Lance" >= 1
+			"ship model: Dropship" >= 1
+			"ship model: Frigate" >= 1
+		not "fake id: operation sold"
+		not "fake id: operation destroyed"
+		has "fake id: used clean slate"
+		not "fake id: registration navy"
+		credits >= 500000
+	to complete
+		credits >= 500000
+	on complete
+		payment -500000
+		set "fake id: registration navy"
+		dialog `The forger shows you the registry entry on a screen that officially does not exist. Your name. A Navy hull. Clean. "One inspection," he says. "It answers once. After that the entry is flagged and the story is over. Do not waste it on a routine landing if you can help it."`
+
+mission "Fake ID: Registration Navy Auxiliary"
+	name "Clean registration: Navy Auxiliary"
+	description "The forger's network can enter a Navy Auxiliary hull into the Republic registry under your name: a real entry in the real database. 1,500,000 credits. If a landing inspection in Republic space would recognize that hull, the registration answers for you once, and is then flagged and spent. It does not cover any other unlicensed hull in your fleet, and it is not a license. A license is permanent. This works one time."
+	job
+	repeat
+	source
+		government "Pirate"
+	to offer
+		"ship model: Auxiliary" >= 1
+		not "fake id: operation sold"
+		not "fake id: operation destroyed"
+		has "fake id: used clean slate"
+		not "fake id: registration navy auxiliary"
+		credits >= 1500000
+	to complete
+		credits >= 1500000
+	on complete
+		payment -1500000
+		set "fake id: registration navy auxiliary"
+		dialog `The forger shows you the registry entry on a screen that officially does not exist. Your name. A Navy Auxiliary hull. Clean. "One inspection," he says. "It answers once. After that the entry is flagged and the story is over. Do not waste it on a routine landing if you can help it."`
+
+mission "Fake ID: Registration Navy Cruiser"
+	name "Clean registration: Navy Cruiser"
+	description "The forger's network can enter a Navy Cruiser hull into the Republic registry under your name: a real entry in the real database. 2,000,000 credits. If a landing inspection in Republic space would recognize that hull, the registration answers for you once, and is then flagged and spent. It does not cover any other unlicensed hull in your fleet, and it is not a license. A license is permanent. This works one time."
+	job
+	repeat
+	source
+		government "Pirate"
+	to offer
+		"ship model: Cruiser" >= 1
+		not "fake id: operation sold"
+		not "fake id: operation destroyed"
+		has "fake id: used clean slate"
+		not "fake id: registration navy cruiser"
+		credits >= 2000000
+	to complete
+		credits >= 2000000
+	on complete
+		payment -2000000
+		set "fake id: registration navy cruiser"
+		dialog `The forger shows you the registry entry on a screen that officially does not exist. Your name. A Navy Cruiser hull. Clean. "One inspection," he says. "It answers once. After that the entry is flagged and the story is over. Do not waste it on a routine landing if you can help it."`
+
+mission "Fake ID: Registration Navy Carrier"
+	name "Clean registration: Navy Carrier"
+	description "The forger's network can enter a Navy Carrier hull into the Republic registry under your name: a real entry in the real database. 3,000,000 credits. If a landing inspection in Republic space would recognize that hull, the registration answers for you once, and is then flagged and spent. It does not cover any other unlicensed hull in your fleet, and it is not a license. A license is permanent. This works one time."
+	job
+	repeat
+	source
+		government "Pirate"
+	to offer
+		"ship model: Carrier" >= 1
+		not "fake id: operation sold"
+		not "fake id: operation destroyed"
+		has "fake id: used clean slate"
+		not "fake id: registration navy carrier"
+		credits >= 3000000
+	to complete
+		credits >= 3000000
+	on complete
+		payment -3000000
+		set "fake id: registration navy carrier"
+		dialog `The forger shows you the registry entry on a screen that officially does not exist. Your name. A Navy Carrier hull. Clean. "One inspection," he says. "It answers once. After that the entry is flagged and the story is over. Do not waste it on a routine landing if you can help it."`
+
+mission "Fake ID: Registration Militia"
+	name "Clean registration: Militia"
+	description "The forger's network can enter a Militia hull into the Free Worlds registry under your name: a real entry in the real database. 750,000 credits. If a landing inspection in Free Worlds space would recognize that hull, the registration answers for you once, and is then flagged and spent. It does not cover any other unlicensed hull in your fleet, and it is not a license. A license is permanent. This works one time."
+	job
+	repeat
+	source
+		government "Pirate"
+	to offer
+		or
+			"ship model: Dreadnought" >= 1
+			"ship model: Skein" >= 1
+		not "fake id: operation sold"
+		not "fake id: operation destroyed"
+		has "fake id: used clean slate"
+		not "fake id: registration militia"
+		credits >= 750000
+	to complete
+		credits >= 750000
+	on complete
+		payment -750000
+		set "fake id: registration militia"
+		dialog `The forger shows you the registry entry on a screen that officially does not exist. Your name. A Militia hull. Clean. "One inspection," he says. "It answers once. After that the entry is flagged and the story is over. Do not waste it on a routine landing if you can help it."`
+
+
+mission "Fake ID: Registration Answers (Navy)"
+	landing
+	invisible
+	repeat
+	source
+		government "Republic"
+	to offer
+		has "fake id: hull warning seen"
+		not "fake id: mutiny undiscovered"
+		not "fake id: operation sold"
+		not "fake id: operation destroyed"
+		has "fake id: forged identity active"
+		has "fake id: registration navy"
+		or
+			"ship model: Rainmaker" >= 1
+			"ship model: Gunboat" >= 1
+			"ship model: Lance" >= 1
+			"ship model: Combat Drone" >= 1
+			"ship model: Surveillance Drone" >= 1
+			"ship model: Dropship" >= 1
+			"ship model: Frigate" >= 1
+		not "license: Navy"
+		or
+			and
+				"outfit (installed): Transponder Spoof" == 0
+				not "fake id: premium identity"
+				not "fake id: republic credentials"
+				not "fake id: free worlds credentials"
+				random < 50
+			and
+				"outfit (installed): Transponder Spoof" >= 1
+				not "fake id: premium identity"
+				random < 15
+			and
+				or
+					has "fake id: premium identity"
+					has "fake id: republic credentials"
+					has "fake id: free worlds credentials"
+				random < 10
+	on offer
+		clear "fake id: registration navy"
+		dialog `The landing officer stops at your ship and runs the hull registry twice. "Navy hull," she says slowly. Then the registry answers: your name, a clean entry, everything in order. "My mistake. Welcome to <planet>." Somewhere in a database, a flag attaches itself to that entry. It will not answer twice.`
+	on accept
+		fail
+
+mission "Fake ID: Registration Answers (Navy Auxiliary)"
+	landing
+	invisible
+	repeat
+	source
+		government "Republic"
+	to offer
+		has "fake id: hull warning seen"
+		not "fake id: mutiny undiscovered"
+		not "fake id: operation sold"
+		not "fake id: operation destroyed"
+		has "fake id: forged identity active"
+		has "fake id: registration navy auxiliary"
+		"ship model: Auxiliary" >= 1
+		not "license: Navy Auxiliary"
+		or
+			and
+				"outfit (installed): Transponder Spoof" == 0
+				not "fake id: premium identity"
+				not "fake id: republic credentials"
+				not "fake id: free worlds credentials"
+				random < 50
+			and
+				"outfit (installed): Transponder Spoof" >= 1
+				not "fake id: premium identity"
+				random < 15
+			and
+				or
+					has "fake id: premium identity"
+					has "fake id: republic credentials"
+					has "fake id: free worlds credentials"
+				random < 10
+	on offer
+		clear "fake id: registration navy auxiliary"
+		dialog `The officer runs the Auxiliary's registry twice, frowning. Your name comes back clean. "My mistake," she says. "Welcome to <planet>." The entry is flagged now. It will not answer twice.`
+	on accept
+		fail
+
+mission "Fake ID: Registration Answers (Navy Cruiser)"
+	landing
+	invisible
+	repeat
+	source
+		government "Republic"
+	to offer
+		has "fake id: hull warning seen"
+		not "fake id: mutiny undiscovered"
+		not "fake id: operation sold"
+		not "fake id: operation destroyed"
+		has "fake id: forged identity active"
+		has "fake id: registration navy cruiser"
+		"ship model: Cruiser" >= 1
+		not "license: Navy Cruiser"
+		or
+			and
+				"outfit (installed): Transponder Spoof" == 0
+				not "fake id: premium identity"
+				not "fake id: republic credentials"
+				not "fake id: free worlds credentials"
+				random < 50
+			and
+				"outfit (installed): Transponder Spoof" >= 1
+				not "fake id: premium identity"
+				random < 15
+			and
+				or
+					has "fake id: premium identity"
+					has "fake id: republic credentials"
+					has "fake id: free worlds credentials"
+				random < 10
+	on offer
+		clear "fake id: registration navy cruiser"
+		dialog `The officer runs the Cruiser's registry three times. Your name comes back clean every time. "My mistake," she says, in the tone of a woman who does not believe it and cannot prove otherwise. The entry is flagged now.`
+	on accept
+		fail
+
+mission "Fake ID: Registration Answers (Navy Carrier)"
+	landing
+	invisible
+	repeat
+	source
+		government "Republic"
+	to offer
+		has "fake id: hull warning seen"
+		not "fake id: mutiny undiscovered"
+		not "fake id: operation sold"
+		not "fake id: operation destroyed"
+		has "fake id: forged identity active"
+		has "fake id: registration navy carrier"
+		"ship model: Carrier" >= 1
+		not "license: Navy Carrier"
+		or
+			and
+				"outfit (installed): Transponder Spoof" == 0
+				not "fake id: premium identity"
+				not "fake id: republic credentials"
+				not "fake id: free worlds credentials"
+				random < 50
+			and
+				"outfit (installed): Transponder Spoof" >= 1
+				not "fake id: premium identity"
+				random < 15
+			and
+				or
+					has "fake id: premium identity"
+					has "fake id: republic credentials"
+					has "fake id: free worlds credentials"
+				random < 10
+	on offer
+		clear "fake id: registration navy carrier"
+		dialog `The officer stares at the Carrier, runs the registry, then calls a supervisor, who runs it again. Your name comes back clean. "Welcome to <planet>," the supervisor says, like the words cost him something. The entry is flagged now. It will not answer twice.`
+	on accept
+		fail
+
+mission "Fake ID: Registration Answers (Militia)"
+	landing
+	invisible
+	repeat
+	source
+		government "Free Worlds"
+	to offer
+		has "fake id: hull warning seen"
+		not "fake id: mutiny undiscovered"
+		not "fake id: operation sold"
+		not "fake id: operation destroyed"
+		has "fake id: forged identity active"
+		has "fake id: registration militia"
+		or
+			"ship model: Dreadnought" >= 1
+			"ship model: Skein" >= 1
+		not "license: Militia"
+		or
+			and
+				"outfit (installed): Transponder Spoof" == 0
+				not "fake id: premium identity"
+				not "fake id: republic credentials"
+				not "fake id: free worlds credentials"
+				random < 50
+			and
+				"outfit (installed): Transponder Spoof" >= 1
+				not "fake id: premium identity"
+				random < 15
+			and
+				or
+					has "fake id: premium identity"
+					has "fake id: republic credentials"
+					has "fake id: free worlds credentials"
+				random < 10
+	on offer
+		clear "fake id: registration militia"
+		dialog `The Militia dockhand stops at your ship. "That is a Militia hull," she says. Then she checks the registry, and your name comes back clean. She looks at the screen, then at you. "Huh. Welcome home, I guess." The entry is flagged now.`
+	on accept
+		fail
+

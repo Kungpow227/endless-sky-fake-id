@@ -1,0 +1,159 @@
+# Unlocks after the player has used a clean slate and bought
+# reputation from the broker at least twice.
+
+mission "Fake ID: A Pattern in the Papers"
+	name "A pattern in the papers"
+	description "You have bought identities and reputation from the forger and the broker. You have not asked who supplies them. A Syndicate clerk on <destination> has noticed a pattern: registry entries, service records, and corporate identities with the same invisible fingerprints. The broker is paying you 300,000 credits to hear what she knows before anyone else does."
+	job
+	source
+		government "Pirate" "Freehold" "Salieri Family"
+	destination
+		government "Syndicate"
+		distance 3 10
+	to offer
+		has "fake id: used clean slate"
+		"fake id: broker purchases" >= 2
+		not "fake id: operation discovered"
+	on complete
+		payment 300000
+		set "fake id: operation discovered"
+		conversation
+			`The clerk is frightened in the specific way of people who have understood something too large. She shows you the pattern: thousands of identities, manufactured over decades, in every government in human space. "It is not a forger," she whispers. "It is not even a network. It is an industry. Everyone you have bought from is retail."`
+				accept
+
+mission "Fake ID: Following the Paper"
+	name "Following the paper"
+	description "The clerk's pattern points to a records facility on <destination>: officially a data archive, unofficially something else. The broker wants you to look. The forger wants you to look away. Both are nervous, which is informative. There is no payment attached to this. Curiosity is doing the work."
+	job
+	source
+		government "Pirate" "Freehold" "Salieri Family"
+	destination
+		government "Neutral" "Independent" "Republic"
+		distance 3 10
+	to offer
+		has "fake id: operation discovered"
+		not "fake id: operation facility"
+	on complete
+		set "fake id: operation facility"
+		conversation
+			`The facility is unmarked and guarded like a mint. Through a service entrance left carelessly open — or carefully open — you glimpse printers, servers, and filing cabinets stretching further than the building should allow. A man in a plain suit watches from a doorway. He reaches for a comm. "Tell her the customer has found the factory."`
+				accept
+
+mission "Fake ID: The Architect"
+	name "The Architect"
+	description "An invitation, delivered by hand, no return address: the person who runs the identity operation wants to meet the customer who found the factory. <destination>. Come alone, come curious. She has not said what she wants. People who run operations like hers rarely put that in writing."
+	job
+	source
+		government "Pirate" "Freehold" "Salieri Family"
+	destination
+		government "Pirate"
+		distance 2 8
+	to offer
+		has "fake id: operation facility"
+		not "fake id: operation met architect"
+	on complete
+		set "fake id: operation met architect"
+		conversation
+			`She is older than you expected, and calmer. "I built this," she says, gesturing at nothing, meaning everything. "Forty years. Every forger you have met, every broker — retail. I am wholesale." She studies you. "You are one of my better products. That is why you get a choice nobody else gets."`
+				accept
+
+mission "Fake ID: The Choice"
+	name "The choice"
+	description "The Architect is retiring, or dying, or testing you. The operation needs a future and she has decided you are part of deciding it. Go to <destination> and choose: take control, sell it to the authorities, destroy the database, or become her broker. Each choice pays differently, in money or standing. None of them is reversible."
+	job
+	source
+		government "Pirate" "Freehold" "Salieri Family"
+	destination
+		government "Pirate"
+		distance 2 8
+	to offer
+		has "fake id: operation met architect"
+		not "fake id: operation ended"
+	on complete
+		set "fake id: operation ended"
+		conversation
+			`"Well?" the Architect says. "You have worn my work. You have bought it and hidden behind it. Now decide what it becomes."`
+			choice
+				`("I'll take control. The factory answers to me now.")`
+					goto control
+				`("The authorities will pay more than you ever did. I'm selling.")`
+					goto sell
+				`("Burn it. The database, the records, all of it.")`
+					goto destroy
+				`("Make me your broker. Your face stays hidden. Mine becomes the door.")`
+					goto broker
+			label control
+			action
+				set "fake id: operation control"
+				"reputation: Pirate" += 50
+				"reputation: Syndicate" += 25
+			`She laughs, genuinely, for the first time. "That is exactly what I said, forty years ago." The keys change hands: accounts, contacts, printers, debts. Pirates and the Syndicate will think better of you for it, and the operation will pay you a cut when it can. So will the target on your back, in its own way.`
+				accept
+			label sell
+			action
+				set "fake id: operation sold"
+				payment 5000000
+				"reputation: Republic" += 100
+				clear "fake id: forged identity active"
+				"fake id: identities compromised" += 1
+				"fake id: rename kind" = 3
+				"fake id: rename pending" = 1
+				set "fake id: identity hot"
+				clear "fake id: republic credentials"
+				clear "fake id: free worlds credentials"
+				clear "fake id: syndicate credentials"
+				"fake id: identities abandoned" += 1
+				"reputation: Republic" = "reputation: Republic" * ( 1 - "fake id: premium identity" )
+				"reputation: Free Worlds" = "reputation: Free Worlds" * ( 1 - "fake id: premium identity" )
+				"reputation: Syndicate" = "reputation: Syndicate" * ( 1 - "fake id: premium identity" )
+				"reputation: Merchant" = "reputation: Merchant" * ( 1 - "fake id: premium identity" )
+				"reputation: Militia" = "reputation: Militia" * ( 1 - "fake id: premium identity" )
+				"reputation: Deep" = "reputation: Deep" * ( 1 - "fake id: premium identity" )
+				"reputation: Pirate" = "reputation: Pirate" * ( 1 - "fake id: premium identity" )
+				clear "fake id: premium identity"
+				"fake id: customs record" = 0
+				"fake id: customs scrutiny" = 0
+				clear "fake id: dead man baggage"
+				"fake id: dead man name" = 0
+				"fake id: dead man gender" = 0
+				"fake id: dead man bio" = 0
+				"fake id: dead man residue" = 0
+				"fake id: dead man keepsake" = 0
+				"fake id: dead man jitter" = 0
+			`Her expression does not change. "Everyone sells, eventually." Republic investigators pay you 5,000,000 credits, and your Republic standing improves sharply. The forgers scatter, the broker disappears, and your own manufactured identity is burned in the process. You are rich, and considerably more findable than you were.`
+				accept
+			label destroy
+			action
+				set "fake id: operation destroyed"
+				"reputation: Pirate" -= 50
+			`She watches you burn forty years of records without flinching. "Thousands of people just became nobody," she says, as the servers die. "Defectors. Witnesses. The desperate." She walks into the smoke and does not come out the other side, or perhaps she does, under a name nobody will check. Pirates will not thank you for this. Your own identity, for the moment, still works.`
+				accept
+			label broker
+			action
+				set "fake id: operation broker"
+				"reputation: Pirate" += 25
+				"reputation: Syndicate" += 50
+			`She nods slowly. "The door," she repeats. "Yes. That suits you." From now on, every identity, every reputation, every license sold in human space passes through your hands first. The forgers answer to you. The broker answers to you. Mr. Salieri sends his regards, and means them. You did not take the factory. You became its face — which, in this business, is the same as owning it.`
+				accept
+
+mission "Fake ID: Operation Income"
+	landing
+	invisible
+	repeat
+	source
+		government "Pirate" "Syndicate" "Neutral" "Independent"
+	to offer
+		or
+			has "fake id: operation control"
+			has "fake id: operation broker"
+		random < 10
+		or
+			not "fake id: last passive income"
+			"days since start" - "fake id: last passive income" >= 7
+	on offer
+		"fake id: last passive income" = "days since start" + 1
+		payment 250000
+		dialog `A courier finds you on the dock with a plain envelope and no questions. Your cut: 250,000 credits. Identities sold, reputations polished, licenses issued. The factory hums along without you and pays for the privilege.`
+	on accept
+		fail
+
