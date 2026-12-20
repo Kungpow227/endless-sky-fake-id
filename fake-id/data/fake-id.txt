@@ -130906,7 +130906,7 @@ mission "Fake ID: Captives for Ransom"
 		government "Pirate" "Salieri Family" "Syndicate"
 		distance 1 6
 	to offer
-		outfit "Brig" >= 1
+		"outfit: Brig" >= 1
 		"reputation: Pirate" >= 10
 		"fake id: captives" >= 1
 		not "fake id: captain in brig"
@@ -134559,7 +134559,7 @@ mission "Fake ID: Boarding Captives"
 	source
 		not attributes "automaton"
 	to offer
-		outfit "Brig" >= 1
+		"outfit: Brig" >= 1
 		random < 10
 	on offer
 		"fake id: captives" += 1
@@ -134577,7 +134577,7 @@ mission "Fake ID: Slave Market"
 	source
 		government "Pirate" "Salieri Family"
 	to offer
-		outfit "Brig" >= 1
+		"outfit: Brig" >= 1
 		credits >= 35000
 	on accept
 		conversation
@@ -134639,7 +134639,7 @@ mission "Fake ID: Keep Captives"
 	source
 		government "Pirate" "Salieri Family"
 	to offer
-		outfit "Brig" >= 1
+		"outfit: Brig" >= 1
 		"fake id: captives" >= 1
 	on accept
 		conversation
@@ -137301,7 +137301,7 @@ mission "Fake ID: Sell Captives"
 	source
 		government "Pirate" "Salieri Family"
 	to offer
-		outfit "Brig" >= 1
+		"outfit: Brig" >= 1
 		"fake id: captives" >= 1
 	on accept
 		conversation
@@ -137353,7 +137353,7 @@ mission "Fake ID: Sell The Captain"
 	source
 		government "Pirate" "Salieri Family"
 	to offer
-		outfit "Brig" >= 1
+		"outfit: Brig" >= 1
 		has "fake id: captain in brig"
 		not "fake id: captain sale declined"
 	on accept
