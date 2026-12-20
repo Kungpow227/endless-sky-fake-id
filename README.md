@@ -1,8 +1,8 @@
-# Fake ID 1.0.3 beta
+# Fake ID 1.0.4 beta
 
 **Buy a new name, inherit a dead person's life, or disappear.**
 
-An identity-forgery plugin for **Endless Sky 0.11.4** — 597 missions,
+An identity-forgery plugin for **Endless Sky 0.11.4** — 752 missions,
 two alternative starts, two new governments. Reputation in vanilla is
 forever. Here, names are bought and sold — and every name has a price,
 a past, and people who remember it.
@@ -88,6 +88,15 @@ a past, and people who remember it.
   hauls of 12+ jumps between pirate ports pay 1,000,000, and
   cross-map runs of 20+ jumps through hostile space pay 1,400,000
   with a 30% chance someone was waiting for you.
+- **Customs.** Every landing with illegal goods aboard — smuggling
+  cargo, brig captives, nerve gas — rolls inspection, weighted by
+  government and by the name you're wearing: an Immaculate name and a
+  Transponder Spoof talk their way past; a flagged name draws eyes.
+  Caught means a scene — bluff, bribe, run, or submit — and catches
+  build a rap sheet under that name (+2% scrutiny per catch, capped
+  +6%, decaying monthly) that burning the identity wipes clean.
+  Dr. Gunther Wachenstein's dossier also got considerably more
+  Wachenstein in this release.
 - **A business layer on forged paper.** Trade routes that get
   disrupted and must be repaired in person, merchant captains whose
   risk you can insure, loans that default into collection contracts,
@@ -113,7 +122,7 @@ a past, and people who remember it.
 
 ## Install
 
-1. Download `fake-id-v1.0.3-beta.zip` from the [Releases](../../releases) page.
+1. Download `fake-id-v1.0.4-beta.zip` from the [Releases](../../releases) page.
 2. Extract it **into your Endless Sky `plugins` folder itself**. The
    zip already contains a `fake-id/` folder, so you should end up
    with:
@@ -154,7 +163,7 @@ its outfit doesn't count toward Fake ID's Brig population.
 - Very beta, actively developed: lots of missions are untested and
   things are still being added and changed. Bug reports especially
   welcome.
-- Menu load is noticeably slower with 597 generated missions.
+- Menu load is noticeably slower with 752 generated missions.
 - The Dead Man draw is reload-fragile: save-scumming the job board
   can re-roll your inheritance. Consider it a gentleman's agreement.
 - The identity ledger shows your brig ratio *band*, not exact
