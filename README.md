@@ -1,8 +1,8 @@
-# Fake ID 1.0.1 beta
+# Fake ID 1.0.2 beta
 
 **Buy a new name, inherit a dead person's life, or disappear.**
 
-An identity-forgery plugin for **Endless Sky 0.11.4** — 586 missions,
+An identity-forgery plugin for **Endless Sky 0.11.4** — 593 missions,
 two alternative starts, two new governments. Reputation in vanilla is
 forever. Here, names are bought and sold — and every name has a price,
 a past, and people who remember it.
@@ -94,7 +94,7 @@ a past, and people who remember it.
 
 ## Install
 
-1. Download `fake-id-v2.zip` from the
+1. Download `fake-id-v1.0.2-beta.zip` from the
    [Releases](../../releases) page.
 2. Extract it **into your Endless Sky `plugins` folder itself**. The
    zip already contains a `fake-id/` folder, so you should end up
@@ -134,7 +134,7 @@ its outfit doesn't count toward Fake ID's Brig population.
 
 ## Known limitations (beta honesty)
 
-- Menu load is noticeably slower with 586 generated missions.
+- Menu load is noticeably slower with 593 generated missions.
 - The Dead Man draw is reload-fragile: save-scumming the job board
   can re-roll your inheritance. Consider it a gentleman's agreement.
 - The identity ledger shows your brig ratio *band*, not exact
