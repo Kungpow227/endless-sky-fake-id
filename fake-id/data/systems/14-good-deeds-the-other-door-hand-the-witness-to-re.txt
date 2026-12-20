@@ -1,0 +1,64 @@
+# Good deeds: the other door. Hand the witness to Republic
+# authorities instead of the forger: no pay, Republic +10,
+# Pirate -10, deed counter +1, forger network cools (at 3, pirate
+# witness work closes). 14-day cooldown between hand-overs.
+mission "Fake ID: Witness Protection (The Other Door)"
+	name "Witness protection: the other door"
+	description "A Republic official saw something she was not supposed to see, and now everyone who matters wants her found. She is waiting here, in Republic space, with one bag and no name she can keep. Carry her to <destination> and hand her to Republic authorities, who will protect her under her own name and pay you nothing for it. Your Republic standing improves; the pirates and the forger network will hear exactly what you did, and cool accordingly. Do it three times and the forger's witness work closes to you for good. The forger network has its own offer for her — a new name instead of protection — and taking either job closes the other. Deeds like this are counted in a Republic file with your name on it. Do a few — witness hand-overs, deniable hunts, a captain surrendered to the Republic instead of sold — and the Navy itself comes looking for you: undercover work, a cleared name, and a door back into uniform that does not open for many people with your record."
+	job
+	repeat
+	source
+		government "Republic"
+	destination
+		government "Republic"
+		distance 2 6
+	passengers 1
+	to offer
+		not "fake id: operation sold"
+		not "fake id: operation destroyed"
+		not "fake id: witness aboard"
+		"fake id: witness door" != 3
+		or
+			"fake id: forger cooled" == 0
+			"days since start" - "fake id: last witness deed day" >= 7
+		or
+			"fake id: early jobs done" >= 1
+			credits >= 600000
+			"fake id: identities purchased" >= 1
+		has "fake id: used clean slate"
+	on accept
+		conversation
+			branch alreadyaboard
+				has "fake id: witness aboard"
+			action
+				set "fake id: witness aboard"
+				"fake id: witness door" = 2
+			`She boards with one bag, expecting a forger's door at the far end. You do not correct her yet. There is a version of this where you tell her now, and a version where the Republic officers on the dock tell her for you. You are still deciding which captain you are.`
+				accept
+			label alreadyaboard
+			`She is already aboard your ship, under the forger's arrangement. One woman, one bag, one door. If you wanted the other door, you should not have taken the money's job first: whichever door she actually walks through is the only one that counts.`
+				accept
+	on complete
+		conversation
+			branch wrongdoor
+				or
+					"fake id: witness door" == 1
+					"fake id: witness door" == 3
+			action
+				clear "fake id: witness aboard"
+				"fake id: witness door" = 3
+				"fake id: good deeds" += 1
+				"fake id: forger cooled" += 1
+				"fake id: last witness deed day" = "days since start"
+				"reputation: Republic" += 10
+				"reputation: Pirate" -= 10
+			`The Republic officers are waiting on the dock at <destination>, and she understands before you say a word. "Oh," she says. "Oh. You were never taking me to a forger." She looks at the officers, then back at you, recalculating a stranger she had decided to trust with her disappearance. "They will protect me under my own name. That is what you are telling yourself, isn't it." It is. It might even be true. She picks up her one bag and walks toward the uniforms without looking back. No payment arrives. Somewhere behind you, a forger is hearing about this, and a door you used to use is quietly closing.`
+				accept
+			label wrongdoor
+			action
+				clear "fake id: witness aboard"
+				"fake id: witness door" = 3
+			`The Republic officers look at your empty passenger list, then at you. She is already gone — through a forger's door, under a new name, paid for in full. One woman, one bag, one door. The board sold her twice; reality only delivered her once, and it was not to them. No deed is recorded, because none was done.`
+				accept
+
+# If both witness jobs were aborted, clear the aboard/door flags so

@@ -1,0 +1,45 @@
+# reveal, Collector, widow, enemy, Old Friend, and identity ledger.
+# Generator: tools/deadman_pools.py in the mod workspace.
+#
+# Landing inspection: 50% per landing, or 15% if a Transponder Spoof
+# is installed on a ship in your local fleet. If recognized, Republic
+# reputation drops to -200 (or lower, if it already was) and the
+# forged identity is burned. Park the Navy ship somewhere else and
+# land without it to avoid the roll entirely.
+
+outfit "Forged Identity"
+	category "Systems"
+	cost 1000000
+	thumbnail "outfit/forged identity"
+	mass 0
+	"outfit space" 0
+	description `Forged papers, transponder codes, and a clean pilot registry. By itself it does nothing. Take it to a forger on a pirate world — the "A clean slate" job — and your reputation with the Republic, Free Worlds, Syndicate, Merchant, Militia, and Deep governments is reset to neutral, and the pirates — who sold you the name — leave you alone. Alien governments are not fooled, because they were never asked. The papers say you are a civilian. Land an unlicensed Navy ship on a Republic world, or an unlicensed Militia ship on a Free Worlds world, and someone may notice the discrepancy.`
+
+outfit "First Papers"
+	plural "First Papers"
+	category "Systems"
+	cost 250000
+	thumbnail "outfit/forged identity"
+	mass 0
+	"outfit space" 0
+	description `A Forged Identity at cost, cut for your face and your measurements by a forger who owed you. That is also why it is worthless to anyone else: no captain will buy papers with your face already in them, and the wholesale buyer will not touch them. Take them to a forger on a pirate world — the "A clean slate" job — and burn your old name. Insurance, not merchandise.`
+
+outfit "Transponder Spoof"
+	category "Systems"
+	cost 100000
+	thumbnail "outfit/transponder spoof"
+	mass 2
+	"outfit space" -2
+	"scan interference" 1
+	"radar jamming" 2
+	description `A transponder spoofer with its original registry scrubbed off. It broadcasts a plausible civilian identity and adds enough noise to make scans less reliable and radar-guided missiles less certain. It also lowers the chance that a landing inspection recognizes a Navy or Militia hull, or pirate-built equipment, for what it is. It does not change what the ship looks like to a person standing on the dock.`
+
+outfit "Unfinished Repairs"
+	plural "Unfinished Repairs"
+	category "Systems"
+	cost 0
+	mass 0
+	"outfit space" 0
+	"hull" -375
+	description `Glaze dock crew nearly finished repairing and restocking this frigate before the mutiny interrupted the final work: hull at about eighty-five percent, shields full, torpedo loading half done. This is not equipment, it is the unfinished work itself. Uninstall it at any outfitter to finish the repairs and restore full hull capacity.`
+

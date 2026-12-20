@@ -1,0 +1,459 @@
+# unlicensed military hull under a forged identity. Hull-recognition
+# missions are gated on this having been seen, so the player is told
+# the risk before any inspection roll can burn the identity.
+mission "Fake ID: Hull Warning"
+	landing
+	invisible
+	source
+		government "Republic"
+	to offer
+		not "fake id: mutiny undiscovered"
+		not "fake id: hull warning seen"
+		has "fake id: forged identity active"
+		or
+			and
+				or
+					"ship model: Rainmaker" >= 1
+					"ship model: Gunboat" >= 1
+					"ship model: Lance" >= 1
+					"ship model: Combat Drone" >= 1
+					"ship model: Surveillance Drone" >= 1
+					"ship model: Dropship" >= 1
+					"ship model: Frigate" >= 1
+				not "license: Navy"
+			and
+				"ship model: Auxiliary" >= 1
+				not "license: Navy Auxiliary"
+			and
+				"ship model: Cruiser" >= 1
+				not "license: Navy Cruiser"
+			and
+				"ship model: Carrier" >= 1
+				not "license: Navy Carrier"
+	on offer
+		set "fake id: hull warning seen"
+		conversation
+			`Nobody stops you on the dock at <planet>. That is luck, and luck is not a system.`
+			`Your papers say civilian. Your ship says military — a Navy hull, flown without the license for it, under a name that is not yours. A ship you bought legitimately is assumed registered to you, and nobody asks. This one is not registered to you at all, and anyone who served around hulls like her can see it from the dock.`
+			`Land her in Republic space and each landing is roughly a coin flip: an inspection recognizes the hull, the identity burns, and your standing with her owners drops to hostile. A Transponder Spoof installed makes recognition much less likely, though it fools machines better than people. Hold the license for her, though, and the story closes for good. Land her in her owners' space with that license in your file and the dock officer stamps your papers without a second look, every time — the ship matches the story, so nobody asks. That peace belongs to that hull alone; bring another military ship you hold no license for, and the questions start again. Or park her somewhere quiet and land in a civilian ship — no hull, no inspection.`
+			`This time, nobody looked twice. Do not count on it twice.`
+				accept
+	on accept
+		fail
+
+mission "Fake ID: Hull Warning (Free Worlds)"
+	landing
+	invisible
+	source
+		government "Free Worlds"
+	to offer
+		not "fake id: mutiny undiscovered"
+		not "fake id: militia hull warning seen"
+		has "fake id: forged identity active"
+		or
+			and
+				or
+					"ship model: Dreadnought" >= 1
+					"ship model: Skein" >= 1
+				not "license: Militia"
+	on offer
+		set "fake id: militia hull warning seen"
+		conversation
+			`Nobody stops you on the dock at <planet>. That is luck, and luck is not a system.`
+			`Your papers say civilian. Your ship says military — a Militia hull, flown without the license for it, under a name that is not yours. A ship you bought legitimately is assumed registered to you, and nobody asks. This one is not registered to you at all, and anyone who served around hulls like her can see it from the dock.`
+			`Land her in Free Worlds space and each landing is roughly a coin flip: an inspection recognizes the hull, the identity burns, and your standing with her owners drops to hostile. A Transponder Spoof installed makes recognition much less likely, though it fools machines better than people. Hold the license for her, though, and the story closes for good. Land her in her owners' space with that license in your file and the dock officer stamps your papers without a second look, every time — the ship matches the story, so nobody asks. That peace belongs to that hull alone; bring another military ship you hold no license for, and the questions start again. Or park her somewhere quiet and land in a civilian ship — no hull, no inspection.`
+			`This time, nobody looked twice. Do not count on it twice.`
+				accept
+	on accept
+		fail
+
+mission "Fake ID: Amnesty by Deeds"
+	landing
+	invisible
+	repeat
+	source
+		government "Republic"
+	to offer
+		has "fake id: mutiny discovered"
+		not "fake id: forged identity active"
+		not "fake id: used clean slate"
+		"reputation: Republic" >= 0
+	on offer
+		clear "fake id: mutiny discovered"
+		clear "fake id: identity hot"
+		set "fake id: amnesty earned"
+		conversation
+			`The landing officer checks your transponder, then your face, then the frigate behind you — and instead of reaching for the alarm, she reaches for a folder with your real name on it, stamped in three places. "The mutiny dispatch," she says. "Withdrawn. Not forgotten — withdrawn." She turns the folder so you can read the last page: a settlement, signed by people whose names carry weight, citing months of pirate hulls broken up on Republic lanes by a captain the Republic was officially hunting. "You made yourself more useful than the court-martial would have been. That is the whole of the law, some days."`
+			`The warrant is cleared. Your real name is yours again — no forged papers, no new face, the same name the dispatch used, now with the frigate's registration regularized under it as part of the settlement. The forger's doors stay shut to you; licenses and brokers are for people who bought a name, and you never did. But no Republic port will run a security check on this face again. You earned the boring paperwork the hard way: by deeds, in the open, under your own name.`
+				accept
+		fail
+	on accept
+		fail
+
+mission "Fake ID: Real Name Security Check"
+	landing
+	invisible
+	repeat
+	source
+		government "Republic"
+	to offer
+		"fake id: customs day" != "days since start"
+		not "fake id: mutiny undiscovered"
+		has "fake id: mutiny discovered"
+		not "fake id: forged identity active"
+		not "fake id: used clean slate"
+		"reputation: Republic" < 0
+		or
+			and
+				or
+					"ship model: Rainmaker" >= 1
+					"ship model: Gunboat" >= 1
+					"ship model: Lance" >= 1
+					"ship model: Combat Drone" >= 1
+					"ship model: Surveillance Drone" >= 1
+					"ship model: Dropship" >= 1
+					"ship model: Frigate" >= 1
+				not "license: Navy"
+				not "fake id: registration navy"
+			and
+				"ship model: Auxiliary" >= 1
+				not "license: Navy Auxiliary"
+				not "fake id: registration navy auxiliary"
+			and
+				"ship model: Cruiser" >= 1
+				not "license: Navy Cruiser"
+				not "fake id: registration navy cruiser"
+			and
+				"ship model: Carrier" >= 1
+				not "license: Navy Carrier"
+				not "fake id: registration navy carrier"
+		"outfit (installed): Transponder Spoof" == 0
+	npc
+		government "Republic"
+		personality nemesis
+		fleet
+			variant
+				"Gunboat" 1
+				"Lance" 1
+	on offer
+		"fake id: security day" = "days since start"
+		conversation
+			`The landing officer checks your transponder, then your face, then the frigate behind you — and stops pretending this is routine. "That hull is Navy property," she says. "And you are the name on the mutiny dispatch." No assumed name to burn, no forged papers to hide behind: wanted mutineer, stolen Navy ship, both under your real name.`
+			choice
+				`(Bluff. Produce orders and act like the dispatch is a clerical error.)`
+					goto bluff
+				`(Bribe the officer. 250,000 credits to lose the dispatch.)`
+					goto bribe
+				`(Run. Lift now and take your chances with the patrol.)`
+					goto run
+			label bluff
+			branch bluffworks
+				random < 20
+			`She reads your orders twice. "These are not signed," she says, and reaches for the alarm. "And neither is the dispatch, but it has your photograph."`
+			choice
+				`(Bribe her. 250,000 credits, quickly.)`
+					goto bribe
+				`(Run. Lift now.)`
+					goto run
+				`(Fight your way out. Lift and shoot.)`
+					goto fight
+			label bluffworks
+			`She frowns at the dispatch, then at your orders, then at the frigate. "Clerical error," she decides, in the tone of a woman choosing her pension over her duty. "The Navy loses more paperwork than ships." She stamps you through. This time.`
+				accept
+			label bribe
+			branch canpay
+				credits >= 250000
+			`She looks at the empty offer and reaches for the alarm. "You cannot afford me, Captain. Run, or stay and be arrested under your own name."`
+			choice
+				`(Run. Lift now.)`
+					goto run
+				`(Fight your way out. Lift and shoot.)`
+					goto fight
+			label canpay
+			action
+				payment -250000
+			`She pockets the credits without counting them. "Dispatch must have been about another frigate," she says. "Another mutineer. Common name." The stamp comes down. Your real name stays wanted everywhere else — this port, today, has been paid to forget.`
+				accept
+			label run
+			action
+				"reputation: Republic" <?= -200
+			`You lift before the clamps finish cycling. Alarms, a patrol burning in off the lane, and your real name repeated on every Republic frequency in the system. The frigate is fast and the crew is motivated. South is still the only direction that is not a court-martial.`
+				launch
+			label fight
+			action
+				"reputation: Republic" <?= -200
+			`You lift straight into the patrol's approach, colors flying. Whatever the dispatch says, they are about to learn the other half of it: the crew that mutinied can fight, and the captain they named is not being arrested under his own name today.`
+				launch
+		fail
+	on accept
+		fail
+
+mission "Fake ID: Real Name Security Check (Spoofed)"
+	landing
+	invisible
+	repeat
+	source
+		government "Republic"
+	to offer
+		"fake id: customs day" != "days since start"
+		not "fake id: mutiny undiscovered"
+		has "fake id: mutiny discovered"
+		not "fake id: forged identity active"
+		not "fake id: used clean slate"
+		"reputation: Republic" < 0
+		or
+			and
+				or
+					"ship model: Rainmaker" >= 1
+					"ship model: Gunboat" >= 1
+					"ship model: Lance" >= 1
+					"ship model: Combat Drone" >= 1
+					"ship model: Surveillance Drone" >= 1
+					"ship model: Dropship" >= 1
+					"ship model: Frigate" >= 1
+				not "license: Navy"
+				not "fake id: registration navy"
+			and
+				"ship model: Auxiliary" >= 1
+				not "license: Navy Auxiliary"
+				not "fake id: registration navy auxiliary"
+			and
+				"ship model: Cruiser" >= 1
+				not "license: Navy Cruiser"
+				not "fake id: registration navy cruiser"
+			and
+				"ship model: Carrier" >= 1
+				not "license: Navy Carrier"
+				not "fake id: registration navy carrier"
+		"outfit (installed): Transponder Spoof" >= 1
+	npc
+		government "Republic"
+		personality nemesis
+		fleet
+			variant
+				"Gunboat" 1
+				"Lance" 1
+	on offer
+		"fake id: security day" = "days since start"
+		conversation
+			`The landing officer checks your transponder, then your face, then the frigate behind you — and stops pretending this is routine. "That hull is Navy property," she says. "And you are the name on the mutiny dispatch." No assumed name to burn, no forged papers to hide behind: wanted mutineer, stolen Navy ship, both under your real name.`
+			choice
+				`(Bluff. Produce orders and act like the dispatch is a clerical error.)`
+					goto bluff
+				`(Bribe the officer. 250,000 credits to lose the dispatch.)`
+					goto bribe
+				`(Run. Lift now and take your chances with the patrol.)`
+					goto run
+			label bluff
+			branch bluffworks
+				random < 20
+			`She reads your orders twice. "These are not signed," she says, and reaches for the alarm. "And neither is the dispatch, but it has your photograph."`
+			choice
+				`(Bribe her. 250,000 credits, quickly.)`
+					goto bribe
+				`(Run. Lift now.)`
+					goto run
+				`(Fight your way out. Lift and shoot.)`
+					goto fight
+			label bluffworks
+			`She frowns at the dispatch, then at your orders, then at the frigate. "Clerical error," she decides, in the tone of a woman choosing her pension over her duty. "The Navy loses more paperwork than ships." She stamps you through. This time.`
+				accept
+			label bribe
+			branch canpay
+				credits >= 250000
+			`She looks at the empty offer and reaches for the alarm. "You cannot afford me, Captain. Run, or stay and be arrested under your own name."`
+			choice
+				`(Run. Lift now.)`
+					goto run
+				`(Fight your way out. Lift and shoot.)`
+					goto fight
+			label canpay
+			action
+				payment -250000
+			`She pockets the credits without counting them. "Dispatch must have been about another frigate," she says. "Another mutineer. Common name." The stamp comes down. Your real name stays wanted everywhere else — this port, today, has been paid to forget.`
+				accept
+			label run
+			action
+				"reputation: Republic" <?= -200
+			`You lift before the clamps finish cycling. Alarms, a patrol burning in off the lane, and your real name repeated on every Republic frequency in the system. The frigate is fast and the crew is motivated. South is still the only direction that is not a court-martial.`
+				launch
+			label fight
+			action
+				"reputation: Republic" <?= -200
+			`You lift straight into the patrol's approach, colors flying. Whatever the dispatch says, they are about to learn the other half of it: the crew that mutinied can fight, and the captain they named is not being arrested under his own name today.`
+				launch
+		fail
+	on accept
+		fail
+
+mission "Fake ID: Hull Recognized"
+	landing
+	invisible
+	repeat
+	source
+		government "Republic"
+	to offer
+		"fake id: customs day" != "days since start"
+		has "fake id: hull warning seen"
+		not "fake id: mutiny undiscovered"
+		has "fake id: forged identity active"
+		not "fake id: republic credentials"
+		not "fake id: premium identity"
+		or
+			and
+				or
+					"ship model: Rainmaker" >= 1
+					"ship model: Gunboat" >= 1
+					"ship model: Lance" >= 1
+					"ship model: Combat Drone" >= 1
+					"ship model: Surveillance Drone" >= 1
+					"ship model: Dropship" >= 1
+					"ship model: Frigate" >= 1
+				not "license: Navy"
+				not "fake id: registration navy"
+			and
+				"ship model: Auxiliary" >= 1
+				not "license: Navy Auxiliary"
+				not "fake id: registration navy auxiliary"
+			and
+				"ship model: Cruiser" >= 1
+				not "license: Navy Cruiser"
+				not "fake id: registration navy cruiser"
+			and
+				"ship model: Carrier" >= 1
+				not "license: Navy Carrier"
+				not "fake id: registration navy carrier"
+		"outfit (installed): Transponder Spoof" == 0
+		random < 50
+	on offer
+		"fake id: security day" = "days since start"
+		"reputation: Republic" <?= -200
+		clear "fake id: forged identity active"
+		"fake id: identities compromised" += 1
+		"fake id: rename kind" = 3
+		"fake id: rename pending" = 1
+		set "fake id: identity hot"
+		clear "fake id: republic credentials"
+		clear "fake id: free worlds credentials"
+		clear "fake id: syndicate credentials"
+		clear "fake id: dead man baggage"
+		"fake id: dead man name" = 0
+		"fake id: dead man gender" = 0
+		"fake id: dead man bio" = 0
+		"fake id: dead man residue" = 0
+		"fake id: dead man keepsake" = 0
+		"fake id: dead man jitter" = 0
+		"reputation: Republic" = "reputation: Republic" * ( 1 - "fake id: premium identity" )
+		"reputation: Free Worlds" = "reputation: Free Worlds" * ( 1 - "fake id: premium identity" )
+		"reputation: Syndicate" = "reputation: Syndicate" * ( 1 - "fake id: premium identity" )
+		"reputation: Merchant" = "reputation: Merchant" * ( 1 - "fake id: premium identity" )
+		"reputation: Militia" = "reputation: Militia" * ( 1 - "fake id: premium identity" )
+		"reputation: Deep" = "reputation: Deep" * ( 1 - "fake id: premium identity" )
+		"reputation: Pirate" = "reputation: Pirate" * ( 1 - "fake id: premium identity" )
+		clear "fake id: premium identity"
+		"fake id: customs record" = 0
+		"fake id: customs scrutiny" = 0
+		conversation
+			branch firsttime
+				not "fake id: burned before"
+			`Again. A pause that lasts a breath too long. A screen turned slightly away. A hand resting, very casually, on a button under the desk.`
+			`Different officer, different world. Same ending.`
+			`Civilian papers do not explain a Navy hull. The identity is burned, and your Republic standing drops to hostile if it was not there already.`
+				accept
+			label firsttime
+			action
+				set "fake id: burned before"
+			`The landing officer is young and doing this by the book. She looks from your papers to the hull registry and back, and stops being bored.`
+			`No alarms. Nobody draws a weapon. She simply says the name you paid to bury, out loud, in a small office on <planet>.`
+			`It is not your face. It is the ship: a Navy hull, in Republic space, flown by a civilian without a Navy license. She does not need to prove who you are. She only needs to prove who you are not.`
+			`The identity is burned, and your Republic standing drops to hostile if it was not there already. Other governments have not been told. Yet.`
+				accept
+	on accept
+		fail
+
+mission "Fake ID: Hull Recognized (Spoofed)"
+	landing
+	invisible
+	repeat
+	source
+		government "Republic"
+	to offer
+		"fake id: customs day" != "days since start"
+		has "fake id: hull warning seen"
+		not "fake id: mutiny undiscovered"
+		has "fake id: forged identity active"
+		not "fake id: republic credentials"
+		not "fake id: premium identity"
+		or
+			and
+				or
+					"ship model: Rainmaker" >= 1
+					"ship model: Gunboat" >= 1
+					"ship model: Lance" >= 1
+					"ship model: Combat Drone" >= 1
+					"ship model: Surveillance Drone" >= 1
+					"ship model: Dropship" >= 1
+					"ship model: Frigate" >= 1
+				not "license: Navy"
+				not "fake id: registration navy"
+			and
+				"ship model: Auxiliary" >= 1
+				not "license: Navy Auxiliary"
+				not "fake id: registration navy auxiliary"
+			and
+				"ship model: Cruiser" >= 1
+				not "license: Navy Cruiser"
+				not "fake id: registration navy cruiser"
+			and
+				"ship model: Carrier" >= 1
+				not "license: Navy Carrier"
+				not "fake id: registration navy carrier"
+		"outfit (installed): Transponder Spoof" >= 1
+		random < 15
+	on offer
+		"fake id: security day" = "days since start"
+		"reputation: Republic" <?= -200
+		clear "fake id: forged identity active"
+		"fake id: identities compromised" += 1
+		"fake id: rename kind" = 3
+		"fake id: rename pending" = 1
+		set "fake id: identity hot"
+		clear "fake id: republic credentials"
+		clear "fake id: free worlds credentials"
+		clear "fake id: syndicate credentials"
+		clear "fake id: dead man baggage"
+		"fake id: dead man name" = 0
+		"fake id: dead man gender" = 0
+		"fake id: dead man bio" = 0
+		"fake id: dead man residue" = 0
+		"fake id: dead man keepsake" = 0
+		"fake id: dead man jitter" = 0
+		"reputation: Republic" = "reputation: Republic" * ( 1 - "fake id: premium identity" )
+		"reputation: Free Worlds" = "reputation: Free Worlds" * ( 1 - "fake id: premium identity" )
+		"reputation: Syndicate" = "reputation: Syndicate" * ( 1 - "fake id: premium identity" )
+		"reputation: Merchant" = "reputation: Merchant" * ( 1 - "fake id: premium identity" )
+		"reputation: Militia" = "reputation: Militia" * ( 1 - "fake id: premium identity" )
+		"reputation: Deep" = "reputation: Deep" * ( 1 - "fake id: premium identity" )
+		"reputation: Pirate" = "reputation: Pirate" * ( 1 - "fake id: premium identity" )
+		clear "fake id: premium identity"
+		"fake id: customs record" = 0
+		"fake id: customs scrutiny" = 0
+		conversation
+			branch firsttime
+				not "fake id: burned before"
+			`Again. The spoof fools the systems, as usual. Then a person looks at the ship.`
+			`The officer is already reaching for the comm. There is nothing to say that you have not said before, under other names.`
+			`A spoofed transponder does not disguise a Navy hull from human eyes. The identity is burned, and your Republic standing drops to hostile if it was not there already.`
+				accept
+			label firsttime
+			action
+				set "fake id: burned before"
+			`The spoof passes every automated check. For a moment, you allow yourself to think the money was well spent.`
+			`Then an old landing officer with Navy ink on his forearm looks up at your ship and recognizes it the way men recognize a face from a wanted poster.`
+			`Machines can be fooled. Men who spent twenty years around Navy hulls are harder. The spoof changed what the ship broadcasts. It did not change what she is.`
+			`The identity is burned, and your Republic standing drops to hostile if it was not there already.`
+				accept
+	on accept
+		fail
+
+# Forged licenses: the vanilla game defines Navy licenses but provides

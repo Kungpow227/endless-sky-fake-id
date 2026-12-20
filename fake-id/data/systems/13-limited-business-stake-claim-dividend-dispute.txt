@@ -1,0 +1,2646 @@
+# --- Limited business stake: claim, dividend, dispute ---
+mission "Fake ID: Claim Your Stake (Hopper)"
+	name "Claim your stake at Hopper"
+	description "A limited business stake titled to the name you are wearing is administered at Hopper. It pays weekly, for a fixed term, and only to this identity. Claim it in person from the manager at Hopper; burn the identity first and the stake is forfeited forever."
+	landing
+	repeat
+	destination "Hopper"
+	to offer
+		"fake id: business kind" >= 1
+		"fake id: business planet" == 1
+		"fake id: business state" == 0
+	to fail
+		"fake id: business state" == 2
+	on offer
+		conversation
+			`A note in the forger's hand: "The name holds a business stake administered at Hopper. Weekly payments, fixed term, this name only. The manager will want to see the face that matches the title — and may remember the original. Claim it in person, or burn the name and forfeit it."`
+				accept
+	on complete
+		conversation
+			`The manager at Hopper opens the stake file registered to your current name and studies you over it. "Weekly payments for the remaining term, to the title holder, in person to claim and by courier after. The contract ends when the term does, and it does not transfer. If the name goes, the stake goes."`
+			choice
+				`(Claim the stake in this name.)`
+					goto bizclaimpay
+				`(Walk away. Decide later.)`
+					goto bizwalk
+			label bizclaimpay
+			branch bizrecognized
+				random < 25
+			label bizclaimok
+			action
+					"fake id: business state" = 1
+					"fake id: business last" = "days since start"
+			`Stamped and witnessed. The stake at Hopper now pays this name weekly until the term runs out. Wear the name, collect the money. Burn it, and both stop.`
+				accept
+			label bizrecognized
+			`"Wait." The manager does not stamp. "I dealt with the holder of this stake for years. You have their papers. You do not have their face." The file stays open, and so does the question.`
+			choice
+				`(Bluff: papers are papers.)`
+					goto bizbluff
+				`(Bribe the manager: 20,000 credits.)`
+					goto bizbribe
+				`(Walk away.)`
+					goto bizwalk
+			label bizbluff
+			branch bizbluffok
+				random < 50
+			`The manager closes the file. "Come back when your face matches your title." The stake stays unclaimed; the name can try again.`
+				decline
+			label bizbluffok
+			action
+					"fake id: business state" = 1
+					"fake id: business last" = "days since start"
+			`A shrug, a stamp. The stake pays this name weekly until the term ends.`
+				accept
+			label bizbribe
+			branch bizcantbribe
+				"credits" < 20000
+			label bizbribeok
+			action
+					payment -20000
+					"fake id: business state" = 1
+					"fake id: business last" = "days since start"
+			`Twenty thousand credits later, the manager's memory is mercifully vague. The stake is claimed.`
+				accept
+			label bizcantbribe
+			`You cannot cover the bribe. The file closes, almost gently. "Another day, then."`
+				decline
+			label bizwalk
+			`You walk away. The stake stays titled to this name, unclaimed, until you return — or burn the name and forfeit it.`
+				decline
+
+mission "Fake ID: Claim Your Stake (Glaze)"
+	name "Claim your stake at Glaze"
+	description "A limited business stake titled to the name you are wearing is administered at Glaze. It pays weekly, for a fixed term, and only to this identity. Claim it in person from the manager at Glaze; burn the identity first and the stake is forfeited forever."
+	landing
+	repeat
+	destination "Glaze"
+	to offer
+		"fake id: business kind" >= 1
+		"fake id: business planet" == 2
+		"fake id: business state" == 0
+	to fail
+		"fake id: business state" == 2
+	on offer
+		conversation
+			`A note in the forger's hand: "The name holds a business stake administered at Glaze. Weekly payments, fixed term, this name only. The manager will want to see the face that matches the title — and may remember the original. Claim it in person, or burn the name and forfeit it."`
+				accept
+	on complete
+		conversation
+			`The manager at Glaze opens the stake file registered to your current name and studies you over it. "Weekly payments for the remaining term, to the title holder, in person to claim and by courier after. The contract ends when the term does, and it does not transfer. If the name goes, the stake goes."`
+			choice
+				`(Claim the stake in this name.)`
+					goto bizclaimpay
+				`(Walk away. Decide later.)`
+					goto bizwalk
+			label bizclaimpay
+			branch bizrecognized
+				random < 25
+			label bizclaimok
+			action
+					"fake id: business state" = 1
+					"fake id: business last" = "days since start"
+			`Stamped and witnessed. The stake at Glaze now pays this name weekly until the term runs out. Wear the name, collect the money. Burn it, and both stop.`
+				accept
+			label bizrecognized
+			`"Wait." The manager does not stamp. "I dealt with the holder of this stake for years. You have their papers. You do not have their face." The file stays open, and so does the question.`
+			choice
+				`(Bluff: papers are papers.)`
+					goto bizbluff
+				`(Bribe the manager: 20,000 credits.)`
+					goto bizbribe
+				`(Walk away.)`
+					goto bizwalk
+			label bizbluff
+			branch bizbluffok
+				random < 50
+			`The manager closes the file. "Come back when your face matches your title." The stake stays unclaimed; the name can try again.`
+				decline
+			label bizbluffok
+			action
+					"fake id: business state" = 1
+					"fake id: business last" = "days since start"
+			`A shrug, a stamp. The stake pays this name weekly until the term ends.`
+				accept
+			label bizbribe
+			branch bizcantbribe
+				"credits" < 20000
+			label bizbribeok
+			action
+					payment -20000
+					"fake id: business state" = 1
+					"fake id: business last" = "days since start"
+			`Twenty thousand credits later, the manager's memory is mercifully vague. The stake is claimed.`
+				accept
+			label bizcantbribe
+			`You cannot cover the bribe. The file closes, almost gently. "Another day, then."`
+				decline
+			label bizwalk
+			`You walk away. The stake stays titled to this name, unclaimed, until you return — or burn the name and forfeit it.`
+				decline
+
+mission "Fake ID: Claim Your Stake (New India)"
+	name "Claim your stake at New India"
+	description "A limited business stake titled to the name you are wearing is administered at New India. It pays weekly, for a fixed term, and only to this identity. Claim it in person from the manager at New India; burn the identity first and the stake is forfeited forever."
+	landing
+	repeat
+	destination "New India"
+	to offer
+		"fake id: business kind" >= 1
+		"fake id: business planet" == 3
+		"fake id: business state" == 0
+	to fail
+		"fake id: business state" == 2
+	on offer
+		conversation
+			`A note in the forger's hand: "The name holds a business stake administered at New India. Weekly payments, fixed term, this name only. The manager will want to see the face that matches the title — and may remember the original. Claim it in person, or burn the name and forfeit it."`
+				accept
+	on complete
+		conversation
+			`The manager at New India opens the stake file registered to your current name and studies you over it. "Weekly payments for the remaining term, to the title holder, in person to claim and by courier after. The contract ends when the term does, and it does not transfer. If the name goes, the stake goes."`
+			choice
+				`(Claim the stake in this name.)`
+					goto bizclaimpay
+				`(Walk away. Decide later.)`
+					goto bizwalk
+			label bizclaimpay
+			branch bizrecognized
+				random < 25
+			label bizclaimok
+			action
+					"fake id: business state" = 1
+					"fake id: business last" = "days since start"
+			`Stamped and witnessed. The stake at New India now pays this name weekly until the term runs out. Wear the name, collect the money. Burn it, and both stop.`
+				accept
+			label bizrecognized
+			`"Wait." The manager does not stamp. "I dealt with the holder of this stake for years. You have their papers. You do not have their face." The file stays open, and so does the question.`
+			choice
+				`(Bluff: papers are papers.)`
+					goto bizbluff
+				`(Bribe the manager: 20,000 credits.)`
+					goto bizbribe
+				`(Walk away.)`
+					goto bizwalk
+			label bizbluff
+			branch bizbluffok
+				random < 50
+			`The manager closes the file. "Come back when your face matches your title." The stake stays unclaimed; the name can try again.`
+				decline
+			label bizbluffok
+			action
+					"fake id: business state" = 1
+					"fake id: business last" = "days since start"
+			`A shrug, a stamp. The stake pays this name weekly until the term ends.`
+				accept
+			label bizbribe
+			branch bizcantbribe
+				"credits" < 20000
+			label bizbribeok
+			action
+					payment -20000
+					"fake id: business state" = 1
+					"fake id: business last" = "days since start"
+			`Twenty thousand credits later, the manager's memory is mercifully vague. The stake is claimed.`
+				accept
+			label bizcantbribe
+			`You cannot cover the bribe. The file closes, almost gently. "Another day, then."`
+				decline
+			label bizwalk
+			`You walk away. The stake stays titled to this name, unclaimed, until you return — or burn the name and forfeit it.`
+				decline
+
+mission "Fake ID: Claim Your Stake (Ada)"
+	name "Claim your stake at Ada"
+	description "A limited business stake titled to the name you are wearing is administered at Ada. It pays weekly, for a fixed term, and only to this identity. Claim it in person from the manager at Ada; burn the identity first and the stake is forfeited forever."
+	landing
+	repeat
+	destination "Ada"
+	to offer
+		"fake id: business kind" >= 1
+		"fake id: business planet" == 4
+		"fake id: business state" == 0
+	to fail
+		"fake id: business state" == 2
+	on offer
+		conversation
+			`A note in the forger's hand: "The name holds a business stake administered at Ada. Weekly payments, fixed term, this name only. The manager will want to see the face that matches the title — and may remember the original. Claim it in person, or burn the name and forfeit it."`
+				accept
+	on complete
+		conversation
+			`The manager at Ada opens the stake file registered to your current name and studies you over it. "Weekly payments for the remaining term, to the title holder, in person to claim and by courier after. The contract ends when the term does, and it does not transfer. If the name goes, the stake goes."`
+			choice
+				`(Claim the stake in this name.)`
+					goto bizclaimpay
+				`(Walk away. Decide later.)`
+					goto bizwalk
+			label bizclaimpay
+			branch bizrecognized
+				random < 25
+			label bizclaimok
+			action
+					"fake id: business state" = 1
+					"fake id: business last" = "days since start"
+			`Stamped and witnessed. The stake at Ada now pays this name weekly until the term runs out. Wear the name, collect the money. Burn it, and both stop.`
+				accept
+			label bizrecognized
+			`"Wait." The manager does not stamp. "I dealt with the holder of this stake for years. You have their papers. You do not have their face." The file stays open, and so does the question.`
+			choice
+				`(Bluff: papers are papers.)`
+					goto bizbluff
+				`(Bribe the manager: 20,000 credits.)`
+					goto bizbribe
+				`(Walk away.)`
+					goto bizwalk
+			label bizbluff
+			branch bizbluffok
+				random < 50
+			`The manager closes the file. "Come back when your face matches your title." The stake stays unclaimed; the name can try again.`
+				decline
+			label bizbluffok
+			action
+					"fake id: business state" = 1
+					"fake id: business last" = "days since start"
+			`A shrug, a stamp. The stake pays this name weekly until the term ends.`
+				accept
+			label bizbribe
+			branch bizcantbribe
+				"credits" < 20000
+			label bizbribeok
+			action
+					payment -20000
+					"fake id: business state" = 1
+					"fake id: business last" = "days since start"
+			`Twenty thousand credits later, the manager's memory is mercifully vague. The stake is claimed.`
+				accept
+			label bizcantbribe
+			`You cannot cover the bribe. The file closes, almost gently. "Another day, then."`
+				decline
+			label bizwalk
+			`You walk away. The stake stays titled to this name, unclaimed, until you return — or burn the name and forfeit it.`
+				decline
+
+mission "Fake ID: Claim Your Stake (Bloodsea)"
+	name "Claim your stake at Bloodsea"
+	description "A limited business stake titled to the name you are wearing is administered at Bloodsea. It pays weekly, for a fixed term, and only to this identity. Claim it in person from the manager at Bloodsea; burn the identity first and the stake is forfeited forever."
+	landing
+	repeat
+	destination "Bloodsea"
+	to offer
+		"fake id: business kind" >= 1
+		"fake id: business planet" == 5
+		"fake id: business state" == 0
+	to fail
+		"fake id: business state" == 2
+	on offer
+		conversation
+			`A note in the forger's hand: "The name holds a business stake administered at Bloodsea. Weekly payments, fixed term, this name only. The manager will want to see the face that matches the title — and may remember the original. Claim it in person, or burn the name and forfeit it."`
+				accept
+	on complete
+		conversation
+			`The manager at Bloodsea opens the stake file registered to your current name and studies you over it. "Weekly payments for the remaining term, to the title holder, in person to claim and by courier after. The contract ends when the term does, and it does not transfer. If the name goes, the stake goes."`
+			choice
+				`(Claim the stake in this name.)`
+					goto bizclaimpay
+				`(Walk away. Decide later.)`
+					goto bizwalk
+			label bizclaimpay
+			branch bizrecognized
+				random < 25
+			label bizclaimok
+			action
+					"fake id: business state" = 1
+					"fake id: business last" = "days since start"
+			`Stamped and witnessed. The stake at Bloodsea now pays this name weekly until the term runs out. Wear the name, collect the money. Burn it, and both stop.`
+				accept
+			label bizrecognized
+			`"Wait." The manager does not stamp. "I dealt with the holder of this stake for years. You have their papers. You do not have their face." The file stays open, and so does the question.`
+			choice
+				`(Bluff: papers are papers.)`
+					goto bizbluff
+				`(Bribe the manager: 20,000 credits.)`
+					goto bizbribe
+				`(Walk away.)`
+					goto bizwalk
+			label bizbluff
+			branch bizbluffok
+				random < 50
+			`The manager closes the file. "Come back when your face matches your title." The stake stays unclaimed; the name can try again.`
+				decline
+			label bizbluffok
+			action
+					"fake id: business state" = 1
+					"fake id: business last" = "days since start"
+			`A shrug, a stamp. The stake pays this name weekly until the term ends.`
+				accept
+			label bizbribe
+			branch bizcantbribe
+				"credits" < 20000
+			label bizbribeok
+			action
+					payment -20000
+					"fake id: business state" = 1
+					"fake id: business last" = "days since start"
+			`Twenty thousand credits later, the manager's memory is mercifully vague. The stake is claimed.`
+				accept
+			label bizcantbribe
+			`You cannot cover the bribe. The file closes, almost gently. "Another day, then."`
+				decline
+			label bizwalk
+			`You walk away. The stake stays titled to this name, unclaimed, until you return — or burn the name and forfeit it.`
+				decline
+
+mission "Fake ID: Claim Your Stake (Stormhold)"
+	name "Claim your stake at Stormhold"
+	description "A limited business stake titled to the name you are wearing is administered at Stormhold. It pays weekly, for a fixed term, and only to this identity. Claim it in person from the manager at Stormhold; burn the identity first and the stake is forfeited forever."
+	landing
+	repeat
+	destination "Stormhold"
+	to offer
+		"fake id: business kind" >= 1
+		"fake id: business planet" == 6
+		"fake id: business state" == 0
+	to fail
+		"fake id: business state" == 2
+	on offer
+		conversation
+			`A note in the forger's hand: "The name holds a business stake administered at Stormhold. Weekly payments, fixed term, this name only. The manager will want to see the face that matches the title — and may remember the original. Claim it in person, or burn the name and forfeit it."`
+				accept
+	on complete
+		conversation
+			`The manager at Stormhold opens the stake file registered to your current name and studies you over it. "Weekly payments for the remaining term, to the title holder, in person to claim and by courier after. The contract ends when the term does, and it does not transfer. If the name goes, the stake goes."`
+			choice
+				`(Claim the stake in this name.)`
+					goto bizclaimpay
+				`(Walk away. Decide later.)`
+					goto bizwalk
+			label bizclaimpay
+			branch bizrecognized
+				random < 25
+			label bizclaimok
+			action
+					"fake id: business state" = 1
+					"fake id: business last" = "days since start"
+			`Stamped and witnessed. The stake at Stormhold now pays this name weekly until the term runs out. Wear the name, collect the money. Burn it, and both stop.`
+				accept
+			label bizrecognized
+			`"Wait." The manager does not stamp. "I dealt with the holder of this stake for years. You have their papers. You do not have their face." The file stays open, and so does the question.`
+			choice
+				`(Bluff: papers are papers.)`
+					goto bizbluff
+				`(Bribe the manager: 20,000 credits.)`
+					goto bizbribe
+				`(Walk away.)`
+					goto bizwalk
+			label bizbluff
+			branch bizbluffok
+				random < 50
+			`The manager closes the file. "Come back when your face matches your title." The stake stays unclaimed; the name can try again.`
+				decline
+			label bizbluffok
+			action
+					"fake id: business state" = 1
+					"fake id: business last" = "days since start"
+			`A shrug, a stamp. The stake pays this name weekly until the term ends.`
+				accept
+			label bizbribe
+			branch bizcantbribe
+				"credits" < 20000
+			label bizbribeok
+			action
+					payment -20000
+					"fake id: business state" = 1
+					"fake id: business last" = "days since start"
+			`Twenty thousand credits later, the manager's memory is mercifully vague. The stake is claimed.`
+				accept
+			label bizcantbribe
+			`You cannot cover the bribe. The file closes, almost gently. "Another day, then."`
+				decline
+			label bizwalk
+			`You walk away. The stake stays titled to this name, unclaimed, until you return — or burn the name and forfeit it.`
+				decline
+
+mission "Fake ID: Claim Your Stake (Haven)"
+	name "Claim your stake at Haven"
+	description "A limited business stake titled to the name you are wearing is administered at Haven. It pays weekly, for a fixed term, and only to this identity. Claim it in person from the manager at Haven; burn the identity first and the stake is forfeited forever."
+	landing
+	repeat
+	destination "Haven"
+	to offer
+		"fake id: business kind" >= 1
+		"fake id: business planet" == 7
+		"fake id: business state" == 0
+	to fail
+		"fake id: business state" == 2
+	on offer
+		conversation
+			`A note in the forger's hand: "The name holds a business stake administered at Haven. Weekly payments, fixed term, this name only. The manager will want to see the face that matches the title — and may remember the original. Claim it in person, or burn the name and forfeit it."`
+				accept
+	on complete
+		conversation
+			`The manager at Haven opens the stake file registered to your current name and studies you over it. "Weekly payments for the remaining term, to the title holder, in person to claim and by courier after. The contract ends when the term does, and it does not transfer. If the name goes, the stake goes."`
+			choice
+				`(Claim the stake in this name.)`
+					goto bizclaimpay
+				`(Walk away. Decide later.)`
+					goto bizwalk
+			label bizclaimpay
+			branch bizrecognized
+				random < 25
+			label bizclaimok
+			action
+					"fake id: business state" = 1
+					"fake id: business last" = "days since start"
+			`Stamped and witnessed. The stake at Haven now pays this name weekly until the term runs out. Wear the name, collect the money. Burn it, and both stop.`
+				accept
+			label bizrecognized
+			`"Wait." The manager does not stamp. "I dealt with the holder of this stake for years. You have their papers. You do not have their face." The file stays open, and so does the question.`
+			choice
+				`(Bluff: papers are papers.)`
+					goto bizbluff
+				`(Bribe the manager: 20,000 credits.)`
+					goto bizbribe
+				`(Walk away.)`
+					goto bizwalk
+			label bizbluff
+			branch bizbluffok
+				random < 50
+			`The manager closes the file. "Come back when your face matches your title." The stake stays unclaimed; the name can try again.`
+				decline
+			label bizbluffok
+			action
+					"fake id: business state" = 1
+					"fake id: business last" = "days since start"
+			`A shrug, a stamp. The stake pays this name weekly until the term ends.`
+				accept
+			label bizbribe
+			branch bizcantbribe
+				"credits" < 20000
+			label bizbribeok
+			action
+					payment -20000
+					"fake id: business state" = 1
+					"fake id: business last" = "days since start"
+			`Twenty thousand credits later, the manager's memory is mercifully vague. The stake is claimed.`
+				accept
+			label bizcantbribe
+			`You cannot cover the bribe. The file closes, almost gently. "Another day, then."`
+				decline
+			label bizwalk
+			`You walk away. The stake stays titled to this name, unclaimed, until you return — or burn the name and forfeit it.`
+				decline
+
+mission "Fake ID: Claim Your Stake (Freedom)"
+	name "Claim your stake at Freedom"
+	description "A limited business stake titled to the name you are wearing is administered at Freedom. It pays weekly, for a fixed term, and only to this identity. Claim it in person from the manager at Freedom; burn the identity first and the stake is forfeited forever."
+	landing
+	repeat
+	destination "Freedom"
+	to offer
+		"fake id: business kind" >= 1
+		"fake id: business planet" == 8
+		"fake id: business state" == 0
+	to fail
+		"fake id: business state" == 2
+	on offer
+		conversation
+			`A note in the forger's hand: "The name holds a business stake administered at Freedom. Weekly payments, fixed term, this name only. The manager will want to see the face that matches the title — and may remember the original. Claim it in person, or burn the name and forfeit it."`
+				accept
+	on complete
+		conversation
+			`The manager at Freedom opens the stake file registered to your current name and studies you over it. "Weekly payments for the remaining term, to the title holder, in person to claim and by courier after. The contract ends when the term does, and it does not transfer. If the name goes, the stake goes."`
+			choice
+				`(Claim the stake in this name.)`
+					goto bizclaimpay
+				`(Walk away. Decide later.)`
+					goto bizwalk
+			label bizclaimpay
+			branch bizrecognized
+				random < 25
+			label bizclaimok
+			action
+					"fake id: business state" = 1
+					"fake id: business last" = "days since start"
+			`Stamped and witnessed. The stake at Freedom now pays this name weekly until the term runs out. Wear the name, collect the money. Burn it, and both stop.`
+				accept
+			label bizrecognized
+			`"Wait." The manager does not stamp. "I dealt with the holder of this stake for years. You have their papers. You do not have their face." The file stays open, and so does the question.`
+			choice
+				`(Bluff: papers are papers.)`
+					goto bizbluff
+				`(Bribe the manager: 20,000 credits.)`
+					goto bizbribe
+				`(Walk away.)`
+					goto bizwalk
+			label bizbluff
+			branch bizbluffok
+				random < 50
+			`The manager closes the file. "Come back when your face matches your title." The stake stays unclaimed; the name can try again.`
+				decline
+			label bizbluffok
+			action
+					"fake id: business state" = 1
+					"fake id: business last" = "days since start"
+			`A shrug, a stamp. The stake pays this name weekly until the term ends.`
+				accept
+			label bizbribe
+			branch bizcantbribe
+				"credits" < 20000
+			label bizbribeok
+			action
+					payment -20000
+					"fake id: business state" = 1
+					"fake id: business last" = "days since start"
+			`Twenty thousand credits later, the manager's memory is mercifully vague. The stake is claimed.`
+				accept
+			label bizcantbribe
+			`You cannot cover the bribe. The file closes, almost gently. "Another day, then."`
+				decline
+			label bizwalk
+			`You walk away. The stake stays titled to this name, unclaimed, until you return — or burn the name and forfeit it.`
+				decline
+
+mission "Fake ID: Claim Your Stake (Foundry)"
+	name "Claim your stake at Foundry"
+	description "A limited business stake titled to the name you are wearing is administered at Foundry. It pays weekly, for a fixed term, and only to this identity. Claim it in person from the manager at Foundry; burn the identity first and the stake is forfeited forever."
+	landing
+	repeat
+	destination "Foundry"
+	to offer
+		"fake id: business kind" >= 1
+		"fake id: business planet" == 9
+		"fake id: business state" == 0
+	to fail
+		"fake id: business state" == 2
+	on offer
+		conversation
+			`A note in the forger's hand: "The name holds a business stake administered at Foundry. Weekly payments, fixed term, this name only. The manager will want to see the face that matches the title — and may remember the original. Claim it in person, or burn the name and forfeit it."`
+				accept
+	on complete
+		conversation
+			`The manager at Foundry opens the stake file registered to your current name and studies you over it. "Weekly payments for the remaining term, to the title holder, in person to claim and by courier after. The contract ends when the term does, and it does not transfer. If the name goes, the stake goes."`
+			choice
+				`(Claim the stake in this name.)`
+					goto bizclaimpay
+				`(Walk away. Decide later.)`
+					goto bizwalk
+			label bizclaimpay
+			branch bizrecognized
+				random < 25
+			label bizclaimok
+			action
+					"fake id: business state" = 1
+					"fake id: business last" = "days since start"
+			`Stamped and witnessed. The stake at Foundry now pays this name weekly until the term runs out. Wear the name, collect the money. Burn it, and both stop.`
+				accept
+			label bizrecognized
+			`"Wait." The manager does not stamp. "I dealt with the holder of this stake for years. You have their papers. You do not have their face." The file stays open, and so does the question.`
+			choice
+				`(Bluff: papers are papers.)`
+					goto bizbluff
+				`(Bribe the manager: 20,000 credits.)`
+					goto bizbribe
+				`(Walk away.)`
+					goto bizwalk
+			label bizbluff
+			branch bizbluffok
+				random < 50
+			`The manager closes the file. "Come back when your face matches your title." The stake stays unclaimed; the name can try again.`
+				decline
+			label bizbluffok
+			action
+					"fake id: business state" = 1
+					"fake id: business last" = "days since start"
+			`A shrug, a stamp. The stake pays this name weekly until the term ends.`
+				accept
+			label bizbribe
+			branch bizcantbribe
+				"credits" < 20000
+			label bizbribeok
+			action
+					payment -20000
+					"fake id: business state" = 1
+					"fake id: business last" = "days since start"
+			`Twenty thousand credits later, the manager's memory is mercifully vague. The stake is claimed.`
+				accept
+			label bizcantbribe
+			`You cannot cover the bribe. The file closes, almost gently. "Another day, then."`
+				decline
+			label bizwalk
+			`You walk away. The stake stays titled to this name, unclaimed, until you return — or burn the name and forfeit it.`
+				decline
+
+mission "Fake ID: Claim Your Stake (Quicksilver)"
+	name "Claim your stake at Quicksilver"
+	description "A limited business stake titled to the name you are wearing is administered at Quicksilver. It pays weekly, for a fixed term, and only to this identity. Claim it in person from the manager at Quicksilver; burn the identity first and the stake is forfeited forever."
+	landing
+	repeat
+	destination "Quicksilver"
+	to offer
+		"fake id: business kind" >= 1
+		"fake id: business planet" == 10
+		"fake id: business state" == 0
+	to fail
+		"fake id: business state" == 2
+	on offer
+		conversation
+			`A note in the forger's hand: "The name holds a business stake administered at Quicksilver. Weekly payments, fixed term, this name only. The manager will want to see the face that matches the title — and may remember the original. Claim it in person, or burn the name and forfeit it."`
+				accept
+	on complete
+		conversation
+			`The manager at Quicksilver opens the stake file registered to your current name and studies you over it. "Weekly payments for the remaining term, to the title holder, in person to claim and by courier after. The contract ends when the term does, and it does not transfer. If the name goes, the stake goes."`
+			choice
+				`(Claim the stake in this name.)`
+					goto bizclaimpay
+				`(Walk away. Decide later.)`
+					goto bizwalk
+			label bizclaimpay
+			branch bizrecognized
+				random < 25
+			label bizclaimok
+			action
+					"fake id: business state" = 1
+					"fake id: business last" = "days since start"
+			`Stamped and witnessed. The stake at Quicksilver now pays this name weekly until the term runs out. Wear the name, collect the money. Burn it, and both stop.`
+				accept
+			label bizrecognized
+			`"Wait." The manager does not stamp. "I dealt with the holder of this stake for years. You have their papers. You do not have their face." The file stays open, and so does the question.`
+			choice
+				`(Bluff: papers are papers.)`
+					goto bizbluff
+				`(Bribe the manager: 20,000 credits.)`
+					goto bizbribe
+				`(Walk away.)`
+					goto bizwalk
+			label bizbluff
+			branch bizbluffok
+				random < 50
+			`The manager closes the file. "Come back when your face matches your title." The stake stays unclaimed; the name can try again.`
+				decline
+			label bizbluffok
+			action
+					"fake id: business state" = 1
+					"fake id: business last" = "days since start"
+			`A shrug, a stamp. The stake pays this name weekly until the term ends.`
+				accept
+			label bizbribe
+			branch bizcantbribe
+				"credits" < 20000
+			label bizbribeok
+			action
+					payment -20000
+					"fake id: business state" = 1
+					"fake id: business last" = "days since start"
+			`Twenty thousand credits later, the manager's memory is mercifully vague. The stake is claimed.`
+				accept
+			label bizcantbribe
+			`You cannot cover the bribe. The file closes, almost gently. "Another day, then."`
+				decline
+			label bizwalk
+			`You walk away. The stake stays titled to this name, unclaimed, until you return — or burn the name and forfeit it.`
+				decline
+
+mission "Fake ID: Claim Your Stake (Nimbus)"
+	name "Claim your stake at Nimbus"
+	description "A limited business stake titled to the name you are wearing is administered at Nimbus. It pays weekly, for a fixed term, and only to this identity. Claim it in person from the manager at Nimbus; burn the identity first and the stake is forfeited forever."
+	landing
+	repeat
+	destination "Nimbus"
+	to offer
+		"fake id: business kind" >= 1
+		"fake id: business planet" == 11
+		"fake id: business state" == 0
+	to fail
+		"fake id: business state" == 2
+	on offer
+		conversation
+			`A note in the forger's hand: "The name holds a business stake administered at Nimbus. Weekly payments, fixed term, this name only. The manager will want to see the face that matches the title — and may remember the original. Claim it in person, or burn the name and forfeit it."`
+				accept
+	on complete
+		conversation
+			`The manager at Nimbus opens the stake file registered to your current name and studies you over it. "Weekly payments for the remaining term, to the title holder, in person to claim and by courier after. The contract ends when the term does, and it does not transfer. If the name goes, the stake goes."`
+			choice
+				`(Claim the stake in this name.)`
+					goto bizclaimpay
+				`(Walk away. Decide later.)`
+					goto bizwalk
+			label bizclaimpay
+			branch bizrecognized
+				random < 25
+			label bizclaimok
+			action
+					"fake id: business state" = 1
+					"fake id: business last" = "days since start"
+			`Stamped and witnessed. The stake at Nimbus now pays this name weekly until the term runs out. Wear the name, collect the money. Burn it, and both stop.`
+				accept
+			label bizrecognized
+			`"Wait." The manager does not stamp. "I dealt with the holder of this stake for years. You have their papers. You do not have their face." The file stays open, and so does the question.`
+			choice
+				`(Bluff: papers are papers.)`
+					goto bizbluff
+				`(Bribe the manager: 20,000 credits.)`
+					goto bizbribe
+				`(Walk away.)`
+					goto bizwalk
+			label bizbluff
+			branch bizbluffok
+				random < 50
+			`The manager closes the file. "Come back when your face matches your title." The stake stays unclaimed; the name can try again.`
+				decline
+			label bizbluffok
+			action
+					"fake id: business state" = 1
+					"fake id: business last" = "days since start"
+			`A shrug, a stamp. The stake pays this name weekly until the term ends.`
+				accept
+			label bizbribe
+			branch bizcantbribe
+				"credits" < 20000
+			label bizbribeok
+			action
+					payment -20000
+					"fake id: business state" = 1
+					"fake id: business last" = "days since start"
+			`Twenty thousand credits later, the manager's memory is mercifully vague. The stake is claimed.`
+				accept
+			label bizcantbribe
+			`You cannot cover the bribe. The file closes, almost gently. "Another day, then."`
+				decline
+			label bizwalk
+			`You walk away. The stake stays titled to this name, unclaimed, until you return — or burn the name and forfeit it.`
+				decline
+
+mission "Fake ID: Claim Your Stake (Lodestone)"
+	name "Claim your stake at Lodestone"
+	description "A limited business stake titled to the name you are wearing is administered at Lodestone. It pays weekly, for a fixed term, and only to this identity. Claim it in person from the manager at Lodestone; burn the identity first and the stake is forfeited forever."
+	landing
+	repeat
+	destination "Lodestone"
+	to offer
+		"fake id: business kind" >= 1
+		"fake id: business planet" == 12
+		"fake id: business state" == 0
+	to fail
+		"fake id: business state" == 2
+	on offer
+		conversation
+			`A note in the forger's hand: "The name holds a business stake administered at Lodestone. Weekly payments, fixed term, this name only. The manager will want to see the face that matches the title — and may remember the original. Claim it in person, or burn the name and forfeit it."`
+				accept
+	on complete
+		conversation
+			`The manager at Lodestone opens the stake file registered to your current name and studies you over it. "Weekly payments for the remaining term, to the title holder, in person to claim and by courier after. The contract ends when the term does, and it does not transfer. If the name goes, the stake goes."`
+			choice
+				`(Claim the stake in this name.)`
+					goto bizclaimpay
+				`(Walk away. Decide later.)`
+					goto bizwalk
+			label bizclaimpay
+			branch bizrecognized
+				random < 25
+			label bizclaimok
+			action
+					"fake id: business state" = 1
+					"fake id: business last" = "days since start"
+			`Stamped and witnessed. The stake at Lodestone now pays this name weekly until the term runs out. Wear the name, collect the money. Burn it, and both stop.`
+				accept
+			label bizrecognized
+			`"Wait." The manager does not stamp. "I dealt with the holder of this stake for years. You have their papers. You do not have their face." The file stays open, and so does the question.`
+			choice
+				`(Bluff: papers are papers.)`
+					goto bizbluff
+				`(Bribe the manager: 20,000 credits.)`
+					goto bizbribe
+				`(Walk away.)`
+					goto bizwalk
+			label bizbluff
+			branch bizbluffok
+				random < 50
+			`The manager closes the file. "Come back when your face matches your title." The stake stays unclaimed; the name can try again.`
+				decline
+			label bizbluffok
+			action
+					"fake id: business state" = 1
+					"fake id: business last" = "days since start"
+			`A shrug, a stamp. The stake pays this name weekly until the term ends.`
+				accept
+			label bizbribe
+			branch bizcantbribe
+				"credits" < 20000
+			label bizbribeok
+			action
+					payment -20000
+					"fake id: business state" = 1
+					"fake id: business last" = "days since start"
+			`Twenty thousand credits later, the manager's memory is mercifully vague. The stake is claimed.`
+				accept
+			label bizcantbribe
+			`You cannot cover the bribe. The file closes, almost gently. "Another day, then."`
+				decline
+			label bizwalk
+			`You walk away. The stake stays titled to this name, unclaimed, until you return — or burn the name and forfeit it.`
+				decline
+
+mission "Fake ID: Claim Your Stake (Martini)"
+	name "Claim your stake at Martini"
+	description "A limited business stake titled to the name you are wearing is administered at Martini. It pays weekly, for a fixed term, and only to this identity. Claim it in person from the manager at Martini; burn the identity first and the stake is forfeited forever."
+	landing
+	repeat
+	destination "Martini"
+	to offer
+		"fake id: business kind" >= 1
+		"fake id: business planet" == 13
+		"fake id: business state" == 0
+	to fail
+		"fake id: business state" == 2
+	on offer
+		conversation
+			`A note in the forger's hand: "The name holds a business stake administered at Martini. Weekly payments, fixed term, this name only. The manager will want to see the face that matches the title — and may remember the original. Claim it in person, or burn the name and forfeit it."`
+				accept
+	on complete
+		conversation
+			`The manager at Martini opens the stake file registered to your current name and studies you over it. "Weekly payments for the remaining term, to the title holder, in person to claim and by courier after. The contract ends when the term does, and it does not transfer. If the name goes, the stake goes."`
+			choice
+				`(Claim the stake in this name.)`
+					goto bizclaimpay
+				`(Walk away. Decide later.)`
+					goto bizwalk
+			label bizclaimpay
+			branch bizrecognized
+				random < 25
+			label bizclaimok
+			action
+					"fake id: business state" = 1
+					"fake id: business last" = "days since start"
+			`Stamped and witnessed. The stake at Martini now pays this name weekly until the term runs out. Wear the name, collect the money. Burn it, and both stop.`
+				accept
+			label bizrecognized
+			`"Wait." The manager does not stamp. "I dealt with the holder of this stake for years. You have their papers. You do not have their face." The file stays open, and so does the question.`
+			choice
+				`(Bluff: papers are papers.)`
+					goto bizbluff
+				`(Bribe the manager: 20,000 credits.)`
+					goto bizbribe
+				`(Walk away.)`
+					goto bizwalk
+			label bizbluff
+			branch bizbluffok
+				random < 50
+			`The manager closes the file. "Come back when your face matches your title." The stake stays unclaimed; the name can try again.`
+				decline
+			label bizbluffok
+			action
+					"fake id: business state" = 1
+					"fake id: business last" = "days since start"
+			`A shrug, a stamp. The stake pays this name weekly until the term ends.`
+				accept
+			label bizbribe
+			branch bizcantbribe
+				"credits" < 20000
+			label bizbribeok
+			action
+					payment -20000
+					"fake id: business state" = 1
+					"fake id: business last" = "days since start"
+			`Twenty thousand credits later, the manager's memory is mercifully vague. The stake is claimed.`
+				accept
+			label bizcantbribe
+			`You cannot cover the bribe. The file closes, almost gently. "Another day, then."`
+				decline
+			label bizwalk
+			`You walk away. The stake stays titled to this name, unclaimed, until you return — or burn the name and forfeit it.`
+				decline
+
+mission "Fake ID: Stake Dividend 2000"
+	landing
+	repeat
+	invisible
+	repeat
+	to offer
+		"fake id: business state" == 1
+		"fake id: business rate" == 2000
+		"fake id: business term" >= 1
+		or
+			not "fake id: business last"
+			"days since start" - "fake id: business last" >= 7
+	on offer
+		"fake id: business last" = "days since start" + 1
+		"fake id: business term" -= 1
+		"fake id: business paid" += 1
+		payment 2000
+		dialog `A courier finds you on the dock with a plain envelope: your weekly stake payment, 2,000 credits, paid to the name you are wearing. The contract term ticks down with every envelope.`
+	on accept
+		fail
+
+mission "Fake ID: Stake Dividend 5000"
+	landing
+	repeat
+	invisible
+	repeat
+	to offer
+		"fake id: business state" == 1
+		"fake id: business rate" == 5000
+		"fake id: business term" >= 1
+		or
+			not "fake id: business last"
+			"days since start" - "fake id: business last" >= 7
+	on offer
+		"fake id: business last" = "days since start" + 1
+		"fake id: business term" -= 1
+		"fake id: business paid" += 1
+		payment 5000
+		dialog `A courier finds you on the dock with a plain envelope: your weekly stake payment, 5,000 credits, paid to the name you are wearing. The contract term ticks down with every envelope.`
+	on accept
+		fail
+
+mission "Fake ID: Stake Dividend 6000"
+	landing
+	repeat
+	invisible
+	repeat
+	to offer
+		"fake id: business state" == 1
+		"fake id: business rate" == 6000
+		"fake id: business term" >= 1
+		or
+			not "fake id: business last"
+			"days since start" - "fake id: business last" >= 7
+	on offer
+		"fake id: business last" = "days since start" + 1
+		"fake id: business term" -= 1
+		"fake id: business paid" += 1
+		payment 6000
+		dialog `A courier finds you on the dock with a plain envelope: your weekly stake payment, 6,000 credits, paid to the name you are wearing. The contract term ticks down with every envelope.`
+	on accept
+		fail
+
+mission "Fake ID: Stake Dividend 8000"
+	landing
+	repeat
+	invisible
+	repeat
+	to offer
+		"fake id: business state" == 1
+		"fake id: business rate" == 8000
+		"fake id: business term" >= 1
+		or
+			not "fake id: business last"
+			"days since start" - "fake id: business last" >= 7
+	on offer
+		"fake id: business last" = "days since start" + 1
+		"fake id: business term" -= 1
+		"fake id: business paid" += 1
+		payment 8000
+		dialog `A courier finds you on the dock with a plain envelope: your weekly stake payment, 8,000 credits, paid to the name you are wearing. The contract term ticks down with every envelope.`
+	on accept
+		fail
+
+mission "Fake ID: Stake Dividend 10000"
+	landing
+	repeat
+	invisible
+	repeat
+	to offer
+		"fake id: business state" == 1
+		"fake id: business rate" == 10000
+		"fake id: business term" >= 1
+		or
+			not "fake id: business last"
+			"days since start" - "fake id: business last" >= 7
+	on offer
+		"fake id: business last" = "days since start" + 1
+		"fake id: business term" -= 1
+		"fake id: business paid" += 1
+		payment 10000
+		dialog `A courier finds you on the dock with a plain envelope: your weekly stake payment, 10,000 credits, paid to the name you are wearing. The contract term ticks down with every envelope.`
+	on accept
+		fail
+
+mission "Fake ID: Stake Dividend 12000"
+	landing
+	repeat
+	invisible
+	repeat
+	to offer
+		"fake id: business state" == 1
+		"fake id: business rate" == 12000
+		"fake id: business term" >= 1
+		or
+			not "fake id: business last"
+			"days since start" - "fake id: business last" >= 7
+	on offer
+		"fake id: business last" = "days since start" + 1
+		"fake id: business term" -= 1
+		"fake id: business paid" += 1
+		payment 12000
+		dialog `A courier finds you on the dock with a plain envelope: your weekly stake payment, 12,000 credits, paid to the name you are wearing. The contract term ticks down with every envelope.`
+	on accept
+		fail
+
+mission "Fake ID: Stake Dividend 15000"
+	landing
+	repeat
+	invisible
+	repeat
+	to offer
+		"fake id: business state" == 1
+		"fake id: business rate" == 15000
+		"fake id: business term" >= 1
+		or
+			not "fake id: business last"
+			"days since start" - "fake id: business last" >= 7
+	on offer
+		"fake id: business last" = "days since start" + 1
+		"fake id: business term" -= 1
+		"fake id: business paid" += 1
+		payment 15000
+		dialog `A courier finds you on the dock with a plain envelope: your weekly stake payment, 15,000 credits, paid to the name you are wearing. The contract term ticks down with every envelope.`
+	on accept
+		fail
+
+mission "Fake ID: Stake Dividend 20000"
+	landing
+	repeat
+	invisible
+	repeat
+	to offer
+		"fake id: business state" == 1
+		"fake id: business rate" == 20000
+		"fake id: business term" >= 1
+		or
+			not "fake id: business last"
+			"days since start" - "fake id: business last" >= 7
+	on offer
+		"fake id: business last" = "days since start" + 1
+		"fake id: business term" -= 1
+		"fake id: business paid" += 1
+		payment 20000
+		dialog `A courier finds you on the dock with a plain envelope: your weekly stake payment, 20,000 credits, paid to the name you are wearing. The contract term ticks down with every envelope.`
+	on accept
+		fail
+
+mission "Fake ID: Stake Dividend 30000"
+	landing
+	repeat
+	invisible
+	repeat
+	to offer
+		"fake id: business state" == 1
+		"fake id: business rate" == 30000
+		"fake id: business term" >= 1
+		or
+			not "fake id: business last"
+			"days since start" - "fake id: business last" >= 7
+	on offer
+		"fake id: business last" = "days since start" + 1
+		"fake id: business term" -= 1
+		"fake id: business paid" += 1
+		payment 30000
+		dialog `A courier finds you on the dock with a plain envelope: your weekly stake payment, 30,000 credits, paid to the name you are wearing. The contract term ticks down with every envelope.`
+	on accept
+		fail
+
+mission "Fake ID: Stake Dispute"
+	landing
+	repeat
+	invisible
+	repeat
+	to offer
+		"fake id: business state" == 1
+		"fake id: business term" >= 1
+		random < 8
+	on offer
+		conversation
+			`The courier has no envelope this week. Instead, a letter from the manager: the stake accounts are "under review" — a partner dispute, an audit, money that does not add up. Payments are paused until the title holder appears in person to settle it. The letter does not say whose arithmetic failed.`
+			choice
+				`(Accept the pause. Settle it in person at the stake office.)`
+					goto bizdisputeaccept
+				`(Write it off. Let the stake die.)`
+					goto bizdisputewriteoff
+			label bizdisputeaccept
+			action
+					"fake id: business state" = 3
+			`Paused, not lost. The manager will want the face that matches the title, and probably a fee for the trouble.`
+				accept
+			label bizdisputewriteoff
+			action
+					"fake id: business state" = 2
+			`Written off. The stake, the term, and whatever was left in the accounts belong to the manager now. Warned and done.`
+				accept
+
+mission "Fake ID: Settle Your Stake (Hopper)"
+	name "Settle your stake dispute at Hopper"
+	description "Your business stake at Hopper is paused under dispute. Appear in person, settle the accounts, and payments resume — or the stake dies with the argument."
+	landing
+	repeat
+	destination "Hopper"
+	to offer
+		"fake id: business planet" == 1
+		"fake id: business state" == 3
+	to fail
+		"fake id: business state" == 2
+	on offer
+		conversation
+			`The stake office at Hopper has been waiting for this face. The manager lays out the disputed accounts with the air of a person who has rehearsed innocence.`
+				accept
+	on complete
+		conversation
+			`"Settling is simple," the manager says. "A 30,000-credit audit fee, and the payments resume next week. Or we argue, and the term runs out while we argue. Your name, your money, your choice."`
+			choice
+				`(Pay the 30,000-credit audit fee. Resume payments.)`
+					goto bizsettlepay
+				`(Bluff: threaten to take the accounts to the authorities.)`
+					goto bizsettlebluff
+				`(Walk away. The pause continues.)`
+					goto bizsettlewalk
+			label bizsettlepay
+			branch bizsettlecantpay
+				"credits" < 30000
+			label bizsettleok
+			action
+					payment -30000
+					"fake id: business state" = 1
+			`Fee paid, accounts blessed, envelopes resume. Whatever was skimmed stays skimmed; the term, at least, is yours again.`
+				accept
+			label bizsettlecantpay
+			`You cannot cover the audit fee. The manager smiles without warmth. "Then we wait."`
+				decline
+			label bizsettlebluff
+			branch bizsettlebluffok
+				random < 50
+			`The manager calls the bluff with documents. The dispute stands, the pause continues, and the term does not care.`
+				decline
+			label bizsettlebluffok
+			action
+					"fake id: business state" = 1
+			`The manager decides the accounts were fine all along. Payments resume, no fee, and nobody mentions the skim again.`
+				accept
+			label bizsettlewalk
+			`You walk away. Paused is not lost — but the term only pays a name that shows up.`
+				decline
+
+mission "Fake ID: Settle Your Stake (Glaze)"
+	name "Settle your stake dispute at Glaze"
+	description "Your business stake at Glaze is paused under dispute. Appear in person, settle the accounts, and payments resume — or the stake dies with the argument."
+	landing
+	repeat
+	destination "Glaze"
+	to offer
+		"fake id: business planet" == 2
+		"fake id: business state" == 3
+	to fail
+		"fake id: business state" == 2
+	on offer
+		conversation
+			`The stake office at Glaze has been waiting for this face. The manager lays out the disputed accounts with the air of a person who has rehearsed innocence.`
+				accept
+	on complete
+		conversation
+			`"Settling is simple," the manager says. "A 30,000-credit audit fee, and the payments resume next week. Or we argue, and the term runs out while we argue. Your name, your money, your choice."`
+			choice
+				`(Pay the 30,000-credit audit fee. Resume payments.)`
+					goto bizsettlepay
+				`(Bluff: threaten to take the accounts to the authorities.)`
+					goto bizsettlebluff
+				`(Walk away. The pause continues.)`
+					goto bizsettlewalk
+			label bizsettlepay
+			branch bizsettlecantpay
+				"credits" < 30000
+			label bizsettleok
+			action
+					payment -30000
+					"fake id: business state" = 1
+			`Fee paid, accounts blessed, envelopes resume. Whatever was skimmed stays skimmed; the term, at least, is yours again.`
+				accept
+			label bizsettlecantpay
+			`You cannot cover the audit fee. The manager smiles without warmth. "Then we wait."`
+				decline
+			label bizsettlebluff
+			branch bizsettlebluffok
+				random < 50
+			`The manager calls the bluff with documents. The dispute stands, the pause continues, and the term does not care.`
+				decline
+			label bizsettlebluffok
+			action
+					"fake id: business state" = 1
+			`The manager decides the accounts were fine all along. Payments resume, no fee, and nobody mentions the skim again.`
+				accept
+			label bizsettlewalk
+			`You walk away. Paused is not lost — but the term only pays a name that shows up.`
+				decline
+
+mission "Fake ID: Settle Your Stake (New India)"
+	name "Settle your stake dispute at New India"
+	description "Your business stake at New India is paused under dispute. Appear in person, settle the accounts, and payments resume — or the stake dies with the argument."
+	landing
+	repeat
+	destination "New India"
+	to offer
+		"fake id: business planet" == 3
+		"fake id: business state" == 3
+	to fail
+		"fake id: business state" == 2
+	on offer
+		conversation
+			`The stake office at New India has been waiting for this face. The manager lays out the disputed accounts with the air of a person who has rehearsed innocence.`
+				accept
+	on complete
+		conversation
+			`"Settling is simple," the manager says. "A 30,000-credit audit fee, and the payments resume next week. Or we argue, and the term runs out while we argue. Your name, your money, your choice."`
+			choice
+				`(Pay the 30,000-credit audit fee. Resume payments.)`
+					goto bizsettlepay
+				`(Bluff: threaten to take the accounts to the authorities.)`
+					goto bizsettlebluff
+				`(Walk away. The pause continues.)`
+					goto bizsettlewalk
+			label bizsettlepay
+			branch bizsettlecantpay
+				"credits" < 30000
+			label bizsettleok
+			action
+					payment -30000
+					"fake id: business state" = 1
+			`Fee paid, accounts blessed, envelopes resume. Whatever was skimmed stays skimmed; the term, at least, is yours again.`
+				accept
+			label bizsettlecantpay
+			`You cannot cover the audit fee. The manager smiles without warmth. "Then we wait."`
+				decline
+			label bizsettlebluff
+			branch bizsettlebluffok
+				random < 50
+			`The manager calls the bluff with documents. The dispute stands, the pause continues, and the term does not care.`
+				decline
+			label bizsettlebluffok
+			action
+					"fake id: business state" = 1
+			`The manager decides the accounts were fine all along. Payments resume, no fee, and nobody mentions the skim again.`
+				accept
+			label bizsettlewalk
+			`You walk away. Paused is not lost — but the term only pays a name that shows up.`
+				decline
+
+mission "Fake ID: Settle Your Stake (Ada)"
+	name "Settle your stake dispute at Ada"
+	description "Your business stake at Ada is paused under dispute. Appear in person, settle the accounts, and payments resume — or the stake dies with the argument."
+	landing
+	repeat
+	destination "Ada"
+	to offer
+		"fake id: business planet" == 4
+		"fake id: business state" == 3
+	to fail
+		"fake id: business state" == 2
+	on offer
+		conversation
+			`The stake office at Ada has been waiting for this face. The manager lays out the disputed accounts with the air of a person who has rehearsed innocence.`
+				accept
+	on complete
+		conversation
+			`"Settling is simple," the manager says. "A 30,000-credit audit fee, and the payments resume next week. Or we argue, and the term runs out while we argue. Your name, your money, your choice."`
+			choice
+				`(Pay the 30,000-credit audit fee. Resume payments.)`
+					goto bizsettlepay
+				`(Bluff: threaten to take the accounts to the authorities.)`
+					goto bizsettlebluff
+				`(Walk away. The pause continues.)`
+					goto bizsettlewalk
+			label bizsettlepay
+			branch bizsettlecantpay
+				"credits" < 30000
+			label bizsettleok
+			action
+					payment -30000
+					"fake id: business state" = 1
+			`Fee paid, accounts blessed, envelopes resume. Whatever was skimmed stays skimmed; the term, at least, is yours again.`
+				accept
+			label bizsettlecantpay
+			`You cannot cover the audit fee. The manager smiles without warmth. "Then we wait."`
+				decline
+			label bizsettlebluff
+			branch bizsettlebluffok
+				random < 50
+			`The manager calls the bluff with documents. The dispute stands, the pause continues, and the term does not care.`
+				decline
+			label bizsettlebluffok
+			action
+					"fake id: business state" = 1
+			`The manager decides the accounts were fine all along. Payments resume, no fee, and nobody mentions the skim again.`
+				accept
+			label bizsettlewalk
+			`You walk away. Paused is not lost — but the term only pays a name that shows up.`
+				decline
+
+mission "Fake ID: Settle Your Stake (Bloodsea)"
+	name "Settle your stake dispute at Bloodsea"
+	description "Your business stake at Bloodsea is paused under dispute. Appear in person, settle the accounts, and payments resume — or the stake dies with the argument."
+	landing
+	repeat
+	destination "Bloodsea"
+	to offer
+		"fake id: business planet" == 5
+		"fake id: business state" == 3
+	to fail
+		"fake id: business state" == 2
+	on offer
+		conversation
+			`The stake office at Bloodsea has been waiting for this face. The manager lays out the disputed accounts with the air of a person who has rehearsed innocence.`
+				accept
+	on complete
+		conversation
+			`"Settling is simple," the manager says. "A 30,000-credit audit fee, and the payments resume next week. Or we argue, and the term runs out while we argue. Your name, your money, your choice."`
+			choice
+				`(Pay the 30,000-credit audit fee. Resume payments.)`
+					goto bizsettlepay
+				`(Bluff: threaten to take the accounts to the authorities.)`
+					goto bizsettlebluff
+				`(Walk away. The pause continues.)`
+					goto bizsettlewalk
+			label bizsettlepay
+			branch bizsettlecantpay
+				"credits" < 30000
+			label bizsettleok
+			action
+					payment -30000
+					"fake id: business state" = 1
+			`Fee paid, accounts blessed, envelopes resume. Whatever was skimmed stays skimmed; the term, at least, is yours again.`
+				accept
+			label bizsettlecantpay
+			`You cannot cover the audit fee. The manager smiles without warmth. "Then we wait."`
+				decline
+			label bizsettlebluff
+			branch bizsettlebluffok
+				random < 50
+			`The manager calls the bluff with documents. The dispute stands, the pause continues, and the term does not care.`
+				decline
+			label bizsettlebluffok
+			action
+					"fake id: business state" = 1
+			`The manager decides the accounts were fine all along. Payments resume, no fee, and nobody mentions the skim again.`
+				accept
+			label bizsettlewalk
+			`You walk away. Paused is not lost — but the term only pays a name that shows up.`
+				decline
+
+mission "Fake ID: Settle Your Stake (Stormhold)"
+	name "Settle your stake dispute at Stormhold"
+	description "Your business stake at Stormhold is paused under dispute. Appear in person, settle the accounts, and payments resume — or the stake dies with the argument."
+	landing
+	repeat
+	destination "Stormhold"
+	to offer
+		"fake id: business planet" == 6
+		"fake id: business state" == 3
+	to fail
+		"fake id: business state" == 2
+	on offer
+		conversation
+			`The stake office at Stormhold has been waiting for this face. The manager lays out the disputed accounts with the air of a person who has rehearsed innocence.`
+				accept
+	on complete
+		conversation
+			`"Settling is simple," the manager says. "A 30,000-credit audit fee, and the payments resume next week. Or we argue, and the term runs out while we argue. Your name, your money, your choice."`
+			choice
+				`(Pay the 30,000-credit audit fee. Resume payments.)`
+					goto bizsettlepay
+				`(Bluff: threaten to take the accounts to the authorities.)`
+					goto bizsettlebluff
+				`(Walk away. The pause continues.)`
+					goto bizsettlewalk
+			label bizsettlepay
+			branch bizsettlecantpay
+				"credits" < 30000
+			label bizsettleok
+			action
+					payment -30000
+					"fake id: business state" = 1
+			`Fee paid, accounts blessed, envelopes resume. Whatever was skimmed stays skimmed; the term, at least, is yours again.`
+				accept
+			label bizsettlecantpay
+			`You cannot cover the audit fee. The manager smiles without warmth. "Then we wait."`
+				decline
+			label bizsettlebluff
+			branch bizsettlebluffok
+				random < 50
+			`The manager calls the bluff with documents. The dispute stands, the pause continues, and the term does not care.`
+				decline
+			label bizsettlebluffok
+			action
+					"fake id: business state" = 1
+			`The manager decides the accounts were fine all along. Payments resume, no fee, and nobody mentions the skim again.`
+				accept
+			label bizsettlewalk
+			`You walk away. Paused is not lost — but the term only pays a name that shows up.`
+				decline
+
+mission "Fake ID: Settle Your Stake (Haven)"
+	name "Settle your stake dispute at Haven"
+	description "Your business stake at Haven is paused under dispute. Appear in person, settle the accounts, and payments resume — or the stake dies with the argument."
+	landing
+	repeat
+	destination "Haven"
+	to offer
+		"fake id: business planet" == 7
+		"fake id: business state" == 3
+	to fail
+		"fake id: business state" == 2
+	on offer
+		conversation
+			`The stake office at Haven has been waiting for this face. The manager lays out the disputed accounts with the air of a person who has rehearsed innocence.`
+				accept
+	on complete
+		conversation
+			`"Settling is simple," the manager says. "A 30,000-credit audit fee, and the payments resume next week. Or we argue, and the term runs out while we argue. Your name, your money, your choice."`
+			choice
+				`(Pay the 30,000-credit audit fee. Resume payments.)`
+					goto bizsettlepay
+				`(Bluff: threaten to take the accounts to the authorities.)`
+					goto bizsettlebluff
+				`(Walk away. The pause continues.)`
+					goto bizsettlewalk
+			label bizsettlepay
+			branch bizsettlecantpay
+				"credits" < 30000
+			label bizsettleok
+			action
+					payment -30000
+					"fake id: business state" = 1
+			`Fee paid, accounts blessed, envelopes resume. Whatever was skimmed stays skimmed; the term, at least, is yours again.`
+				accept
+			label bizsettlecantpay
+			`You cannot cover the audit fee. The manager smiles without warmth. "Then we wait."`
+				decline
+			label bizsettlebluff
+			branch bizsettlebluffok
+				random < 50
+			`The manager calls the bluff with documents. The dispute stands, the pause continues, and the term does not care.`
+				decline
+			label bizsettlebluffok
+			action
+					"fake id: business state" = 1
+			`The manager decides the accounts were fine all along. Payments resume, no fee, and nobody mentions the skim again.`
+				accept
+			label bizsettlewalk
+			`You walk away. Paused is not lost — but the term only pays a name that shows up.`
+				decline
+
+mission "Fake ID: Settle Your Stake (Freedom)"
+	name "Settle your stake dispute at Freedom"
+	description "Your business stake at Freedom is paused under dispute. Appear in person, settle the accounts, and payments resume — or the stake dies with the argument."
+	landing
+	repeat
+	destination "Freedom"
+	to offer
+		"fake id: business planet" == 8
+		"fake id: business state" == 3
+	to fail
+		"fake id: business state" == 2
+	on offer
+		conversation
+			`The stake office at Freedom has been waiting for this face. The manager lays out the disputed accounts with the air of a person who has rehearsed innocence.`
+				accept
+	on complete
+		conversation
+			`"Settling is simple," the manager says. "A 30,000-credit audit fee, and the payments resume next week. Or we argue, and the term runs out while we argue. Your name, your money, your choice."`
+			choice
+				`(Pay the 30,000-credit audit fee. Resume payments.)`
+					goto bizsettlepay
+				`(Bluff: threaten to take the accounts to the authorities.)`
+					goto bizsettlebluff
+				`(Walk away. The pause continues.)`
+					goto bizsettlewalk
+			label bizsettlepay
+			branch bizsettlecantpay
+				"credits" < 30000
+			label bizsettleok
+			action
+					payment -30000
+					"fake id: business state" = 1
+			`Fee paid, accounts blessed, envelopes resume. Whatever was skimmed stays skimmed; the term, at least, is yours again.`
+				accept
+			label bizsettlecantpay
+			`You cannot cover the audit fee. The manager smiles without warmth. "Then we wait."`
+				decline
+			label bizsettlebluff
+			branch bizsettlebluffok
+				random < 50
+			`The manager calls the bluff with documents. The dispute stands, the pause continues, and the term does not care.`
+				decline
+			label bizsettlebluffok
+			action
+					"fake id: business state" = 1
+			`The manager decides the accounts were fine all along. Payments resume, no fee, and nobody mentions the skim again.`
+				accept
+			label bizsettlewalk
+			`You walk away. Paused is not lost — but the term only pays a name that shows up.`
+				decline
+
+mission "Fake ID: Settle Your Stake (Foundry)"
+	name "Settle your stake dispute at Foundry"
+	description "Your business stake at Foundry is paused under dispute. Appear in person, settle the accounts, and payments resume — or the stake dies with the argument."
+	landing
+	repeat
+	destination "Foundry"
+	to offer
+		"fake id: business planet" == 9
+		"fake id: business state" == 3
+	to fail
+		"fake id: business state" == 2
+	on offer
+		conversation
+			`The stake office at Foundry has been waiting for this face. The manager lays out the disputed accounts with the air of a person who has rehearsed innocence.`
+				accept
+	on complete
+		conversation
+			`"Settling is simple," the manager says. "A 30,000-credit audit fee, and the payments resume next week. Or we argue, and the term runs out while we argue. Your name, your money, your choice."`
+			choice
+				`(Pay the 30,000-credit audit fee. Resume payments.)`
+					goto bizsettlepay
+				`(Bluff: threaten to take the accounts to the authorities.)`
+					goto bizsettlebluff
+				`(Walk away. The pause continues.)`
+					goto bizsettlewalk
+			label bizsettlepay
+			branch bizsettlecantpay
+				"credits" < 30000
+			label bizsettleok
+			action
+					payment -30000
+					"fake id: business state" = 1
+			`Fee paid, accounts blessed, envelopes resume. Whatever was skimmed stays skimmed; the term, at least, is yours again.`
+				accept
+			label bizsettlecantpay
+			`You cannot cover the audit fee. The manager smiles without warmth. "Then we wait."`
+				decline
+			label bizsettlebluff
+			branch bizsettlebluffok
+				random < 50
+			`The manager calls the bluff with documents. The dispute stands, the pause continues, and the term does not care.`
+				decline
+			label bizsettlebluffok
+			action
+					"fake id: business state" = 1
+			`The manager decides the accounts were fine all along. Payments resume, no fee, and nobody mentions the skim again.`
+				accept
+			label bizsettlewalk
+			`You walk away. Paused is not lost — but the term only pays a name that shows up.`
+				decline
+
+mission "Fake ID: Settle Your Stake (Quicksilver)"
+	name "Settle your stake dispute at Quicksilver"
+	description "Your business stake at Quicksilver is paused under dispute. Appear in person, settle the accounts, and payments resume — or the stake dies with the argument."
+	landing
+	repeat
+	destination "Quicksilver"
+	to offer
+		"fake id: business planet" == 10
+		"fake id: business state" == 3
+	to fail
+		"fake id: business state" == 2
+	on offer
+		conversation
+			`The stake office at Quicksilver has been waiting for this face. The manager lays out the disputed accounts with the air of a person who has rehearsed innocence.`
+				accept
+	on complete
+		conversation
+			`"Settling is simple," the manager says. "A 30,000-credit audit fee, and the payments resume next week. Or we argue, and the term runs out while we argue. Your name, your money, your choice."`
+			choice
+				`(Pay the 30,000-credit audit fee. Resume payments.)`
+					goto bizsettlepay
+				`(Bluff: threaten to take the accounts to the authorities.)`
+					goto bizsettlebluff
+				`(Walk away. The pause continues.)`
+					goto bizsettlewalk
+			label bizsettlepay
+			branch bizsettlecantpay
+				"credits" < 30000
+			label bizsettleok
+			action
+					payment -30000
+					"fake id: business state" = 1
+			`Fee paid, accounts blessed, envelopes resume. Whatever was skimmed stays skimmed; the term, at least, is yours again.`
+				accept
+			label bizsettlecantpay
+			`You cannot cover the audit fee. The manager smiles without warmth. "Then we wait."`
+				decline
+			label bizsettlebluff
+			branch bizsettlebluffok
+				random < 50
+			`The manager calls the bluff with documents. The dispute stands, the pause continues, and the term does not care.`
+				decline
+			label bizsettlebluffok
+			action
+					"fake id: business state" = 1
+			`The manager decides the accounts were fine all along. Payments resume, no fee, and nobody mentions the skim again.`
+				accept
+			label bizsettlewalk
+			`You walk away. Paused is not lost — but the term only pays a name that shows up.`
+				decline
+
+mission "Fake ID: Settle Your Stake (Nimbus)"
+	name "Settle your stake dispute at Nimbus"
+	description "Your business stake at Nimbus is paused under dispute. Appear in person, settle the accounts, and payments resume — or the stake dies with the argument."
+	landing
+	repeat
+	destination "Nimbus"
+	to offer
+		"fake id: business planet" == 11
+		"fake id: business state" == 3
+	to fail
+		"fake id: business state" == 2
+	on offer
+		conversation
+			`The stake office at Nimbus has been waiting for this face. The manager lays out the disputed accounts with the air of a person who has rehearsed innocence.`
+				accept
+	on complete
+		conversation
+			`"Settling is simple," the manager says. "A 30,000-credit audit fee, and the payments resume next week. Or we argue, and the term runs out while we argue. Your name, your money, your choice."`
+			choice
+				`(Pay the 30,000-credit audit fee. Resume payments.)`
+					goto bizsettlepay
+				`(Bluff: threaten to take the accounts to the authorities.)`
+					goto bizsettlebluff
+				`(Walk away. The pause continues.)`
+					goto bizsettlewalk
+			label bizsettlepay
+			branch bizsettlecantpay
+				"credits" < 30000
+			label bizsettleok
+			action
+					payment -30000
+					"fake id: business state" = 1
+			`Fee paid, accounts blessed, envelopes resume. Whatever was skimmed stays skimmed; the term, at least, is yours again.`
+				accept
+			label bizsettlecantpay
+			`You cannot cover the audit fee. The manager smiles without warmth. "Then we wait."`
+				decline
+			label bizsettlebluff
+			branch bizsettlebluffok
+				random < 50
+			`The manager calls the bluff with documents. The dispute stands, the pause continues, and the term does not care.`
+				decline
+			label bizsettlebluffok
+			action
+					"fake id: business state" = 1
+			`The manager decides the accounts were fine all along. Payments resume, no fee, and nobody mentions the skim again.`
+				accept
+			label bizsettlewalk
+			`You walk away. Paused is not lost — but the term only pays a name that shows up.`
+				decline
+
+mission "Fake ID: Settle Your Stake (Lodestone)"
+	name "Settle your stake dispute at Lodestone"
+	description "Your business stake at Lodestone is paused under dispute. Appear in person, settle the accounts, and payments resume — or the stake dies with the argument."
+	landing
+	repeat
+	destination "Lodestone"
+	to offer
+		"fake id: business planet" == 12
+		"fake id: business state" == 3
+	to fail
+		"fake id: business state" == 2
+	on offer
+		conversation
+			`The stake office at Lodestone has been waiting for this face. The manager lays out the disputed accounts with the air of a person who has rehearsed innocence.`
+				accept
+	on complete
+		conversation
+			`"Settling is simple," the manager says. "A 30,000-credit audit fee, and the payments resume next week. Or we argue, and the term runs out while we argue. Your name, your money, your choice."`
+			choice
+				`(Pay the 30,000-credit audit fee. Resume payments.)`
+					goto bizsettlepay
+				`(Bluff: threaten to take the accounts to the authorities.)`
+					goto bizsettlebluff
+				`(Walk away. The pause continues.)`
+					goto bizsettlewalk
+			label bizsettlepay
+			branch bizsettlecantpay
+				"credits" < 30000
+			label bizsettleok
+			action
+					payment -30000
+					"fake id: business state" = 1
+			`Fee paid, accounts blessed, envelopes resume. Whatever was skimmed stays skimmed; the term, at least, is yours again.`
+				accept
+			label bizsettlecantpay
+			`You cannot cover the audit fee. The manager smiles without warmth. "Then we wait."`
+				decline
+			label bizsettlebluff
+			branch bizsettlebluffok
+				random < 50
+			`The manager calls the bluff with documents. The dispute stands, the pause continues, and the term does not care.`
+				decline
+			label bizsettlebluffok
+			action
+					"fake id: business state" = 1
+			`The manager decides the accounts were fine all along. Payments resume, no fee, and nobody mentions the skim again.`
+				accept
+			label bizsettlewalk
+			`You walk away. Paused is not lost — but the term only pays a name that shows up.`
+				decline
+
+mission "Fake ID: Settle Your Stake (Martini)"
+	name "Settle your stake dispute at Martini"
+	description "Your business stake at Martini is paused under dispute. Appear in person, settle the accounts, and payments resume — or the stake dies with the argument."
+	landing
+	repeat
+	destination "Martini"
+	to offer
+		"fake id: business planet" == 13
+		"fake id: business state" == 3
+	to fail
+		"fake id: business state" == 2
+	on offer
+		conversation
+			`The stake office at Martini has been waiting for this face. The manager lays out the disputed accounts with the air of a person who has rehearsed innocence.`
+				accept
+	on complete
+		conversation
+			`"Settling is simple," the manager says. "A 30,000-credit audit fee, and the payments resume next week. Or we argue, and the term runs out while we argue. Your name, your money, your choice."`
+			choice
+				`(Pay the 30,000-credit audit fee. Resume payments.)`
+					goto bizsettlepay
+				`(Bluff: threaten to take the accounts to the authorities.)`
+					goto bizsettlebluff
+				`(Walk away. The pause continues.)`
+					goto bizsettlewalk
+			label bizsettlepay
+			branch bizsettlecantpay
+				"credits" < 30000
+			label bizsettleok
+			action
+					payment -30000
+					"fake id: business state" = 1
+			`Fee paid, accounts blessed, envelopes resume. Whatever was skimmed stays skimmed; the term, at least, is yours again.`
+				accept
+			label bizsettlecantpay
+			`You cannot cover the audit fee. The manager smiles without warmth. "Then we wait."`
+				decline
+			label bizsettlebluff
+			branch bizsettlebluffok
+				random < 50
+			`The manager calls the bluff with documents. The dispute stands, the pause continues, and the term does not care.`
+				decline
+			label bizsettlebluffok
+			action
+					"fake id: business state" = 1
+			`The manager decides the accounts were fine all along. Payments resume, no fee, and nobody mentions the skim again.`
+				accept
+			label bizsettlewalk
+			`You walk away. Paused is not lost — but the term only pays a name that shows up.`
+				decline
+
+mission "Fake ID: Papers Please"
+	landing
+	invisible
+	repeat
+	source
+		government "Republic"
+	to offer
+		"fake id: customs day" != "days since start"
+		not "fake id: mutiny undiscovered"
+		has "fake id: forged identity active"
+		not "fake id: syndicate credentials"
+		not "fake id: republic credentials"
+		not "fake id: premium identity"
+		"outfit (installed): Transponder Spoof" == 0
+		random < 3
+	on offer
+		"fake id: security day" = "days since start"
+		conversation
+			`The landing officer steps into your path and spits on the dock plates. "We don't take kindly to strangers round these parts," she says. "Let me see your papers." She runs them twice. The second time, she frowns. "Clean. Very clean. Not so much as a parking ticket." She looks up. "Nobody's record is this clean."`
+			choice
+				`(Bluff. Smile like a man with nothing to hide.)`
+					goto bluff
+				`(Offer her a reason to stop asking questions. 100,000 credits.)`
+					goto bribe
+				`(Walk away fast, before she decides to care.)`
+					goto run
+			label bluff
+			branch bluffworks
+				random < 60
+			action
+				payment -50000
+				"reputation: Republic" -= 25
+			`She listens to the story about a records-office fire with the expression of a woman who has heard it before. She fines you 50,000 credits for registry irregularities, files a report, and your Republic standing drops. The identity survives. Barely.`
+				accept
+			label bluffworks
+			`You complain about the records office at length, the way only an innocent man complains about bureaucracy. Her eyes glaze over, and she waves you through to make it stop.`
+				accept
+			label bribe
+			branch canpay
+				credits >= 100000
+			action
+				payment -50000
+				"reputation: Republic" -= 25
+			`You reach for your credit chip and come up short. Her frown deepens. The fine for registry irregularities is 50,000 credits, your Republic standing drops, and she watches you leave.`
+				accept
+			label canpay
+			action
+				payment -100000
+			`Credits change hands invisibly, both of you suddenly interested in the ceiling. "Registry looks fine to me," she says. "Welcome to <planet>."`
+				accept
+			label run
+			branch escaped
+				random < 50
+			action
+				clear "fake id: forged identity active"
+				"fake id: identities compromised" += 1
+				"fake id: rename kind" = 3
+				"fake id: rename pending" = 1
+				set "fake id: identity hot"
+				clear "fake id: republic credentials"
+				clear "fake id: free worlds credentials"
+				clear "fake id: syndicate credentials"
+				clear "fake id: dead man baggage"
+				"fake id: dead man name" = 0
+				"fake id: dead man gender" = 0
+				"fake id: dead man bio" = 0
+				"fake id: dead man residue" = 0
+				"fake id: dead man keepsake" = 0
+				"fake id: dead man jitter" = 0
+				"reputation: Republic" = "reputation: Republic" * ( 1 - "fake id: premium identity" )
+				"reputation: Free Worlds" = "reputation: Free Worlds" * ( 1 - "fake id: premium identity" )
+				"reputation: Syndicate" = "reputation: Syndicate" * ( 1 - "fake id: premium identity" )
+				"reputation: Merchant" = "reputation: Merchant" * ( 1 - "fake id: premium identity" )
+				"reputation: Militia" = "reputation: Militia" * ( 1 - "fake id: premium identity" )
+				"reputation: Deep" = "reputation: Deep" * ( 1 - "fake id: premium identity" )
+				"reputation: Pirate" = "reputation: Pirate" * ( 1 - "fake id: premium identity" )
+				clear "fake id: premium identity"
+				"fake id: customs record" = 0
+				"fake id: customs scrutiny" = 0
+				"reputation: Republic" <?= -200
+			`You make it eleven steps. "Stop him," she says, not loudly. Running confirms everything. The identity is burned and your Republic standing drops to hostile if it was not there already.`
+				accept
+			label escaped
+			`You walk, not fast — fast is a confession — around a corner, through a crowd, onto a transit car. Behind you, an officer is still holding your papers, wondering. Let her.`
+				accept
+		fail
+
+mission "Fake ID: Papers Please (Spoofed)"
+	landing
+	invisible
+	repeat
+	source
+		government "Republic"
+	to offer
+		"fake id: customs day" != "days since start"
+		not "fake id: mutiny undiscovered"
+		has "fake id: forged identity active"
+		not "fake id: republic credentials"
+		not "fake id: premium identity"
+		not "fake id: syndicate credentials"
+		"outfit (installed): Transponder Spoof" >= 1
+		random < 2
+	on offer
+		"fake id: security day" = "days since start"
+		conversation
+			`The spoof handles the automated checks. It does nothing about the officer holding out her hand. She spits past your boot. "We don't take kindly to strangers round these parts. Let me see your papers." She squints at them. "Clean. Very clean." A pause. "Too clean."`
+			choice
+				`(Bluff. Smile like a man with nothing to hide.)`
+					goto bluff
+				`(Offer her a reason to stop asking questions. 100,000 credits.)`
+					goto bribe
+				`(Walk away fast, before she decides to care.)`
+					goto run
+			label bluff
+			branch bluffworks
+				random < 60
+			action
+				payment -50000
+				"reputation: Republic" -= 25
+			`She listens with the expression of a woman who has heard this story under other names. She fines you 50,000 credits for registry irregularities, files a report, and your Republic standing drops.`
+				accept
+			label bluffworks
+			`You complain about the records office at length and with feeling, and she waves you through to make it stop. The spoof handled the electronics. You handled the rest.`
+				accept
+			label bribe
+			branch canpay
+				credits >= 100000
+			action
+				payment -50000
+				"reputation: Republic" -= 25
+			`You come up short of anything that would interest her. The fine is 50,000 credits, your Republic standing drops, and the look she gives you costs more.`
+				accept
+			label canpay
+			action
+				payment -100000
+			`Credits change hands invisibly. "Registry looks fine to me," she says, to the ceiling. "Welcome to <planet>."`
+				accept
+			label run
+			branch escaped
+				random < 50
+			action
+				clear "fake id: forged identity active"
+				"fake id: identities compromised" += 1
+				"fake id: rename kind" = 3
+				"fake id: rename pending" = 1
+				set "fake id: identity hot"
+				clear "fake id: republic credentials"
+				clear "fake id: free worlds credentials"
+				clear "fake id: syndicate credentials"
+				clear "fake id: dead man baggage"
+				"fake id: dead man name" = 0
+				"fake id: dead man gender" = 0
+				"fake id: dead man bio" = 0
+				"fake id: dead man residue" = 0
+				"fake id: dead man keepsake" = 0
+				"fake id: dead man jitter" = 0
+				"reputation: Republic" = "reputation: Republic" * ( 1 - "fake id: premium identity" )
+				"reputation: Free Worlds" = "reputation: Free Worlds" * ( 1 - "fake id: premium identity" )
+				"reputation: Syndicate" = "reputation: Syndicate" * ( 1 - "fake id: premium identity" )
+				"reputation: Merchant" = "reputation: Merchant" * ( 1 - "fake id: premium identity" )
+				"reputation: Militia" = "reputation: Militia" * ( 1 - "fake id: premium identity" )
+				"reputation: Deep" = "reputation: Deep" * ( 1 - "fake id: premium identity" )
+				"reputation: Pirate" = "reputation: Pirate" * ( 1 - "fake id: premium identity" )
+				clear "fake id: premium identity"
+				"fake id: customs record" = 0
+				"fake id: customs scrutiny" = 0
+				"reputation: Republic" <?= -200
+			`You make it eleven steps. "Stop him." The identity is burned and your Republic standing drops to hostile if it was not there already.`
+				accept
+			label escaped
+			`You walk, not fast, around a corner and through a crowd, and do not stop until the spaceport is behind you. Let her wonder.`
+				accept
+		fail
+
+mission "Fake ID: Old Friend"
+	landing
+	invisible
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	to offer
+		not "fake id: mutiny undiscovered"
+		has "fake id: forged identity active"
+		not "fake id: old friend met"
+		random < 10
+	on offer
+		conversation
+			branch oldfriendbio0
+				"fake id: dead man bio" == 1
+			branch oldfriendbio1
+				"fake id: dead man bio" == 2
+			branch oldfriendbio2
+				"fake id: dead man bio" == 3
+			branch oldfriendbio3
+				"fake id: dead man bio" == 4
+			branch oldfriendbio4
+				"fake id: dead man bio" == 5
+			branch oldfriendbio5
+				"fake id: dead man bio" == 6
+			branch oldfriendbio6
+				"fake id: dead man bio" == 7
+			branch oldfriendbio7
+				"fake id: dead man bio" == 8
+			branch oldfriendbio8
+				"fake id: dead man bio" == 9
+			branch oldfriendbio9
+				"fake id: dead man bio" == 10
+			branch oldfriendbio10
+				"fake id: dead man bio" == 11
+			branch oldfriendbio11
+				"fake id: dead man bio" == 12
+			branch oldfriendbio12
+				"fake id: dead man bio" == 13
+			branch oldfriendbio13
+				"fake id: dead man bio" == 14
+			branch oldfriendbio14
+				"fake id: dead man bio" == 15
+			branch oldfriendbio15
+				"fake id: dead man bio" == 16
+			branch oldfriendbio16
+				"fake id: dead man bio" == 17
+			branch oldfriendbio17
+				"fake id: dead man bio" == 18
+			branch oldfriendbio18
+				"fake id: dead man bio" == 19
+			branch oldfriendbio19
+				"fake id: dead man bio" == 20
+			branch oldfriendbio20
+				"fake id: dead man bio" == 21
+			branch oldfriendbio21
+				"fake id: dead man bio" == 22
+			branch oldfriendbio22
+				"fake id: dead man bio" == 23
+			branch oldfriendbio23
+				"fake id: dead man bio" == 24
+			branch oldfriendbio24
+				"fake id: dead man bio" == 25
+			branch oldfriendbio25
+				"fake id: dead man bio" == 26
+			branch oldfriendbio26
+				"fake id: dead man bio" == 27
+			branch oldfriendbio27
+				"fake id: dead man bio" == 28
+			branch oldfriendbio28
+				"fake id: dead man bio" == 29
+			branch oldfriendbio29
+				"fake id: dead man bio" == 30
+			branch oldfriendbio30
+				"fake id: dead man bio" == 31
+			branch oldfriendbio31
+				"fake id: dead man bio" == 32
+			branch oldfriendbio32
+				"fake id: dead man bio" == 33
+			branch oldfriendbio33
+				"fake id: dead man bio" == 34
+			branch oldfriendbio34
+				"fake id: dead man bio" == 35
+			branch oldfriendbio35
+				"fake id: dead man bio" == 36
+			branch oldfriendbio36
+				"fake id: dead man bio" == 37
+			branch oldfriendbio37
+				"fake id: dead man bio" == 38
+			branch oldfriendbio38
+				"fake id: dead man bio" == 39
+			branch oldfriendbio39
+				"fake id: dead man bio" == 40
+			branch oldfriendbio40
+				"fake id: dead man bio" == 41
+			branch oldfriendbio41
+				"fake id: dead man bio" == 42
+			branch oldfriendbio42
+				"fake id: dead man bio" == 43
+			branch oldfriendbio43
+				"fake id: dead man bio" == 44
+			branch oldfriendbio44
+				"fake id: dead man bio" == 45
+			branch oldfriendbio45
+				"fake id: dead man bio" == 46
+			branch oldfriendbio46
+				"fake id: dead man bio" == 47
+			branch oldfriendbio47
+				"fake id: dead man bio" == 48
+			branch oldfriendbio48
+				"fake id: dead man bio" == 49
+			branch oldfriendbio49
+				"fake id: dead man bio" == 50
+			branch oldfriendbio50
+				"fake id: dead man bio" == 51
+			branch oldfriendbio51
+				"fake id: dead man bio" == 52
+			branch oldfriendbio52
+				"fake id: dead man bio" == 53
+			branch oldfriendbio53
+				"fake id: dead man bio" == 54
+			branch oldfriendbio54
+				"fake id: dead man bio" == 55
+			branch oldfriendbio55
+				"fake id: dead man bio" == 56
+			branch oldfriendbio56
+				"fake id: dead man bio" == 57
+			branch oldfriendbio57
+				"fake id: dead man bio" == 58
+			branch oldfriendbio58
+				"fake id: dead man bio" == 59
+			branch oldfriendbio59
+				"fake id: dead man bio" == 60
+			branch oldfriendbio60
+				"fake id: dead man bio" == 61
+			branch oldfriendbio61
+				"fake id: dead man bio" == 62
+			branch oldfriendbio62
+				"fake id: dead man bio" == 63
+			branch oldfriendbio63
+				"fake id: dead man bio" == 64
+			branch oldfriendbio64
+				"fake id: dead man bio" == 65
+			branch oldfriendbio65
+				"fake id: dead man bio" == 66
+			branch oldfriendbio66
+				"fake id: dead man bio" == 67
+			branch oldfriendbio67
+				"fake id: dead man bio" == 68
+			branch oldfriendbio68
+				"fake id: dead man bio" == 69
+			branch oldfriendbio69
+				"fake id: dead man bio" == 70
+			branch oldfriendbio70
+				"fake id: dead man bio" == 71
+			branch oldfriendbio71
+				"fake id: dead man bio" == 72
+			branch oldfriendbio72
+				"fake id: dead man bio" == 73
+			branch oldfriendbio73
+				"fake id: dead man bio" == 74
+			branch oldfriendbio74
+				"fake id: dead man bio" == 75
+			branch oldfriendbio75
+				"fake id: dead man bio" == 76
+			branch oldfriendbio76
+				"fake id: dead man bio" == 77
+			branch oldfriendbio77
+				"fake id: dead man bio" == 78
+			branch oldfriendbio78
+				"fake id: dead man bio" == 79
+			branch oldfriendbio79
+				"fake id: dead man bio" == 80
+			`The docking manifest over the bar lists your ship, your berth, and a life that is not yours. It looks convincing. Manifests usually do.`
+				goto oldfriendprofile
+			label oldfriendbio0
+			`The docking manifest over the bar lists your ship, your berth, and a life that is not yours: a tramp freighter captain out of New Portland who hauled machine parts and never signed a contract they had read twice. It looks convincing. Manifests usually do.`
+				goto oldfriendprofile
+			label oldfriendbio1
+			`The docking manifest over the bar lists your ship, your berth, and a life that is not yours: a grain hauler from Heartland who knew every dockside diner between there and the rim and tipped like someone apologizing. It looks convincing. Manifests usually do.`
+				goto oldfriendprofile
+			label oldfriendbio2
+			`The docking manifest over the bar lists your ship, your berth, and a life that is not yours: a salvage tug pilot out of Rust who bought broken ships cheap, fixed them cheaper, and sold them to optimists. It looks convincing. Manifests usually do.`
+				goto oldfriendprofile
+			label oldfriendbio3
+			`The docking manifest over the bar lists your ship, your berth, and a life that is not yours: a water-tanker captain from New India who kept a garden in the cargo bay and talked to it on long hauls. It looks convincing. Manifests usually do.`
+				goto oldfriendprofile
+			label oldfriendbio4
+			`The docking manifest over the bar lists your ship, your berth, and a life that is not yours: a mail runner out of Farpoint who carried letters nobody trusted to a network and read none of them, mostly. It looks convincing. Manifests usually do.`
+				goto oldfriendprofile
+			label oldfriendbio5
+			`The docking manifest over the bar lists your ship, your berth, and a life that is not yours: a mining-supply hauler from Zug who owed money in six ports and was owed favors in seven. It looks convincing. Manifests usually do.`
+				goto oldfriendprofile
+			label oldfriendbio6
+			`The docking manifest over the bar lists your ship, your berth, and a life that is not yours: a ferry captain out of New Holland who ran colonists south and empty berths north and preferred the empty berths. It looks convincing. Manifests usually do.`
+				goto oldfriendprofile
+			label oldfriendbio7
+			`The docking manifest over the bar lists your ship, your berth, and a life that is not yours: a parts trader from Geminus who could price a used drive by ear and never once paid asking price. It looks convincing. Manifests usually do.`
+				goto oldfriendprofile
+			label oldfriendbio8
+			`The docking manifest over the bar lists your ship, your berth, and a life that is not yours: a gunrunner out of Deadman's Cove who moved medicine in the same crates and charged the pirates less for both. It looks convincing. Manifests usually do.`
+				goto oldfriendprofile
+			label oldfriendbio9
+			`The docking manifest over the bar lists your ship, your berth, and a life that is not yours: a smuggler from New Tortuga who once flew a wedding party out of a war zone and never stopped telling it. It looks convincing. Manifests usually do.`
+				goto oldfriendprofile
+			label oldfriendbio10
+			`The docking manifest over the bar lists your ship, your berth, and a life that is not yours: a blockade runner out of Bloodsea who painted their ship three colors in a year and answered to none of them. It looks convincing. Manifests usually do.`
+				goto oldfriendprofile
+			label oldfriendbio11
+			`The docking manifest over the bar lists your ship, your berth, and a life that is not yours: a fence's courier from Buccaneer Bay who carried other people's secrets and kept their own in a locker with no key. It looks convincing. Manifests usually do.`
+				goto oldfriendprofile
+			label oldfriendbio12
+			`The docking manifest over the bar lists your ship, your berth, and a life that is not yours: a pirate quartermaster out of Sinter who kept the shares honest and the rum watered, in that order. It looks convincing. Manifests usually do.`
+				goto oldfriendprofile
+			label oldfriendbio13
+			`The docking manifest over the bar lists your ship, your berth, and a life that is not yours: a warrant-dodger from Stormhold who changed transponders the way other people change shirts. It looks convincing. Manifests usually do.`
+				goto oldfriendprofile
+			label oldfriendbio14
+			`The docking manifest over the bar lists your ship, your berth, and a life that is not yours: a contraband hauler out of Shroud who knew which Republic patrols took bribes and which took offense. It looks convincing. Manifests usually do.`
+				goto oldfriendprofile
+			label oldfriendbio15
+			`The docking manifest over the bar lists your ship, your berth, and a life that is not yours: a raider's navigator from Muspel who charted escape routes for captains who could not read a star map. It looks convincing. Manifests usually do.`
+				goto oldfriendprofile
+			label oldfriendbio16
+			`The docking manifest over the bar lists your ship, your berth, and a life that is not yours: a Syndicate route captain out of Vinci who flew twelve years without losing a cargo and skimmed the last one. It looks convincing. Manifests usually do.`
+				goto oldfriendprofile
+			label oldfriendbio17
+			`The docking manifest over the bar lists your ship, your berth, and a life that is not yours: a contract courier from New China who delivered on time through two wars and billed both sides for the risk. It looks convincing. Manifests usually do.`
+				goto oldfriendprofile
+			label oldfriendbio18
+			`The docking manifest over the bar lists your ship, your berth, and a life that is not yours: a Syndicate factor's pilot out of Placer who kept two sets of books and a third in their head. It looks convincing. Manifests usually do.`
+				goto oldfriendprofile
+			label oldfriendbio19
+			`The docking manifest over the bar lists your ship, your berth, and a life that is not yours: a luxury-goods runner from Shangri-La who carried perfume, wine, and once a very nervous executive. It looks convincing. Manifests usually do.`
+				goto oldfriendprofile
+			label oldfriendbio20
+			`The docking manifest over the bar lists your ship, your berth, and a life that is not yours: a Syndicate mail captain out of Sunracer who read the seals, never the letters, and charged for the difference. It looks convincing. Manifests usually do.`
+				goto oldfriendprofile
+			label oldfriendbio21
+			`The docking manifest over the bar lists your ship, your berth, and a life that is not yours: a bonded courier from New Switzerland who insured their cargo, their ship, and their own silence. It looks convincing. Manifests usually do.`
+				goto oldfriendprofile
+			label oldfriendbio22
+			`The docking manifest over the bar lists your ship, your berth, and a life that is not yours: a Syndicate scheduler out of Pearl who knew every lane closure before the lane crews did. It looks convincing. Manifests usually do.`
+				goto oldfriendprofile
+			label oldfriendbio23
+			`The docking manifest over the bar lists your ship, your berth, and a life that is not yours: a high-value hauler from Solace who flew unarmed on principle and paid pirates on schedule. It looks convincing. Manifests usually do.`
+				goto oldfriendprofile
+			label oldfriendbio24
+			`The docking manifest over the bar lists your ship, your berth, and a life that is not yours: a Militia patrol captain out of Freedom who sold their own patrol routes and kept the receipts. It looks convincing. Manifests usually do.`
+				goto oldfriendprofile
+			label oldfriendbio25
+			`The docking manifest over the bar lists your ship, your berth, and a life that is not yours: a Free Worlds convoy officer from New Wales who drilled their crews on Sundays and drank with them on Saturdays. It looks convincing. Manifests usually do.`
+				goto oldfriendprofile
+			label oldfriendbio26
+			`The docking manifest over the bar lists your ship, your berth, and a life that is not yours: a Militia station commander out of Thunder who signed requisitions they never read and read reports they never signed. It looks convincing. Manifests usually do.`
+				goto oldfriendprofile
+			label oldfriendbio27
+			`The docking manifest over the bar lists your ship, your berth, and a life that is not yours: a patrol frigate captain from Mainsail who knew every smuggler's lane because they had priced them all. It looks convincing. Manifests usually do.`
+				goto oldfriendprofile
+			label oldfriendbio28
+			`The docking manifest over the bar lists your ship, your berth, and a life that is not yours: a Militia logistics officer out of Quicksilver who moved fuel on paper that never reached a tank. It looks convincing. Manifests usually do.`
+				goto oldfriendprofile
+			label oldfriendbio29
+			`The docking manifest over the bar lists your ship, your berth, and a life that is not yours: a border patrol captain from New Tibet who kept a second uniform in a locker in Republic space. It looks convincing. Manifests usually do.`
+				goto oldfriendprofile
+			label oldfriendbio30
+			`The docking manifest over the bar lists your ship, your berth, and a life that is not yours: a Militia training officer out of Haven who failed cadets for honesty and passed them for discretion. It looks convincing. Manifests usually do.`
+				goto oldfriendprofile
+			label oldfriendbio31
+			`The docking manifest over the bar lists your ship, your berth, and a life that is not yours: a convoy escort captain from Arabia who took pirate money to look at the wrong stars at the right time. It looks convincing. Manifests usually do.`
+				goto oldfriendprofile
+			label oldfriendbio32
+			`The docking manifest over the bar lists your ship, your berth, and a life that is not yours: a merchant heir out of New Boston, third generation, who signed what the family factors put in front of them. It looks convincing. Manifests usually do.`
+				goto oldfriendprofile
+			label oldfriendbio33
+			`The docking manifest over the bar lists your ship, your berth, and a life that is not yours: a shipping-family scion from New Britain who collected antique charts and never once flew by one. It looks convincing. Manifests usually do.`
+				goto oldfriendprofile
+			label oldfriendbio34
+			`The docking manifest over the bar lists your ship, your berth, and a life that is not yours: a trade-house heir out of Heartland who was adored by the guilds and audited by their own grandmother. It looks convincing. Manifests usually do.`
+				goto oldfriendprofile
+			label oldfriendbio35
+			`The docking manifest over the bar lists your ship, your berth, and a life that is not yours: a consortium heir from New Portland who funded orphanages, observatories, and one very discreet forger. It looks convincing. Manifests usually do.`
+				goto oldfriendprofile
+			label oldfriendbio36
+			`The docking manifest over the bar lists your ship, your berth, and a life that is not yours: a merchant heir out of Geminus who knew the price of everything their family sold and the cost of none of it. It looks convincing. Manifests usually do.`
+				goto oldfriendprofile
+			label oldfriendbio37
+			`The docking manifest over the bar lists your ship, your berth, and a life that is not yours: a banking-family heir from New Switzerland who kept their allowance in cash and their opinions to themself. It looks convincing. Manifests usually do.`
+				goto oldfriendprofile
+			label oldfriendbio38
+			`The docking manifest over the bar lists your ship, your berth, and a life that is not yours: a freight-dynasty heir out of Farpoint who wanted to be a pilot and was allowed to be a passenger. It looks convincing. Manifests usually do.`
+				goto oldfriendprofile
+			label oldfriendbio39
+			`The docking manifest over the bar lists your ship, your berth, and a life that is not yours: a guild heir from New Holland who inherited shares, debts, and a family talent for smiling at auditors. It looks convincing. Manifests usually do.`
+				goto oldfriendprofile
+			label oldfriendbio40
+			`The docking manifest over the bar lists your ship, your berth, and a life that is not yours: a Deep listening-post analyst out of Memory who heard things in the static they were never meant to repeat. It looks convincing. Manifests usually do.`
+				goto oldfriendprofile
+			label oldfriendbio41
+			`The docking manifest over the bar lists your ship, your berth, and a life that is not yours: a Deep courier from Winter who carried sealed orders and memorized the seals instead. It looks convincing. Manifests usually do.`
+				goto oldfriendprofile
+			label oldfriendbio42
+			`The docking manifest over the bar lists your ship, your berth, and a life that is not yours: a signals technician out of Rand who defected with a head full of frequencies and no one to sell them to. It looks convincing. Manifests usually do.`
+				goto oldfriendprofile
+			label oldfriendbio43
+			`The docking manifest over the bar lists your ship, your berth, and a life that is not yours: a Deep archivist from Dune who burned their own file first and kept copies of everyone else's. It looks convincing. Manifests usually do.`
+				goto oldfriendprofile
+			label oldfriendbio44
+			`The docking manifest over the bar lists your ship, your berth, and a life that is not yours: a listening-ship pilot out of Nifel who flew dark for months and came back talking to himself. It looks convincing. Manifests usually do.`
+				goto oldfriendprofile
+			label oldfriendbio45
+			`The docking manifest over the bar lists your ship, your berth, and a life that is not yours: a Deep translator from Zug who rendered alien transmissions into reports nobody above them believed. It looks convincing. Manifests usually do.`
+				goto oldfriendprofile
+			label oldfriendbio46
+			`The docking manifest over the bar lists your ship, your berth, and a life that is not yours: a counterintelligence clerk out of Memory who stamped files all day and read them all night. It looks convincing. Manifests usually do.`
+				goto oldfriendprofile
+			label oldfriendbio47
+			`The docking manifest over the bar lists your ship, your berth, and a life that is not yours: a Deep surveyor from Farseer who mapped systems that officially do not exist and kept the charts. It looks convincing. Manifests usually do.`
+				goto oldfriendprofile
+			label oldfriendbio48
+			`The docking manifest over the bar lists your ship, your berth, and a life that is not yours: a fringe-route charter out of Farpoint who sold maps of lanes nobody else had flown and gave the dangerous ones away free. It looks convincing. Manifests usually do.`
+				goto oldfriendprofile
+			label oldfriendbio49
+			`The docking manifest over the bar lists your ship, your berth, and a life that is not yours: a survey captain from New Tibet who named eleven systems, buried two crews, and kept flying toward the blank parts. It looks convincing. Manifests usually do.`
+				goto oldfriendprofile
+			label oldfriendbio50
+			`The docking manifest over the bar lists your ship, your berth, and a life that is not yours: a Deep-adjacent scout out of Farseer who listened to signals from beyond the charts and answered none of them. It looks convincing. Manifests usually do.`
+				goto oldfriendprofile
+			label oldfriendbio51
+			`The docking manifest over the bar lists your ship, your berth, and a life that is not yours: a merchant pathfinder from Geminus who found the short way through three pirate hunting grounds and charged accordingly. It looks convincing. Manifests usually do.`
+				goto oldfriendprofile
+			label oldfriendbio52
+			`The docking manifest over the bar lists your ship, your berth, and a life that is not yours: a lone surveyor out of Winter who wintered on an uncharted rock and came back with charts and frostbite and no explanations. It looks convincing. Manifests usually do.`
+				goto oldfriendprofile
+			label oldfriendbio53
+			`The docking manifest over the bar lists your ship, your berth, and a life that is not yours: a chart-seller from New Holland whose maps were always accurate and always a little out of date, on purpose. It looks convincing. Manifests usually do.`
+				goto oldfriendprofile
+			label oldfriendbio54
+			`The docking manifest over the bar lists your ship, your berth, and a life that is not yours: an expedition captain out of Arabia who took rich tourists to see wonders and brought most of them back. It looks convincing. Manifests usually do.`
+				goto oldfriendprofile
+			label oldfriendbio55
+			`The docking manifest over the bar lists your ship, your berth, and a life that is not yours: a rim runner from Zug who carried mail to colonies too new for a name and too far for anyone else. It looks convincing. Manifests usually do.`
+				goto oldfriendprofile
+			label oldfriendbio56
+			`The docking manifest over the bar lists your ship, your berth, and a life that is not yours: a licensed bounty hunter out of Freedom who brought them in alive when the contract allowed and apologized when it did not. It looks convincing. Manifests usually do.`
+				goto oldfriendprofile
+			label oldfriendbio57
+			`The docking manifest over the bar lists your ship, your berth, and a life that is not yours: a mercenary escort captain from Mainsail who guarded convoys for whoever paid and hunted whoever did not. It looks convincing. Manifests usually do.`
+				goto oldfriendprofile
+			label oldfriendbio58
+			`The docking manifest over the bar lists your ship, your berth, and a life that is not yours: a warrant runner out of Thunder who knew every pirate captain's price and most of their hiding places. It looks convincing. Manifests usually do.`
+				goto oldfriendprofile
+			label oldfriendbio59
+			`The docking manifest over the bar lists your ship, your berth, and a life that is not yours: a privateer from New Wales who took Militia contracts in wartime and Syndicate contracts in between. It looks convincing. Manifests usually do.`
+				goto oldfriendprofile
+			label oldfriendbio60
+			`The docking manifest over the bar lists your ship, your berth, and a life that is not yours: a skip-tracer out of Quicksilver who found people who did not want finding and charged by the secret. It looks convincing. Manifests usually do.`
+				goto oldfriendprofile
+			label oldfriendbio61
+			`The docking manifest over the bar lists your ship, your berth, and a life that is not yours: a convoy gunner from Haven who signed on for the dangerous runs and collected bounties on the way home. It looks convincing. Manifests usually do.`
+				goto oldfriendprofile
+			label oldfriendbio62
+			`The docking manifest over the bar lists your ship, your berth, and a life that is not yours: a bail bondsman's pilot out of Arabia who never lost a skip and never kept a friend in pirate space. It looks convincing. Manifests usually do.`
+				goto oldfriendprofile
+			label oldfriendbio63
+			`The docking manifest over the bar lists your ship, your berth, and a life that is not yours: a freelance hunter from New Tibet who kept a wall of wanted posters and crossed them off in pencil. It looks convincing. Manifests usually do.`
+				goto oldfriendprofile
+			label oldfriendbio64
+			`The docking manifest over the bar lists your ship, your berth, and a life that is not yours: the last of an old house out of New Britain, with a title older than the Republic and an estate mortgaged to the roof beams. It looks convincing. Manifests usually do.`
+				goto oldfriendprofile
+			label oldfriendbio65
+			`The docking manifest over the bar lists your ship, your berth, and a life that is not yours: a disgraced noble from Earth whose family paid for exile and called it a grand tour. It looks convincing. Manifests usually do.`
+				goto oldfriendprofile
+			label oldfriendbio66
+			`The docking manifest over the bar lists your ship, your berth, and a life that is not yours: a titled heir out of New Boston who was raised for a seat in rooms that no longer exist. It looks convincing. Manifests usually do.`
+				goto oldfriendprofile
+			label oldfriendbio67
+			`The docking manifest over the bar lists your ship, your berth, and a life that is not yours: an exiled aristocrat from New Switzerland who kept the manners, the accent, and nothing else. It looks convincing. Manifests usually do.`
+				goto oldfriendprofile
+			label oldfriendbio68
+			`The docking manifest over the bar lists your ship, your berth, and a life that is not yours: the younger child of a great house out of Heartland, given a ship, a title, and instructions not to come back. It looks convincing. Manifests usually do.`
+				goto oldfriendprofile
+			label oldfriendbio69
+			`The docking manifest over the bar lists your ship, your berth, and a life that is not yours: a ruined lord-or-lady of New Portland whose ancestors owned the docks and whose creditors owned everything else. It looks convincing. Manifests usually do.`
+				goto oldfriendprofile
+			label oldfriendbio70
+			`The docking manifest over the bar lists your ship, your berth, and a life that is not yours: a court exile from Earth who knew every scandal in the capital and was the subject of half of them. It looks convincing. Manifests usually do.`
+				goto oldfriendprofile
+			label oldfriendbio71
+			`The docking manifest over the bar lists your ship, your berth, and a life that is not yours: the final name on an old charter out of Geminus, entitled to honors nobody alive still granted. It looks convincing. Manifests usually do.`
+				goto oldfriendprofile
+			label oldfriendbio72
+			`The docking manifest over the bar lists your ship, your berth, and a life that is not yours: a self-styled doctor out of New Boston, expelled from two universities and one space station to applause mistaken for agreement, the station incident involving a self-buttering toast array and a dean who will not discuss it. It looks convincing. Manifests usually do.`
+				goto oldfriendprofile
+			label oldfriendbio73
+			`The docking manifest over the bar lists your ship, your berth, and a life that is not yours: a grant-funded visionary from Geminus who spent every research budget on increasingly specific equipment, one magnificent coat, and a casino loyalty program described as applied probability. It looks convincing. Manifests usually do.`
+				goto oldfriendprofile
+			label oldfriendbio74
+			`The docking manifest over the bar lists your ship, your berth, and a life that is not yours: a frontier inventor out of Freedom whose water purifiers made them beloved in towns that could not pronounce their name. It looks convincing. Manifests usually do.`
+				goto oldfriendprofile
+			label oldfriendbio75
+			`The docking manifest over the bar lists your ship, your berth, and a life that is not yours: a Deep-adjacent researcher from Memory whose papers are cited by Deep Sky labs, one of them framed as a warning. It looks convincing. Manifests usually do.`
+				goto oldfriendprofile
+			label oldfriendbio76
+			`The docking manifest over the bar lists your ship, your berth, and a life that is not yours: a prototype engineer out of Vinci who borrowed back their own invention from a Syndicate lab and has been politely hunted ever since. It looks convincing. Manifests usually do.`
+				goto oldfriendprofile
+			label oldfriendbio77
+			`The docking manifest over the bar lists your ship, your berth, and a life that is not yours: a beloved, unsupervised doctor from New Holland whose grad students would follow them anywhere and whose safety officers would not. It looks convincing. Manifests usually do.`
+				goto oldfriendprofile
+			label oldfriendbio78
+			`The docking manifest over the bar lists your ship, your berth, and a life that is not yours: a patent-rich inventor from Shangri-La who owed money to three patent trolls and was owed favors by everyone else. It looks convincing. Manifests usually do.`
+				goto oldfriendprofile
+			label oldfriendbio79
+			`The docking manifest over the bar lists your ship, your berth, and a life that is not yours: a teleportation researcher out of Farpoint who sought immortality inside a very large animatronic specimen, declared its escape proof of concept, vanished mid-disagreement with it, and is assumed to be lecturing wherever they landed. It looks convincing. Manifests usually do.`
+				goto oldfriendprofile
+			label oldfriendprofile
+			`You are halfway through a drink in a spaceport bar when a voice behind you says your name. Not the new one. The old one.`
+			`It is someone from before, smiling the way people smile when they have just worked out what a secret might be worth.`
+			choice
+				`(Pay for their silence. 200,000 credits.)`
+					goto pay
+				`(Make it very clear what happens if they talk.)`
+					goto threaten
+				`("You have me confused with someone else." Deny everything.)`
+					goto deny
+			label pay
+			branch canpay
+				credits >= 200000
+			action
+				set "fake id: old friend met"
+				clear "fake id: forged identity active"
+				"fake id: identities compromised" += 1
+				"fake id: rename kind" = 3
+				"fake id: rename pending" = 1
+				set "fake id: identity hot"
+				clear "fake id: republic credentials"
+				clear "fake id: free worlds credentials"
+				clear "fake id: syndicate credentials"
+				clear "fake id: dead man baggage"
+				"fake id: dead man name" = 0
+				"fake id: dead man gender" = 0
+				"fake id: dead man bio" = 0
+				"fake id: dead man residue" = 0
+				"fake id: dead man keepsake" = 0
+				"fake id: dead man jitter" = 0
+				"reputation: Republic" = "reputation: Republic" * ( 1 - "fake id: premium identity" )
+				"reputation: Free Worlds" = "reputation: Free Worlds" * ( 1 - "fake id: premium identity" )
+				"reputation: Syndicate" = "reputation: Syndicate" * ( 1 - "fake id: premium identity" )
+				"reputation: Merchant" = "reputation: Merchant" * ( 1 - "fake id: premium identity" )
+				"reputation: Militia" = "reputation: Militia" * ( 1 - "fake id: premium identity" )
+				"reputation: Deep" = "reputation: Deep" * ( 1 - "fake id: premium identity" )
+				"reputation: Pirate" = "reputation: Pirate" * ( 1 - "fake id: premium identity" )
+				clear "fake id: premium identity"
+				"fake id: customs record" = 0
+				"fake id: customs scrutiny" = 0
+				"reputation: Republic" <?= -100
+			`You cannot pay, and they can see it. "Shame," they say. "I always liked you." By morning the story has reached people who check records for a living. The identity is burned, and your Republic standing is capped at hostile whether it was better than that or not.`
+				accept
+			label canpay
+			action
+				set "fake id: old friend met"
+				payment -200000
+			`They pocket the chip and raise their glass. "Good seeing you," they say, to nobody in particular. "Whoever you are."`
+				accept
+			label threaten
+			branch scared
+				random < 70
+			action
+				set "fake id: old friend met"
+				clear "fake id: forged identity active"
+				"fake id: identities compromised" += 1
+				"fake id: rename kind" = 3
+				"fake id: rename pending" = 1
+				set "fake id: identity hot"
+				clear "fake id: republic credentials"
+				clear "fake id: free worlds credentials"
+				clear "fake id: syndicate credentials"
+				clear "fake id: dead man baggage"
+				"fake id: dead man name" = 0
+				"fake id: dead man gender" = 0
+				"fake id: dead man bio" = 0
+				"fake id: dead man residue" = 0
+				"fake id: dead man keepsake" = 0
+				"fake id: dead man jitter" = 0
+				"reputation: Republic" = "reputation: Republic" * ( 1 - "fake id: premium identity" )
+				"reputation: Free Worlds" = "reputation: Free Worlds" * ( 1 - "fake id: premium identity" )
+				"reputation: Syndicate" = "reputation: Syndicate" * ( 1 - "fake id: premium identity" )
+				"reputation: Merchant" = "reputation: Merchant" * ( 1 - "fake id: premium identity" )
+				"reputation: Militia" = "reputation: Militia" * ( 1 - "fake id: premium identity" )
+				"reputation: Deep" = "reputation: Deep" * ( 1 - "fake id: premium identity" )
+				"reputation: Pirate" = "reputation: Pirate" * ( 1 - "fake id: premium identity" )
+				clear "fake id: premium identity"
+				"fake id: customs record" = 0
+				"fake id: customs scrutiny" = 0
+				"reputation: Republic" <?= -100
+			`You explain, quietly, what happens if they say that name again. They nod, leave, and talk anyway. Fear is not the same as loyalty. By morning the identity is burned.`
+				accept
+			label scared
+			action
+				set "fake id: old friend met"
+			`You explain, quietly, what happens if they say that name again. They finish their drink, leave money on the bar, and go. It is not much of a reunion, but it is the last one.`
+				accept
+			label deny
+			branch believed
+				random < 50
+			action
+				set "fake id: old friend met"
+				clear "fake id: forged identity active"
+				"fake id: identities compromised" += 1
+				"fake id: rename kind" = 3
+				"fake id: rename pending" = 1
+				set "fake id: identity hot"
+				clear "fake id: republic credentials"
+				clear "fake id: free worlds credentials"
+				clear "fake id: syndicate credentials"
+				clear "fake id: dead man baggage"
+				"fake id: dead man name" = 0
+				"fake id: dead man gender" = 0
+				"fake id: dead man bio" = 0
+				"fake id: dead man residue" = 0
+				"fake id: dead man keepsake" = 0
+				"fake id: dead man jitter" = 0
+				"reputation: Republic" = "reputation: Republic" * ( 1 - "fake id: premium identity" )
+				"reputation: Free Worlds" = "reputation: Free Worlds" * ( 1 - "fake id: premium identity" )
+				"reputation: Syndicate" = "reputation: Syndicate" * ( 1 - "fake id: premium identity" )
+				"reputation: Merchant" = "reputation: Merchant" * ( 1 - "fake id: premium identity" )
+				"reputation: Militia" = "reputation: Militia" * ( 1 - "fake id: premium identity" )
+				"reputation: Deep" = "reputation: Deep" * ( 1 - "fake id: premium identity" )
+				"reputation: Pirate" = "reputation: Pirate" * ( 1 - "fake id: premium identity" )
+				clear "fake id: premium identity"
+				"fake id: customs record" = 0
+				"fake id: customs scrutiny" = 0
+				"reputation: Republic" <?= -100
+			`"You have me confused with someone else," you say. They look at you a moment longer than a stranger would. "Sure," they say. By morning, the identity is burned.`
+				accept
+			label believed
+			action
+				set "fake id: old friend met"
+			`"You have me confused with someone else," you say, with the mild irritation of a stranger interrupted mid-drink. They study you. "...Yeah. Sorry. You look just like them." They leave. You do not finish the drink.`
+				accept
+		fail
+
+mission "Fake ID: Dead Man's Debts"
+	landing
+	invisible
+	repeat
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent" "Merchant"
+	to offer
+		not "fake id: mutiny undiscovered"
+		has "fake id: dead man baggage"
+		random < 8
+	on offer
+		conversation
+			branch final
+				"fake id: debts paid" >= 2
+			`The man waiting by your ship wears a bank logo and a tired expression. Two repo men stand behind him, looking bored. "You are a hard man to find," he says, using the dead man's name. "He owed us 150,000 credits. As far as our records are concerned, you are him." He smiles without much conviction. "So you owe us 150,000 credits."`
+			choice
+				`(Pay the dead man's debt. 150,000 credits.)`
+					goto pay
+				`("He's dead. Collect from him.")`
+					goto refuse
+			label pay
+			branch canpay
+				credits >= 150000
+			action
+				clear "fake id: forged identity active"
+				"fake id: identities compromised" += 1
+				"fake id: rename kind" = 3
+				"fake id: rename pending" = 1
+				set "fake id: identity hot"
+				clear "fake id: republic credentials"
+				clear "fake id: free worlds credentials"
+				clear "fake id: syndicate credentials"
+				clear "fake id: dead man baggage"
+				"fake id: dead man name" = 0
+				"fake id: dead man gender" = 0
+				"fake id: dead man bio" = 0
+				"fake id: dead man residue" = 0
+				"fake id: dead man keepsake" = 0
+				"fake id: dead man jitter" = 0
+				"reputation: Republic" = "reputation: Republic" * ( 1 - "fake id: premium identity" )
+				"reputation: Free Worlds" = "reputation: Free Worlds" * ( 1 - "fake id: premium identity" )
+				"reputation: Syndicate" = "reputation: Syndicate" * ( 1 - "fake id: premium identity" )
+				"reputation: Merchant" = "reputation: Merchant" * ( 1 - "fake id: premium identity" )
+				"reputation: Militia" = "reputation: Militia" * ( 1 - "fake id: premium identity" )
+				"reputation: Deep" = "reputation: Deep" * ( 1 - "fake id: premium identity" )
+				"reputation: Pirate" = "reputation: Pirate" * ( 1 - "fake id: premium identity" )
+				clear "fake id: premium identity"
+				"fake id: customs record" = 0
+				"fake id: customs scrutiny" = 0
+				"reputation: Republic" <?= -100
+			`You cannot pay. "Then we will have to make an example," he says, almost apologetically. The example is your name, circulated to port authorities who ask questions. The identity is burned.`
+				accept
+			label canpay
+			action
+				payment -150000
+				"fake id: debts paid" += 1
+			`You pay. The polite man bows. "A pleasure doing business with you. He never paid on time. You are an improvement."`
+				accept
+			label refuse
+			branch backeddown
+				random < 40
+			action
+				"reputation: Merchant" -= 25
+				"reputation: Syndicate" -= 10
+			`He sighs. "We had hoped you would be reasonable." He does not touch you. He files things. Your standing with merchants and the Syndicate drops, the debt remains on the books, and he promises they will ask again. The identity survives, for now.`
+				accept
+			label backeddown
+			action
+				"fake id: debts paid" += 1
+			`"He's dead," you say. "Collect from him." He studies you, recalculates, and bows. "Perhaps the debt died with him after all." You are not sure you believe him, but he leaves, and the name is still yours.`
+				accept
+			label final
+			action
+				clear "fake id: dead man baggage"
+				"fake id: dead man name" = 0
+				"fake id: dead man gender" = 0
+				"fake id: dead man bio" = 0
+				"fake id: dead man residue" = 0
+				"fake id: dead man keepsake" = 0
+				"fake id: dead man jitter" = 0
+				clear "fake id: premium identity"
+				"fake id: customs record" = 0
+				"fake id: customs scrutiny" = 0
+			`The polite man is waiting by your ship again, alone this time, carrying a bottle. "That was the last of the people who came looking," he says. "At least, the last ones we know about." He hands you the bottle. "The name is as clean as it is going to get."`
+				accept
+		fail
+
+mission "Fake ID: Witness Protection"
+	name "Witness protection"
+	description "A Republic official saw something she was not supposed to see, and now she needs to stop existing. She is waiting here, in Republic space, with one bag and no name she can keep. Carry her to <destination>, where a forger will give her a new name. She travels light, asks no questions, and pays 400,000 credits on arrival. Nobody is scheduled to intercept you. That is not the same as a guarantee. The authorities would take her instead, under her own name, and pay nothing — that offer stands too, when it appears. She can only board once: take one door and the other closes."
+	job
+	repeat
+	source
+		government "Republic"
+	destination
+		government "Pirate" "Salieri Family"
+		distance 3 10
+	passengers 1
+	to offer
+		not "fake id: operation sold"
+		not "fake id: operation destroyed"
+		not "fake id: witness aboard"
+		"fake id: witness door" != 3
+		"fake id: forger cooled" < 3
+		or
+			"fake id: early jobs done" >= 1
+			credits >= 600000
+			"fake id: identities purchased" >= 1
+		has "fake id: used clean slate"
+	on accept
+		conversation
+			branch alreadyaboard
+				has "fake id: witness aboard"
+			action
+				set "fake id: witness aboard"
+				"fake id: witness door" = 1
+			`She boards with one bag and the expression of a woman memorizing a room she will never see again. "No names," she says. "That is the arrangement." The forger's door it is.`
+				accept
+			label alreadyaboard
+			`She is already aboard your ship, under the other arrangement. One woman, one bag, one door. The board cannot sell her twice, and neither can you: whichever door she actually walks through is the only one that pays.`
+				accept
+	on complete
+		conversation
+			branch wrongdoor
+				or
+					"fake id: witness door" == 2
+					"fake id: witness door" == 3
+			action
+				clear "fake id: witness aboard"
+				"fake id: witness door" = 3
+				payment 400000
+			`On the dock at <destination>, she looks at the forger's door for a long moment. "Does it work? The new name?" You think about your own. "Mostly," you say. "Do not land a Navy ship in Republic space." She almost smiles, and goes in.`
+				accept
+			label wrongdoor
+			action
+				clear "fake id: witness aboard"
+				"fake id: witness door" = 3
+			`The forger's contact looks at your empty passenger list and shrugs. She is already gone — handed to Republic authorities under her own name, by you, on the other job. One woman, one bag, one door. The board sold her twice; reality only delivered her once, and it was not through this door. No payment.`
+				accept
+

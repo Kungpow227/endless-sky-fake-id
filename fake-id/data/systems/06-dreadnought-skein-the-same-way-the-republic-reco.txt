@@ -1,0 +1,153 @@
+# (Dreadnought, Skein) the same way the Republic recognizes Navy ships.
+# The Militia License is earnable in the Free Worlds campaign, and the
+# forger sells a forged one below for pilots who never enlisted.
+
+mission "Fake ID: Militia Hull Recognized"
+	landing
+	invisible
+	repeat
+	source
+		government "Free Worlds"
+	to offer
+		"fake id: customs day" != "days since start"
+		has "fake id: hull warning seen"
+		not "fake id: mutiny undiscovered"
+		has "fake id: forged identity active"
+		not "fake id: free worlds credentials"
+		not "fake id: premium identity"
+		or
+			"ship model: Dreadnought" >= 1
+			"ship model: Skein" >= 1
+		not "license: Militia"
+		not "fake id: registration militia"
+		"outfit (installed): Transponder Spoof" == 0
+		random < 50
+	on offer
+		"fake id: security day" = "days since start"
+		"reputation: Free Worlds" <?= -200
+		clear "fake id: forged identity active"
+		"fake id: identities compromised" += 1
+		"fake id: rename kind" = 3
+		"fake id: rename pending" = 1
+		set "fake id: identity hot"
+		clear "fake id: republic credentials"
+		clear "fake id: free worlds credentials"
+		clear "fake id: syndicate credentials"
+		clear "fake id: dead man baggage"
+		"fake id: dead man name" = 0
+		"fake id: dead man gender" = 0
+		"fake id: dead man bio" = 0
+		"fake id: dead man residue" = 0
+		"fake id: dead man keepsake" = 0
+		"fake id: dead man jitter" = 0
+		"reputation: Republic" = "reputation: Republic" * ( 1 - "fake id: premium identity" )
+		"reputation: Free Worlds" = "reputation: Free Worlds" * ( 1 - "fake id: premium identity" )
+		"reputation: Syndicate" = "reputation: Syndicate" * ( 1 - "fake id: premium identity" )
+		"reputation: Merchant" = "reputation: Merchant" * ( 1 - "fake id: premium identity" )
+		"reputation: Militia" = "reputation: Militia" * ( 1 - "fake id: premium identity" )
+		"reputation: Deep" = "reputation: Deep" * ( 1 - "fake id: premium identity" )
+		"reputation: Pirate" = "reputation: Pirate" * ( 1 - "fake id: premium identity" )
+		clear "fake id: premium identity"
+		"fake id: customs record" = 0
+		"fake id: customs scrutiny" = 0
+		conversation
+			branch firsttime
+				not "fake id: burned before"
+			`Again. The Militia has no Republic registry, but it has long memories, and somebody on this dock knows that ship.`
+			`Different faces. Same recognition.`
+			`Civilian papers do not explain a Militia hull. The identity is burned, and your Free Worlds standing drops to hostile if it was not there already.`
+				accept
+			label firsttime
+			action
+				set "fake id: burned before"
+			`The Militia officer does not look at your papers. She looks at the ship. "I know that hull," she says. "I served on her sister. Where did you get her?"`
+			`There is no useful answer. Militia ships are crewed by neighbors, and a missing one is not a paperwork problem. Civilians do not fly them without a Militia license.`
+			`The identity is burned, and your Free Worlds standing drops to hostile if it was not there already.`
+				accept
+	on accept
+		fail
+
+mission "Fake ID: Militia Hull Recognized (Spoofed)"
+	landing
+	invisible
+	repeat
+	source
+		government "Free Worlds"
+	to offer
+		"fake id: customs day" != "days since start"
+		has "fake id: hull warning seen"
+		not "fake id: mutiny undiscovered"
+		has "fake id: forged identity active"
+		not "fake id: free worlds credentials"
+		not "fake id: premium identity"
+		or
+			"ship model: Dreadnought" >= 1
+			"ship model: Skein" >= 1
+		not "license: Militia"
+		not "fake id: registration militia"
+		"outfit (installed): Transponder Spoof" >= 1
+		random < 15
+	on offer
+		"fake id: security day" = "days since start"
+		"reputation: Free Worlds" <?= -200
+		clear "fake id: forged identity active"
+		"fake id: identities compromised" += 1
+		"fake id: rename kind" = 3
+		"fake id: rename pending" = 1
+		set "fake id: identity hot"
+		clear "fake id: republic credentials"
+		clear "fake id: free worlds credentials"
+		clear "fake id: syndicate credentials"
+		clear "fake id: dead man baggage"
+		"fake id: dead man name" = 0
+		"fake id: dead man gender" = 0
+		"fake id: dead man bio" = 0
+		"fake id: dead man residue" = 0
+		"fake id: dead man keepsake" = 0
+		"fake id: dead man jitter" = 0
+		"reputation: Republic" = "reputation: Republic" * ( 1 - "fake id: premium identity" )
+		"reputation: Free Worlds" = "reputation: Free Worlds" * ( 1 - "fake id: premium identity" )
+		"reputation: Syndicate" = "reputation: Syndicate" * ( 1 - "fake id: premium identity" )
+		"reputation: Merchant" = "reputation: Merchant" * ( 1 - "fake id: premium identity" )
+		"reputation: Militia" = "reputation: Militia" * ( 1 - "fake id: premium identity" )
+		"reputation: Deep" = "reputation: Deep" * ( 1 - "fake id: premium identity" )
+		"reputation: Pirate" = "reputation: Pirate" * ( 1 - "fake id: premium identity" )
+		clear "fake id: premium identity"
+		"fake id: customs record" = 0
+		"fake id: customs scrutiny" = 0
+		conversation
+			branch firsttime
+				not "fake id: burned before"
+			`Again. The spoof fools the dock systems. It has never fooled the people.`
+			`Somebody here knows that ship. In the Free Worlds, somebody usually does.`
+			`A spoofed transponder does not disguise a Militia hull from the volunteers who crewed her. The identity is burned, and your Free Worlds standing drops to hostile if it was not there already.`
+				accept
+			label firsttime
+			action
+				set "fake id: burned before"
+			`The spoof passes every automated check. For a moment, you allow yourself to think the money was well spent.`
+			`Then a dockworker stops mid-stride, staring up at your ship. "That is her," he says, to no one in particular. "That is the ship my brother served on."`
+			`Machines can be fooled. The Free Worlds are neighbors. A civilian without a Militia license has no business flying a Militia hull, however clean the papers. The identity is burned, and your Free Worlds standing drops to hostile if it was not there already.`
+				accept
+	on accept
+		fail
+
+mission "Fake ID: Forged Militia License"
+	name "A Militia license, no questions asked"
+	description "The forger has a friend in a Free Worlds quartermaster's office who can put your name on a Militia license, covering the Dreadnought and the Skein. 2,000,000 credits, paid up front. The license does not expire and survives a change of identity. Land a Dreadnought or a Skein at a Free Worlds port with this in your file and the Militia officer stamps your papers without a second look. As far as the dock is concerned you are one of theirs, flying one of theirs — every landing, no questions. It covers Militia hulls only; a Navy ship you hold no license for can still give you away in Republic space."
+	job
+	source
+		government "Pirate"
+	to offer
+		has "fake id: used clean slate"
+		not "fake id: operation sold"
+		not "fake id: operation destroyed"
+		not "license: Militia"
+		credits >= 2000000
+	to complete
+		credits >= 2000000
+	on complete
+		payment -2000000
+		set "license: Militia"
+		dialog `The forger slides the license across the table. "As far as the Militia is concerned, you are one of theirs now. Try not to get volunteered for anything."`
+

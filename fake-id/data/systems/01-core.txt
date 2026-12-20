@@ -1,0 +1,32 @@
+# Fake ID 1.0 plugin for Endless Sky (hull recognition)
+# Buy a Forged Identity from a pirate outfitter, then take the
+# "A clean slate" job on a pirate world: accepting it burns your
+# old identity immediately. Reputation with the main human governments
+# is reset to 0 (neutral) — good rep is wiped too, not restored.
+# There is no wildcard: each government is listed separately.
+# Alien governments (Hai, Korath, Wanderer, etc.) are NOT reset,
+# so story progress with them is untouched.
+# To stay friendly with pirates, delete the "reputation: Pirate" line below.
+#
+# Using a Forged Identity sets a hidden flag. While it is set,
+# landing on a Republic world with any Republic Navy ship in your
+# active (present, unparked) fleet risks the hull being recognized.
+# Navy hulls: Rainmaker, Gunboat, Lance, Combat Drone, Surveillance
+# Drone, Dropship, Frigate, Cruiser, Carrier, Auxiliary (the models
+# sold only at Navy shipyards). No roll if you hold the license for
+# every Navy hull present (Navy License / Navy Auxiliary License /
+# Navy Cruiser License / Navy Carrier License): licensed ship plus
+# civilian papers is a consistent story.
+# Dead-man pools: each Dead Man's Papers use (bought or boarding loot)
+# draws a name (40 per profile, 360 total, filtered by the remembered
+# name preference "fake id: name preference" 1=man's 2=woman's 3=any,
+# asked once by the forger, changeable in the identity ledger; no
+# repeat in a save until a
+# profile's pool is exhausted and recycles), a biography bundle (8 per
+# profile: occupation/service, homeworld, habit/trade), relationship
+# residue (none/creditor/sibling/crewmate/partner/employer), a flavor-only
+# keepsake (no outfit granted, nothing to sell), and a modest reputation
+# jitter (+/-10, signs never flip, negative reps never worsened). All are
+# stored as numeric conditions ("fake id: dead man name" 1-240, "bio" 1-48,
+# "residue" 0-5, "keepsake" 1-12, "jitter" 1-3, "used N" per drawn name)
+# and substituted via generated conversation branch chains in the profile

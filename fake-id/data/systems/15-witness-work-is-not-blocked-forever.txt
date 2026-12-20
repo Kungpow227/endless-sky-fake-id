@@ -1,0 +1,133 @@
+# witness work is not blocked forever.
+mission "Fake ID: Witness Aboard Cleanup"
+	landing
+	invisible
+	repeat
+	source
+		government "Republic" "Pirate" "Syndicate" "Neutral" "Independent" "Free Worlds" "Merchant"
+	to offer
+		or
+			has "fake id: witness aboard"
+			"fake id: witness door" == 3
+		not "Fake ID: Witness Protection: active"
+		not "Fake ID: Witness Protection (The Other Door): active"
+	on offer
+		clear "fake id: witness aboard"
+		"fake id: witness door" = 0
+	on accept
+		fail
+
+# Deniable hunt work for a wanted name: shady intermediary, no
+# Republic pay, Republic +10 per deed, pirate-side cost, shared
+# 7-day cooldown. Amnesty from -100 is ~10 deeds over ~2+ months.
+mission "Fake ID: Deniable Work (Hunt Pirates)"
+	name "Deniable work: hunt pirates"
+	description "A man who is not a Republic officer, and will deny knowing you, has a list of pirate raiders working lanes the Republic cannot be seen policing. Hunt them near <destination>. There is no Republic payment; there is salvage, and there is a file somewhere with your name in it, and a note in that file gets kinder every time raiders stop raiding. The pirates will hear who did it. They always hear. One such job every few days is all the intermediary will arrange; deniability does not survive a schedule. Deeds like this are counted in a Republic file with your name on it. Do a few — witness hand-overs, deniable hunts, a captain surrendered to the Republic instead of sold — and the Navy itself comes looking for you: undercover work, a cleared name, and a door back into uniform that does not open for many people with your record."
+	job
+	repeat
+	source
+		government "Pirate" "Neutral" "Independent"
+	destination
+		government "Pirate" "Neutral" "Independent"
+		distance 2 8
+	to offer
+		"reputation: Republic" < 10
+		not "fake id: navy undercover"
+		or
+			"fake id: hunts done" == 0
+			"days since start" - "fake id: last hunt day" >= 3
+	on complete
+		"fake id: good deeds" += 1
+		"fake id: hunts done" += 1
+		"fake id: last hunt day" = "days since start"
+		"reputation: Republic" += 10
+		"reputation: Pirate" -= 10
+		dialog `The raiders stop raiding, permanently. No Republic officer thanks you; that is the arrangement. But word travels the lanes faster than any dispatch, and in a file you will never see, beside the warrant and the mutiny and everything else, a smaller note says this captain broke up a pirate crew on a Republic lane, again. The pirates have a file too. Their note is shorter.`
+	npc kill
+		government "Pirate"
+		personality nemesis
+		fleet
+			names "pirate raiders"
+			variant
+				"Fury" 1
+				"Argosy" 2
+
+mission "Fake ID: Deniable Work (Hunt Free Worlds)"
+	name "Deniable work: hunt Free Worlds raiders"
+	description "The intermediary again, with a different list: Free Worlds raiders in captured hulls, hitting Republic shipping near <destination> and calling it liberation. The Republic cannot be seen hunting them; you can be seen doing anything, which is your value. No payment. A kinder note in your file, a colder one in every Free Worlds port, and pirates who now count you as the Republic's errand runner. One job every few days, no more; deniability does not survive a schedule. Deeds like this are counted in a Republic file with your name on it. Do a few — witness hand-overs, deniable hunts, a captain surrendered to the Republic instead of sold — and the Navy itself comes looking for you: undercover work, a cleared name, and a door back into uniform that does not open for many people with your record."
+	job
+	repeat
+	source
+		government "Pirate" "Neutral" "Independent"
+	destination
+		government "Republic" "Pirate" "Neutral" "Independent"
+		distance 2 8
+	to offer
+		"reputation: Republic" < 10
+		not "fake id: navy undercover"
+		or
+			"fake id: hunts done" == 0
+			"days since start" - "fake id: last hunt day" >= 3
+	on complete
+		"fake id: good deeds" += 1
+		"fake id: hunts done" += 1
+		"fake id: last hunt day" = "days since start"
+		"reputation: Republic" += 10
+		"reputation: Free Worlds" -= 15
+		"reputation: Pirate" -= 5
+		dialog `The raiders' captured hulls burn under Free Worlds colors, and the Republic lanes near <destination> go quiet. No officer thanks you. A note in your file gets kinder; a note in Free Worlds ports gets colder; and in pirate bars, someone who used to nod at you now counts you as the Republic's dog. That is the exchange rate of being deniable and useful at the same time.`
+	npc kill
+		government "Free Worlds"
+		personality nemesis
+		fleet
+			names "free worlds raiders"
+			variant
+				"Fury" 1
+				"Argosy" 2
+
+mission "Fake ID: Identities Wholesale"
+	name "Identities, wholesale"
+	description "A pirate captain on <destination> needs to disappear and will pay 950,000 credits for a Forged Identity, delivered in person. That is under the outfitter price, which is what a guaranteed buyer is worth. Bring one Forged Identity. She is not buying a dead man's papers, an immaculate identity, or first papers cut for somebody else's face; she asked for this one."
+	job
+	repeat
+	source
+		government "Pirate" "Freehold" "Salieri Family"
+	destination
+		government "Pirate"
+		distance 2 8
+	to offer
+		not "fake id: operation sold"
+		not "fake id: operation destroyed"
+		"outfit: Forged Identity" >= 1
+	to complete
+		"outfit: Forged Identity" >= 1
+	on complete
+		outfit "Forged Identity" -1
+		payment 950000
+		dialog `The captain counts the papers twice. "You are a lifesaver," she says, which from a pirate is high praise. "If I need to not exist again, I know who to call."`
+
+mission "Fake ID: The Forger's Favor"
+	name "The forger's favor"
+	description "The forger has nerve gas that needs to reach <destination>, in Republic space, without being scanned or discussed. One to three tons of it, whatever the hold takes. If a patrol scans you, the fine and the record are yours. 750,000 credits on delivery. He calls it a favor. It is a smuggling run with a familiar face attached."
+	job
+	repeat
+	source
+		government "Pirate" "Freehold" "Salieri Family"
+	destination
+		government "Republic"
+		distance 4 12
+	cargo "nerve gas" 1 3
+	to offer
+		"cargo space" >= 1
+		not "fake id: operation sold"
+		not "fake id: operation destroyed"
+		or
+			has "fake id: forger trusts you"
+			credits >= 1250000
+			"fake id: identities purchased" >= 2
+		has "fake id: used clean slate"
+	on complete
+		payment 750000
+		dialog `The contact at <destination> takes the cargo without a word and pays without counting. The forger will hear that it arrived. He hears most things.`
+
+# Pirate signature check: hulls and outfits sold only by pirates

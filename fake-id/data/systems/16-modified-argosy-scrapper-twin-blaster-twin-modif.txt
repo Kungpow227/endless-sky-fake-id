@@ -1,0 +1,483 @@
+# (Modified Argosy, Scrapper; Twin Blaster, Twin Modified Blaster,
+# Interference Plating) draw attention in civilized space. Suspicion,
+# not proof: fines and reputation, identity survives. The spoof cuts
+# the chance from 15% to 2%.
+
+mission "Fake ID: Pirate Signature"
+	landing
+	invisible
+	repeat
+	source
+		government "Republic"
+	to offer
+		not "fake id: mutiny undiscovered"
+		has "fake id: forged identity active"
+		or
+			"ship model: Modified Argosy" >= 1
+			"ship model: Scrapper" >= 1
+			"outfit (installed): Twin Blaster" >= 1
+			"outfit (installed): Twin Modified Blaster" >= 1
+			"outfit (installed): Interference Plating" >= 1
+			"ship model: Scavenger" >= 1
+			"ship model: Warbird" >= 1
+			"outfit (installed): Active Radar Jammer" >= 1
+			"outfit (installed): Barrage Turret" >= 1
+			"outfit (installed): Javelin Turret" >= 1
+			"outfit (installed): Large Interference Emitter" >= 1
+			"outfit (installed): Small Interference Emitter" >= 1
+			"outfit (installed): Intelligent Rocket Cap-Up" >= 1
+			"outfit (installed): RT-II Radiothermal" >= 1
+		"outfit (installed): Transponder Spoof" == 0
+		random < 15
+	on offer
+		conversation
+			`The dock officer walks the length of your ship twice. "Papers, please." He reads them, then looks at the ship again. "That equipment came out of a pirate yard," he says. "Your papers say civilian trader." He waits. "Explain."`
+			choice
+				`(Talk. Salvage rights, a cousin in the south, a story for every rivet.)`
+					goto talk
+				`(Pay the "inspection fee." 75,000 credits.)`
+					goto pay
+				`("I don't have to explain my ship to you.")`
+					goto refuse
+			label talk
+			branch believed
+				random < 60
+			action
+				payment -75000
+				"reputation: Republic" -= 25
+			`Your story is not good enough. He cannot prove anything, so he fines you 75,000 credits for unregistered modifications and files a report. Your Republic standing drops. The identity itself survives.`
+				accept
+			label believed
+			`Salvage rights. A cousin in the south. Paperwork lost in a fire. He listens, sighs, and waves you through. "Get it registered properly," he says, in the tone of a man who knows you will not.`
+				accept
+			label pay
+			branch canpay
+				credits >= 75000
+			action
+				payment -150000
+				"reputation: Republic" -= 50
+			`You cannot cover the fee. He fines you 150,000 credits instead, payable whether you have it or not, and files a longer report. Your Republic standing drops further.`
+				accept
+			label canpay
+			action
+				payment -75000
+			`Seventy-five thousand credits later, the rig is unremarkable and the officer has somewhere else to be.`
+				accept
+			label refuse
+			action
+				payment -150000
+				"reputation: Republic" -= 50
+			`He cannot prove anything, so he fines you 150,000 credits for non-cooperation and spells your name very carefully in the report. Your Republic standing drops. The identity survives.`
+				accept
+		fail
+
+mission "Fake ID: Pirate Signature (Spoofed)"
+	landing
+	invisible
+	repeat
+	source
+		government "Republic"
+	to offer
+		not "fake id: mutiny undiscovered"
+		has "fake id: forged identity active"
+		or
+			"ship model: Modified Argosy" >= 1
+			"ship model: Scrapper" >= 1
+			"outfit (installed): Twin Blaster" >= 1
+			"outfit (installed): Twin Modified Blaster" >= 1
+			"outfit (installed): Interference Plating" >= 1
+			"ship model: Scavenger" >= 1
+			"ship model: Warbird" >= 1
+			"outfit (installed): Active Radar Jammer" >= 1
+			"outfit (installed): Barrage Turret" >= 1
+			"outfit (installed): Javelin Turret" >= 1
+			"outfit (installed): Large Interference Emitter" >= 1
+			"outfit (installed): Small Interference Emitter" >= 1
+			"outfit (installed): Intelligent Rocket Cap-Up" >= 1
+			"outfit (installed): RT-II Radiothermal" >= 1
+		"outfit (installed): Transponder Spoof" >= 1
+		random < 2
+	on offer
+		conversation
+			`Your spoof gives the dock systems a clean, boring story. The officer on the dock has eyes, and is using them. "Papers, please." She reads them twice. "That is pirate-yard equipment," she says. "Explain."`
+			choice
+				`(Talk. Salvage rights, a cousin in the south, a story for every rivet.)`
+					goto talk
+				`(Pay the "inspection fee." 75,000 credits.)`
+					goto pay
+				`("I don't have to explain my ship to you.")`
+					goto refuse
+			label talk
+			branch believed
+				random < 60
+			action
+				payment -75000
+				"reputation: Republic" -= 25
+			`Your story is not good enough. She fines you 75,000 credits for unregistered modifications and files a report. Your Republic standing drops. The identity itself survives.`
+				accept
+			label believed
+			`Salvage rights. A cousin. A fire. She sighs and waves you through. The spoof handled the machines. You handled the person, barely.`
+				accept
+			label pay
+			branch canpay
+				credits >= 75000
+			action
+				payment -150000
+				"reputation: Republic" -= 50
+			`You cannot cover the fee. She fines you 150,000 credits instead, payable whether you have it or not, and files a longer report.`
+				accept
+			label canpay
+			action
+				payment -75000
+			`Seventy-five thousand credits later, the rig is unremarkable and the officer has somewhere else to be.`
+				accept
+			label refuse
+			action
+				payment -150000
+				"reputation: Republic" -= 50
+			`She fines you 150,000 credits for non-cooperation and spells your name very carefully in the report. Your Republic standing drops. The identity survives.`
+				accept
+		fail
+
+mission "Fake ID: Pirate Signature (Free Worlds)"
+	landing
+	invisible
+	repeat
+	source
+		government "Free Worlds"
+	to offer
+		not "fake id: mutiny undiscovered"
+		has "fake id: forged identity active"
+		not "fake id: free worlds credentials"
+		or
+			"ship model: Modified Argosy" >= 1
+			"ship model: Scrapper" >= 1
+			"outfit (installed): Twin Blaster" >= 1
+			"outfit (installed): Twin Modified Blaster" >= 1
+			"outfit (installed): Interference Plating" >= 1
+			"ship model: Scavenger" >= 1
+			"ship model: Warbird" >= 1
+			"outfit (installed): Active Radar Jammer" >= 1
+			"outfit (installed): Barrage Turret" >= 1
+			"outfit (installed): Javelin Turret" >= 1
+			"outfit (installed): Large Interference Emitter" >= 1
+			"outfit (installed): Small Interference Emitter" >= 1
+			"outfit (installed): Intelligent Rocket Cap-Up" >= 1
+			"outfit (installed): RT-II Radiothermal" >= 1
+		"outfit (installed): Transponder Spoof" == 0
+		random < 15
+	on offer
+		conversation
+			`The Militia dockhand looks at your ship, then at you. "That is pirate-yard equipment," she says. "We buried people because of ships like that. Why is a civilian trader flying it?"`
+			choice
+				`(Talk. Salvage rights, a cousin in the south, a story for every rivet.)`
+					goto talk
+				`(Pay for the trouble. 75,000 credits.)`
+					goto pay
+				`("I don't have to explain my ship to you.")`
+					goto refuse
+			label talk
+			branch believed
+				random < 60
+			action
+				payment -75000
+				"reputation: Free Worlds" -= 25
+			`She listens to the whole story without interrupting, which is worse than interrupting. "Sure," she says. The fine is 75,000 credits, your Free Worlds standing drops, and the note in the Militia records is longer than the fine.`
+				accept
+			label believed
+			`Salvage rights. A cousin. A fire. She shrugs the shrug of a volunteer with a war on. "Get it painted, at least," she says, and lets you go.`
+				accept
+			label pay
+			branch canpay
+				credits >= 75000
+			action
+				payment -150000
+				"reputation: Free Worlds" -= 50
+			`You cannot cover it. She fines you 150,000 credits instead, payable whether you have it or not, and your Free Worlds standing drops further.`
+				accept
+			label canpay
+			action
+				payment -75000
+			`Seventy-five thousand credits to the port fund, and the conversation ends. The Free Worlds run on volunteers and donations. You have made a donation.`
+				accept
+			label refuse
+			action
+				payment -150000
+				"reputation: Free Worlds" -= 50
+			`Wrong answer, in the wrong port. The fine is 150,000 credits, your Free Worlds standing drops, and the story will reach other Militia docks before you do.`
+				accept
+		fail
+
+mission "Fake ID: Pirate Signature (Free Worlds, Spoofed)"
+	landing
+	invisible
+	repeat
+	source
+		government "Free Worlds"
+	to offer
+		not "fake id: mutiny undiscovered"
+		has "fake id: forged identity active"
+		not "fake id: free worlds credentials"
+		or
+			"ship model: Modified Argosy" >= 1
+			"ship model: Scrapper" >= 1
+			"outfit (installed): Twin Blaster" >= 1
+			"outfit (installed): Twin Modified Blaster" >= 1
+			"outfit (installed): Interference Plating" >= 1
+			"ship model: Scavenger" >= 1
+			"ship model: Warbird" >= 1
+			"outfit (installed): Active Radar Jammer" >= 1
+			"outfit (installed): Barrage Turret" >= 1
+			"outfit (installed): Javelin Turret" >= 1
+			"outfit (installed): Large Interference Emitter" >= 1
+			"outfit (installed): Small Interference Emitter" >= 1
+			"outfit (installed): Intelligent Rocket Cap-Up" >= 1
+			"outfit (installed): RT-II Radiothermal" >= 1
+		"outfit (installed): Transponder Spoof" >= 1
+		random < 2
+	on offer
+		conversation
+			`The spoof fools the dock systems. The Militia dockhand is looking at pirate-yard equipment with her own eyes. "Tell me why a civilian is flying that," she says.`
+			choice
+				`(Talk. Salvage rights, a cousin in the south, a story for every rivet.)`
+					goto talk
+				`(Pay for the trouble. 75,000 credits.)`
+					goto pay
+				`("I don't have to explain my ship to you.")`
+					goto refuse
+			label talk
+			branch believed
+				random < 60
+			action
+				payment -75000
+				"reputation: Free Worlds" -= 25
+			`She listens without interrupting. "Sure," she says. The fine is 75,000 credits, your Free Worlds standing drops, and the note in the records is longer than the fine.`
+				accept
+			label believed
+			`Salvage rights. A cousin. A fire. She shrugs. "Get it painted, at least."`
+				accept
+			label pay
+			branch canpay
+				credits >= 75000
+			action
+				payment -150000
+				"reputation: Free Worlds" -= 50
+			`You cannot cover it. The fine is 150,000 credits instead, payable whether you have it or not.`
+				accept
+			label canpay
+			action
+				payment -75000
+			`Seventy-five thousand credits to the port fund, and the conversation ends.`
+				accept
+			label refuse
+			action
+				payment -150000
+				"reputation: Free Worlds" -= 50
+			`Wrong answer, wrong port. The fine is 150,000 credits and your Free Worlds standing drops.`
+				accept
+		fail
+
+mission "Fake ID: Papers Please (Pirate Rig)"
+	landing
+	invisible
+	repeat
+	source
+		government "Republic"
+	to offer
+		"fake id: customs day" != "days since start"
+		not "fake id: mutiny undiscovered"
+		has "fake id: forged identity active"
+		not "fake id: syndicate credentials"
+		not "fake id: premium identity"
+		"outfit (installed): Transponder Spoof" == 0
+		or
+			"ship model: Modified Argosy" >= 1
+			"ship model: Scrapper" >= 1
+			"outfit (installed): Twin Blaster" >= 1
+			"outfit (installed): Twin Modified Blaster" >= 1
+			"outfit (installed): Interference Plating" >= 1
+			"ship model: Scavenger" >= 1
+			"ship model: Warbird" >= 1
+			"outfit (installed): Active Radar Jammer" >= 1
+			"outfit (installed): Barrage Turret" >= 1
+			"outfit (installed): Javelin Turret" >= 1
+			"outfit (installed): Large Interference Emitter" >= 1
+			"outfit (installed): Small Interference Emitter" >= 1
+			"outfit (installed): Intelligent Rocket Cap-Up" >= 1
+			"outfit (installed): RT-II Radiothermal" >= 1
+		random < 7
+	on offer
+		"fake id: security day" = "days since start"
+		conversation
+			`The landing officer looks at your ship, then at you, and spits on the dock plates. "We don't take kindly to strangers round these parts — and worse to pirate-yard equipment wearing a spotless registry. Let me see your papers." She runs them twice. "Clean," she says. "Very clean."`
+			choice
+				`(Bluff. Smile like a man with nothing to hide.)`
+					goto bluff
+				`(Offer her a reason to stop asking questions. 100,000 credits.)`
+					goto bribe
+				`(Walk away fast, before she decides to care.)`
+					goto run
+			label bluff
+			branch bluffworks
+				random < 60
+			action
+				payment -50000
+				"reputation: Republic" -= 25
+			`She listens to the records-office fire story without believing a word of it. The fine is 50,000 credits for registry irregularities, your Republic standing drops, and the report mentions the ship.`
+				accept
+			label bluffworks
+			`You talk about salvage rights, a cousin, and the records office, in that order, at length. She waves you through, mostly to end the conversation.`
+				accept
+			label bribe
+			branch canpay
+				credits >= 100000
+			action
+				payment -50000
+				"reputation: Republic" -= 25
+			`You come up short. The fine is 50,000 credits, your Republic standing drops, and she makes a note about the equipment as well as the papers.`
+				accept
+			label canpay
+			action
+				payment -100000
+			`Credits change hands invisibly. "Registry looks fine," she says, not looking at the ship. "Welcome to <planet>."`
+				accept
+			label run
+			branch escaped
+				random < 50
+			action
+				clear "fake id: forged identity active"
+				"fake id: identities compromised" += 1
+				"fake id: rename kind" = 3
+				"fake id: rename pending" = 1
+				set "fake id: identity hot"
+				clear "fake id: republic credentials"
+				clear "fake id: free worlds credentials"
+				clear "fake id: syndicate credentials"
+				clear "fake id: dead man baggage"
+				"fake id: dead man name" = 0
+				"fake id: dead man gender" = 0
+				"fake id: dead man bio" = 0
+				"fake id: dead man residue" = 0
+				"fake id: dead man keepsake" = 0
+				"fake id: dead man jitter" = 0
+				"reputation: Republic" = "reputation: Republic" * ( 1 - "fake id: premium identity" )
+				"reputation: Free Worlds" = "reputation: Free Worlds" * ( 1 - "fake id: premium identity" )
+				"reputation: Syndicate" = "reputation: Syndicate" * ( 1 - "fake id: premium identity" )
+				"reputation: Merchant" = "reputation: Merchant" * ( 1 - "fake id: premium identity" )
+				"reputation: Militia" = "reputation: Militia" * ( 1 - "fake id: premium identity" )
+				"reputation: Deep" = "reputation: Deep" * ( 1 - "fake id: premium identity" )
+				"reputation: Pirate" = "reputation: Pirate" * ( 1 - "fake id: premium identity" )
+				clear "fake id: premium identity"
+				"fake id: customs record" = 0
+				"fake id: customs scrutiny" = 0
+				"reputation: Republic" <?= -200
+			`You make it eleven steps. "Stop him." The identity is burned and your Republic standing drops to hostile if it was not there already.`
+				accept
+			label escaped
+			`You walk, not fast, through the crowd and onto a transit car. The ship, unfortunately, cannot walk away with you. It will still be there when she finishes wondering.`
+				accept
+		fail
+
+mission "Fake ID: Papers Please (Pirate Rig, Spoofed)"
+	landing
+	invisible
+	repeat
+	source
+		government "Republic"
+	to offer
+		"fake id: customs day" != "days since start"
+		not "fake id: mutiny undiscovered"
+		has "fake id: forged identity active"
+		not "fake id: syndicate credentials"
+		not "fake id: republic credentials"
+		not "fake id: premium identity"
+		"outfit (installed): Transponder Spoof" >= 1
+		or
+			"ship model: Modified Argosy" >= 1
+			"ship model: Scrapper" >= 1
+			"outfit (installed): Twin Blaster" >= 1
+			"outfit (installed): Twin Modified Blaster" >= 1
+			"outfit (installed): Interference Plating" >= 1
+			"ship model: Scavenger" >= 1
+			"ship model: Warbird" >= 1
+			"outfit (installed): Active Radar Jammer" >= 1
+			"outfit (installed): Barrage Turret" >= 1
+			"outfit (installed): Javelin Turret" >= 1
+			"outfit (installed): Large Interference Emitter" >= 1
+			"outfit (installed): Small Interference Emitter" >= 1
+			"outfit (installed): Intelligent Rocket Cap-Up" >= 1
+			"outfit (installed): RT-II Radiothermal" >= 1
+		random < 3
+	on offer
+		"fake id: security day" = "days since start"
+		conversation
+			`The spoof tells the dock systems a boring story. The officer is not a dock system. She spits, jerks her chin at your pirate-yard equipment, and holds out her hand. "We don't take kindly to strangers round these parts. Let me see your papers." Spotless. "Clean," she says. "Very clean."`
+			choice
+				`(Bluff. Smile like a man with nothing to hide.)`
+					goto bluff
+				`(Offer her a reason to stop asking questions. 100,000 credits.)`
+					goto bribe
+				`(Walk away fast, before she decides to care.)`
+					goto run
+			label bluff
+			branch bluffworks
+				random < 60
+			action
+				payment -50000
+				"reputation: Republic" -= 25
+			`She fines you 50,000 credits for registry irregularities and files a report that mentions both the papers and the ship. Your Republic standing drops.`
+				accept
+			label bluffworks
+			`Salvage rights, a cousin, a fire. She waves you through. The spoof fooled the machines; you were adequate with the person.`
+				accept
+			label bribe
+			branch canpay
+				credits >= 100000
+			action
+				payment -50000
+				"reputation: Republic" -= 25
+			`You come up short. The fine is 50,000 credits and your Republic standing drops.`
+				accept
+			label canpay
+			action
+				payment -100000
+			`Credits change hands invisibly. "Registry looks fine," she says, to the ceiling. "Welcome to <planet>."`
+				accept
+			label run
+			branch escaped
+				random < 50
+			action
+				clear "fake id: forged identity active"
+				"fake id: identities compromised" += 1
+				"fake id: rename kind" = 3
+				"fake id: rename pending" = 1
+				set "fake id: identity hot"
+				clear "fake id: republic credentials"
+				clear "fake id: free worlds credentials"
+				clear "fake id: syndicate credentials"
+				clear "fake id: dead man baggage"
+				"fake id: dead man name" = 0
+				"fake id: dead man gender" = 0
+				"fake id: dead man bio" = 0
+				"fake id: dead man residue" = 0
+				"fake id: dead man keepsake" = 0
+				"fake id: dead man jitter" = 0
+				"reputation: Republic" = "reputation: Republic" * ( 1 - "fake id: premium identity" )
+				"reputation: Free Worlds" = "reputation: Free Worlds" * ( 1 - "fake id: premium identity" )
+				"reputation: Syndicate" = "reputation: Syndicate" * ( 1 - "fake id: premium identity" )
+				"reputation: Merchant" = "reputation: Merchant" * ( 1 - "fake id: premium identity" )
+				"reputation: Militia" = "reputation: Militia" * ( 1 - "fake id: premium identity" )
+				"reputation: Deep" = "reputation: Deep" * ( 1 - "fake id: premium identity" )
+				"reputation: Pirate" = "reputation: Pirate" * ( 1 - "fake id: premium identity" )
+				clear "fake id: premium identity"
+				"fake id: customs record" = 0
+				"fake id: customs scrutiny" = 0
+				"reputation: Republic" <?= -200
+			`You make it eleven steps. "Stop him." The identity is burned and your Republic standing drops to hostile if it was not there already.`
+				accept
+			label escaped
+			`You walk away through the crowd. Let her wonder. The ship will need collecting later, quietly.`
+				accept
+		fail
+
+# The reputation broker: a friend of the forger, unlocked after your

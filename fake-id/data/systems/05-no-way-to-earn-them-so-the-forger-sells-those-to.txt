@@ -1,0 +1,85 @@
+# no way to earn them, so the forger sells those too. Each is a one-time
+# job-board purchase on a pirate world that sets the license condition
+# permanently. A licensed hull never triggers the landing inspection,
+# and the license also lets you buy those ships at Navy shipyards.
+
+mission "Fake ID: Forged Navy License"
+	name "A Navy license, no questions asked"
+	description "A forger with a cousin in the Republic licensing office can put your name on a Navy license: Rainmaker, Gunboat, Lance, Combat Drone, Surveillance Drone, Dropship, and Frigate. 3,000,000 credits, paid up front. The license does not expire and survives a change of identity, which says something about Republic record-keeping. Land a Frigate on Earth with this in your file and the dock officer stamps your papers without a second look. The ship matches the story, so nobody asks — not that landing, not any landing. The same goes for every hull named above, and for those hulls only. Bring an Auxiliary, Cruiser, or Carrier you hold no license for, and she can still give you away."
+	job
+	source
+		government "Pirate"
+	to offer
+		has "fake id: used clean slate"
+		not "fake id: operation sold"
+		not "fake id: operation destroyed"
+		not "license: Navy"
+		credits >= 3000000
+	to complete
+		credits >= 3000000
+	on complete
+		payment -3000000
+		set "license: Navy"
+		dialog `The forger slides the license across the table. "There. The Republic now believes you were always allowed to fly those ships. Try not to look surprised when nobody asks."`
+
+mission "Fake ID: Forged Navy Auxiliary License"
+	name "An Auxiliary license, no questions asked"
+	description "A forger with a cousin in the Republic licensing office can put your name on a Navy Auxiliary license. 8,000,000 credits, paid up front. The license does not expire and survives a change of identity. Bring an Auxiliary into a Republic port with this in your file and the dock officer checks the license against the hull, stamps your papers, and waves you through. A ship that size stops being a question; she is simply yours to fly, every landing. It covers the Auxiliary only — any other Navy hull you hold no license for can still draw the wrong kind of attention."
+	job
+	source
+		government "Pirate"
+	to offer
+		has "license: Navy"
+		has "fake id: used clean slate"
+		not "fake id: operation sold"
+		not "fake id: operation destroyed"
+		not "license: Navy Auxiliary"
+		credits >= 8000000
+	to complete
+		credits >= 8000000
+	on complete
+		payment -8000000
+		set "license: Navy Auxiliary"
+		dialog `The forger slides the license across the table. "An Auxiliary is a large ship to explain as a hobby. Now you will not have to."`
+
+mission "Fake ID: Forged Navy Cruiser License"
+	name "A Cruiser license, no questions asked"
+	description "A forger with a cousin in the Republic licensing office can put your name on a Navy Cruiser license. Very few private citizens have one, which is most of the price: 10,000,000 credits, paid up front. The license does not expire and survives a change of identity. Land a Cruiser on Earth with this in your file and the dock officer stamps your papers without a second look — a capital ship, in plain sight, and nobody asks, because on paper she is exactly where she belongs. That holds every landing, and for the Cruiser only. Any other Navy hull you hold no license for can still give you away."
+	job
+	source
+		government "Pirate"
+	to offer
+		has "license: Navy Auxiliary"
+		has "fake id: used clean slate"
+		not "fake id: operation sold"
+		not "fake id: operation destroyed"
+		not "license: Navy Cruiser"
+		credits >= 10000000
+	to complete
+		credits >= 10000000
+	on complete
+		payment -10000000
+		set "license: Navy Cruiser"
+		dialog `The forger holds the license a moment before handing it over. "People have died for less paper than this. Do not make my cousin regret the family connection."`
+
+mission "Fake ID: Forged Navy Carrier License"
+	name "A Carrier license, no questions asked"
+	description "A forger with a cousin in the Republic licensing office can put your name on a Navy Carrier license. Almost no private citizen has one legitimately. The price reflects that: 15,000,000 credits, paid up front. The license does not expire and survives a change of identity. Bring a Carrier into Earth orbit and down to the docks with this in your file, and the officer who meets you stamps your papers like you were hauling grain. The largest hull in the Navy, and the story holds — every landing, no questions. It covers the Carrier only; any other Navy hull you hold no license for can still give you away."
+	job
+	source
+		government "Pirate"
+	to offer
+		has "license: Navy Cruiser"
+		has "fake id: used clean slate"
+		not "fake id: operation sold"
+		not "fake id: operation destroyed"
+		not "license: Navy Carrier"
+		credits >= 15000000
+	to complete
+		credits >= 15000000
+	on complete
+		payment -15000000
+		set "license: Navy Carrier"
+		dialog `The forger sets the license down carefully. "There. Fifteen million credits of permission to own a warship. If anyone audits my cousin, you never met either of us."`
+
+# Free Worlds landing inspection: the Militia recognizes its own hulls
