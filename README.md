@@ -1,8 +1,8 @@
-# Fake ID 1.0 beta
+# Fake ID 1.0.1 beta
 
 **Buy a new name, inherit a dead person's life, or disappear.**
 
-An identity-forgery plugin for **Endless Sky 0.10.4** — 586 missions,
+An identity-forgery plugin for **Endless Sky 0.11.4** — 586 missions,
 two alternative starts, two new governments. Reputation in vanilla is
 forever. Here, names are bought and sold — and every name has a price,
 a past, and people who remember it.
@@ -123,7 +123,7 @@ how to rename your pilot save to match new papers — is in
 
 ## Compatibility
 
-Tested loading clean in Endless Sky 0.10.4 alongside Pirate Expansion
+Tested loading clean in Endless Sky 0.11.4 alongside Pirate Expansion
 and a stack of popular mods (Better Vanilla Pirates,
 Boarding-Enhancements, Becca's Endless Expansion, Shields Up,
 Eternals), with no mission/outfit/government/ship/planet name
