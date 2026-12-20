@@ -1,0 +1,753 @@
+mission "Fake ID: An Immaculate Clean Slate (Forger Prompt)"
+	landing
+	invisible
+	repeat
+	source
+		government "Pirate" "Freehold" "Salieri Family"
+	to offer
+		not "fake id: operation sold"
+		not "fake id: operation destroyed"
+		"outfit: Immaculate Identity" >= 1
+		not "Fake ID: An Immaculate Clean Slate: active"
+	on offer
+		conversation
+			branch assetburnwarn
+				or
+					and
+						"fake id: asset1 kind" >= 1
+						"fake id: asset1 state" == 0
+					and
+						"fake id: asset2 kind" >= 1
+						"fake id: asset2 state" == 0
+					and
+						"fake id: business kind" >= 1
+						"fake id: business state" != 2
+			branch assetburnclear
+				random < 100
+			label assetburnwarn
+			`The forger does not reach for the folder. "Before we burn anything: the name you are wearing still owns unclaimed property — ships or accounts titled to it, sitting at docks, waiting for this face. Burn the identity and every unclaimed asset is forfeited. Permanently. No fee, no bluff, no later name gets them back. The ledger page lists exactly what you would be throwing away."`
+			choice
+				`(Burn it anyway. The assets are forfeit — I was warned.)`
+					goto assetburndo
+				`(Not yet. Keep the name until I have claimed what it owns.)`
+					decline
+			label assetburndo
+			branch assetburn1
+				and
+					"fake id: asset1 kind" >= 1
+					"fake id: asset1 state" == 0
+			branch assetburn2check
+				random < 100
+			label assetburn1
+			action
+					"fake id: asset1 state" = 2
+			branch assetburn2check
+				random < 100
+			label assetburn2check
+			branch assetburn2
+				and
+					"fake id: asset2 kind" >= 1
+					"fake id: asset2 state" == 0
+			branch assetburnbizcheck
+				random < 100
+				random < 100
+			label assetburn2
+			action
+					"fake id: asset2 state" = 2
+			branch assetburnbizcheck
+				random < 100
+			label assetburnbizcheck
+			branch assetburnbiz
+				and
+					"fake id: business kind" >= 1
+					"fake id: business state" != 2
+			branch assetburnclear
+				random < 100
+			label assetburnbiz
+			action
+					"fake id: business state" = 2
+			branch assetburnclear
+				random < 100
+			label assetburnclear
+			`The forger looks up from his desk as you come in, one hand already on a folder.`
+			branch salieriwarn
+				"fake id: dead man baggage" > "fake id: collector settled"
+			action
+				"fake id: asset1 state" = "fake id: asset1 state" + ( 1 - "fake id: asset1 state" ) * ( 2 - "fake id: asset1 state" ) * "fake id: asset1 kind" * ( 3 - "fake id: asset1 kind" ) / 2
+				"fake id: asset2 state" = "fake id: asset2 state" + ( 1 - "fake id: asset2 state" ) * ( 2 - "fake id: asset2 state" ) * "fake id: asset2 kind" * ( 3 - "fake id: asset2 kind" ) / 2
+				"fake id: business state" = "fake id: business state" + "fake id: business kind" * ( 2 - "fake id: business state" )
+				clear "fake id: elite mercenary"
+				"salary: Captain Vex" = 0
+				outfit "Immaculate Identity" -1
+				"fake id: rename kind" = 1
+				"fake id: rename pending" = 1
+				"reputation: Republic" = 25
+				"reputation: Free Worlds" = 25
+				"reputation: Syndicate" = 25
+				"reputation: Merchant" = 25
+				"reputation: Militia" = 25
+				"reputation: Deep" = 25
+				"reputation: Pirate" = 25
+				set "fake id: forged identity active"
+				clear "fake id: identity hot"
+				clear "fake id: mutiny discovered"
+				"fake id: identities purchased" += 1
+				set "fake id: identity changed"
+				"tribute: Sinter" = 0
+				"tribute: Starcross" = 0
+				"tribute: Muspel" = 0
+				"tribute: Burthen" = 0
+				"tribute: New India" = 0
+				"tribute: Stormhold" = 0
+				"tribute: Ada" = 0
+				"tribute: Glaze" = 0
+				"tribute: Buccaneer Bay" = 0
+				"tribute: Quicksilver" = 0
+				"tribute: New Wales" = 0
+				"tribute: Shroud" = 0
+				"tribute: Mainsail" = 0
+				"tribute: New Tibet" = 0
+				"tribute: Thunder" = 0
+				"tribute: Freedom" = 0
+				"tribute: Deadman's Cove" = 0
+				"tribute: Hippocrates" = 0
+				"tribute: Zenith" = 0
+				"tribute: Farpoint" = 0
+				"tribute: Chiron" = 0
+				"tribute: Nimbus" = 0
+				"tribute: Follower" = 0
+				"tribute: New Holland" = 0
+				"tribute: Moonshake" = 0
+				"tribute: Shiver" = 0
+				"tribute: Midgard" = 0
+				"tribute: Lodestone" = 0
+				"tribute: Bloodsea" = 0
+				"tribute: New Greenland" = 0
+				"tribute: Haven" = 0
+				"tribute: Arabia" = 0
+				"tribute: Lichen" = 0
+				"tribute: Bluestone" = 0
+				"tribute: Prime" = 0
+				"tribute: Splashdown" = 0
+				"tribute: Hermes" = 0
+				"tribute: Reunion" = 0
+				"tribute: Geminus" = 0
+				"tribute: Tundra" = 0
+				"tribute: Heartland" = 0
+				"tribute: New Britain" = 0
+				"tribute: Maker" = 0
+				"tribute: New Portland" = 0
+				"tribute: Bounty" = 0
+				"tribute: Geyser" = 0
+				"tribute: Tinker" = 0
+				"tribute: Sundrinker" = 0
+				"tribute: Haze" = 0
+				"tribute: Pilot" = 0
+				"tribute: Valhalla" = 0
+				"tribute: Millrace" = 0
+				"tribute: Bourne" = 0
+				"tribute: Covert" = 0
+				"tribute: Harmony" = 0
+				"tribute: Nifel" = 0
+				"tribute: Poisonwood" = 0
+				"tribute: Skymoot" = 0
+				"tribute: Trove" = 0
+				"tribute: Darkstone" = 0
+				"tribute: Poseidos" = 0
+				"tribute: Cornucopia" = 0
+				"tribute: Hopper" = 0
+				"tribute: New Iceland" = 0
+				"tribute: Mere" = 0
+				"tribute: Deep" = 0
+				"tribute: Rust" = 0
+				"tribute: Farseer" = 0
+				"tribute: Hephaestus" = 0
+				"tribute: Bivrost" = 0
+				"tribute: Antipode" = 0
+				"tribute: Featherweight" = 0
+				"tribute: Thule" = 0
+				"tribute: Icefall" = 0
+				"tribute: New Austria" = 0
+				"tribute: New China" = 0
+				"tribute: Vinci" = 0
+				"tribute: Shorebreak" = 0
+				"tribute: Placer" = 0
+				"tribute: Sunracer" = 0
+				"tribute: New Tortuga" = 0
+				"tribute: New Kansas" = 0
+				"tribute: Asgard" = 0
+				"tribute: Maelstrom" = 0
+				"tribute: Albatross" = 0
+				"tribute: New Washington" = 0
+				"tribute: Serpens" = 0
+				"tribute: New Sahara" = 0
+				"tribute: Solace" = 0
+				"tribute: Pearl" = 0
+				"tribute: Shangri-La" = 0
+				"tribute: Thrall" = 0
+				"tribute: Martini" = 0
+				"tribute: New Switzerland" = 0
+				"tribute: Oblivion" = 0
+				"tribute: Dancer" = 0
+				"tribute: Windblain" = 0
+				"tribute: Crossroads" = 0
+				"tribute: New Boston" = 0
+				"tribute: Longjump" = 0
+				"tribute: Skillet" = 0
+				"tribute: Trinket" = 0
+				"tribute: Big Sky" = 0
+				"tribute: Delve" = 0
+				"tribute: Amazon" = 0
+				"tribute: Clark" = 0
+				"tribute: Greenrock" = 0
+				"tribute: Sundive" = 0
+				"tribute: Relic" = 0
+				"tribute: Earth" = 0
+				"tribute: Mars" = 0
+				"tribute: Oasis" = 0
+				"tribute: Helheim" = 0
+				"tribute: Hestia" = 0
+				"tribute: Wayfarer" = 0
+				"tribute: Calda" = 0
+				"tribute: Vail" = 0
+				"tribute: Gemstone" = 0
+				"tribute: Wormhole Alpha" = 0
+				"tribute: Flood" = 0
+				"tribute: Silver" = 0
+				"tribute: New Argentina" = 0
+				"tribute: Glory" = 0
+				"tribute: Alfheim" = 0
+				"tribute: Winter" = 0
+				"tribute: Canyon" = 0
+				"tribute: Rand" = 0
+				"tribute: Dune" = 0
+				"tribute: Memory" = 0
+				"tribute: Zug" = 0
+				"tribute: Tartarus" = 0
+				"tribute: Avalanche" = 0
+				"tribute: Liberty Port" = 0
+				"tribute: Damocles" = 0
+				"tribute: Albion" = 0
+				"tribute: Nowhere Paradise" = 0
+				"tribute: Saa" = 0
+				"tribute: New Salvation" = 0
+				"tribute: Nyy" = 0
+				"tribute: Valuutia" = 0
+				"tribute: Luu" = 0
+				set "fake id: premium identity"
+				set "fake id: used clean slate"
+				clear "fake id: dead man baggage"
+				"fake id: dead man name" = 0
+				"fake id: dead man gender" = 0
+				"fake id: dead man bio" = 0
+				"fake id: dead man residue" = 0
+				"fake id: dead man keepsake" = 0
+				"fake id: dead man jitter" = 0
+				clear "fake id: dead man nobody"
+				clear "fake id: dead man wanted"
+				clear "fake id: dead man runner"
+				clear "fake id: dead man officer"
+				clear "fake id: dead man heir"
+				clear "fake id: dead man defector"
+				clear "fake id: dead man explorer"
+				clear "fake id: dead man bountyhunter"
+				clear "fake id: dead man aristocrat"
+				clear "fake id: dead man inventor"
+				clear "fake id: republic credentials"
+				clear "fake id: free worlds credentials"
+				clear "fake id: syndicate credentials"
+				clear "fake id: stolen nobody"
+				clear "fake id: stolen explorer"
+				clear "fake id: stolen bountyhunter"
+				clear "fake id: stolen aristocrat"
+				clear "fake id: stolen inventor"
+				clear "fake id: stolen wanted"
+				clear "fake id: stolen runner"
+				clear "fake id: stolen officer"
+				clear "fake id: stolen heir"
+				clear "fake id: stolen defector"
+			`The premium forger works in silence, in a room that smells of paper and expensive tea. Then he does something the cheaper forgers never do: he takes four folders from a shelf of eight, and lays them side by side. "Anyone can make a man disappear," he says. "That is not the product. The product is a life that was liked — no, loved — in every port that matters. I keep eight of them ready; four are on the desk today, and the desk changes. Men pay for the papers on the left of this desk and gamble. You paid for this desk. Choose which exemplary life you intend to have always lived."`
+			branch personashow1
+				random < 17
+			branch personashow2
+				random < 20
+			branch personashow3
+				random < 25
+			branch personashow4
+				random < 33
+			branch personashow5
+				random < 50
+			label personashow6
+			choice
+				`(The Republic Navy Commander.)`
+					goto personanavy
+				`(The Celebrated Explorer.)`
+					goto personaexplorer
+				`(The Philanthropist.)`
+					goto personagiver
+				`(The Shipping Magnate.)`
+					goto personamagnate
+			label personashow1
+			choice
+				`(The War Hero.)`
+					goto personahero
+				`(The Aristocrat.)`
+					goto personaaristocrat
+				`(The Celebrated Explorer.)`
+					goto personaexplorer
+				`(The Philanthropist.)`
+					goto personagiver
+			label personashow2
+			choice
+				`(The Republic Navy Commander.)`
+					goto personanavy
+				`(The Militia Commander.)`
+					goto personamilitia
+				`(The Shipping Magnate.)`
+					goto personamagnate
+				`(The Surgeon.)`
+					goto personasurgeon
+			label personashow3
+			choice
+				`(The War Hero.)`
+					goto personahero
+				`(The Republic Navy Commander.)`
+					goto personanavy
+				`(The Shipping Magnate.)`
+					goto personamagnate
+				`(The Celebrated Explorer.)`
+					goto personaexplorer
+			label personashow4
+			choice
+				`(The Aristocrat.)`
+					goto personaaristocrat
+				`(The Militia Commander.)`
+					goto personamilitia
+				`(The Surgeon.)`
+					goto personasurgeon
+				`(The Philanthropist.)`
+					goto personagiver
+			label personashow5
+			choice
+				`(The War Hero.)`
+					goto personahero
+				`(The Militia Commander.)`
+					goto personamilitia
+				`(The Surgeon.)`
+					goto personasurgeon
+				`(The Aristocrat.)`
+					goto personaaristocrat
+			label personahero
+			action
+				"fake id: asset1 kind" = 1
+				"fake id: asset1 planet" = 3
+				"fake id: asset1 ship" = 3
+				"fake id: asset1 fee" = 25000
+				"fake id: asset1 state" = 0
+				"fake id: asset1 flavor" = 1
+				"fake id: asset2 kind" = 0
+				"fake id: business kind" = 0
+				"fake id: pristine persona" = 1
+				"reputation: Republic" += 15
+				"reputation: Militia" += 25
+				"reputation: Free Worlds" += 10
+				"reputation: Pirate" -= 10
+			`The hero's file is thick with other people's gratitude: a convoy saved, full stop, the way the citations tell it, with the casualties listed on a separate page the way heroes prefer. Medals in a drawer. A Militia that stands a little straighter when the name is read out, a Republic that owes the name more than it likes owing anyone, and pirates who remember the name the way they remember weather. You will be expected to be brave at dinners. It is in the file. The file also lists property: a Hawk, his old escort from the citation photograph, kept in a Republic dock on New India under this name — registered, maintained, and waiting for an owner who officially never left.`
+				accept
+			label personaaristocrat
+			action
+				"fake id: asset1 kind" = 1
+				"fake id: asset1 planet" = 13
+				"fake id: asset1 ship" = 10
+				"fake id: asset1 fee" = 150000
+				"fake id: asset1 state" = 0
+				"fake id: asset1 flavor" = 1
+				"fake id: asset2 kind" = 0
+				"fake id: business kind" = 0
+				"fake id: pristine persona" = 2
+				"reputation: Syndicate" += 25
+				"reputation: Merchant" += 15
+				"reputation: Republic" += 5
+				"reputation: Deep" += 5
+			`Old money, older name. The file smells faintly of cedar and other people's deference: school photographs with the right surnames, a seat that is always somehow available, Syndicate directors who take the name's calls before their own children's. Nobody will ever ask this name to wait in a corridor, or pay a deposit, or explain itself to a clerk. Doors do not open for this name. They were never closed. The file also lists property: an Argosy kept at Martini, crewed twice a year whether the name is there or not, because yachts that sit begin to smell of other people's money.`
+				accept
+			label personaexplorer
+			action
+				"fake id: asset1 kind" = 1
+				"fake id: asset1 planet" = 12
+				"fake id: asset1 ship" = 4
+				"fake id: asset1 fee" = 30000
+				"fake id: asset1 state" = 0
+				"fake id: asset1 flavor" = 1
+				"fake id: asset2 kind" = 0
+				"fake id: business kind" = 0
+				"fake id: pristine persona" = 3
+				"reputation: Deep" += 25
+				"reputation: Free Worlds" += 15
+				"reputation: Merchant" += 10
+				"reputation: Syndicate" -= 5
+			`The explorer's file is mostly other people's signatures: expedition logs countersigned on three worlds, a lecture tour that sold out, Deep researchers who cite the name the way sailors cite a lighthouse. The Syndicate finds the name faintly exhausting — too famous to bill, too beloved to snub — and everyone else simply wants to hear the stories. You will have to invent some. The file suggests starting with the ones already in it. The file also lists property: a Clipper in a Lodestone hangar, provisioned for a departure the logs say is merely postponed.`
+				accept
+			label personagiver
+			action
+				"fake id: asset1 kind" = 2
+				"fake id: asset1 planet" = 4
+				"fake id: asset1 ship" = 0
+				"fake id: asset1 fee" = 120000
+				"fake id: asset1 state" = 0
+				"fake id: asset1 flavor" = 1
+				"fake id: asset2 kind" = 0
+				"fake id: business kind" = 0
+				"fake id: pristine persona" = 4
+				"reputation: Merchant" += 20
+				"reputation: Free Worlds" += 20
+				"reputation: Republic" += 10
+				"reputation: Pirate" -= 15
+			`The philanthropist's file is a list of buildings with the name on them: a clinic here, a school there, a dockworkers' fund that has never once missed a payment. Merchants compete to be seen being generous to this name, Free Worlds councils name things after it, and even the Republic's tax office writes to it politely. Pirates are the one audience unimpressed — generosity reads as cargo, to pirates. Spend carefully; the name has a reputation for it. The file also lists property: a charitable trust account on Ada, in this name, that foundations write to and auditors admire.`
+				accept
+
+			label personanavy
+			action
+				"fake id: asset1 kind" = 1
+				"fake id: asset1 planet" = 1
+				"fake id: asset1 ship" = 3
+				"fake id: asset1 fee" = 25000
+				"fake id: asset1 state" = 0
+				"fake id: asset1 flavor" = 1
+				"fake id: asset2 kind" = 0
+				"fake id: business kind" = 0
+				"fake id: pristine persona" = 5
+				"reputation: Republic" += 25
+				"reputation: Militia" += 10
+				"reputation: Pirate" -= 15
+			`The commander's file opens with a rank and closes with a salute: thirty years of Republic service, a frigate command, a retirement dinner where admirals stood to speak. Patrols will straighten when this name checks in; the Republic owes it the way institutions owe their own furniture. One thing the file is not, and the forger says it plainly before you can ask: it is not a license. Rank is a story other officers believe. It does not register a hull, and an unlicensed Navy ship under this name is still an unlicensed Navy ship — now with better tailoring. The file also lists property: a Hawk on Hopper, his pinnace from the last command, struck from the Navy list into this name at retirement — a courtesy the service extends to its own.`
+				accept
+			label personamilitia
+			action
+				"fake id: asset1 kind" = 1
+				"fake id: asset1 planet" = 7
+				"fake id: asset1 ship" = 7
+				"fake id: asset1 fee" = 10000
+				"fake id: asset1 state" = 0
+				"fake id: asset1 flavor" = 1
+				"fake id: asset2 kind" = 0
+				"fake id: business kind" = 0
+				"fake id: pristine persona" = 6
+				"reputation: Militia" += 25
+				"reputation: Free Worlds" += 20
+				"reputation: Republic" += 5
+				"reputation: Pirate" -= 10
+			`The militia commander's file is written in a plainer hand: muster rolls, border patrols, a dozen small wars against pirates that never made the news because this name ended them first. Free Worlds ports keep a berth warm for it and militia crews would follow it out of habit. Pirates remember it the way weather remembers coasts. The file carries no license either — militia standing opens doors, not registries — but in the Worlds, most doors are the kind that matter. The file also lists property: a Dagger at Haven, militia surplus sold to its own commander for a token price, the way border fleets say thank you.`
+				accept
+			label personamagnate
+			action
+				"fake id: asset1 kind" = 1
+				"fake id: asset1 planet" = 9
+				"fake id: asset1 ship" = 6
+				"fake id: asset1 fee" = 60000
+				"fake id: asset1 state" = 0
+				"fake id: asset1 flavor" = 1
+				"fake id: asset2 kind" = 0
+				"fake id: business kind" = 0
+				"fake id: pristine persona" = 7
+				"reputation: Merchant" += 25
+				"reputation: Syndicate" += 10
+				"reputation: Republic" += 5
+				"reputation: Pirate" -= 5
+			`The magnate's file is measured in tonnage: fleets, not ships; routes, not runs. Port authorities expedite this name the way weather accommodates mountains — not out of love, out of scale. Merchants quote it their serious prices first, Syndicate factors return its calls, and every dockmaster in human space knows that delaying this name costs more than hurrying does. The file also lists property: a Star Barge at Foundry, the first hull the fleet ever bought, kept in the name out of sentiment the accountants are instructed to call tradition.`
+				accept
+			label personasurgeon
+			action
+				"fake id: asset1 kind" = 1
+				"fake id: asset1 planet" = 11
+				"fake id: asset1 ship" = 9
+				"fake id: asset1 fee" = 30000
+				"fake id: asset1 state" = 0
+				"fake id: asset1 flavor" = 1
+				"fake id: asset2 kind" = 0
+				"fake id: business kind" = 0
+				"fake id: pristine persona" = 8
+				"reputation: Republic" += 10
+				"reputation: Free Worlds" += 10
+				"reputation: Merchant" += 10
+				"reputation: Deep" += 10
+				"reputation: Pirate" += 5
+			`The surgeon's file is the only one the forger handles gently. Clinics on a dozen worlds, a hospital ship in two wars, hands that have been inside admirals and pirates with the same care and the same bill — waived, both times, which is why both sides remember. There is no port in human space where this name cannot find a meal, a berth, or a second chance. It is not the most powerful life on the shelf. It may be the most welcome. The file also lists property: a Heavy Shuttle fitted as a clinic on Nimbus, still flying mercy runs under this name whenever a pilot volunteers.`
+				accept
+			label salieriwarn
+			`The forger does not reach for the folder yet. "One thing first. The name you are wearing owes Mr. Salieri, and that account is not settled. Burn this identity and his collectors stop finding you — but so does every door that debt would have opened. His work, his table, his protection. Gone, because as far as his people are concerned, you were never the man who owed him."`
+			`"Your choice. I sell disappearances. I do not talk men out of them."`
+			choice
+				`(Burn it anyway. Disappearing is the point.)`
+					goto burnconfirm
+				`(Not yet. Keep the name, and the debt.)`
+					decline
+			label burnconfirm
+			action
+				"fake id: asset1 state" = "fake id: asset1 state" + ( 1 - "fake id: asset1 state" ) * ( 2 - "fake id: asset1 state" ) * "fake id: asset1 kind" * ( 3 - "fake id: asset1 kind" ) / 2
+				"fake id: asset2 state" = "fake id: asset2 state" + ( 1 - "fake id: asset2 state" ) * ( 2 - "fake id: asset2 state" ) * "fake id: asset2 kind" * ( 3 - "fake id: asset2 kind" ) / 2
+				"fake id: business state" = "fake id: business state" + "fake id: business kind" * ( 2 - "fake id: business state" )
+				clear "fake id: elite mercenary"
+				"salary: Captain Vex" = 0
+				outfit "Immaculate Identity" -1
+				"fake id: rename kind" = 1
+				"fake id: rename pending" = 1
+				"reputation: Republic" = 25
+				"reputation: Free Worlds" = 25
+				"reputation: Syndicate" = 25
+				"reputation: Merchant" = 25
+				"reputation: Militia" = 25
+				"reputation: Deep" = 25
+				"reputation: Pirate" = 25
+				set "fake id: forged identity active"
+				clear "fake id: identity hot"
+				clear "fake id: mutiny discovered"
+				"fake id: identities purchased" += 1
+				set "fake id: identity changed"
+				"tribute: Sinter" = 0
+				"tribute: Starcross" = 0
+				"tribute: Muspel" = 0
+				"tribute: Burthen" = 0
+				"tribute: New India" = 0
+				"tribute: Stormhold" = 0
+				"tribute: Ada" = 0
+				"tribute: Glaze" = 0
+				"tribute: Buccaneer Bay" = 0
+				"tribute: Quicksilver" = 0
+				"tribute: New Wales" = 0
+				"tribute: Shroud" = 0
+				"tribute: Mainsail" = 0
+				"tribute: New Tibet" = 0
+				"tribute: Thunder" = 0
+				"tribute: Freedom" = 0
+				"tribute: Deadman's Cove" = 0
+				"tribute: Hippocrates" = 0
+				"tribute: Zenith" = 0
+				"tribute: Farpoint" = 0
+				"tribute: Chiron" = 0
+				"tribute: Nimbus" = 0
+				"tribute: Follower" = 0
+				"tribute: New Holland" = 0
+				"tribute: Moonshake" = 0
+				"tribute: Shiver" = 0
+				"tribute: Midgard" = 0
+				"tribute: Lodestone" = 0
+				"tribute: Bloodsea" = 0
+				"tribute: New Greenland" = 0
+				"tribute: Haven" = 0
+				"tribute: Arabia" = 0
+				"tribute: Lichen" = 0
+				"tribute: Bluestone" = 0
+				"tribute: Prime" = 0
+				"tribute: Splashdown" = 0
+				"tribute: Hermes" = 0
+				"tribute: Reunion" = 0
+				"tribute: Geminus" = 0
+				"tribute: Tundra" = 0
+				"tribute: Heartland" = 0
+				"tribute: New Britain" = 0
+				"tribute: Maker" = 0
+				"tribute: New Portland" = 0
+				"tribute: Bounty" = 0
+				"tribute: Geyser" = 0
+				"tribute: Tinker" = 0
+				"tribute: Sundrinker" = 0
+				"tribute: Haze" = 0
+				"tribute: Pilot" = 0
+				"tribute: Valhalla" = 0
+				"tribute: Millrace" = 0
+				"tribute: Bourne" = 0
+				"tribute: Covert" = 0
+				"tribute: Harmony" = 0
+				"tribute: Nifel" = 0
+				"tribute: Poisonwood" = 0
+				"tribute: Skymoot" = 0
+				"tribute: Trove" = 0
+				"tribute: Darkstone" = 0
+				"tribute: Poseidos" = 0
+				"tribute: Cornucopia" = 0
+				"tribute: Hopper" = 0
+				"tribute: New Iceland" = 0
+				"tribute: Mere" = 0
+				"tribute: Deep" = 0
+				"tribute: Rust" = 0
+				"tribute: Farseer" = 0
+				"tribute: Hephaestus" = 0
+				"tribute: Bivrost" = 0
+				"tribute: Antipode" = 0
+				"tribute: Featherweight" = 0
+				"tribute: Thule" = 0
+				"tribute: Icefall" = 0
+				"tribute: New Austria" = 0
+				"tribute: New China" = 0
+				"tribute: Vinci" = 0
+				"tribute: Shorebreak" = 0
+				"tribute: Placer" = 0
+				"tribute: Sunracer" = 0
+				"tribute: New Tortuga" = 0
+				"tribute: New Kansas" = 0
+				"tribute: Asgard" = 0
+				"tribute: Maelstrom" = 0
+				"tribute: Albatross" = 0
+				"tribute: New Washington" = 0
+				"tribute: Serpens" = 0
+				"tribute: New Sahara" = 0
+				"tribute: Solace" = 0
+				"tribute: Pearl" = 0
+				"tribute: Shangri-La" = 0
+				"tribute: Thrall" = 0
+				"tribute: Martini" = 0
+				"tribute: New Switzerland" = 0
+				"tribute: Oblivion" = 0
+				"tribute: Dancer" = 0
+				"tribute: Windblain" = 0
+				"tribute: Crossroads" = 0
+				"tribute: New Boston" = 0
+				"tribute: Longjump" = 0
+				"tribute: Skillet" = 0
+				"tribute: Trinket" = 0
+				"tribute: Big Sky" = 0
+				"tribute: Delve" = 0
+				"tribute: Amazon" = 0
+				"tribute: Clark" = 0
+				"tribute: Greenrock" = 0
+				"tribute: Sundive" = 0
+				"tribute: Relic" = 0
+				"tribute: Earth" = 0
+				"tribute: Mars" = 0
+				"tribute: Oasis" = 0
+				"tribute: Helheim" = 0
+				"tribute: Hestia" = 0
+				"tribute: Wayfarer" = 0
+				"tribute: Calda" = 0
+				"tribute: Vail" = 0
+				"tribute: Gemstone" = 0
+				"tribute: Wormhole Alpha" = 0
+				"tribute: Flood" = 0
+				"tribute: Silver" = 0
+				"tribute: New Argentina" = 0
+				"tribute: Glory" = 0
+				"tribute: Alfheim" = 0
+				"tribute: Winter" = 0
+				"tribute: Canyon" = 0
+				"tribute: Rand" = 0
+				"tribute: Dune" = 0
+				"tribute: Memory" = 0
+				"tribute: Zug" = 0
+				"tribute: Tartarus" = 0
+				"tribute: Avalanche" = 0
+				"tribute: Liberty Port" = 0
+				"tribute: Damocles" = 0
+				"tribute: Albion" = 0
+				"tribute: Nowhere Paradise" = 0
+				"tribute: Saa" = 0
+				"tribute: New Salvation" = 0
+				"tribute: Nyy" = 0
+				"tribute: Valuutia" = 0
+				"tribute: Luu" = 0
+				set "fake id: premium identity"
+				set "fake id: used clean slate"
+				clear "fake id: dead man baggage"
+				"fake id: dead man name" = 0
+				"fake id: dead man gender" = 0
+				"fake id: dead man bio" = 0
+				"fake id: dead man residue" = 0
+				"fake id: dead man keepsake" = 0
+				"fake id: dead man jitter" = 0
+				clear "fake id: dead man nobody"
+				clear "fake id: dead man wanted"
+				clear "fake id: dead man runner"
+				clear "fake id: dead man officer"
+				clear "fake id: dead man heir"
+				clear "fake id: dead man defector"
+				clear "fake id: dead man explorer"
+				clear "fake id: dead man bountyhunter"
+				clear "fake id: dead man aristocrat"
+				clear "fake id: dead man inventor"
+				clear "fake id: republic credentials"
+				clear "fake id: free worlds credentials"
+				clear "fake id: syndicate credentials"
+				clear "fake id: stolen nobody"
+				clear "fake id: stolen explorer"
+				clear "fake id: stolen bountyhunter"
+				clear "fake id: stolen aristocrat"
+				clear "fake id: stolen inventor"
+				clear "fake id: stolen wanted"
+				clear "fake id: stolen runner"
+				clear "fake id: stolen officer"
+				clear "fake id: stolen heir"
+				clear "fake id: stolen defector"
+			`The forger slides the folder across the desk. A new name, clean and unremarkable, waiting for a face.`
+			`The premium forger works in silence, in a room that smells of paper and expensive tea. When he is done, he hands you a life: birth records, school records, a landlord who will swear you paid on time. "You have always existed," he says. "That is the product. Anyone can make a man disappear. This one was liked, in every port that matters. Keep it that way, or lose it with the name."`
+				accept
+		# decline-safe burn: on-accept actions run before the conversation choices (GUI-verified), so the burn lives in conversation actions before the accept endpoints; see tools/burn_decline_fix.py
+		fail
+
+	on accept
+		fail
+
+mission "Fake ID: The Captain's Price"
+	landing
+	invisible
+	repeat
+	source
+		government "Pirate" "Salieri Family"
+	to offer
+		( "outfit: Brig" + "outfit: Wachenstein Specimen Containment" ) >= 1
+		has "fake id: captain in brig"
+		not "fake id: captain sale declined"
+		not "fake id: captain sold"
+		not "fake id: captain released"
+		not "fake id: captain surrendered"
+		not "Fake ID: Sell The Captain: active"
+	on offer
+		conversation
+			`He knows before you say it. Officers always know; it is the last skill the Navy teaches. "So," the captain says through the brig door, very quietly. "Not execution. Not a court. A sale." He straightens what is left of his uniform. "I gave an order my crew would not follow. Whatever you think of me, Captain—" the title lands like a slap "—I was never merchandise."`
+			choice
+				`(Sell him. 1,500,000 credits. He is not your problem anymore.)`
+					goto sell
+				`(Not like this. Close the brig door and walk away.)`
+					goto keep
+			label sell
+			action
+				payment 1500000
+				clear "fake id: captain in brig"
+				set "fake id: captain sold"
+				"fake id: captives" -= 1
+				"reputation: Republic" -= 50
+				"reputation: Pirate" += 25
+			`The brokers take him in restraints, politely, the way professionals handle valuable cargo. He does not look back. Your chief watches from the gantry until the transport lifts, then says, to no one in particular: "We said no to firing on people who weren't shooting back. Wonder what we just said yes to." Nobody answers her. The 1,500,000 credits answer for everyone, which is not the same thing — and neither does the Republic file that now has your name on it, or the pirate ports that will hear of this approvingly.`
+				accept
+			label keep
+			action
+				set "fake id: captain sale declined"
+			`You close the brig door. Behind it, after a moment, you hear him sit down — the sound of a man recalculating what kind of enemy he has. Your chief, passing with a manifest, says nothing at all, which from her is practically applause. The brokers will not make this offer again; that door is closed, and everyone aboard knows it. What remains is your decision alone: let him go, and that will be the end of it, or keep him prisoner and decide later.`
+			choice
+				`(Let him go now. Put him ashore and be done with him.)`
+					goto release
+				`(Keep him prisoner for now.)`
+					goto keepprisoner
+			label release
+			action
+				clear "fake id: captain in brig"
+				clear "fake id: captain sale declined"
+				set "fake id: captain released"
+				"fake id: captives" -= 1
+				"fake id: captives" >?= 0
+				"reputation: Republic" += 10
+			`He walks down the ramp slowly, a free man in a pirate port, which is its own kind of sentence. At the bottom he stops. "You stole my ship," he says. "You could have sold me. I will have to decide what to do with both of those facts." Then he is gone into the crowd, and the brig is empty, and whatever he tells the Republic, he will tell it as a man you let go. Word of mercy travels in its own way: somewhere in a Republic file, beside mutiny and theft, a smaller note now says the captain came home alive because you opened the door. It does not forgive the ship. It softens the name attached to taking her. Your chief watches him disappear. "Better," she says, and goes back to work.`
+				accept
+			label keepprisoner
+			`The captain stays your prisoner, and your problem, and — though nobody aboard would use the word — your responsibility. When you are ready to end it, you can release him at a pirate or family port. The brokers' money, though, is gone for good.`
+				accept
+		fail
+
+# Separate, permanent alternative unlocked only by declining the sale:
+# releasing the captain ends the encounter, closes sale and ransom for
+# him (both key off "captain in brig"). Mercy travels: Republic
+# reputation improves slightly (+10) when word reaches them. Repeat so backing out of the conversation cannot burn the
+# release option itself; once released, the offer conditions can never
+# be met again.
+	on accept
+		fail
+

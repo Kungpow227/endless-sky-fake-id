@@ -1,0 +1,67 @@
+# Selling/removing the Brig with the captain aboard: he escapes in port.
+# Explicit scene, flags cleared, captives decremented; rebuying a Brig
+# does not resurrect him (captain escaped flag is terminal for him).
+mission "Fake ID: The Captain Escapes"
+	landing
+	invisible
+	repeat
+	to offer
+		has "fake id: captain in brig"
+		( "outfit: Brig" + "outfit: Wachenstein Specimen Containment" ) == 0
+	on offer
+		conversation
+			`Your chief meets you at the hatch, and her face does the talking first. "The brig is gone, Captain. Sold, removed, outfitted away — and he noticed before we did. A man does not stop being a prisoner because the cell left the ship; he stops being a prisoner because there is no cell. He went over the side in port, in a dockworker's coat, sometime in the last hour. Professional to the end. He even left the coat's owner a receipt."`
+			`Whatever he tells the Republic, he will tell it as a man who escaped you, not one you freed or sold. The brokers' money is gone, the mercy is gone, the handover is gone. What remains is the lesson, which the chief delivers without looking up from her manifest: "Cells first, Captain. Then prisoners."`
+			action
+				clear "fake id: captain in brig"
+				clear "fake id: captain sale declined"
+				set "fake id: captain escaped"
+				"fake id: captives" -= 1
+				"fake id: captives" >?= 0
+			`The brig that is not there anymore holds nobody. That, at least, is simple.`
+				accept
+	on accept
+		fail
+
+mission "Fake ID: Baggage Landings"
+	landing
+	invisible
+	repeat
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent" "Merchant" "Pirate"
+	to offer
+		not "fake id: mutiny undiscovered"
+		has "fake id: dead man baggage"
+		not "fake id: collector settled"
+	on offer
+		"fake id: baggage landings" += 1
+	on accept
+		fail
+
+
+
+# One-time urging after the Collector has been met but the debt is not
+# settled: escaping, winning, or destroying ambush ships settles nothing.
+mission "Fake ID: Mr. Salieri Is Patient"
+	landing
+	invisible
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent" "Merchant" "Pirate"
+	to offer
+		not "fake id: mutiny undiscovered"
+		has "fake id: dead man baggage"
+		has "fake id: collector met"
+		not "fake id: collector settled"
+		not "fake id: salieri reminder seen"
+		not "fake id: salieri courier done"
+		not "fake id: salieri intimidation done"
+		not "fake id: salieri heist done"
+		random < 30
+	on offer
+		set "fake id: salieri reminder seen"
+		conversation
+			`The message arrives with no sender and perfect manners. "Mr. Salieri sends his regards. He understands you have been busy. He wishes you to understand something in return: running settles nothing. Winning settles nothing. The ships you destroyed were an expense, not an argument. Until this debt is settled with Mr. Salieri — paid, or worked off for his people — the hunters will keep coming, in every port, under whatever name you are wearing. His people post work on pirate job boards. Come and sort it out like a man who intends to keep flying. Mr. Salieri is patient. He is not forgetful."`
+				accept
+	on accept
+		fail
+

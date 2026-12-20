@@ -1,0 +1,41 @@
+# Separate, permanent alternative unlocked only by declining the sale:
+# releasing the captain ends the encounter, closes sale and ransom for
+# him (both key off "captain in brig"). Mercy travels: Republic
+# reputation improves slightly (+10) when word reaches them. Repeat so backing out of the conversation cannot burn the
+# release option itself; once released, the offer conditions can never
+# be met again.
+mission "Fake ID: Release The Captain"
+	name "Release the captain"
+	description "You turned down the brokers' money for the Republic captain in your brig, and that offer will not come again. What remains is simpler: open the brig, put him ashore, and be done with him. No payment, no ransom, no broker — though word that you showed him mercy will reach the Republic and soften your standing there slightly. And no one left in your brig whose story blocks every other prisoner you take. Once he walks down that ramp, he is gone for good."
+	job
+	repeat
+	source
+		government "Pirate" "Salieri Family"
+	to offer
+		has "fake id: captain in brig"
+		has "fake id: captain sale declined"
+		not "fake id: captain sold"
+		not "fake id: captain released"
+	on accept
+		conversation
+			`He is standing when the brig door opens, uniform straightened as best a prisoner can manage, ready for whatever he has decided this is. "The brokers," he says. It is not quite a question. "No," you say. "Not the brokers. The ramp. You're getting off my ship." For the first time since the mutiny, the captain has nothing prepared to say.`
+			choice
+				`(Let him go. This ends here.)`
+					goto release
+				`(Not yet. Close the door.)`
+					goto notyet
+			label release
+			action
+				clear "fake id: captain in brig"
+				clear "fake id: captain sale declined"
+				set "fake id: captain released"
+				"fake id: captives" -= 1
+				"fake id: captives" >?= 0
+				"reputation: Republic" += 10
+			`He walks down the ramp slowly, a free man in a pirate port, which is its own kind of sentence — and he has had days in the brig to compose himself for it, which somehow makes it harder to watch. At the bottom he stops. "You stole my ship," he says. "You could have sold me. I will have to decide what to do with both of those facts." Then he is gone into the crowd, and the brig is empty, and whatever he tells the Republic, he will tell it as a man you let go. Word of mercy travels in its own way: somewhere in a Republic file, beside mutiny and theft, a smaller note now says the captain came home alive because you opened the door. It does not forgive the ship. It softens the name attached to taking her. Your chief watches him disappear. "Better," she says, and goes back to work.`
+				accept
+			label notyet
+			`You close the brig door. He sits back down without a word. The choice will keep — but it is the only one left where he is concerned.`
+				accept
+		fail
+

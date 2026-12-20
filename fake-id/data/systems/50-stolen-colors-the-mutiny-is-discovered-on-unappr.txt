@@ -1,0 +1,131 @@
+# Stolen Colors: the mutiny is discovered on unapproved takeoff from Glaze.
+# The landing mission at Glaze grants the active run-south mission whose
+# on-enter hook fires when the frigate departs; the fallback landing
+# mission covers departing without it (dispatch catches up at next port).
+# Only one conversation landing mission is granted per landing, so every
+# identity-check and war-news landing mission is guarded with
+# not "fake id: mutiny undiscovered": docked at Glaze the player is
+# invisible, and this mission must win the starting landing unopposed.
+# Destination must include Pirate: at the 3013 start no planet is
+# Free Worlds-governed yet (the civil war has not happened), so a
+# Free Worlds-only destination filter can never be satisfied and the
+# mission is silently never offered.
+# Discovery patrol: a Republic nemesis fleet (Frigate + Gunboat;
+# buffed Dec 19 playtest — Gunboat+Lance was an easy double kill)
+# lies in wait in Aldhibain, placed when the frigate lifts
+# off Glaze — the same moment the mutiny is discovered. (No
+# to-spawn gate on the discovered flag: NPC placement runs on
+# system entry, before the on-enter conversation sets it, so a
+# gated patrol would never appear.) Balance target (Austin): a
+# real challenge, not a slaughter — immediate run south escapes
+# with risk, standing to fight a full-hull sister frigate plus
+# gunboat in a frigate (assume player repaired/crewed at Glaze)
+# is costly/uncertain. Frigate+2 gunboats GUI-tested 2026-12-19:
+# stationary AND immediate-flee both died (point-blank spawn,
+# torpedo volley) = slaughter, tuned down one gunboat.
+# Vanilla precedent: Small Republic = frigate/gunboat/rainmaker
+# variants, Large Republic = frigate(s)+escorts or cruiser group;
+# frigate+gunboat is a border task group between the two.
+mission "Fake ID: Unapproved Departure"
+	name "Unapproved departure"
+	description "The mutiny at Glaze is still undiscovered, but this frigate has no clearance to lift. The moment she leaves the dock without orders, the port authority will hail her, the captain in the brig will be heard, and the Republic will know. Run south to Bloodsea — Aldhibain to Alniyat to Antares, two jumps — a pirate port that does not extradite mutineers. The Free Worlds are not south of here; south is pirate space."
+	landing
+	source
+		planet "Glaze"
+	destination "Bloodsea"
+	passengers 1
+	to offer
+		has "fake id: mutiny undiscovered"
+	npc
+		government "Republic"
+		personality nemesis
+		system "Aldhibain"
+		fleet
+			variant
+				"Frigate" 1
+				"Gunboat" 1
+	on offer
+		conversation
+			`Your chief finds you by the dockside hatch, out of earshot of the port authority clerk stamping routine paperwork fifty meters away. "Glaze thinks we're a routine port call," she says. "Captain's muffled, officers are locked down, transponder's clean. We could sit here a week and nobody would blink." She nods at the sky. "But we have no clearance to lift, and no orders coming. The second we rise off this dock without permission, they hail us. We answer wrong, or we don't answer, and then he—" a jerk of her chin toward the brig "—finds a comm and tells them everything. Lifting is the point of no return, Captain. Whenever you're ready to be wanted."`
+				accept
+	on enter
+		conversation
+			branch already
+				has "fake id: mutiny discovered"
+			action
+				clear "fake id: mutiny undiscovered"
+				set "fake id: mutiny discovered"
+				set "fake id: identity hot"
+				"reputation: Republic" <?= -100
+			`The docking clamps release. For three beautiful seconds, nothing happens. Then Glaze port authority comes up on the comm, polite and puzzled: "Frigate, we have no departure clearance on file for you. State your orders and hold position."`
+			`	You do not hold position. The hail repeats, less polite. Then a second voice cuts across the channel — hoarse, furious, unmistakable, broadcasting on every frequency the brig comm can reach. Your captain, telling the whole system exactly what you are: "Mutiny. This ship is taken. The crew has confined its officers and stolen a Republic frigate. Repeat—"`
+			`	The Navy dispatch that follows is addressed to every Republic ship in range, and it uses the word treason four times. There it is. The Republic knows. Every port behind you is a court-martial now, and the only direction that is not a firing squad is south. And there, already burning toward you off the patrol lane, the Republic's answer: a frigate — your ship's own sister, full hull, full torpedo racks — with a gunboat on her flank, lying in wait for exactly this moment. You could fight her. People have won worse fights. People have also died in better ones. Run, Captain. South, now.`
+				accept
+			label already
+			`The dispatch is still repeating on the emergency channel, your captain's voice under the Navy's. The Republic knows what you are. South is the only way that is not a firing squad.`
+				accept
+	on complete
+		conversation
+			`Southern soil — and nobody here needs your paperwork to know who you are. Your captain's broadcast reached Bloodsea before you did, and the treason dispatch after it. A Republic frigate docking two jumps south is not subtle. The dock crew stops work to watch her settle. Somebody laughs. Somebody else starts a slow clap that spreads down the dock, half mockery, half genuine respect.`
+			`An old pirate captain with Navy ink faded on her forearm looks the frigate over, then you. "Heard the order you refused," she says. "Heard what you did instead. Stole her out from under the Navy with her own crew. That buys you a welcome here, mutineer. Not trust — we still count the silverware — but a welcome among our ranks, and nobody on Bloodsea reaches for a comm to call the Republic."`
+			branch welcomchoice
+				not "fake id: captain in brig"
+			label captainbrig
+			`She nods at the brig hatch. "Word is your captain is still aboard, shouting treason through the door. Half the dock has an opinion about that, and the other half has an offer. Brokers here buy prisoners, and a Republic captain is a name with a price on it. Your call, whenever you make it. Nobody is forcing the decision on the dock."`
+			label welcomchoice
+			choice
+				`(Accept the welcome. Drink with them.)`
+					goto welcome
+				`(Ask where a wanted name gets replaced.)`
+					goto forgerhook
+				`(Keep your distance. You did not mutiny to join anyone.)`
+					goto distance
+			label welcome
+			action
+				"reputation: Pirate" += 10
+			`The drink is terrible and the company is worse, and it is the first room since Glaze where your real name gets a toast instead of a dispatch. "Republic is at war with that name now," the old captain says. "Every Republic port, every landing, a security check with your face on it. A new name ends the war. Bloodsea is where names are bought — ask for the forger, work his quiet jobs if you are short of credits, and mind the frigate: after the name, she is a paperwork problem instead of a treason problem."`
+				accept
+			label forgerhook
+			action
+				"reputation: Pirate" += 10
+			`"Straight to business. I like it." She jerks her chin toward the outfitter row. "The Republic is at war with your real name — every Republic landing, a security check, no roll of the dice about it. A new name ends the war, and Bloodsea is where names are bought. The forger sells papers; if the price is steep, he always needs a courier who does not ask what is in the envelope. Earn his trust and your first papers come cheaper. After that, the frigate is a paperwork problem instead of a treason problem."`
+				accept
+			label distance
+			`She shrugs, unbothered. "Fair enough. Mutineers make poor joiners." She points with her chin toward the outfitter row anyway. "One thing for free, then: the Republic is at war with your real name, and a new name ends the war. Bloodsea is where names are bought. The forger is that way, and his quiet jobs pay if you are short. What you are now is up to you."`
+				accept
+
+mission "Fake ID: Mutiny Discovered"
+	landing
+	invisible
+	source
+		not planet "Glaze"
+	to offer
+		has "fake id: mutiny undiscovered"
+		not "Fake ID: Unapproved Departure: active"
+	npc
+		government "Republic"
+		personality nemesis
+		fleet
+			variant
+				"Gunboat" 1
+	on offer
+		conversation
+			action
+				clear "fake id: mutiny undiscovered"
+				set "fake id: mutiny discovered"
+				set "fake id: identity hot"
+				"reputation: Republic" <?= -100
+			`The dispatch reached this port before you did. It is addressed to every Republic ship and station in the south, and it uses the word treason four times. Glaze port authority logged an unapproved departure; your captain, confined in his own brig, found a comm and told them everything. The mutiny is discovered. The Republic knows its frigate is stolen, knows her crew are mutineers, and has sent a patrol to collect both.`
+			choice
+				`(Run. South, now, before the patrol closes.)`
+					goto run
+				`(Face them. This ship has guns for a reason.)`
+					goto face
+			label face
+			`You lift straight into them, colors flying, particle cannons hot. Whatever the dispatch says, the gunboat is about to learn the other half of the story: the crew that mutinied can fight, and the captain they named is not running from the first patrol the Republic sends.`
+				launch
+			label run
+			`You lift before the dock crew finishes reading the dispatch. Behind you, a Republic gunboat is already burning toward your position, and every port behind you is a court-martial. South is the only way that is not a firing squad.`
+				launch
+		fail
+

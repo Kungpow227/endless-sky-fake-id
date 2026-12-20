@@ -1,0 +1,3060 @@
+# Captives: taken in boarding, sold at pirate worlds, or ransomed (above).
+mission "Fake ID: Boarding Captives"
+	boarding
+	repeat
+	minor
+	source
+		not attributes "automaton"
+	to offer
+		( "outfit: Brig" + "outfit: Wachenstein Specimen Containment" ) >= 1
+		random < 10
+	on offer
+		"fake id: captives" += 1
+		conversation
+			`Among the survivors who surrendered rather than die for cargo, one is worth more alive than dead — to someone, somewhere, for reasons you do not examine too closely. Your crew marches the prisoner to the brig, adding one more captive to whoever is already in there. The brig, at least, is honest about what it is. Brokers at pirate and family ports buy captives outright; other brokers arrange ransoms. Either way, the whole brig goes at once.`
+				decline
+	destination "Earth"
+
+# --- Enslaved labor (narrow system; Brig required) ---
+mission "Fake ID: Register the Name"
+	landing
+	invisible
+	repeat
+	source
+		government "Republic" "Syndicate" "Free Worlds" "Merchant" "Militia" "Deep" "Pirate" "Salieri Family" "Neutral" "Independent" "Freehold" "Hai"
+	to offer
+		"fake id: rename pending" >= 1
+	on offer
+		conversation
+			branch kinddead
+				"fake id: rename kind" == 2
+			branch kindburn
+				"fake id: rename kind" == 3
+			`As you land, you key your new name into the transponder registry — first and last, exactly as the papers read. From this port on, every manifest, landing record, and patrol readout answers to it. Choose well: changing it again means another folder, another fee, and another forger.`
+			branch namechoice
+				random < 100
+			label kinddead
+			`As you land, the transponder registry asks for the captain's name — and this one is not yours to invent. It is the dead man's, in the dossier in your identity ledger. Key it in letter for letter, first and last, exactly as it reads. A registry that cannot match the transponder to the folder's name is a registry that starts asking questions.`
+			branch namechoice
+				random < 100
+			label kindburn
+			`As you land, the transponder registry asks for the captain's name, and the name you were wearing is dead in the system. The only one left is the one you were born with. Key it in exactly — first and last. From this port on, every manifest and patrol readout will read it as yours, because it is.`
+			label namechoice
+			choice
+				`(Key the name into the transponder.)`
+					goto nameinput
+				`(Not yet.)`
+					goto notyet
+			label nameinput
+			name
+			action
+				"fake id: rename pending" = 0
+				"fake id: rename kind" = 0
+			`It is entered. From here on, manifests, landing records, and patrol readouts know this captain as <first> <last>.`
+				accept
+			label notyet
+			`You leave the registry entry blank. It will ask again at the next port — the transponder does not forget an open file.`
+				accept
+	on accept
+		fail
+
+mission "Fake ID: PE Slave Sync"
+	landing
+	invisible
+	repeat
+	source
+		government "Republic" "Syndicate" "Free Worlds" "Merchant" "Militia" "Deep" "Pirate" "Salieri Family" "Neutral" "Independent" "Freehold" "Hai"
+	to offer
+		"outfit: Slave" >= 1
+	on offer
+		"fake id: pe slaves" = "outfit: Slave"
+		"fake id: slave total" = "fake id: slaves" + "fake id: pe slaves"
+		"fake id: pe detected" = 1
+		"rebellion chance" = 0
+		fail
+
+mission "Fake ID: PE Slave Sync None"
+	landing
+	invisible
+	repeat
+	source
+		government "Republic" "Syndicate" "Free Worlds" "Merchant" "Militia" "Deep" "Pirate" "Salieri Family" "Neutral" "Independent" "Freehold" "Hai"
+	to offer
+		"outfit: Slave" == 0
+	on offer
+		"fake id: pe slaves" = 0
+		"fake id: slave total" = "fake id: slaves"
+		fail
+
+mission "Fake ID: Slave Market"
+	name "Buy enslaved labor"
+	description "A broker at <planet> sells people: 35,000 credits each, brig cells required — four people per Brig installed, no Brig no sale. Their labor offsets crew wages at 100 credits a day each, capped at your crew. The chief will tell you the ratio math before money moves. Republic law calls this what it is."
+	job
+	repeat
+	source
+		government "Pirate" "Salieri Family"
+	to offer
+		not "fake id: pe detected"
+		( "outfit: Brig" + "outfit: Wachenstein Specimen Containment" ) >= 1
+		credits >= 35000
+	on accept
+		conversation
+			`The broker does not use the word. "Labor," he says, "brig-kept, work-ready." Behind him, through a hatch left open on purpose, people sit in cells built for prisoners and wait to learn whose ship they will die on. Your chief stands at your shoulder and says the part the broker will not: "Four to a Brig, Captain. Their work offsets wages, a hundred a day a head, no more than crew we carry. Past half our number it gets tense. Past our number, it gets dangerous. Past double, I will not answer for the ship. And every Republic port is a crime scene waiting for an inspector."`
+			choice
+				`(Buy one person. 35,000 credits.)`
+					goto buy1
+				`(Buy five people. 175,000 credits.)`
+					goto buy5
+				`(Buy ten people. 350,000 credits.)`
+					goto buy10
+				`(Walk away.)`
+					goto buywalk
+			label buy1
+			branch buynocapacity
+				"fake id: slaves" + 1 > ( 4 * ( "outfit: Brig" + "outfit: Wachenstein Specimen Containment" ) )
+			branch buycantpay
+				credits < 35000
+			action
+				payment -35000
+				"fake id: slaves" += 1
+			`One person walks up your ramp in restraints, eyes on the deck. The broker is already counting. Your chief logs the new population in the ledger without comment, which is its own comment.`
+				accept
+			label buy5
+			branch buynocapacity
+				"fake id: slaves" + 5 > ( 4 * ( "outfit: Brig" + "outfit: Wachenstein Specimen Containment" ) )
+			branch buycantpay
+				credits < 175000
+			action
+				payment -175000
+				"fake id: slaves" += 5
+			`Five people. The brig fills with the sound of people learning a new ship's noises. The broker wishes you profitable voyages. Your chief does not wish you anything.`
+				accept
+			label buy10
+			branch buynocapacity
+				"fake id: slaves" + 10 > ( 4 * ( "outfit: Brig" + "outfit: Wachenstein Specimen Containment" ) )
+			branch buycantpay
+				credits < 350000
+			action
+				payment -350000
+				"fake id: slaves" += 10
+			`Ten people. Cells, restraints, a manifest with no names on it — the broker's manifest, anyway. Yours, if you keep one, will have to decide what to call them. The chief closes the brig hatch and stands there a moment longer than duty requires.`
+				accept
+			label buynocapacity
+			`The broker shakes his head. "Your brig is full, Captain. Four to a Brig, that is the arithmetic of cells. Buy another Brig or sell me back some of yours." No sale. Even here, capacity is capacity.`
+				decline
+			label buycantpay
+			`You cannot cover the price. The broker's smile closes like a hatch. "Come back richer." Behind him, nobody's situation changes.`
+				decline
+			label buywalk
+			`You walk away. The hatch stays open behind you, and the people behind it stay where they are, waiting for a captain with fewer scruples or a larger brig. Walking away is not rescue. It is only not buying.`
+				decline
+
+mission "Fake ID: Keep Captives"
+	name "Keep captives as enslaved labor"
+	description "Instead of selling or ransoming the captives in your brig, keep them: they become enslaved labor, offsetting crew wages, counted in the ratio your chief keeps warning you about. Requires Brig capacity — four people per Brig."
+	job
+	repeat
+	source
+		government "Pirate" "Salieri Family"
+	to offer
+		not "fake id: pe detected"
+		( "outfit: Brig" + "outfit: Wachenstein Specimen Containment" ) >= 1
+		"fake id: captives" >= 1
+	on accept
+		conversation
+			branch keepnocapacity
+				"fake id: slaves" + "fake id: captives" > ( 4 * ( "outfit: Brig" + "outfit: Wachenstein Specimen Containment" ) )
+			`Your chief reads the brig manifest and does not look up. "We can sell them, ransom them, free them — or keep them. Keeping is the word that changes what this ship is. They work, wages drop, and every one of them counts against our number when they decide they have had enough. Say it plainly if you mean it, Captain."`
+			choice
+				`(Keep them. They work for this ship now.)`
+					goto keepdo
+				`(Not this. Close the manifest.)`
+					goto keepwalk
+			label keepdo
+			action
+				"fake id: slaves" += "fake id: captives"
+				"fake id: captives" = 0
+			`The captives become crew in everything but pay, freedom, and the right to leave. The chief reassigns watches, doubles the brig guard, and logs the new ratio in the ledger in handwriting that gets tighter as it goes.`
+				accept
+			label keepnocapacity
+			`The brig cannot hold them all as labor — four people per Brig is the arithmetic of cells, and you are over it. Sell, ransom, or free some first, or install another Brig. The chief closes the manifest. "Capacity is the one mercy this system has, Captain. It says no when you will not."`
+				decline
+			label keepwalk
+			`Manifest closed. The captives stay captives — prisoners with a price, not yet a workforce with a ratio. The distinction matters to exactly one group of people on this ship, and they are behind the hatch.`
+				decline
+
+mission "Fake ID: Sell Slaves"
+	name "Sell enslaved people"
+	description "Brokers at <planet> buy enslaved people back at 25,000 each — below what you paid, because the market always wins. Requires people in your brig."
+	job
+	repeat
+	source
+		government "Pirate" "Salieri Family"
+	to offer
+		"fake id: slaves" >= 1
+	on accept
+		conversation
+			`The broker inspects your brig population the way other men inspect cargo, and names his price without looking at faces: twenty-five thousand a head, take it or keep them. "Labor depreciates," he says. People, apparently, are labor when he is buying and people only when the law is watching.`
+			choice
+				`(Sell everyone in the brig.)`
+					goto sellall
+				`(Walk away.)`
+					goto sellwalk
+			label sellall
+			branch sellpay1
+				"fake id: slaves" == 1
+			branch sellpay2
+				"fake id: slaves" == 2
+			branch sellpay3
+				"fake id: slaves" == 3
+			branch sellpay4
+				"fake id: slaves" == 4
+			branch sellpay5
+				"fake id: slaves" == 5
+			branch sellpay6
+				"fake id: slaves" == 6
+			branch sellpay7
+				"fake id: slaves" == 7
+			branch sellpay8
+				"fake id: slaves" == 8
+			branch sellpay9
+				"fake id: slaves" == 9
+			branch sellpay10
+				"fake id: slaves" == 10
+			branch sellpay11
+				"fake id: slaves" == 11
+			branch sellpay12
+				"fake id: slaves" == 12
+			branch sellpay13
+				"fake id: slaves" == 13
+			branch sellpay14
+				"fake id: slaves" == 14
+			branch sellpay15
+				"fake id: slaves" == 15
+			branch sellpay16
+				"fake id: slaves" == 16
+			branch sellpay17
+				"fake id: slaves" == 17
+			branch sellpay18
+				"fake id: slaves" == 18
+			branch sellpay19
+				"fake id: slaves" == 19
+			branch sellpay20
+				"fake id: slaves" == 20
+			branch sellpay21
+				"fake id: slaves" == 21
+			branch sellpay22
+				"fake id: slaves" == 22
+			branch sellpay23
+				"fake id: slaves" == 23
+			branch sellpay24
+				"fake id: slaves" == 24
+			branch sellpay25
+				"fake id: slaves" == 25
+			branch sellpay26
+				"fake id: slaves" == 26
+			branch sellpay27
+				"fake id: slaves" == 27
+			branch sellpay28
+				"fake id: slaves" == 28
+			branch sellpay29
+				"fake id: slaves" == 29
+			branch sellpay30
+				"fake id: slaves" == 30
+			branch sellpay31
+				"fake id: slaves" == 31
+			branch sellpay32
+				"fake id: slaves" == 32
+			branch sellpay33
+				"fake id: slaves" == 33
+			branch sellpay34
+				"fake id: slaves" == 34
+			branch sellpay35
+				"fake id: slaves" == 35
+			branch sellpay36
+				"fake id: slaves" == 36
+			branch sellpay37
+				"fake id: slaves" == 37
+			branch sellpay38
+				"fake id: slaves" == 38
+			branch sellpay39
+				"fake id: slaves" == 39
+			branch sellpay40
+				"fake id: slaves" == 40
+			branch sellpay41
+				"fake id: slaves" == 41
+			branch sellpay42
+				"fake id: slaves" == 42
+			branch sellpay43
+				"fake id: slaves" == 43
+			branch sellpay44
+				"fake id: slaves" == 44
+			branch sellpay45
+				"fake id: slaves" == 45
+			branch sellpay46
+				"fake id: slaves" == 46
+			branch sellpay47
+				"fake id: slaves" == 47
+			branch sellpay48
+				"fake id: slaves" == 48
+			branch sellpay49
+				"fake id: slaves" == 49
+			branch sellpay50
+				"fake id: slaves" == 50
+			branch sellpay51
+				"fake id: slaves" == 51
+			branch sellpay52
+				"fake id: slaves" == 52
+			branch sellpay53
+				"fake id: slaves" == 53
+			branch sellpay54
+				"fake id: slaves" == 54
+			branch sellpay55
+				"fake id: slaves" == 55
+			branch sellpay56
+				"fake id: slaves" == 56
+			branch sellpay57
+				"fake id: slaves" == 57
+			branch sellpay58
+				"fake id: slaves" == 58
+			branch sellpay59
+				"fake id: slaves" == 59
+			branch sellpay60
+				"fake id: slaves" == 60
+			branch sellpay61
+				"fake id: slaves" == 61
+			branch sellpay62
+				"fake id: slaves" == 62
+			branch sellpay63
+				"fake id: slaves" == 63
+			branch sellpay64
+				"fake id: slaves" == 64
+			branch sellpay65
+				"fake id: slaves" == 65
+			branch sellpay66
+				"fake id: slaves" == 66
+			branch sellpay67
+				"fake id: slaves" == 67
+			branch sellpay68
+				"fake id: slaves" == 68
+			branch sellpay69
+				"fake id: slaves" == 69
+			branch sellpay70
+				"fake id: slaves" == 70
+			branch sellpay71
+				"fake id: slaves" == 71
+			branch sellpay72
+				"fake id: slaves" == 72
+			branch sellpay73
+				"fake id: slaves" == 73
+			branch sellpay74
+				"fake id: slaves" == 74
+			branch sellpay75
+				"fake id: slaves" == 75
+			branch sellpay76
+				"fake id: slaves" == 76
+			branch sellpay77
+				"fake id: slaves" == 77
+			branch sellpay78
+				"fake id: slaves" == 78
+			branch sellpay79
+				"fake id: slaves" == 79
+			branch sellpay80
+				"fake id: slaves" == 80
+			branch sellpaydone
+				"fake id: slaves" >= 0
+			label sellpay1
+			action
+				payment 25000
+			branch sellpaydone
+				"fake id: slaves" >= 0
+			label sellpay2
+			action
+				payment 50000
+			branch sellpaydone
+				"fake id: slaves" >= 0
+			label sellpay3
+			action
+				payment 75000
+			branch sellpaydone
+				"fake id: slaves" >= 0
+			label sellpay4
+			action
+				payment 100000
+			branch sellpaydone
+				"fake id: slaves" >= 0
+			label sellpay5
+			action
+				payment 125000
+			branch sellpaydone
+				"fake id: slaves" >= 0
+			label sellpay6
+			action
+				payment 150000
+			branch sellpaydone
+				"fake id: slaves" >= 0
+			label sellpay7
+			action
+				payment 175000
+			branch sellpaydone
+				"fake id: slaves" >= 0
+			label sellpay8
+			action
+				payment 200000
+			branch sellpaydone
+				"fake id: slaves" >= 0
+			label sellpay9
+			action
+				payment 225000
+			branch sellpaydone
+				"fake id: slaves" >= 0
+			label sellpay10
+			action
+				payment 250000
+			branch sellpaydone
+				"fake id: slaves" >= 0
+			label sellpay11
+			action
+				payment 275000
+			branch sellpaydone
+				"fake id: slaves" >= 0
+			label sellpay12
+			action
+				payment 300000
+			branch sellpaydone
+				"fake id: slaves" >= 0
+			label sellpay13
+			action
+				payment 325000
+			branch sellpaydone
+				"fake id: slaves" >= 0
+			label sellpay14
+			action
+				payment 350000
+			branch sellpaydone
+				"fake id: slaves" >= 0
+			label sellpay15
+			action
+				payment 375000
+			branch sellpaydone
+				"fake id: slaves" >= 0
+			label sellpay16
+			action
+				payment 400000
+			branch sellpaydone
+				"fake id: slaves" >= 0
+			label sellpay17
+			action
+				payment 425000
+			branch sellpaydone
+				"fake id: slaves" >= 0
+			label sellpay18
+			action
+				payment 450000
+			branch sellpaydone
+				"fake id: slaves" >= 0
+			label sellpay19
+			action
+				payment 475000
+			branch sellpaydone
+				"fake id: slaves" >= 0
+			label sellpay20
+			action
+				payment 500000
+			branch sellpaydone
+				"fake id: slaves" >= 0
+			label sellpay21
+			action
+				payment 525000
+			branch sellpaydone
+				"fake id: slaves" >= 0
+			label sellpay22
+			action
+				payment 550000
+			branch sellpaydone
+				"fake id: slaves" >= 0
+			label sellpay23
+			action
+				payment 575000
+			branch sellpaydone
+				"fake id: slaves" >= 0
+			label sellpay24
+			action
+				payment 600000
+			branch sellpaydone
+				"fake id: slaves" >= 0
+			label sellpay25
+			action
+				payment 625000
+			branch sellpaydone
+				"fake id: slaves" >= 0
+			label sellpay26
+			action
+				payment 650000
+			branch sellpaydone
+				"fake id: slaves" >= 0
+			label sellpay27
+			action
+				payment 675000
+			branch sellpaydone
+				"fake id: slaves" >= 0
+			label sellpay28
+			action
+				payment 700000
+			branch sellpaydone
+				"fake id: slaves" >= 0
+			label sellpay29
+			action
+				payment 725000
+			branch sellpaydone
+				"fake id: slaves" >= 0
+			label sellpay30
+			action
+				payment 750000
+			branch sellpaydone
+				"fake id: slaves" >= 0
+			label sellpay31
+			action
+				payment 775000
+			branch sellpaydone
+				"fake id: slaves" >= 0
+			label sellpay32
+			action
+				payment 800000
+			branch sellpaydone
+				"fake id: slaves" >= 0
+			label sellpay33
+			action
+				payment 825000
+			branch sellpaydone
+				"fake id: slaves" >= 0
+			label sellpay34
+			action
+				payment 850000
+			branch sellpaydone
+				"fake id: slaves" >= 0
+			label sellpay35
+			action
+				payment 875000
+			branch sellpaydone
+				"fake id: slaves" >= 0
+			label sellpay36
+			action
+				payment 900000
+			branch sellpaydone
+				"fake id: slaves" >= 0
+			label sellpay37
+			action
+				payment 925000
+			branch sellpaydone
+				"fake id: slaves" >= 0
+			label sellpay38
+			action
+				payment 950000
+			branch sellpaydone
+				"fake id: slaves" >= 0
+			label sellpay39
+			action
+				payment 975000
+			branch sellpaydone
+				"fake id: slaves" >= 0
+			label sellpay40
+			action
+				payment 1000000
+			branch sellpaydone
+				"fake id: slaves" >= 0
+			label sellpay41
+			action
+				payment 1025000
+			branch sellpaydone
+				"fake id: slaves" >= 0
+			label sellpay42
+			action
+				payment 1050000
+			branch sellpaydone
+				"fake id: slaves" >= 0
+			label sellpay43
+			action
+				payment 1075000
+			branch sellpaydone
+				"fake id: slaves" >= 0
+			label sellpay44
+			action
+				payment 1100000
+			branch sellpaydone
+				"fake id: slaves" >= 0
+			label sellpay45
+			action
+				payment 1125000
+			branch sellpaydone
+				"fake id: slaves" >= 0
+			label sellpay46
+			action
+				payment 1150000
+			branch sellpaydone
+				"fake id: slaves" >= 0
+			label sellpay47
+			action
+				payment 1175000
+			branch sellpaydone
+				"fake id: slaves" >= 0
+			label sellpay48
+			action
+				payment 1200000
+			branch sellpaydone
+				"fake id: slaves" >= 0
+			label sellpay49
+			action
+				payment 1225000
+			branch sellpaydone
+				"fake id: slaves" >= 0
+			label sellpay50
+			action
+				payment 1250000
+			branch sellpaydone
+				"fake id: slaves" >= 0
+			label sellpay51
+			action
+				payment 1275000
+			branch sellpaydone
+				"fake id: slaves" >= 0
+			label sellpay52
+			action
+				payment 1300000
+			branch sellpaydone
+				"fake id: slaves" >= 0
+			label sellpay53
+			action
+				payment 1325000
+			branch sellpaydone
+				"fake id: slaves" >= 0
+			label sellpay54
+			action
+				payment 1350000
+			branch sellpaydone
+				"fake id: slaves" >= 0
+			label sellpay55
+			action
+				payment 1375000
+			branch sellpaydone
+				"fake id: slaves" >= 0
+			label sellpay56
+			action
+				payment 1400000
+			branch sellpaydone
+				"fake id: slaves" >= 0
+			label sellpay57
+			action
+				payment 1425000
+			branch sellpaydone
+				"fake id: slaves" >= 0
+			label sellpay58
+			action
+				payment 1450000
+			branch sellpaydone
+				"fake id: slaves" >= 0
+			label sellpay59
+			action
+				payment 1475000
+			branch sellpaydone
+				"fake id: slaves" >= 0
+			label sellpay60
+			action
+				payment 1500000
+			branch sellpaydone
+				"fake id: slaves" >= 0
+			label sellpay61
+			action
+				payment 1525000
+			branch sellpaydone
+				"fake id: slaves" >= 0
+			label sellpay62
+			action
+				payment 1550000
+			branch sellpaydone
+				"fake id: slaves" >= 0
+			label sellpay63
+			action
+				payment 1575000
+			branch sellpaydone
+				"fake id: slaves" >= 0
+			label sellpay64
+			action
+				payment 1600000
+			branch sellpaydone
+				"fake id: slaves" >= 0
+			label sellpay65
+			action
+				payment 1625000
+			branch sellpaydone
+				"fake id: slaves" >= 0
+			label sellpay66
+			action
+				payment 1650000
+			branch sellpaydone
+				"fake id: slaves" >= 0
+			label sellpay67
+			action
+				payment 1675000
+			branch sellpaydone
+				"fake id: slaves" >= 0
+			label sellpay68
+			action
+				payment 1700000
+			branch sellpaydone
+				"fake id: slaves" >= 0
+			label sellpay69
+			action
+				payment 1725000
+			branch sellpaydone
+				"fake id: slaves" >= 0
+			label sellpay70
+			action
+				payment 1750000
+			branch sellpaydone
+				"fake id: slaves" >= 0
+			label sellpay71
+			action
+				payment 1775000
+			branch sellpaydone
+				"fake id: slaves" >= 0
+			label sellpay72
+			action
+				payment 1800000
+			branch sellpaydone
+				"fake id: slaves" >= 0
+			label sellpay73
+			action
+				payment 1825000
+			branch sellpaydone
+				"fake id: slaves" >= 0
+			label sellpay74
+			action
+				payment 1850000
+			branch sellpaydone
+				"fake id: slaves" >= 0
+			label sellpay75
+			action
+				payment 1875000
+			branch sellpaydone
+				"fake id: slaves" >= 0
+			label sellpay76
+			action
+				payment 1900000
+			branch sellpaydone
+				"fake id: slaves" >= 0
+			label sellpay77
+			action
+				payment 1925000
+			branch sellpaydone
+				"fake id: slaves" >= 0
+			label sellpay78
+			action
+				payment 1950000
+			branch sellpaydone
+				"fake id: slaves" >= 0
+			label sellpay79
+			action
+				payment 1975000
+			branch sellpaydone
+				"fake id: slaves" >= 0
+			label sellpay80
+			action
+				payment 2000000
+			branch sellpaydone
+				"fake id: slaves" >= 0
+			label sellpaydone
+			action
+				"fake id: slaves" = 0
+				"salary: Slave labor" = 0
+				"fake id: slave tension" = 0
+				"fake id: slave band warned" = 0
+			`They walk down the ramp into someone else's cells, and the money walks up. The brig is empty, the wages are yours to pay again, and the ledger line closes without closing anything that matters.`
+				accept
+			label sellwalk
+			`You keep them. The broker shrugs — there is always another captain, another brig, another manifest with no names on it.`
+				decline
+
+mission "Fake ID: Liberate Slaves"
+	name "Free the people in your brig"
+	description "End it: free everyone enslaved aboard your ship, here, in front of witnesses. The wage offset ends. The risks end. What it costs you is only money, which was always the smallest part."
+	job
+	repeat
+	source
+		government "Republic" "Merchant" "Free Worlds" "Neutral" "Independent" "Hai" "Freehold"
+	to offer
+		"fake id: slave total" >= 1
+	on accept
+		conversation
+			`The chief assembles the crew without being asked, because this needs witnesses. The brig hatch opens. Restraints come off — your hands or the chief's, it matters less than that they come off. "You are free," you say, and the words sound inadequate in a hold built for cells, because they are. Freedom is paperwork, passage money, and a port that will not sell them again by nightfall.`
+			choice
+				`(Free them, with passage money from your account.)`
+					goto liberatepay
+				`(Free them. No money changes hands.)`
+					goto liberateplain
+				`(Close the hatch. Not today.)`
+					goto liberatewalk
+			label liberatepay
+			branch liberatecantpay
+				credits < 10000 * "fake id: slave total"
+			branch libpay1
+				"fake id: slave total" == 1
+			branch libpay2
+				"fake id: slave total" == 2
+			branch libpay3
+				"fake id: slave total" == 3
+			branch libpay4
+				"fake id: slave total" == 4
+			branch libpay5
+				"fake id: slave total" == 5
+			branch libpay6
+				"fake id: slave total" == 6
+			branch libpay7
+				"fake id: slave total" == 7
+			branch libpay8
+				"fake id: slave total" == 8
+			branch libpay9
+				"fake id: slave total" == 9
+			branch libpay10
+				"fake id: slave total" == 10
+			branch libpay11
+				"fake id: slave total" == 11
+			branch libpay12
+				"fake id: slave total" == 12
+			branch libpay13
+				"fake id: slave total" == 13
+			branch libpay14
+				"fake id: slave total" == 14
+			branch libpay15
+				"fake id: slave total" == 15
+			branch libpay16
+				"fake id: slave total" == 16
+			branch libpay17
+				"fake id: slave total" == 17
+			branch libpay18
+				"fake id: slave total" == 18
+			branch libpay19
+				"fake id: slave total" == 19
+			branch libpay20
+				"fake id: slave total" == 20
+			branch libpay21
+				"fake id: slave total" == 21
+			branch libpay22
+				"fake id: slave total" == 22
+			branch libpay23
+				"fake id: slave total" == 23
+			branch libpay24
+				"fake id: slave total" == 24
+			branch libpay25
+				"fake id: slave total" == 25
+			branch libpay26
+				"fake id: slave total" == 26
+			branch libpay27
+				"fake id: slave total" == 27
+			branch libpay28
+				"fake id: slave total" == 28
+			branch libpay29
+				"fake id: slave total" == 29
+			branch libpay30
+				"fake id: slave total" == 30
+			branch libpay31
+				"fake id: slave total" == 31
+			branch libpay32
+				"fake id: slave total" == 32
+			branch libpay33
+				"fake id: slave total" == 33
+			branch libpay34
+				"fake id: slave total" == 34
+			branch libpay35
+				"fake id: slave total" == 35
+			branch libpay36
+				"fake id: slave total" == 36
+			branch libpay37
+				"fake id: slave total" == 37
+			branch libpay38
+				"fake id: slave total" == 38
+			branch libpay39
+				"fake id: slave total" == 39
+			branch libpay40
+				"fake id: slave total" == 40
+			branch libpay41
+				"fake id: slave total" == 41
+			branch libpay42
+				"fake id: slave total" == 42
+			branch libpay43
+				"fake id: slave total" == 43
+			branch libpay44
+				"fake id: slave total" == 44
+			branch libpay45
+				"fake id: slave total" == 45
+			branch libpay46
+				"fake id: slave total" == 46
+			branch libpay47
+				"fake id: slave total" == 47
+			branch libpay48
+				"fake id: slave total" == 48
+			branch libpay49
+				"fake id: slave total" == 49
+			branch libpay50
+				"fake id: slave total" == 50
+			branch libpay51
+				"fake id: slave total" == 51
+			branch libpay52
+				"fake id: slave total" == 52
+			branch libpay53
+				"fake id: slave total" == 53
+			branch libpay54
+				"fake id: slave total" == 54
+			branch libpay55
+				"fake id: slave total" == 55
+			branch libpay56
+				"fake id: slave total" == 56
+			branch libpay57
+				"fake id: slave total" == 57
+			branch libpay58
+				"fake id: slave total" == 58
+			branch libpay59
+				"fake id: slave total" == 59
+			branch libpay60
+				"fake id: slave total" == 60
+			branch libpay61
+				"fake id: slave total" == 61
+			branch libpay62
+				"fake id: slave total" == 62
+			branch libpay63
+				"fake id: slave total" == 63
+			branch libpay64
+				"fake id: slave total" == 64
+			branch libpay65
+				"fake id: slave total" == 65
+			branch libpay66
+				"fake id: slave total" == 66
+			branch libpay67
+				"fake id: slave total" == 67
+			branch libpay68
+				"fake id: slave total" == 68
+			branch libpay69
+				"fake id: slave total" == 69
+			branch libpay70
+				"fake id: slave total" == 70
+			branch libpay71
+				"fake id: slave total" == 71
+			branch libpay72
+				"fake id: slave total" == 72
+			branch libpay73
+				"fake id: slave total" == 73
+			branch libpay74
+				"fake id: slave total" == 74
+			branch libpay75
+				"fake id: slave total" == 75
+			branch libpay76
+				"fake id: slave total" == 76
+			branch libpay77
+				"fake id: slave total" == 77
+			branch libpay78
+				"fake id: slave total" == 78
+			branch libpay79
+				"fake id: slave total" == 79
+			branch libpay80
+				"fake id: slave total" == 80
+			branch libpaydone
+				"fake id: slaves" >= 0
+			label libpay1
+			action
+				payment -10000
+			branch libpaydone
+				"fake id: slaves" >= 0
+			label libpay2
+			action
+				payment -20000
+			branch libpaydone
+				"fake id: slaves" >= 0
+			label libpay3
+			action
+				payment -30000
+			branch libpaydone
+				"fake id: slaves" >= 0
+			label libpay4
+			action
+				payment -40000
+			branch libpaydone
+				"fake id: slaves" >= 0
+			label libpay5
+			action
+				payment -50000
+			branch libpaydone
+				"fake id: slaves" >= 0
+			label libpay6
+			action
+				payment -60000
+			branch libpaydone
+				"fake id: slaves" >= 0
+			label libpay7
+			action
+				payment -70000
+			branch libpaydone
+				"fake id: slaves" >= 0
+			label libpay8
+			action
+				payment -80000
+			branch libpaydone
+				"fake id: slaves" >= 0
+			label libpay9
+			action
+				payment -90000
+			branch libpaydone
+				"fake id: slaves" >= 0
+			label libpay10
+			action
+				payment -100000
+			branch libpaydone
+				"fake id: slaves" >= 0
+			label libpay11
+			action
+				payment -110000
+			branch libpaydone
+				"fake id: slaves" >= 0
+			label libpay12
+			action
+				payment -120000
+			branch libpaydone
+				"fake id: slaves" >= 0
+			label libpay13
+			action
+				payment -130000
+			branch libpaydone
+				"fake id: slaves" >= 0
+			label libpay14
+			action
+				payment -140000
+			branch libpaydone
+				"fake id: slaves" >= 0
+			label libpay15
+			action
+				payment -150000
+			branch libpaydone
+				"fake id: slaves" >= 0
+			label libpay16
+			action
+				payment -160000
+			branch libpaydone
+				"fake id: slaves" >= 0
+			label libpay17
+			action
+				payment -170000
+			branch libpaydone
+				"fake id: slaves" >= 0
+			label libpay18
+			action
+				payment -180000
+			branch libpaydone
+				"fake id: slaves" >= 0
+			label libpay19
+			action
+				payment -190000
+			branch libpaydone
+				"fake id: slaves" >= 0
+			label libpay20
+			action
+				payment -200000
+			branch libpaydone
+				"fake id: slaves" >= 0
+			label libpay21
+			action
+				payment -210000
+			branch libpaydone
+				"fake id: slaves" >= 0
+			label libpay22
+			action
+				payment -220000
+			branch libpaydone
+				"fake id: slaves" >= 0
+			label libpay23
+			action
+				payment -230000
+			branch libpaydone
+				"fake id: slaves" >= 0
+			label libpay24
+			action
+				payment -240000
+			branch libpaydone
+				"fake id: slaves" >= 0
+			label libpay25
+			action
+				payment -250000
+			branch libpaydone
+				"fake id: slaves" >= 0
+			label libpay26
+			action
+				payment -260000
+			branch libpaydone
+				"fake id: slaves" >= 0
+			label libpay27
+			action
+				payment -270000
+			branch libpaydone
+				"fake id: slaves" >= 0
+			label libpay28
+			action
+				payment -280000
+			branch libpaydone
+				"fake id: slaves" >= 0
+			label libpay29
+			action
+				payment -290000
+			branch libpaydone
+				"fake id: slaves" >= 0
+			label libpay30
+			action
+				payment -300000
+			branch libpaydone
+				"fake id: slaves" >= 0
+			label libpay31
+			action
+				payment -310000
+			branch libpaydone
+				"fake id: slaves" >= 0
+			label libpay32
+			action
+				payment -320000
+			branch libpaydone
+				"fake id: slaves" >= 0
+			label libpay33
+			action
+				payment -330000
+			branch libpaydone
+				"fake id: slaves" >= 0
+			label libpay34
+			action
+				payment -340000
+			branch libpaydone
+				"fake id: slaves" >= 0
+			label libpay35
+			action
+				payment -350000
+			branch libpaydone
+				"fake id: slaves" >= 0
+			label libpay36
+			action
+				payment -360000
+			branch libpaydone
+				"fake id: slaves" >= 0
+			label libpay37
+			action
+				payment -370000
+			branch libpaydone
+				"fake id: slaves" >= 0
+			label libpay38
+			action
+				payment -380000
+			branch libpaydone
+				"fake id: slaves" >= 0
+			label libpay39
+			action
+				payment -390000
+			branch libpaydone
+				"fake id: slaves" >= 0
+			label libpay40
+			action
+				payment -400000
+			branch libpaydone
+				"fake id: slaves" >= 0
+			label libpay41
+			action
+				payment -410000
+			branch libpaydone
+				"fake id: slaves" >= 0
+			label libpay42
+			action
+				payment -420000
+			branch libpaydone
+				"fake id: slaves" >= 0
+			label libpay43
+			action
+				payment -430000
+			branch libpaydone
+				"fake id: slaves" >= 0
+			label libpay44
+			action
+				payment -440000
+			branch libpaydone
+				"fake id: slaves" >= 0
+			label libpay45
+			action
+				payment -450000
+			branch libpaydone
+				"fake id: slaves" >= 0
+			label libpay46
+			action
+				payment -460000
+			branch libpaydone
+				"fake id: slaves" >= 0
+			label libpay47
+			action
+				payment -470000
+			branch libpaydone
+				"fake id: slaves" >= 0
+			label libpay48
+			action
+				payment -480000
+			branch libpaydone
+				"fake id: slaves" >= 0
+			label libpay49
+			action
+				payment -490000
+			branch libpaydone
+				"fake id: slaves" >= 0
+			label libpay50
+			action
+				payment -500000
+			branch libpaydone
+				"fake id: slaves" >= 0
+			label libpay51
+			action
+				payment -510000
+			branch libpaydone
+				"fake id: slaves" >= 0
+			label libpay52
+			action
+				payment -520000
+			branch libpaydone
+				"fake id: slaves" >= 0
+			label libpay53
+			action
+				payment -530000
+			branch libpaydone
+				"fake id: slaves" >= 0
+			label libpay54
+			action
+				payment -540000
+			branch libpaydone
+				"fake id: slaves" >= 0
+			label libpay55
+			action
+				payment -550000
+			branch libpaydone
+				"fake id: slaves" >= 0
+			label libpay56
+			action
+				payment -560000
+			branch libpaydone
+				"fake id: slaves" >= 0
+			label libpay57
+			action
+				payment -570000
+			branch libpaydone
+				"fake id: slaves" >= 0
+			label libpay58
+			action
+				payment -580000
+			branch libpaydone
+				"fake id: slaves" >= 0
+			label libpay59
+			action
+				payment -590000
+			branch libpaydone
+				"fake id: slaves" >= 0
+			label libpay60
+			action
+				payment -600000
+			branch libpaydone
+				"fake id: slaves" >= 0
+			label libpay61
+			action
+				payment -610000
+			branch libpaydone
+				"fake id: slaves" >= 0
+			label libpay62
+			action
+				payment -620000
+			branch libpaydone
+				"fake id: slaves" >= 0
+			label libpay63
+			action
+				payment -630000
+			branch libpaydone
+				"fake id: slaves" >= 0
+			label libpay64
+			action
+				payment -640000
+			branch libpaydone
+				"fake id: slaves" >= 0
+			label libpay65
+			action
+				payment -650000
+			branch libpaydone
+				"fake id: slaves" >= 0
+			label libpay66
+			action
+				payment -660000
+			branch libpaydone
+				"fake id: slaves" >= 0
+			label libpay67
+			action
+				payment -670000
+			branch libpaydone
+				"fake id: slaves" >= 0
+			label libpay68
+			action
+				payment -680000
+			branch libpaydone
+				"fake id: slaves" >= 0
+			label libpay69
+			action
+				payment -690000
+			branch libpaydone
+				"fake id: slaves" >= 0
+			label libpay70
+			action
+				payment -700000
+			branch libpaydone
+				"fake id: slaves" >= 0
+			label libpay71
+			action
+				payment -710000
+			branch libpaydone
+				"fake id: slaves" >= 0
+			label libpay72
+			action
+				payment -720000
+			branch libpaydone
+				"fake id: slaves" >= 0
+			label libpay73
+			action
+				payment -730000
+			branch libpaydone
+				"fake id: slaves" >= 0
+			label libpay74
+			action
+				payment -740000
+			branch libpaydone
+				"fake id: slaves" >= 0
+			label libpay75
+			action
+				payment -750000
+			branch libpaydone
+				"fake id: slaves" >= 0
+			label libpay76
+			action
+				payment -760000
+			branch libpaydone
+				"fake id: slaves" >= 0
+			label libpay77
+			action
+				payment -770000
+			branch libpaydone
+				"fake id: slaves" >= 0
+			label libpay78
+			action
+				payment -780000
+			branch libpaydone
+				"fake id: slaves" >= 0
+			label libpay79
+			action
+				payment -790000
+			branch libpaydone
+				"fake id: slaves" >= 0
+			label libpay80
+			action
+				payment -800000
+			branch libpaydone
+				"fake id: slaves" >= 0
+			label libpaydone
+			action
+				"reputation: Republic" += 15
+				"reputation: Hai" += 20
+				"reputation: Merchant" += 5
+				"fake id: slaves" = 0
+				outfit "Slave" -10000
+				"fake id: pe slaves" = "outfit: Slave"
+				"fake id: slave total" = "fake id: slaves" + "fake id: pe slaves"
+				"salary: Slave labor" = 0
+				"fake id: slave tension" = 0
+				"fake id: slave band warned" = 0
+			`Passage money, documents, names spoken aloud and written down where names belong. Some weep. Some do not look at you, which is their right, newly returned. The crew watches a captain undo a thing captains usually only do, and word travels the lanes: Republic and Hai standing rise, because this story, unlike most of yours, can be told in daylight.`
+				accept
+			label liberateplain
+			action
+				"reputation: Republic" += 8
+				"reputation: Hai" += 10
+				"fake id: slaves" = 0
+				outfit "Slave" -10000
+				"fake id: pe slaves" = "outfit: Slave"
+				"fake id: slave total" = "fake id: slaves" + "fake id: pe slaves"
+				"salary: Slave labor" = 0
+				"fake id: slave tension" = 0
+				"fake id: slave band warned" = 0
+			`Free, and penniless in a strange port — better than the brig, worse than they deserve, which is a summary of most justice. They scatter into the dock crowds. Your crew is quiet on the walk back. The wage bill is yours again, in full, every day. That is the price of the hatch staying open.`
+				accept
+			label liberatecantpay
+			`You cannot cover passage money for everyone. The chief looks at the hatch, then at you. "Free them anyway, Captain. Poor and free beats funded and owned. But do not close that hatch over arithmetic."`
+				decline
+			label liberatewalk
+			`The hatch closes. The sound it makes is the same as always, which is the worst part. The chief logs nothing. Some entries a ledger keeps whether you write them or not.`
+				decline
+
+mission "Fake ID: Slave Labor Offset"
+	landing
+	invisible
+	repeat
+	to offer
+		"fake id: slaves" >= 1
+		"fake id: slaves" <= "flagship crew"
+	on offer
+		"salary: Slave labor" = 100 * "fake id: slaves"
+		fail
+
+mission "Fake ID: Slave Labor Offset Capped"
+	landing
+	invisible
+	repeat
+	to offer
+		"fake id: slaves" > "flagship crew"
+	on offer
+		"salary: Slave labor" = 100 * "flagship crew"
+		fail
+
+mission "Fake ID: Slave Ratio Warning 1"
+	landing
+	invisible
+	repeat
+	to offer
+		"fake id: slave total" >= 1
+		"fake id: slave total" * 2 > "flagship crew"
+		"fake id: slave band warned" < 1
+	on offer
+		"fake id: slave band warned" = 1
+		conversation
+			`Your chief waits until the hatch is shut. "Past half our number now, Captain. They watch the watches. They count guards the way we count them. Nothing has happened yet — that is the sentence people say before something does. Hire crew, free some, sell some, or accept that this ship runs on tension now."`
+				accept
+	on accept
+		fail
+
+mission "Fake ID: Slave Ratio Warning 2"
+	landing
+	invisible
+	repeat
+	to offer
+		"fake id: slave total" >= 1
+		"fake id: slave total" > "flagship crew"
+		"fake id: slave band warned" < 2
+	on offer
+		"fake id: slave band warned" = 2
+		conversation
+			`Your chief does not wait for privacy this time. "They outnumber us. Say it back so I know you heard it: the people in the brig outnumber the crew guarding them. Every landing from here, the tension builds — sabotage, escape attempts, worse. You have ports to fix this in: free them, sell them, hire crew. What you do not have is a ship that stays safe by ignoring arithmetic."`
+				accept
+	on accept
+		fail
+
+mission "Fake ID: Slave Ratio Warning 3"
+	landing
+	invisible
+	repeat
+	to offer
+		"fake id: slave total" >= 1
+		"fake id: slave total" > 2 * "flagship crew"
+		"fake id: slave band warned" < 3
+	on offer
+		"fake id: slave band warned" = 3
+		conversation
+			`Your chief is armed, and so is half the crew, and nobody ordered it. "Double our number, Captain. We are not running a ship anymore; we are running a prison that flies, with a crew too small to hold it. I will say this once: fix the ratio at the next port — free, sell, hire — or one morning the brig decides for all of us."`
+				accept
+	on accept
+		fail
+
+mission "Fake ID: Slave Ratio Reset"
+	landing
+	invisible
+	repeat
+	to offer
+		"fake id: slave band warned" >= 1
+		"fake id: slave total" * 2 <= "flagship crew"
+	on offer
+		"fake id: slave band warned" = 0
+		"fake id: slave tension" = 0
+		fail
+
+mission "Fake ID: Slave Tension"
+	landing
+	invisible
+	repeat
+	to offer
+		"fake id: slave total" > "flagship crew"
+		"fake id: slave tension" < 3
+	on offer
+		"fake id: slave tension" += 1
+		conversation
+			branch tension2
+				"fake id: slave tension" >= 2
+			`A tool goes missing from engineering and turns up in the brig vent, bent into something with an edge. Nobody confesses; nobody has to. The chief puts it on your desk without a word. The people below outnumber your crew, and they have begun, methodically, to plan.`
+				accept
+			label tension2
+			`The night watch reports singing from the brig — low, coordinated, stopping the instant a guard approaches. Your chief is blunt: "That is not morale, Captain. That is rehearsal. Next port, you fix the ratio, or the port after that fixes it for you."`
+				accept
+	on accept
+		fail
+
+mission "Fake ID: Slave Mutiny"
+	landing
+	invisible
+	repeat
+	to offer
+		"fake id: slave total" > "flagship crew"
+		"fake id: slave tension" >= 3
+	on offer
+		conversation
+			`You wake to alarms and a ship that no longer answers the way it should. The brig is open — how matters less than that it is — and the people you kept are in the corridors, armed with tools, galley knives, and a plan rehearsed in the dark. They outnumber your crew. They always did; that was the arithmetic you chose. Their spokeswoman stands at the hatch with your chief's sidearm and says, very calmly: "We are taking this ship, or we are dying out of the brig. Choose which."`
+			choice
+				`(Fight. Retake the ship.)`
+					goto mutinyfight
+				`(Surrender the brig keys. Free them, take the loss.)`
+					goto mutinysurrender
+				`(Bribe the ringleaders. 150,000 credits and passage.)`
+					goto mutinybribe
+			label mutinyfight
+			branch mutinydeath
+				random < 40
+			action
+				"fake id: slaves" = "fake id: slaves" / 2
+				"fake id: slave tension" = 0
+				payment -100000
+			`You retake the ship corridor by corridor. It costs 100,000 in damage and medical bills, and half the brig population — dead, fled at the dock, or too broken to count as labor, which is the ledger's word, not theirs. The survivors go back into cells that now have guards who shoot first. You kept the ship. Look at what keeping it required.`
+			branch pehalf100
+				"outfit: Slave" >= 100
+			branch pehalf60
+				"outfit: Slave" >= 60
+			branch pehalf40
+				"outfit: Slave" >= 40
+			branch pehalf30
+				"outfit: Slave" >= 30
+			branch pehalf20
+				"outfit: Slave" >= 20
+			branch pehalf16
+				"outfit: Slave" >= 16
+			branch pehalf12
+				"outfit: Slave" >= 12
+			branch pehalf10
+				"outfit: Slave" >= 10
+			branch pehalf8
+				"outfit: Slave" >= 8
+			branch pehalf6
+				"outfit: Slave" >= 6
+			branch pehalf4
+				"outfit: Slave" >= 4
+			branch pehalf2
+				"outfit: Slave" >= 2
+			branch pehalf1
+				"outfit: Slave" >= 1
+			branch pehalfdone
+				random < 100
+			label pehalf100
+			action
+				outfit "Slave" -50
+				"fake id: pe slaves" = "outfit: Slave"
+				"fake id: slave total" = "fake id: slaves" + "fake id: pe slaves"
+			branch pehalfdone
+				random < 100
+			label pehalf60
+			action
+				outfit "Slave" -30
+				"fake id: pe slaves" = "outfit: Slave"
+				"fake id: slave total" = "fake id: slaves" + "fake id: pe slaves"
+			branch pehalfdone
+				random < 100
+			label pehalf40
+			action
+				outfit "Slave" -20
+				"fake id: pe slaves" = "outfit: Slave"
+				"fake id: slave total" = "fake id: slaves" + "fake id: pe slaves"
+			branch pehalfdone
+				random < 100
+			label pehalf30
+			action
+				outfit "Slave" -15
+				"fake id: pe slaves" = "outfit: Slave"
+				"fake id: slave total" = "fake id: slaves" + "fake id: pe slaves"
+			branch pehalfdone
+				random < 100
+			label pehalf20
+			action
+				outfit "Slave" -10
+				"fake id: pe slaves" = "outfit: Slave"
+				"fake id: slave total" = "fake id: slaves" + "fake id: pe slaves"
+			branch pehalfdone
+				random < 100
+			label pehalf16
+			action
+				outfit "Slave" -8
+				"fake id: pe slaves" = "outfit: Slave"
+				"fake id: slave total" = "fake id: slaves" + "fake id: pe slaves"
+			branch pehalfdone
+				random < 100
+			label pehalf12
+			action
+				outfit "Slave" -6
+				"fake id: pe slaves" = "outfit: Slave"
+				"fake id: slave total" = "fake id: slaves" + "fake id: pe slaves"
+			branch pehalfdone
+				random < 100
+			label pehalf10
+			action
+				outfit "Slave" -5
+				"fake id: pe slaves" = "outfit: Slave"
+				"fake id: slave total" = "fake id: slaves" + "fake id: pe slaves"
+			branch pehalfdone
+				random < 100
+			label pehalf8
+			action
+				outfit "Slave" -4
+				"fake id: pe slaves" = "outfit: Slave"
+				"fake id: slave total" = "fake id: slaves" + "fake id: pe slaves"
+			branch pehalfdone
+				random < 100
+			label pehalf6
+			action
+				outfit "Slave" -3
+				"fake id: pe slaves" = "outfit: Slave"
+				"fake id: slave total" = "fake id: slaves" + "fake id: pe slaves"
+			branch pehalfdone
+				random < 100
+			label pehalf4
+			action
+				outfit "Slave" -2
+				"fake id: pe slaves" = "outfit: Slave"
+				"fake id: slave total" = "fake id: slaves" + "fake id: pe slaves"
+			branch pehalfdone
+				random < 100
+			label pehalf2
+			action
+				outfit "Slave" -1
+				"fake id: pe slaves" = "outfit: Slave"
+				"fake id: slave total" = "fake id: slaves" + "fake id: pe slaves"
+			branch pehalfdone
+				random < 100
+			label pehalf1
+			action
+				outfit "Slave" -1
+				"fake id: pe slaves" = "outfit: Slave"
+				"fake id: slave total" = "fake id: slaves" + "fake id: pe slaves"
+			branch pehalfdone
+				random < 100
+			label pehalfdone
+				accept
+			label mutinydeath
+			`The corridor fight goes the way arithmetic said it would. They outnumbered your crew, they had rehearsed, and they had nothing left to lose that you had not already taken. The last thing you hear is the brig hatch, opening for good.`
+				die
+			label mutinysurrender
+			action
+				"fake id: slaves" = 0
+				outfit "Slave" -10000
+				"salary: Slave labor" = 0
+				"fake id: slave tension" = 0
+				"fake id: slave band warned" = 0
+				"fake id: pe slaves" = "outfit: Slave"
+				"fake id: slave total" = "fake id: slaves" + "fake id: pe slaves"
+				payment -200000
+				"reputation: Pirate" -= 5
+			`You hand over the keys, the cargo hold, and 200,000 credits of stores and cash they take as back wages — their phrase, and it is exact. They leave in port boats and stolen shuttles, free, and your ship is yours again in the way a house is yours after a fire. Pirate circles hear you lost a brig to its contents. The chief says nothing at all, which is the loudest review you will ever get.`
+				accept
+			label mutinybribe
+			branch mutinycantbribe
+				credits < 150000
+			action
+				payment -150000
+				"fake id: slave tension" = 0
+			`Money and passage papers for the ringleaders, bought at gunpoint in your own corridor. They leave; the rest go back to the brig, watched by guards who now sleep in shifts. You bought time, not safety. The ratio is unchanged, the rehearsals will resume, and everyone aboard knows the price of the next performance.`
+				accept
+			label mutinycantbribe
+			`You cannot cover the bribe, and she reads it on your face before you speak. "Then we do it the other way," she says, almost gently. The corridors are already theirs.`
+				goto mutinyfight
+	on accept
+		fail
+
+mission "Fake ID: Slave Inspection Republic"
+	landing
+	invisible
+	repeat
+	source
+		government "Republic" "Merchant" "Free Worlds"
+		not
+			planet "Poisonwood"
+	to offer
+		"fake id: customs day" != "days since start"
+		"fake id: slave total" >= 1
+		random < 15
+	on offer
+		"fake id: security day" = "days since start"
+		conversation
+			action
+				payment -100000
+				"reputation: Republic" -= 25
+				"fake id: slaves" = 0
+				outfit "Slave" -10000
+				"fake id: pe slaves" = "outfit: Slave"
+				"fake id: slave total" = "fake id: slaves" + "fake id: pe slaves"
+				"salary: Slave labor" = 0
+				"fake id: slave tension" = 0
+				"fake id: slave band warned" = 0
+			branch inspectionforged
+				has "fake id: forged identity active"
+			`The inspector finds the brig manifest, then the brig. The hearing is short. The people are freed into Republic custody with documents and passage; you are fined 100,000 credits and your Republic standing drops through the floor. "The manifest had no names," the magistrate says. "That is how we knew."`
+				accept
+			label inspectionforged
+			action
+				set "fake id: identity hot"
+			`The inspector finds the brig, and then finds that the name on your papers has a brig full of people and no history before last year. The people are freed; the fine is 100,000; and your identity is now hot in every Republic port that reads inspection reports. Slavery and forged papers: each makes the other unforgivable.`
+				accept
+	on accept
+		fail
+
+mission "Fake ID: Slave Inspection Poisonwood"
+	landing
+	invisible
+	repeat
+	source
+		planet "Poisonwood"
+	to offer
+		"fake id: customs day" != "days since start"
+		"fake id: slave total" >= 1
+	on offer
+		"fake id: security day" = "days since start"
+		conversation
+			action
+				payment -300000
+				"reputation: Republic" -= 50
+				"fake id: slaves" = 0
+				outfit "Slave" -10000
+				"fake id: pe slaves" = "outfit: Slave"
+				"fake id: slave total" = "fake id: slaves" + "fake id: pe slaves"
+				"salary: Slave labor" = 0
+				"fake id: slave tension" = 0
+				"fake id: slave band warned" = 0
+			`Poisonwood was liberated from a slave cartel in 2985, and this world remembers it the way other worlds remember founding dates. The dock militia boards before your clamps finish cycling — someone saw the brig, someone always sees the brig here. The people are freed on the dock, in public, to applause that is not for you. The fine is 300,000 credits, your Republic standing is wreckage, and the magistrate's parting line follows you off-world: "Bring a brig of people here again and we will keep the ship too."`
+				accept
+	on accept
+		fail
+
+mission "Fake ID: Slave Freehold Crisis"
+	landing
+	invisible
+	repeat
+	source
+		government "Freehold"
+	to offer
+		"fake id: slave total" >= 1
+		random < 30
+	on offer
+		conversation
+			`A Freehold magistrate boards with the harbor report and a face like a verdict. "The Freehold was founded by people who broke chains, and its founder keeps people in a brig." The dock is listening. This is not a fine; it is a legitimacy crisis with your name on the founding charter. "Free them here, in front of witnesses, or explain to every world that flies your flag why its laws are for other people."`
+			choice
+				`(Free them here, publicly.)`
+					goto freeholdfree
+				`(Refuse. The brig is yours.)`
+					goto freeholdrefuse
+			label freeholdfree
+			action
+				"fake id: slaves" = 0
+				outfit "Slave" -10000
+				"fake id: pe slaves" = "outfit: Slave"
+				"fake id: slave total" = "fake id: slaves" + "fake id: pe slaves"
+				"salary: Slave labor" = 0
+				"fake id: slave tension" = 0
+				"fake id: slave band warned" = 0
+				"reputation: Republic" += 10
+				"reputation: Hai" += 10
+			`The hatch opens on a Freehold dock and people walk out free in front of the flag they were kept under. It does not erase the keeping. It does mean the founding story can still be told without the room going quiet.`
+				accept
+			label freeholdrefuse
+			action
+				"reputation: Republic" -= 10
+				"reputation: Merchant" -= 10
+			`You refuse, and the magistrate writes it down where magistrates write things that outlive captains. Word travels: the Freehold's founder keeps a slave brig. Republic and Merchant standing both bleed. Your worlds will hear about this from people who were on the dock, and they will hear it correctly.`
+				accept
+	on accept
+		fail
+
+mission "Fake ID: Slave Salieri Tax"
+	landing
+	invisible
+	repeat
+	source
+		government "Salieri Family"
+	to offer
+		"fake id: slaves" >= 1
+		random < 20
+	on offer
+		conversation
+			branch salieritax1
+				"fake id: slave total" == 1
+			branch salieritax2
+				"fake id: slave total" == 2
+			branch salieritax3
+				"fake id: slave total" == 3
+			branch salieritax4
+				"fake id: slave total" == 4
+			branch salieritax5
+				"fake id: slave total" == 5
+			branch salieritax6
+				"fake id: slave total" == 6
+			branch salieritax7
+				"fake id: slave total" == 7
+			branch salieritax8
+				"fake id: slave total" == 8
+			branch salieritax9
+				"fake id: slave total" == 9
+			branch salieritax10
+				"fake id: slave total" == 10
+			branch salieritax11
+				"fake id: slave total" == 11
+			branch salieritax12
+				"fake id: slave total" == 12
+			branch salieritax13
+				"fake id: slave total" == 13
+			branch salieritax14
+				"fake id: slave total" == 14
+			branch salieritax15
+				"fake id: slave total" == 15
+			branch salieritax16
+				"fake id: slave total" == 16
+			branch salieritax17
+				"fake id: slave total" == 17
+			branch salieritax18
+				"fake id: slave total" == 18
+			branch salieritax19
+				"fake id: slave total" == 19
+			branch salieritax20
+				"fake id: slave total" == 20
+			branch salieritax21
+				"fake id: slave total" == 21
+			branch salieritax22
+				"fake id: slave total" == 22
+			branch salieritax23
+				"fake id: slave total" == 23
+			branch salieritax24
+				"fake id: slave total" == 24
+			branch salieritax25
+				"fake id: slave total" == 25
+			branch salieritax26
+				"fake id: slave total" == 26
+			branch salieritax27
+				"fake id: slave total" == 27
+			branch salieritax28
+				"fake id: slave total" == 28
+			branch salieritax29
+				"fake id: slave total" == 29
+			branch salieritax30
+				"fake id: slave total" == 30
+			branch salieritax31
+				"fake id: slave total" == 31
+			branch salieritax32
+				"fake id: slave total" == 32
+			branch salieritax33
+				"fake id: slave total" == 33
+			branch salieritax34
+				"fake id: slave total" == 34
+			branch salieritax35
+				"fake id: slave total" == 35
+			branch salieritax36
+				"fake id: slave total" == 36
+			branch salieritax37
+				"fake id: slave total" == 37
+			branch salieritax38
+				"fake id: slave total" == 38
+			branch salieritax39
+				"fake id: slave total" == 39
+			branch salieritax40
+				"fake id: slave total" == 40
+			branch salieritax41
+				"fake id: slave total" == 41
+			branch salieritax42
+				"fake id: slave total" == 42
+			branch salieritax43
+				"fake id: slave total" == 43
+			branch salieritax44
+				"fake id: slave total" == 44
+			branch salieritax45
+				"fake id: slave total" == 45
+			branch salieritax46
+				"fake id: slave total" == 46
+			branch salieritax47
+				"fake id: slave total" == 47
+			branch salieritax48
+				"fake id: slave total" == 48
+			branch salieritax49
+				"fake id: slave total" == 49
+			branch salieritax50
+				"fake id: slave total" == 50
+			branch salieritax51
+				"fake id: slave total" == 51
+			branch salieritax52
+				"fake id: slave total" == 52
+			branch salieritax53
+				"fake id: slave total" == 53
+			branch salieritax54
+				"fake id: slave total" == 54
+			branch salieritax55
+				"fake id: slave total" == 55
+			branch salieritax56
+				"fake id: slave total" == 56
+			branch salieritax57
+				"fake id: slave total" == 57
+			branch salieritax58
+				"fake id: slave total" == 58
+			branch salieritax59
+				"fake id: slave total" == 59
+			branch salieritax60
+				"fake id: slave total" == 60
+			branch salieritax61
+				"fake id: slave total" == 61
+			branch salieritax62
+				"fake id: slave total" == 62
+			branch salieritax63
+				"fake id: slave total" == 63
+			branch salieritax64
+				"fake id: slave total" == 64
+			branch salieritax65
+				"fake id: slave total" == 65
+			branch salieritax66
+				"fake id: slave total" == 66
+			branch salieritax67
+				"fake id: slave total" == 67
+			branch salieritax68
+				"fake id: slave total" == 68
+			branch salieritax69
+				"fake id: slave total" == 69
+			branch salieritax70
+				"fake id: slave total" == 70
+			branch salieritax71
+				"fake id: slave total" == 71
+			branch salieritax72
+				"fake id: slave total" == 72
+			branch salieritax73
+				"fake id: slave total" == 73
+			branch salieritax74
+				"fake id: slave total" == 74
+			branch salieritax75
+				"fake id: slave total" == 75
+			branch salieritax76
+				"fake id: slave total" == 76
+			branch salieritax77
+				"fake id: slave total" == 77
+			branch salieritax78
+				"fake id: slave total" == 78
+			branch salieritax79
+				"fake id: slave total" == 79
+			branch salieritax80
+				"fake id: slave total" == 80
+			branch salieritaxdone
+				"fake id: slaves" >= 0
+			label salieritax1
+			action
+				payment -5000
+			branch salieritaxdone
+				"fake id: slaves" >= 0
+			label salieritax2
+			action
+				payment -10000
+			branch salieritaxdone
+				"fake id: slaves" >= 0
+			label salieritax3
+			action
+				payment -15000
+			branch salieritaxdone
+				"fake id: slaves" >= 0
+			label salieritax4
+			action
+				payment -20000
+			branch salieritaxdone
+				"fake id: slaves" >= 0
+			label salieritax5
+			action
+				payment -25000
+			branch salieritaxdone
+				"fake id: slaves" >= 0
+			label salieritax6
+			action
+				payment -30000
+			branch salieritaxdone
+				"fake id: slaves" >= 0
+			label salieritax7
+			action
+				payment -35000
+			branch salieritaxdone
+				"fake id: slaves" >= 0
+			label salieritax8
+			action
+				payment -40000
+			branch salieritaxdone
+				"fake id: slaves" >= 0
+			label salieritax9
+			action
+				payment -45000
+			branch salieritaxdone
+				"fake id: slaves" >= 0
+			label salieritax10
+			action
+				payment -50000
+			branch salieritaxdone
+				"fake id: slaves" >= 0
+			label salieritax11
+			action
+				payment -55000
+			branch salieritaxdone
+				"fake id: slaves" >= 0
+			label salieritax12
+			action
+				payment -60000
+			branch salieritaxdone
+				"fake id: slaves" >= 0
+			label salieritax13
+			action
+				payment -65000
+			branch salieritaxdone
+				"fake id: slaves" >= 0
+			label salieritax14
+			action
+				payment -70000
+			branch salieritaxdone
+				"fake id: slaves" >= 0
+			label salieritax15
+			action
+				payment -75000
+			branch salieritaxdone
+				"fake id: slaves" >= 0
+			label salieritax16
+			action
+				payment -80000
+			branch salieritaxdone
+				"fake id: slaves" >= 0
+			label salieritax17
+			action
+				payment -85000
+			branch salieritaxdone
+				"fake id: slaves" >= 0
+			label salieritax18
+			action
+				payment -90000
+			branch salieritaxdone
+				"fake id: slaves" >= 0
+			label salieritax19
+			action
+				payment -95000
+			branch salieritaxdone
+				"fake id: slaves" >= 0
+			label salieritax20
+			action
+				payment -100000
+			branch salieritaxdone
+				"fake id: slaves" >= 0
+			label salieritax21
+			action
+				payment -105000
+			branch salieritaxdone
+				"fake id: slaves" >= 0
+			label salieritax22
+			action
+				payment -110000
+			branch salieritaxdone
+				"fake id: slaves" >= 0
+			label salieritax23
+			action
+				payment -115000
+			branch salieritaxdone
+				"fake id: slaves" >= 0
+			label salieritax24
+			action
+				payment -120000
+			branch salieritaxdone
+				"fake id: slaves" >= 0
+			label salieritax25
+			action
+				payment -125000
+			branch salieritaxdone
+				"fake id: slaves" >= 0
+			label salieritax26
+			action
+				payment -130000
+			branch salieritaxdone
+				"fake id: slaves" >= 0
+			label salieritax27
+			action
+				payment -135000
+			branch salieritaxdone
+				"fake id: slaves" >= 0
+			label salieritax28
+			action
+				payment -140000
+			branch salieritaxdone
+				"fake id: slaves" >= 0
+			label salieritax29
+			action
+				payment -145000
+			branch salieritaxdone
+				"fake id: slaves" >= 0
+			label salieritax30
+			action
+				payment -150000
+			branch salieritaxdone
+				"fake id: slaves" >= 0
+			label salieritax31
+			action
+				payment -155000
+			branch salieritaxdone
+				"fake id: slaves" >= 0
+			label salieritax32
+			action
+				payment -160000
+			branch salieritaxdone
+				"fake id: slaves" >= 0
+			label salieritax33
+			action
+				payment -165000
+			branch salieritaxdone
+				"fake id: slaves" >= 0
+			label salieritax34
+			action
+				payment -170000
+			branch salieritaxdone
+				"fake id: slaves" >= 0
+			label salieritax35
+			action
+				payment -175000
+			branch salieritaxdone
+				"fake id: slaves" >= 0
+			label salieritax36
+			action
+				payment -180000
+			branch salieritaxdone
+				"fake id: slaves" >= 0
+			label salieritax37
+			action
+				payment -185000
+			branch salieritaxdone
+				"fake id: slaves" >= 0
+			label salieritax38
+			action
+				payment -190000
+			branch salieritaxdone
+				"fake id: slaves" >= 0
+			label salieritax39
+			action
+				payment -195000
+			branch salieritaxdone
+				"fake id: slaves" >= 0
+			label salieritax40
+			action
+				payment -200000
+			branch salieritaxdone
+				"fake id: slaves" >= 0
+			label salieritax41
+			action
+				payment -205000
+			branch salieritaxdone
+				"fake id: slaves" >= 0
+			label salieritax42
+			action
+				payment -210000
+			branch salieritaxdone
+				"fake id: slaves" >= 0
+			label salieritax43
+			action
+				payment -215000
+			branch salieritaxdone
+				"fake id: slaves" >= 0
+			label salieritax44
+			action
+				payment -220000
+			branch salieritaxdone
+				"fake id: slaves" >= 0
+			label salieritax45
+			action
+				payment -225000
+			branch salieritaxdone
+				"fake id: slaves" >= 0
+			label salieritax46
+			action
+				payment -230000
+			branch salieritaxdone
+				"fake id: slaves" >= 0
+			label salieritax47
+			action
+				payment -235000
+			branch salieritaxdone
+				"fake id: slaves" >= 0
+			label salieritax48
+			action
+				payment -240000
+			branch salieritaxdone
+				"fake id: slaves" >= 0
+			label salieritax49
+			action
+				payment -245000
+			branch salieritaxdone
+				"fake id: slaves" >= 0
+			label salieritax50
+			action
+				payment -250000
+			branch salieritaxdone
+				"fake id: slaves" >= 0
+			label salieritax51
+			action
+				payment -255000
+			branch salieritaxdone
+				"fake id: slaves" >= 0
+			label salieritax52
+			action
+				payment -260000
+			branch salieritaxdone
+				"fake id: slaves" >= 0
+			label salieritax53
+			action
+				payment -265000
+			branch salieritaxdone
+				"fake id: slaves" >= 0
+			label salieritax54
+			action
+				payment -270000
+			branch salieritaxdone
+				"fake id: slaves" >= 0
+			label salieritax55
+			action
+				payment -275000
+			branch salieritaxdone
+				"fake id: slaves" >= 0
+			label salieritax56
+			action
+				payment -280000
+			branch salieritaxdone
+				"fake id: slaves" >= 0
+			label salieritax57
+			action
+				payment -285000
+			branch salieritaxdone
+				"fake id: slaves" >= 0
+			label salieritax58
+			action
+				payment -290000
+			branch salieritaxdone
+				"fake id: slaves" >= 0
+			label salieritax59
+			action
+				payment -295000
+			branch salieritaxdone
+				"fake id: slaves" >= 0
+			label salieritax60
+			action
+				payment -300000
+			branch salieritaxdone
+				"fake id: slaves" >= 0
+			label salieritax61
+			action
+				payment -305000
+			branch salieritaxdone
+				"fake id: slaves" >= 0
+			label salieritax62
+			action
+				payment -310000
+			branch salieritaxdone
+				"fake id: slaves" >= 0
+			label salieritax63
+			action
+				payment -315000
+			branch salieritaxdone
+				"fake id: slaves" >= 0
+			label salieritax64
+			action
+				payment -320000
+			branch salieritaxdone
+				"fake id: slaves" >= 0
+			label salieritax65
+			action
+				payment -325000
+			branch salieritaxdone
+				"fake id: slaves" >= 0
+			label salieritax66
+			action
+				payment -330000
+			branch salieritaxdone
+				"fake id: slaves" >= 0
+			label salieritax67
+			action
+				payment -335000
+			branch salieritaxdone
+				"fake id: slaves" >= 0
+			label salieritax68
+			action
+				payment -340000
+			branch salieritaxdone
+				"fake id: slaves" >= 0
+			label salieritax69
+			action
+				payment -345000
+			branch salieritaxdone
+				"fake id: slaves" >= 0
+			label salieritax70
+			action
+				payment -350000
+			branch salieritaxdone
+				"fake id: slaves" >= 0
+			label salieritax71
+			action
+				payment -355000
+			branch salieritaxdone
+				"fake id: slaves" >= 0
+			label salieritax72
+			action
+				payment -360000
+			branch salieritaxdone
+				"fake id: slaves" >= 0
+			label salieritax73
+			action
+				payment -365000
+			branch salieritaxdone
+				"fake id: slaves" >= 0
+			label salieritax74
+			action
+				payment -370000
+			branch salieritaxdone
+				"fake id: slaves" >= 0
+			label salieritax75
+			action
+				payment -375000
+			branch salieritaxdone
+				"fake id: slaves" >= 0
+			label salieritax76
+			action
+				payment -380000
+			branch salieritaxdone
+				"fake id: slaves" >= 0
+			label salieritax77
+			action
+				payment -385000
+			branch salieritaxdone
+				"fake id: slaves" >= 0
+			label salieritax78
+			action
+				payment -390000
+			branch salieritaxdone
+				"fake id: slaves" >= 0
+			label salieritax79
+			action
+				payment -395000
+			branch salieritaxdone
+				"fake id: slaves" >= 0
+			label salieritax80
+			action
+				payment -400000
+			branch salieritaxdone
+				"fake id: slaves" >= 0
+			label salieritaxdone
+			`A Family accountant boards with a ledger and no expression at all. "Mr. Salieri taxes all labor in Family ports. Yours included — especially yours." Five thousand a head, assessed, receipted, filed. The Family does not forbid what you are doing. It invoices it. Somehow that is worse than the Republic's outrage: outrage at least agrees it is a crime.`
+				accept
+	on accept
+		fail
+
+mission "Fake ID: Slave Brig Gone"
+	landing
+	invisible
+	repeat
+	to offer
+		"fake id: slaves" >= 1
+		or
+			( "outfit: Brig" + "outfit: Wachenstein Specimen Containment" ) == 0
+			"fake id: slaves" > ( 4 * ( "outfit: Brig" + "outfit: Wachenstein Specimen Containment" ) )
+	on offer
+		conversation
+			`Your chief meets you at the hatch with the manifest. "The brig is gone, or too small for the people in it — sold, removed, outfitted away. They are still aboard, Captain. People do not stop existing because an outfit left the ship. There is no keeping them without cells, and no cells means a choice, now, in port: free them, or sell them to whoever is buying. What there is not is a third option where this resolves itself."`
+			choice
+				`(Free them. All of them, here.)`
+					goto briggonefree
+				`(Sell them at whatever the dock offers.)`
+					goto briggonesell
+			label briggonefree
+			action
+				"fake id: slaves" = 0
+				"salary: Slave labor" = 0
+				"fake id: slave tension" = 0
+				"fake id: slave band warned" = 0
+				"reputation: Republic" += 8
+				"reputation: Hai" += 10
+			`Freed on the dock, because the alternative was a corridor. Some of them thank you. The chief watches you accept thanks for ending a thing you started, and says nothing, which you will remember longer than the thanks.`
+				accept
+			label briggonesell
+			branch distresspay1
+				"fake id: slaves" == 1
+			branch distresspay2
+				"fake id: slaves" == 2
+			branch distresspay3
+				"fake id: slaves" == 3
+			branch distresspay4
+				"fake id: slaves" == 4
+			branch distresspay5
+				"fake id: slaves" == 5
+			branch distresspay6
+				"fake id: slaves" == 6
+			branch distresspay7
+				"fake id: slaves" == 7
+			branch distresspay8
+				"fake id: slaves" == 8
+			branch distresspay9
+				"fake id: slaves" == 9
+			branch distresspay10
+				"fake id: slaves" == 10
+			branch distresspay11
+				"fake id: slaves" == 11
+			branch distresspay12
+				"fake id: slaves" == 12
+			branch distresspay13
+				"fake id: slaves" == 13
+			branch distresspay14
+				"fake id: slaves" == 14
+			branch distresspay15
+				"fake id: slaves" == 15
+			branch distresspay16
+				"fake id: slaves" == 16
+			branch distresspay17
+				"fake id: slaves" == 17
+			branch distresspay18
+				"fake id: slaves" == 18
+			branch distresspay19
+				"fake id: slaves" == 19
+			branch distresspay20
+				"fake id: slaves" == 20
+			branch distresspay21
+				"fake id: slaves" == 21
+			branch distresspay22
+				"fake id: slaves" == 22
+			branch distresspay23
+				"fake id: slaves" == 23
+			branch distresspay24
+				"fake id: slaves" == 24
+			branch distresspay25
+				"fake id: slaves" == 25
+			branch distresspay26
+				"fake id: slaves" == 26
+			branch distresspay27
+				"fake id: slaves" == 27
+			branch distresspay28
+				"fake id: slaves" == 28
+			branch distresspay29
+				"fake id: slaves" == 29
+			branch distresspay30
+				"fake id: slaves" == 30
+			branch distresspay31
+				"fake id: slaves" == 31
+			branch distresspay32
+				"fake id: slaves" == 32
+			branch distresspay33
+				"fake id: slaves" == 33
+			branch distresspay34
+				"fake id: slaves" == 34
+			branch distresspay35
+				"fake id: slaves" == 35
+			branch distresspay36
+				"fake id: slaves" == 36
+			branch distresspay37
+				"fake id: slaves" == 37
+			branch distresspay38
+				"fake id: slaves" == 38
+			branch distresspay39
+				"fake id: slaves" == 39
+			branch distresspay40
+				"fake id: slaves" == 40
+			branch distresspay41
+				"fake id: slaves" == 41
+			branch distresspay42
+				"fake id: slaves" == 42
+			branch distresspay43
+				"fake id: slaves" == 43
+			branch distresspay44
+				"fake id: slaves" == 44
+			branch distresspay45
+				"fake id: slaves" == 45
+			branch distresspay46
+				"fake id: slaves" == 46
+			branch distresspay47
+				"fake id: slaves" == 47
+			branch distresspay48
+				"fake id: slaves" == 48
+			branch distresspay49
+				"fake id: slaves" == 49
+			branch distresspay50
+				"fake id: slaves" == 50
+			branch distresspay51
+				"fake id: slaves" == 51
+			branch distresspay52
+				"fake id: slaves" == 52
+			branch distresspay53
+				"fake id: slaves" == 53
+			branch distresspay54
+				"fake id: slaves" == 54
+			branch distresspay55
+				"fake id: slaves" == 55
+			branch distresspay56
+				"fake id: slaves" == 56
+			branch distresspay57
+				"fake id: slaves" == 57
+			branch distresspay58
+				"fake id: slaves" == 58
+			branch distresspay59
+				"fake id: slaves" == 59
+			branch distresspay60
+				"fake id: slaves" == 60
+			branch distresspay61
+				"fake id: slaves" == 61
+			branch distresspay62
+				"fake id: slaves" == 62
+			branch distresspay63
+				"fake id: slaves" == 63
+			branch distresspay64
+				"fake id: slaves" == 64
+			branch distresspay65
+				"fake id: slaves" == 65
+			branch distresspay66
+				"fake id: slaves" == 66
+			branch distresspay67
+				"fake id: slaves" == 67
+			branch distresspay68
+				"fake id: slaves" == 68
+			branch distresspay69
+				"fake id: slaves" == 69
+			branch distresspay70
+				"fake id: slaves" == 70
+			branch distresspay71
+				"fake id: slaves" == 71
+			branch distresspay72
+				"fake id: slaves" == 72
+			branch distresspay73
+				"fake id: slaves" == 73
+			branch distresspay74
+				"fake id: slaves" == 74
+			branch distresspay75
+				"fake id: slaves" == 75
+			branch distresspay76
+				"fake id: slaves" == 76
+			branch distresspay77
+				"fake id: slaves" == 77
+			branch distresspay78
+				"fake id: slaves" == 78
+			branch distresspay79
+				"fake id: slaves" == 79
+			branch distresspay80
+				"fake id: slaves" == 80
+			branch distresspaydone
+				"fake id: slaves" >= 0
+			label distresspay1
+			action
+				payment 15000
+			branch distresspaydone
+				"fake id: slaves" >= 0
+			label distresspay2
+			action
+				payment 30000
+			branch distresspaydone
+				"fake id: slaves" >= 0
+			label distresspay3
+			action
+				payment 45000
+			branch distresspaydone
+				"fake id: slaves" >= 0
+			label distresspay4
+			action
+				payment 60000
+			branch distresspaydone
+				"fake id: slaves" >= 0
+			label distresspay5
+			action
+				payment 75000
+			branch distresspaydone
+				"fake id: slaves" >= 0
+			label distresspay6
+			action
+				payment 90000
+			branch distresspaydone
+				"fake id: slaves" >= 0
+			label distresspay7
+			action
+				payment 105000
+			branch distresspaydone
+				"fake id: slaves" >= 0
+			label distresspay8
+			action
+				payment 120000
+			branch distresspaydone
+				"fake id: slaves" >= 0
+			label distresspay9
+			action
+				payment 135000
+			branch distresspaydone
+				"fake id: slaves" >= 0
+			label distresspay10
+			action
+				payment 150000
+			branch distresspaydone
+				"fake id: slaves" >= 0
+			label distresspay11
+			action
+				payment 165000
+			branch distresspaydone
+				"fake id: slaves" >= 0
+			label distresspay12
+			action
+				payment 180000
+			branch distresspaydone
+				"fake id: slaves" >= 0
+			label distresspay13
+			action
+				payment 195000
+			branch distresspaydone
+				"fake id: slaves" >= 0
+			label distresspay14
+			action
+				payment 210000
+			branch distresspaydone
+				"fake id: slaves" >= 0
+			label distresspay15
+			action
+				payment 225000
+			branch distresspaydone
+				"fake id: slaves" >= 0
+			label distresspay16
+			action
+				payment 240000
+			branch distresspaydone
+				"fake id: slaves" >= 0
+			label distresspay17
+			action
+				payment 255000
+			branch distresspaydone
+				"fake id: slaves" >= 0
+			label distresspay18
+			action
+				payment 270000
+			branch distresspaydone
+				"fake id: slaves" >= 0
+			label distresspay19
+			action
+				payment 285000
+			branch distresspaydone
+				"fake id: slaves" >= 0
+			label distresspay20
+			action
+				payment 300000
+			branch distresspaydone
+				"fake id: slaves" >= 0
+			label distresspay21
+			action
+				payment 315000
+			branch distresspaydone
+				"fake id: slaves" >= 0
+			label distresspay22
+			action
+				payment 330000
+			branch distresspaydone
+				"fake id: slaves" >= 0
+			label distresspay23
+			action
+				payment 345000
+			branch distresspaydone
+				"fake id: slaves" >= 0
+			label distresspay24
+			action
+				payment 360000
+			branch distresspaydone
+				"fake id: slaves" >= 0
+			label distresspay25
+			action
+				payment 375000
+			branch distresspaydone
+				"fake id: slaves" >= 0
+			label distresspay26
+			action
+				payment 390000
+			branch distresspaydone
+				"fake id: slaves" >= 0
+			label distresspay27
+			action
+				payment 405000
+			branch distresspaydone
+				"fake id: slaves" >= 0
+			label distresspay28
+			action
+				payment 420000
+			branch distresspaydone
+				"fake id: slaves" >= 0
+			label distresspay29
+			action
+				payment 435000
+			branch distresspaydone
+				"fake id: slaves" >= 0
+			label distresspay30
+			action
+				payment 450000
+			branch distresspaydone
+				"fake id: slaves" >= 0
+			label distresspay31
+			action
+				payment 465000
+			branch distresspaydone
+				"fake id: slaves" >= 0
+			label distresspay32
+			action
+				payment 480000
+			branch distresspaydone
+				"fake id: slaves" >= 0
+			label distresspay33
+			action
+				payment 495000
+			branch distresspaydone
+				"fake id: slaves" >= 0
+			label distresspay34
+			action
+				payment 510000
+			branch distresspaydone
+				"fake id: slaves" >= 0
+			label distresspay35
+			action
+				payment 525000
+			branch distresspaydone
+				"fake id: slaves" >= 0
+			label distresspay36
+			action
+				payment 540000
+			branch distresspaydone
+				"fake id: slaves" >= 0
+			label distresspay37
+			action
+				payment 555000
+			branch distresspaydone
+				"fake id: slaves" >= 0
+			label distresspay38
+			action
+				payment 570000
+			branch distresspaydone
+				"fake id: slaves" >= 0
+			label distresspay39
+			action
+				payment 585000
+			branch distresspaydone
+				"fake id: slaves" >= 0
+			label distresspay40
+			action
+				payment 600000
+			branch distresspaydone
+				"fake id: slaves" >= 0
+			label distresspay41
+			action
+				payment 615000
+			branch distresspaydone
+				"fake id: slaves" >= 0
+			label distresspay42
+			action
+				payment 630000
+			branch distresspaydone
+				"fake id: slaves" >= 0
+			label distresspay43
+			action
+				payment 645000
+			branch distresspaydone
+				"fake id: slaves" >= 0
+			label distresspay44
+			action
+				payment 660000
+			branch distresspaydone
+				"fake id: slaves" >= 0
+			label distresspay45
+			action
+				payment 675000
+			branch distresspaydone
+				"fake id: slaves" >= 0
+			label distresspay46
+			action
+				payment 690000
+			branch distresspaydone
+				"fake id: slaves" >= 0
+			label distresspay47
+			action
+				payment 705000
+			branch distresspaydone
+				"fake id: slaves" >= 0
+			label distresspay48
+			action
+				payment 720000
+			branch distresspaydone
+				"fake id: slaves" >= 0
+			label distresspay49
+			action
+				payment 735000
+			branch distresspaydone
+				"fake id: slaves" >= 0
+			label distresspay50
+			action
+				payment 750000
+			branch distresspaydone
+				"fake id: slaves" >= 0
+			label distresspay51
+			action
+				payment 765000
+			branch distresspaydone
+				"fake id: slaves" >= 0
+			label distresspay52
+			action
+				payment 780000
+			branch distresspaydone
+				"fake id: slaves" >= 0
+			label distresspay53
+			action
+				payment 795000
+			branch distresspaydone
+				"fake id: slaves" >= 0
+			label distresspay54
+			action
+				payment 810000
+			branch distresspaydone
+				"fake id: slaves" >= 0
+			label distresspay55
+			action
+				payment 825000
+			branch distresspaydone
+				"fake id: slaves" >= 0
+			label distresspay56
+			action
+				payment 840000
+			branch distresspaydone
+				"fake id: slaves" >= 0
+			label distresspay57
+			action
+				payment 855000
+			branch distresspaydone
+				"fake id: slaves" >= 0
+			label distresspay58
+			action
+				payment 870000
+			branch distresspaydone
+				"fake id: slaves" >= 0
+			label distresspay59
+			action
+				payment 885000
+			branch distresspaydone
+				"fake id: slaves" >= 0
+			label distresspay60
+			action
+				payment 900000
+			branch distresspaydone
+				"fake id: slaves" >= 0
+			label distresspay61
+			action
+				payment 915000
+			branch distresspaydone
+				"fake id: slaves" >= 0
+			label distresspay62
+			action
+				payment 930000
+			branch distresspaydone
+				"fake id: slaves" >= 0
+			label distresspay63
+			action
+				payment 945000
+			branch distresspaydone
+				"fake id: slaves" >= 0
+			label distresspay64
+			action
+				payment 960000
+			branch distresspaydone
+				"fake id: slaves" >= 0
+			label distresspay65
+			action
+				payment 975000
+			branch distresspaydone
+				"fake id: slaves" >= 0
+			label distresspay66
+			action
+				payment 990000
+			branch distresspaydone
+				"fake id: slaves" >= 0
+			label distresspay67
+			action
+				payment 1005000
+			branch distresspaydone
+				"fake id: slaves" >= 0
+			label distresspay68
+			action
+				payment 1020000
+			branch distresspaydone
+				"fake id: slaves" >= 0
+			label distresspay69
+			action
+				payment 1035000
+			branch distresspaydone
+				"fake id: slaves" >= 0
+			label distresspay70
+			action
+				payment 1050000
+			branch distresspaydone
+				"fake id: slaves" >= 0
+			label distresspay71
+			action
+				payment 1065000
+			branch distresspaydone
+				"fake id: slaves" >= 0
+			label distresspay72
+			action
+				payment 1080000
+			branch distresspaydone
+				"fake id: slaves" >= 0
+			label distresspay73
+			action
+				payment 1095000
+			branch distresspaydone
+				"fake id: slaves" >= 0
+			label distresspay74
+			action
+				payment 1110000
+			branch distresspaydone
+				"fake id: slaves" >= 0
+			label distresspay75
+			action
+				payment 1125000
+			branch distresspaydone
+				"fake id: slaves" >= 0
+			label distresspay76
+			action
+				payment 1140000
+			branch distresspaydone
+				"fake id: slaves" >= 0
+			label distresspay77
+			action
+				payment 1155000
+			branch distresspaydone
+				"fake id: slaves" >= 0
+			label distresspay78
+			action
+				payment 1170000
+			branch distresspaydone
+				"fake id: slaves" >= 0
+			label distresspay79
+			action
+				payment 1185000
+			branch distresspaydone
+				"fake id: slaves" >= 0
+			label distresspay80
+			action
+				payment 1200000
+			branch distresspaydone
+				"fake id: slaves" >= 0
+			label distresspaydone
+			action
+				"fake id: slaves" = 0
+				"salary: Slave labor" = 0
+				"fake id: slave tension" = 0
+				"fake id: slave band warned" = 0
+			`A dock broker takes them at distress prices — fifteen thousand a head, because desperation is a discount. They go down the ramp into other cells. The brig problem is solved. The other problem is the one you carry off the ship with you.`
+				accept
+	on accept
+		fail
+
+mission "Fake ID: Sell Captives"
+	name "Sell captives"
+	description "Pirate brokers buy prisoners outright — no families, no ransom notes, no pretending it was a rescue. The price is for the whole brig, not per head: 150,000 credits for one captive, 320,000 for two, 550,000 for three or four, and a flat 1,000,000 for five or more, however many more. Requires a Brig and captives in it. What happens to them after the ramp is not in the contract, which is rather the point."
+	job
+	repeat
+	source
+		government "Pirate" "Salieri Family"
+	to offer
+		( "outfit: Brig" + "outfit: Wachenstein Specimen Containment" ) >= 1
+		"fake id: captives" >= 1
+	on accept
+		conversation
+			branch captainonly
+				has "fake id: captain in brig"
+			branch many
+				"fake id: captives" >= 5
+			branch several
+				"fake id: captives" >= 3
+			branch pair
+				"fake id: captives" >= 2
+			action
+				payment 150000
+				"fake id: captives" = 0
+				"reputation: Pirate" += 5
+			`The broker inspects your prisoner the way men inspect livestock they intend to resell, pays 150,000 credits without haggling, and does not say where the transport is bound. Pirate standing improves; this is a reputation, of a kind. Your crew watches the ramp close. Nobody asks. That is the arrangement, and everyone aboard knows it now.`
+				accept
+			label pair
+			action
+				payment 320000
+				"fake id: captives" = 0
+				"reputation: Pirate" += 5
+			`Two prisoners, one payment of 320,000 credits, no paperwork that would survive daylight. The broker is pleased; bulk always pleases brokers, and pirate ports notice a captain who delivers. Your crew is quieter than usual at dinner. The money spends the same. It always does. That is the worst part of money.`
+				accept
+			label several
+			action
+				payment 550000
+				"fake id: captives" = 0
+				"reputation: Pirate" += 10
+			`The broker walks your brig like a man touring a property he is about to flip, and pays 550,000 credits for everyone in it — three captives or four, the price is the price. Somewhere down the line these people become labor, leverage, or worse. You tell yourself the line is long and you are only its first link. The crew hears you not saying it.`
+				accept
+			label many
+			action
+				payment 1000000
+				"fake id: captives" = 0
+				"reputation: Pirate" += 10
+				"reputation: Republic" -= 25
+			`Five or more prisoners is a cargo even pirate ports notice. The broker pays a flat 1,000,000 credits for the whole brig and moves fast, before questions acquire uniforms. Word travels anyway: Republic databases acquire a new line under your borrowed name and your standing there drops, pirate ports approve, and your crew acquires a new understanding of what kind of captain they chose.`
+				accept
+			label captainonly
+			`The broker takes one look at who is in your brig and laughs. "That officer in your brig is not cargo, Captain, and I am not buying a brig with him in it — too much story attached. Sell him properly first, or let him go. There is a separate market for him, and it pays considerably better."`
+				decline
+		fail
+
+mission "Fake ID: Sell The Captain"
+	name "Sell the captain"
+	description "The man in your brig commanded this frigate until the mutiny. Pirate brokers have a specific market for a captured Republic captain: his codes, his knowledge, his propaganda value, and the simple pleasure of owning him. 1,500,000 credits, a steep Republic standing loss, and pirate approval. Your crew mutinied against his orders. They did not mutiny to sell him. That distinction will be discussed. This offer is made once: decline it, and the sale is closed for good — though you may then release him instead. Handing him to the Republic instead — here or wherever he is held — counts double as a good deed, and deeds are counted: five of them, earned over time, and the Navy itself comes looking for you with undercover work, a cleared name, and a door back into uniform."
+	job
+	source
+		government "Pirate" "Salieri Family"
+	to offer
+		( "outfit: Brig" + "outfit: Wachenstein Specimen Containment" ) >= 1
+		has "fake id: captain in brig"
+		not "fake id: captain sale declined"
+	on accept
+		conversation
+			`He knows before you say it. Officers always know; it is the last skill the Navy teaches. "So," the captain says through the brig door, very quietly. "Not execution. Not a court. A sale." He straightens what is left of his uniform. "I gave an order my crew would not follow. Whatever you think of me, Captain—" the title lands like a slap "—I was never merchandise."`
+			choice
+				`(Sell him. 1,500,000 credits. He is not your problem anymore.)`
+					goto sell
+				`(Not like this. Close the brig door and walk away.)`
+					goto keep
+			label sell
+			action
+				payment 1500000
+				clear "fake id: captain in brig"
+				set "fake id: captain sold"
+				"fake id: captives" -= 1
+				"reputation: Republic" -= 50
+				"reputation: Pirate" += 25
+			`The brokers take him in restraints, politely, the way professionals handle valuable cargo. He does not look back. Your chief watches from the gantry until the transport lifts, then says, to no one in particular: "We said no to firing on people who weren't shooting back. Wonder what we just said yes to." Nobody answers her. The 1,500,000 credits answer for everyone, which is not the same thing — and neither does the Republic file that now has your name on it, or the pirate ports that will hear of this approvingly.`
+				accept
+			label keep
+			action
+				set "fake id: captain sale declined"
+			`You close the brig door. Behind it, after a moment, you hear him sit down — the sound of a man recalculating what kind of enemy he has. Your chief, passing with a manifest, says nothing at all, which from her is practically applause. The brokers will not make this offer again; that door is closed, and everyone aboard knows it. What remains is your decision alone: let him go, and that will be the end of it, or keep him prisoner and decide later.`
+			choice
+				`(Let him go now. Put him ashore and be done with him.)`
+					goto release
+				`(Keep him prisoner for now.)`
+					goto keepprisoner
+			label release
+			action
+				clear "fake id: captain in brig"
+				clear "fake id: captain sale declined"
+				set "fake id: captain released"
+				"fake id: captives" -= 1
+				"fake id: captives" >?= 0
+				"reputation: Republic" += 10
+			`He walks down the ramp slowly, a free man in a pirate port, which is its own kind of sentence. At the bottom he stops. "You stole my ship," he says. "You could have sold me. I will have to decide what to do with both of those facts." Then he is gone into the crowd, and the brig is empty, and whatever he tells the Republic, he will tell it as a man you let go. Word of mercy travels in its own way: somewhere in a Republic file, beside mutiny and theft, a smaller note now says the captain came home alive because you opened the door. It does not forgive the ship. It softens the name attached to taking her. Your chief watches him disappear. "Better," she says, and goes back to work.`
+				accept
+			label keepprisoner
+			`The captain stays your prisoner, and your problem, and — though nobody aboard would use the word — your responsibility. When you are ready to end it, you can release him at a pirate or family port. The brokers' money, though, is gone for good.`
+				accept
+		fail
+

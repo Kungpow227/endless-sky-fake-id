@@ -1,0 +1,931 @@
+# --- Identity jobs: work that finds the name you wear ---
+
+mission "Fake ID: Identity Work nobody 1"
+	name "No name on the manifest"
+	description "A shipper wants freight moved by a captain whose name appears on no document anywhere — and yours, famously, appears on almost none. The crates are unmarked. So are you. That is the whole qualification."
+	job
+	repeat
+	source
+		government "Pirate" "Neutral" "Independent" "Merchant"
+	destination
+		government "Republic" "Free Worlds" "Syndicate" "Merchant" "Militia" "Deep" "Pirate" "Neutral" "Independent"
+	to offer
+		has "fake id: dead man nobody"
+		"cargo space" >= 10
+	cargo "Unmarked Crates" 10
+	on complete
+		payment 120000
+		dialog `The receiver signs with an X. You counter-sign with nothing at all. Somewhere, a manifest has a blank where a legend should be, and the blank is the most honest signature you own.`
+
+mission "Fake ID: Identity Work nobody 2"
+	name "The invisible passenger"
+	description "Two travelers need a captain nobody can describe afterward. Not infamous, not famous — unwitnessed. Your face is a rumor and your name is a shrug, and for these two that is worth more than an escort fleet."
+	job
+	repeat
+	source
+		government "Pirate" "Neutral" "Independent" "Merchant"
+	destination
+		government "Republic" "Free Worlds" "Syndicate" "Merchant" "Militia" "Deep" "Pirate" "Neutral" "Independent"
+	to offer
+		has "fake id: dead man nobody"
+		"bunks" >= 3
+	passengers 2
+	on complete
+		payment 150000
+		dialog `They leave the way they came: unnoticed. At the dock one of them says, "We were never here." Neither were you. It is the only compliment your profession pays in full.`
+
+mission "Fake ID: Identity Work nobody 3"
+	name "A face nobody checks"
+	description "A fixer needs someone to walk into a bonded warehouse, present a dead man's face, and walk out with a released consignment. The clerks check faces against files. Yours matches a man who cannot be arrested, being deceased."
+	job
+	repeat
+	source
+		government "Pirate" "Neutral" "Independent" "Merchant"
+	destination
+		government "Republic" "Free Worlds" "Syndicate" "Merchant" "Militia" "Deep" "Pirate" "Neutral" "Independent"
+	to offer
+		has "fake id: dead man nobody"
+	on complete
+		payment 90000
+		dialog `The clerk stamps the release without looking up twice. Being nobody, it turns out, is a credential — the only one that never expires and never gets revoked.`
+
+mission "Fake ID: Identity Work wanted 1"
+	name "Decoy for a warrant"
+	description "A smuggler syndicate wants the warrant on your name used, not avoided: fly a loud, visible route and let every patrol in three systems chase the famous fugitive — while their real cargo moves quietly behind you."
+	job
+	repeat
+	source
+		government "Pirate" "Neutral" "Independent"
+	destination
+		government "Republic" "Free Worlds" "Syndicate" "Merchant" "Militia" "Deep" "Pirate" "Neutral" "Independent"
+	to offer
+		has "fake id: dead man wanted"
+	on complete
+		payment 200000
+		dialog `Three patrols chased you and none caught you, which the syndicate counts as advertising. The warrant grows by a paragraph. So does the legend. So, unrelatedly, does your price.`
+
+mission "Fake ID: Identity Work wanted 2"
+	name "Bounty-bait courier"
+	description "Carry a sealed evidence locker along the very routes the bounty hunters watch. The hunters will come — that is the point. The locker is bait, the route is a stage, and you are the most wanted performer alive."
+	job
+	repeat
+	source
+		government "Pirate" "Neutral" "Independent"
+	destination
+		government "Republic" "Free Worlds" "Syndicate" "Merchant" "Militia" "Deep" "Pirate" "Neutral" "Independent"
+	to offer
+		has "fake id: dead man wanted"
+		"cargo space" >= 5
+	cargo "Sealed Evidence" 5
+	on complete
+		payment 220000
+		dialog `Two hunters took the bait and found an empty locker and a note. The note is already a story in three ports. The man who wrote it, officially, is dead — which makes the story better.`
+
+mission "Fake ID: Identity Work wanted 3"
+	name "The dead man's alibi"
+	description "A lawyer needs her client seen traveling with a known fugitive — a dead one — so the prosecution's timeline collapses into farce. You are not transporting a passenger. You are transporting reasonable doubt."
+	job
+	repeat
+	source
+		government "Pirate" "Neutral" "Independent"
+	destination
+		government "Republic" "Free Worlds" "Syndicate" "Merchant" "Militia" "Deep" "Pirate" "Neutral" "Independent"
+	to offer
+		has "fake id: dead man wanted"
+		"bunks" >= 2
+	passengers 1
+	on complete
+		payment 180000
+		dialog `The client waves from your ramp in front of forty witnesses and one very confused prosecutor. Dead men make excellent alibis: they cannot be cross-examined, and neither, it turns out, can you.`
+
+mission "Fake ID: Identity Work runner 1"
+	name "Skip the payment run"
+	description "A fence needs bonded instruments moved before a Syndicate audit lands. The name on the audit is yours — the dead runner owed everyone — and nobody moves paper ahead of a collections team like a man the paper is hunting."
+	job
+	repeat
+	source
+		government "Syndicate" "Pirate" "Neutral" "Independent"
+	destination
+		government "Republic" "Free Worlds" "Syndicate" "Merchant" "Militia" "Deep" "Pirate" "Neutral" "Independent"
+	to offer
+		has "fake id: dead man runner"
+		"cargo space" >= 5
+	cargo "Bonded Instruments" 5
+	on complete
+		payment 170000
+		dialog `The instruments clear an hour before the auditors dock. The fence pays in full and in cash, the way people pay runners: quickly, and without asking where they are going next.`
+
+mission "Fake ID: Identity Work runner 2"
+	name "Two ports ahead"
+	description "A debt-collection team is working a list of the dead runner's old stops. A broker will pay you to visit three of them first and move what can be moved. You know the list by heart. You wrote half of it, in another life."
+	job
+	repeat
+	source
+		government "Syndicate" "Pirate" "Neutral" "Independent"
+	destination
+		government "Republic" "Free Worlds" "Syndicate" "Merchant" "Militia" "Deep" "Pirate" "Neutral" "Independent"
+	to offer
+		has "fake id: dead man runner"
+	on complete
+		payment 140000
+		dialog `By the time the collectors arrive, the cupboards are bare and the neighbors saw a ghost. Running, it turns out, is a skill that survives the runner.`
+
+mission "Fake ID: Identity Work runner 3"
+	name "The fence's percentage"
+	description "A fence is liquidating the dead runner's old stashes and wants them consolidated by the one captain every fence in the sector already trusts with hot goods: the runner himself, back from the dead and taking a percentage."
+	job
+	repeat
+	source
+		government "Syndicate" "Pirate" "Neutral" "Independent"
+	destination
+		government "Republic" "Free Worlds" "Syndicate" "Merchant" "Militia" "Deep" "Pirate" "Neutral" "Independent"
+	to offer
+		has "fake id: dead man runner"
+		"cargo space" >= 15
+	cargo "Recovered Goods" 15
+	on complete
+		payment 190000
+		dialog `Stash by stash, the runner's past becomes cargo and then credits. The fence's only complaint is that you knew where everything was. You let him wonder.`
+
+mission "Fake ID: Identity Work officer 1"
+	name "The disgraced patrol"
+	description "A militia squadron is short an officer and long on pirates. They will not ask why a dead disgraced officer is available, and you will not explain. Fly the patrol route in his name and let his training do the talking."
+	job
+	repeat
+	source
+		government "Militia" "Free Worlds" "Republic"
+	destination
+		government "Republic" "Free Worlds" "Syndicate" "Merchant" "Militia" "Deep" "Pirate" "Neutral" "Independent"
+	to offer
+		has "fake id: dead man officer"
+	on complete
+		payment 160000
+		dialog `The squadron commander shakes your hand like the disgrace was a rumor. Out here, results outrank records. The name you wear remembers how to be an officer, even if it is not allowed to be one anymore.`
+
+mission "Fake ID: Identity Work officer 2"
+	name "Escort the inquiry"
+	description "Three inquiry clerks are auditing militia corruption and need transport from an officer no faction owns. A dead, disgraced one will do nicely: he has nothing left to lose, which is the only incorruptible credential left."
+	job
+	repeat
+	source
+		government "Militia" "Free Worlds" "Republic"
+	destination
+		government "Republic" "Free Worlds" "Syndicate" "Merchant" "Militia" "Deep" "Pirate" "Neutral" "Independent"
+	to offer
+		has "fake id: dead man officer"
+		"bunks" >= 4
+	passengers 3
+	on complete
+		payment 180000
+		dialog `The clerks take their notes and their leave without a single bribe offered en route — a first, the senior clerk says, and looks at you the way people look at weather they cannot explain.`
+
+mission "Fake ID: Identity Work officer 3"
+	name "Colors, struck and flown"
+	description "A regiment is retiring the colors of a disbanded unit — the dead officer's unit. The effects need a captain who knows the drill for the last voyage. There is exactly one name on the list, and it is on a death certificate."
+	job
+	repeat
+	source
+		government "Militia" "Free Worlds" "Republic"
+	destination
+		government "Republic" "Free Worlds" "Syndicate" "Merchant" "Militia" "Deep" "Pirate" "Neutral" "Independent"
+	to offer
+		has "fake id: dead man officer"
+		"cargo space" >= 5
+	cargo "Regimental Effects" 5
+	on complete
+		payment 130000
+		dialog `The effects are received with full honors at the far end. Nobody asks the courier's name. Some courtesies survive even a court-martial, and the dead are owed more of them than the living.`
+
+mission "Fake ID: Identity Work heir 1"
+	name "The estate's errand"
+	description "The family lawyers need estate papers carried by the heir in person — the will's terms demand the heir's own hand on the seal at delivery. The heir is dead. The terms, inconveniently, did not cover that."
+	job
+	repeat
+	source
+		government "Republic" "Syndicate" "Merchant" "Free Worlds"
+	destination
+		government "Republic" "Free Worlds" "Syndicate" "Merchant" "Militia" "Deep" "Pirate" "Neutral" "Independent"
+	to offer
+		has "fake id: dead man heir"
+		"cargo space" >= 5
+	cargo "Family Papers" 5
+	on complete
+		payment 200000
+		dialog `The receiving lawyer examines the seal, the signature, and your face, in that order, and chooses the seal. Estates run on paper, and the paper, for once, is entirely in order.`
+
+mission "Fake ID: Identity Work heir 2"
+	name "A relative, conveniently alive"
+	description "Two elderly relatives are contesting the estate and want to meet the heir who supposedly died. The family will pay handsomely for you to be him at dinner: alive, charming, and legally impossible."
+	job
+	repeat
+	source
+		government "Republic" "Syndicate" "Merchant" "Free Worlds"
+	destination
+		government "Republic" "Free Worlds" "Syndicate" "Merchant" "Militia" "Deep" "Pirate" "Neutral" "Independent"
+	to offer
+		has "fake id: dead man heir"
+		"bunks" >= 3
+	passengers 2
+	on complete
+		payment 170000
+		dialog `Dinner goes beautifully. One aunt weeps, one uncle recalculates, and the contest quietly dies of confusion. You were, everyone agrees, exactly as they remembered him — which frightens the family more than the death did.`
+
+mission "Fake ID: Identity Work heir 3"
+	name "Sell the story, keep the name"
+	description "A publisher wants the heir's resurrection story — exclusive, serialized. The family wants it buried. Both are bidding, and only the heir can sell what only the heir knows. Being him is, for once, the asset instead of the liability."
+	job
+	repeat
+	source
+		government "Republic" "Syndicate" "Merchant" "Free Worlds"
+	destination
+		government "Republic" "Free Worlds" "Syndicate" "Merchant" "Militia" "Deep" "Pirate" "Neutral" "Independent"
+	to offer
+		has "fake id: dead man heir"
+	on complete
+		payment 150000
+		dialog `The publisher pays for an option and the family pays more for silence, and you keep the difference and the name. Inheritance law has no clause for this. You checked. He would have loved that.`
+
+mission "Fake ID: Identity Work defector 1"
+	name "The dead drop, revived"
+	description "An intelligence service needs a dead drop serviced by the defector who built the route — a man officially dead and therefore officially unwatchable. Some routes only exist in one memory, and the memory is wearing your face."
+	job
+	repeat
+	source
+		government "Free Worlds" "Republic" "Deep" "Neutral"
+	destination
+		government "Republic" "Free Worlds" "Syndicate" "Merchant" "Militia" "Deep" "Pirate" "Neutral" "Independent"
+	to offer
+		has "fake id: dead man defector"
+		"cargo space" >= 5
+	cargo "Sealed Dispatches" 5
+	on complete
+		payment 210000
+		dialog `The drop is exactly where the dead man left it, down to the chalk mark. Some things a service cannot buy: a route that exists in no file. It exists in you, which the service finds convenient and slightly unnerving.`
+
+mission "Fake ID: Identity Work defector 2"
+	name "Extract the asset"
+	description "A defector is coming out the way yours did, and the handlers want the pickup flown by the one captain who has done it from the other seat. The asset trusts a ghost story more than a promise, and yours is the ghost story."
+	job
+	repeat
+	source
+		government "Free Worlds" "Republic" "Deep" "Neutral"
+	destination
+		government "Republic" "Free Worlds" "Syndicate" "Merchant" "Militia" "Deep" "Pirate" "Neutral" "Independent"
+	to offer
+		has "fake id: dead man defector"
+		"bunks" >= 2
+	passengers 1
+	on complete
+		payment 240000
+		dialog `The asset boards shaking and sits down steady when they see your face — the face from the briefing photographs, the one that got out. "It can be done, then," they say. It can. You are the proof, flying.`
+
+mission "Fake ID: Identity Work defector 3"
+	name "Burn the old network"
+	description "The defector's old network is being rolled up, and a friendly service will pay the man who built half of it to warn the other half first. You are not betraying the network. You are the only warning it will ever believe."
+	job
+	repeat
+	source
+		government "Free Worlds" "Republic" "Deep" "Neutral"
+	destination
+		government "Republic" "Free Worlds" "Syndicate" "Merchant" "Militia" "Deep" "Pirate" "Neutral" "Independent"
+	to offer
+		has "fake id: dead man defector"
+	on complete
+		payment 160000
+		dialog `Three doors, three warnings, three people who live because a dead man knocked. The service pays without a receipt. Some debts are only payable to ghosts.`
+
+mission "Fake ID: Identity Work explorer 1"
+	name "Chart the gap"
+	description "A cartography consortium needs a survey flown through an uncharted gap, and the dead explorer's name still opens doors at every survey office in the sector — his charts are the ones everyone else is correcting."
+	job
+	repeat
+	source
+		government "Deep" "Merchant" "Free Worlds" "Neutral" "Independent"
+	destination
+		government "Republic" "Free Worlds" "Syndicate" "Merchant" "Militia" "Deep" "Pirate" "Neutral" "Independent"
+	to offer
+		has "fake id: dead man explorer"
+	on complete
+		payment 180000
+		dialog `Your survey comes back cleaner than the consortium's own teams manage, and the gap gets a name from his old list. The charts will outlive the man twice over now.`
+
+mission "Fake ID: Identity Work explorer 2"
+	name "Resupply the far station"
+	description "A far station the explorer founded needs resupply, and the charter specifies the founder's own ship class and flag. The station crew refuse delivery from anyone else. Sentiment, in the Deep, is a logistics requirement."
+	job
+	repeat
+	source
+		government "Deep" "Merchant" "Free Worlds" "Neutral" "Independent"
+	destination
+		government "Republic" "Free Worlds" "Syndicate" "Merchant" "Militia" "Deep" "Pirate" "Neutral" "Independent"
+	to offer
+		has "fake id: dead man explorer"
+		"cargo space" >= 20
+	cargo "Survey Supplies" 20
+	on complete
+		payment 200000
+		dialog `The station crew unload like it is a homecoming, because for the name you wear, it is. Someone has kept his mug on the shelf, washed. You do not ask whose job that is. Some questions the dead should not have to answer.`
+
+mission "Fake ID: Identity Work explorer 3"
+	name "The last expedition's passenger"
+	description "The explorer's old sponsor wants to fund one more expedition and insists on meeting the man himself to sign. He is dead. The sponsor is ninety and does not read obituaries. The money is real either way."
+	job
+	repeat
+	source
+		government "Deep" "Merchant" "Free Worlds" "Neutral" "Independent"
+	destination
+		government "Republic" "Free Worlds" "Syndicate" "Merchant" "Militia" "Deep" "Pirate" "Neutral" "Independent"
+	to offer
+		has "fake id: dead man explorer"
+		"bunks" >= 2
+	passengers 1
+	on complete
+		payment 190000
+		dialog `The sponsor signs with a hand like paper and tells stories about the dead man for an hour, to the dead man. You take the funding, the stories, and your leave. Some inheritances are not in the will.`
+
+mission "Fake ID: Identity Work bountyhunter 1"
+	name "The bounty only he can collect"
+	description "A bail consortium holds a bond that only the dead bounty hunter's license can close — the target will surrender to that name and no other, having negotiated it years ago. The name is the key. You are wearing it."
+	job
+	repeat
+	source
+		government "Pirate" "Syndicate" "Neutral" "Independent" "Free Worlds"
+	destination
+		government "Republic" "Free Worlds" "Syndicate" "Merchant" "Militia" "Deep" "Pirate" "Neutral" "Independent"
+	to offer
+		has "fake id: dead man bountyhunter"
+	on complete
+		payment 260000
+		dialog `The target surrenders to the legend exactly as agreed, reads the fine print of your face, and decides not to mention it. Professionals recognize professionals, even dead ones.`
+
+mission "Fake ID: Identity Work bountyhunter 2"
+	name "His unfinished list"
+	description "The dead hunter's effects — including his target list — need moving to the guild vault. Rivals would kill for the list. Several, historically, have. The guild trusts exactly one courier with it."
+	job
+	repeat
+	source
+		government "Pirate" "Syndicate" "Neutral" "Independent" "Free Worlds"
+	destination
+		government "Republic" "Free Worlds" "Syndicate" "Merchant" "Militia" "Deep" "Pirate" "Neutral" "Independent"
+	to offer
+		has "fake id: dead man bountyhunter"
+		"cargo space" >= 5
+	cargo "Hunter's Effects" 5
+	on complete
+		payment 170000
+		dialog `The effects reach the vault sealed. The guildmaster does not ask how a dead man delivered them. Guild discretion is total, which is fortunate, because so is yours.`
+
+mission "Fake ID: Identity Work bountyhunter 3"
+	name "Collect what's owed the dead"
+	description "A bondsman owes the dead hunter a fortune and will only pay the man himself, in person, having built the contract that way to avoid paying at all. He did not consider resurrection a payment method."
+	job
+	repeat
+	source
+		government "Pirate" "Syndicate" "Neutral" "Independent" "Free Worlds"
+	destination
+		government "Republic" "Free Worlds" "Syndicate" "Merchant" "Militia" "Deep" "Pirate" "Neutral" "Independent"
+	to offer
+		has "fake id: dead man bountyhunter"
+		"bunks" >= 2
+	passengers 1
+	on complete
+		payment 230000
+		dialog `The bondsman pays the way men pay ghosts: completely, promptly, and without making eye contact. The contract is honored. The precedent is not discussed. Neither is your pulse.`
+
+mission "Fake ID: Identity Work aristocrat 1"
+	name "The season's courier"
+	description "The season's gala circuit needs its consignment — jewels, vintages, and one scandalous portrait — moved by a captain whose name is on the guest list rather than the staff roster. The title you wear is the entire security plan."
+	job
+	repeat
+	source
+		government "Syndicate" "Republic" "Merchant"
+	destination
+		government "Republic" "Free Worlds" "Syndicate" "Merchant" "Militia" "Deep" "Pirate" "Neutral" "Independent"
+	to offer
+		has "fake id: dead man aristocrat"
+		"cargo space" >= 10
+	cargo "Gala Consignment" 10
+	on complete
+		payment 240000
+		dialog `The consignment arrives with the portrait's scandal intact and the vintages unopened. Three hostesses ask after the captain's health. He has never been better, you assure them. It is almost true.`
+
+mission "Fake ID: Identity Work aristocrat 2"
+	name "An escort of quality"
+	description "Two young persons of family need conveying to a matchmaking summit by a chaperone above reproach — a peer of the realm, impeccable, and preferably beyond scandal. The peer is dead, which the families count as beyond scandal's reach entirely."
+	job
+	repeat
+	source
+		government "Syndicate" "Republic" "Merchant"
+	destination
+		government "Republic" "Free Worlds" "Syndicate" "Merchant" "Militia" "Deep" "Pirate" "Neutral" "Independent"
+	to offer
+		has "fake id: dead man aristocrat"
+		"bunks" >= 3
+	passengers 2
+	on complete
+		payment 220000
+		dialog `Both young persons behave impeccably all the way, awed into virtue by chaperoning from beyond the grave. The families send thanks and a case of something old. Resurrection, you reflect, has social uses.`
+
+mission "Fake ID: Identity Work aristocrat 3"
+	name "The title, on loan"
+	description "A syndicate of insurers needs a titled name to open a vault ceremony — the charter requires a peer's presence, and the peerage is short one living member. Yours attends. The charter does not specify a pulse."
+	job
+	repeat
+	source
+		government "Syndicate" "Republic" "Merchant"
+	destination
+		government "Republic" "Free Worlds" "Syndicate" "Merchant" "Militia" "Deep" "Pirate" "Neutral" "Independent"
+	to offer
+		has "fake id: dead man aristocrat"
+	on complete
+		payment 200000
+		dialog `The vault opens, the insurers bow, and the ceremony closes without a single lawyer fainting. The title you wear earns its keep the way titles prefer: by standing still and being believed.`
+
+mission "Fake ID: Identity Work inventor 1"
+	name "Field-test the prototype"
+	description "A research consortium needs a prototype flown hard and reported on honestly, and the dead inventor's name still tops their reviewer list — his reviews were savage, brilliant, and never wrong. They want the ghost's opinion."
+	job
+	repeat
+	source
+		government "Deep" "Merchant" "Syndicate" "Free Worlds"
+	destination
+		government "Republic" "Free Worlds" "Syndicate" "Merchant" "Militia" "Deep" "Pirate" "Neutral" "Independent"
+	to offer
+		has "fake id: dead man inventor"
+		"cargo space" >= 10
+	cargo "Prototype Apparatus" 10
+	on complete
+		payment 210000
+		dialog `Your report is savage, brilliant, and — the consortium concedes through gritted teeth — not wrong. The review fee is paid to an estate that cannot cash it. You manage. The dead are resourceful about banking.`
+
+mission "Fake ID: Identity Work inventor 2"
+	name "Source the impossible part"
+	description "A laboratory needs a component that officially does not exist, sourced by the one inventor who officially built three. The dead are not bound by export controls, being beyond jurisdiction in every sense."
+	job
+	repeat
+	source
+		government "Deep" "Merchant" "Syndicate" "Free Worlds"
+	destination
+		government "Republic" "Free Worlds" "Syndicate" "Merchant" "Militia" "Deep" "Pirate" "Neutral" "Independent"
+	to offer
+		has "fake id: dead man inventor"
+	on complete
+		payment 180000
+		dialog `The part changes hands in a parking orbit, no questions surviving the exchange. The lab's grant report will credit a dead man. Peer review, like death, is greatly exaggerated as an obstacle.`
+
+mission "Fake ID: Identity Work inventor 3"
+	name "The patent's passenger"
+	description "A patent examiner must inspect the dead inventor's last workshop in person, and the estate's charter grants access only to the inventor himself. The examiner knows he is dead. The charter does not care. Neither, professionally, does she."
+	job
+	repeat
+	source
+		government "Deep" "Merchant" "Syndicate" "Free Worlds"
+	destination
+		government "Republic" "Free Worlds" "Syndicate" "Merchant" "Militia" "Deep" "Pirate" "Neutral" "Independent"
+	to offer
+		has "fake id: dead man inventor"
+		"bunks" >= 2
+	passengers 1
+	on complete
+		payment 190000
+		dialog `The examiner inspects, certifies, and files a report that describes the inventor as 'taciturn.' The patent issues. Somewhere, the Syndicate's lawyers feel a disturbance and cannot name it. You could. You charge extra for naming things.`
+
+mission "Fake ID: Identity Work hero 1"
+	name "The hero's escort"
+	description "A veterans' convoy needs an escort commander whose name steadies crews, and the hero's name is the steadiest in the Republic. Nobody checks a legend's pulse. They check his record, and the record is immaculate."
+	job
+	repeat
+	source
+		government "Republic" "Militia" "Free Worlds" "Merchant"
+	destination
+		government "Republic" "Free Worlds" "Syndicate" "Merchant" "Militia" "Deep" "Pirate" "Neutral" "Independent"
+	to offer
+		has "fake id: premium identity"
+		"fake id: pristine persona" == 1
+		"bunks" >= 4
+	passengers 3
+	on complete
+		payment 260000
+		dialog `The convoy arrives without a scratch and the crews drink to the hero's health in two ports. He would have wanted it that way, the forger assured you. It is the one assurance in the file you believe completely.`
+
+mission "Fake ID: Identity Work hero 2"
+	name "Carry the colors home"
+	description "A regiment's colors are coming home for a centenary, and protocol demands they travel under the hero's flag — the charter was written when he was alive and never amended. Protocol is a kind of immortality, administered by clerks."
+	job
+	repeat
+	source
+		government "Republic" "Militia" "Free Worlds" "Merchant"
+	destination
+		government "Republic" "Free Worlds" "Syndicate" "Merchant" "Militia" "Deep" "Pirate" "Neutral" "Independent"
+	to offer
+		has "fake id: premium identity"
+		"fake id: pristine persona" == 1
+		"cargo space" >= 5
+	cargo "Regimental Colors" 5
+	on complete
+		payment 220000
+		dialog `The colors are received by a full honor guard that salutes the ship, the flag, and the name, in ascending order of certainty. You return the salute from the ramp. Some performances are also respects.`
+
+mission "Fake ID: Identity Work hero 3"
+	name "The name on the recruiting poster"
+	description "Recruiting is down, and the Navy wants the hero to make an appearance tour — three ports, three ceremonies, one legend. The poster already exists. Only the man was missing, and the forger has solved that in his usual way."
+	job
+	repeat
+	source
+		government "Republic" "Militia" "Free Worlds" "Merchant"
+	destination
+		government "Republic" "Free Worlds" "Syndicate" "Merchant" "Militia" "Deep" "Pirate" "Neutral" "Independent"
+	to offer
+		has "fake id: premium identity"
+		"fake id: pristine persona" == 1
+	on complete
+		payment 200000
+		dialog `Three ceremonies, three crowds, one legend confirmed in person. Enlistments spike in all three ports. The Navy does not ask how. The Navy, you are learning, asks fewer questions than any organization in human space, provided the paperwork salutes.`
+
+mission "Fake ID: Identity Work pristocrat 1"
+	name "The peerless courier"
+	description "An heirloom consignment — jewels with biographies — needs a captain whose name insures itself. Underwriters compete to cover anything the aristocrat's name touches, which makes the name the cheapest security money cannot buy."
+	job
+	repeat
+	source
+		government "Syndicate" "Republic" "Merchant"
+	destination
+		government "Republic" "Free Worlds" "Syndicate" "Merchant" "Militia" "Deep" "Pirate" "Neutral" "Independent"
+	to offer
+		has "fake id: premium identity"
+		"fake id: pristine persona" == 2
+		"cargo space" >= 10
+	cargo "Heirloom Consignment" 10
+	on complete
+		payment 280000
+		dialog `The jewels arrive with their biographies unedited. The underwriters send a bonus and the consignee sends an invitation. The name you wear collects both, the way it collects everything: by existing, beautifully.`
+
+mission "Fake ID: Identity Work pristocrat 2"
+	name "Host, in absentia"
+	description "Two diplomats need neutral ground and a host above faction; the aristocrat's salon was that ground for thirty years, and his ship will serve. The host's death is treated by all parties as a scheduling detail."
+	job
+	repeat
+	source
+		government "Syndicate" "Republic" "Merchant"
+	destination
+		government "Republic" "Free Worlds" "Syndicate" "Merchant" "Militia" "Deep" "Pirate" "Neutral" "Independent"
+	to offer
+		has "fake id: premium identity"
+		"fake id: pristine persona" == 2
+		"bunks" >= 3
+	passengers 2
+	on complete
+		payment 240000
+		dialog `The talks succeed over the dead man's vintage, served by his crew, in his salon. Peace, it turns out, can be hosted posthumously. The diplomats toast the host. You accept on his behalf, gravely.`
+
+mission "Fake ID: Identity Work pristocrat 3"
+	name "The name opens the vault"
+	description "A bank's charter vault requires a founding family's name to open, and the family's last name is the one you wear. The bank knows. The bank also knows what a scandal would cost, and arithmetic beats genealogy at any board meeting."
+	job
+	repeat
+	source
+		government "Syndicate" "Republic" "Merchant"
+	destination
+		government "Republic" "Free Worlds" "Syndicate" "Merchant" "Militia" "Deep" "Pirate" "Neutral" "Independent"
+	to offer
+		has "fake id: premium identity"
+		"fake id: pristine persona" == 2
+	on complete
+		payment 230000
+		dialog `The vault opens to the name like it was grown there. The directors bow you out with the item and their silence, both fully insured. Some inheritances are just keys that fit everything.`
+
+mission "Fake ID: Identity Work pexplorer 1"
+	name "The expedition's return"
+	description "An expedition's samples need carrying home under the explorer's own flag — the charter funds the great name's ship specifically, and the samples are insured against every carrier except the legend himself."
+	job
+	repeat
+	source
+		government "Deep" "Free Worlds" "Merchant" "Neutral"
+	destination
+		government "Republic" "Free Worlds" "Syndicate" "Merchant" "Militia" "Deep" "Pirate" "Neutral" "Independent"
+	to offer
+		has "fake id: premium identity"
+		"fake id: pristine persona" == 3
+		"cargo space" >= 15
+	cargo "Expedition Samples" 15
+	on complete
+		payment 250000
+		dialog `The samples arrive to a dockside of students who grew up on the expedition logs. Someone asks for the great man's autograph. You sign the name the way the forger taught you: like you were born to it.`
+
+mission "Fake ID: Identity Work pexplorer 2"
+	name "Keynote, posthumous"
+	description "A geographical society's centenary keynote is contracted to the explorer in person — the contract predates the obituary and the society refuses, on principle, to update its paperwork. Principles are load-bearing in the Deep."
+	job
+	repeat
+	source
+		government "Deep" "Free Worlds" "Merchant" "Neutral"
+	destination
+		government "Republic" "Free Worlds" "Syndicate" "Merchant" "Militia" "Deep" "Pirate" "Neutral" "Independent"
+	to offer
+		has "fake id: premium identity"
+		"fake id: pristine persona" == 3
+		"bunks" >= 2
+	passengers 1
+	on complete
+		payment 210000
+		dialog `The keynote is delivered to a hall that rises when the name is announced. The society pays the full fee and books the next centenary. Optimism, in the Deep, is also load-bearing.`
+
+mission "Fake ID: Identity Work pexplorer 3"
+	name "Survey the legend's route"
+	description "A consortium wants the explorer's most famous route re-surveyed by the explorer — instruments have improved, but the route is his, and the data only means something flown by the name that made it."
+	job
+	repeat
+	source
+		government "Deep" "Free Worlds" "Merchant" "Neutral"
+	destination
+		government "Republic" "Free Worlds" "Syndicate" "Merchant" "Militia" "Deep" "Pirate" "Neutral" "Independent"
+	to offer
+		has "fake id: premium identity"
+		"fake id: pristine persona" == 3
+	on complete
+		payment 230000
+		dialog `The re-survey corrects two of his charts and confirms the rest, which the consortium calls a miracle of consistency. You know whose work you were checking. So, now, does everyone.`
+
+mission "Fake ID: Identity Work giver 1"
+	name "The clinic run"
+	description "A clinic that bears the philanthropist's name needs its resupply flown by the name itself — the endowment's terms fund the founder's ship for the run, a clause written in sentiment and enforced like law."
+	job
+	repeat
+	source
+		government "Merchant" "Free Worlds" "Republic" "Deep"
+	destination
+		government "Republic" "Free Worlds" "Syndicate" "Merchant" "Militia" "Deep" "Pirate" "Neutral" "Independent"
+	to offer
+		has "fake id: premium identity"
+		"fake id: pristine persona" == 4
+		"cargo space" >= 20
+	cargo "Medical Supplies" 20
+	on complete
+		payment 240000
+		dialog `The clinic unloads its own founder's cargo under its own founder's portrait. The staff stand a little straighter for it. Sentiment, properly endowed, outperforms most logistics firms.`
+
+mission "Fake ID: Identity Work giver 2"
+	name "Open the new wing"
+	description "A hospital wing bearing the name is opening, and the ribbon requires the name's own hand on the scissors. The foundation's charter is very old and very specific, and foundations outrank death in every jurisdiction that matters."
+	job
+	repeat
+	source
+		government "Merchant" "Free Worlds" "Republic" "Deep"
+	destination
+		government "Republic" "Free Worlds" "Syndicate" "Merchant" "Militia" "Deep" "Pirate" "Neutral" "Independent"
+	to offer
+		has "fake id: premium identity"
+		"fake id: pristine persona" == 4
+	on complete
+		payment 200000
+		dialog `The ribbon falls, the wing opens, and the foundation's lawyers photograph the hand, the scissors, and the name, in that order. The wing will save lives for decades. So, in a sense, has the name.`
+
+mission "Fake ID: Identity Work giver 3"
+	name "The endowment's inspector"
+	description "The endowment's inspector must tour three funded sites, and the charter gives the founder's ship right of first refusal for her transport. She has inspected the founder's generosity for years. Meeting him is above her pay grade and below her curiosity."
+	job
+	repeat
+	source
+		government "Merchant" "Free Worlds" "Republic" "Deep"
+	destination
+		government "Republic" "Free Worlds" "Syndicate" "Merchant" "Militia" "Deep" "Pirate" "Neutral" "Independent"
+	to offer
+		has "fake id: premium identity"
+		"fake id: pristine persona" == 4
+		"bunks" >= 2
+	passengers 1
+	on complete
+		payment 190000
+		dialog `The inspector tours, approves, and files a report describing the founder as 'reserved.' The sites keep their funding. Generosity, inspected by its own legend, passes every audit.`
+
+mission "Fake ID: Identity Work navycmdr 1"
+	name "The commander's patrol"
+	description "A sector command is short a patrol leader and the retired commander's name still carries a fleet's worth of authority. The assignment is unofficial, the pay is official, and the name does all the saluting."
+	job
+	repeat
+	source
+		government "Republic" "Militia"
+	destination
+		government "Republic" "Free Worlds" "Syndicate" "Merchant" "Militia" "Deep" "Pirate" "Neutral" "Independent"
+	to offer
+		has "fake id: premium identity"
+		"fake id: pristine persona" == 5
+	on complete
+		payment 250000
+		dialog `The patrol runs like a fleet exercise from the old man's own handbook, because it is. The sector commander sends thanks and no questions, in that order, which is the Navy's highest decoration.`
+
+mission "Fake ID: Identity Work navycmdr 2"
+	name "Carry the admiral's dispatches"
+	description "Sealed dispatches need a courier whose rank opens every hatch on the route. The commander's name outranks most doors and all doubts. It does not come with a license — it comes with something better: reflexes, in other officers."
+	job
+	repeat
+	source
+		government "Republic" "Militia"
+	destination
+		government "Republic" "Free Worlds" "Syndicate" "Merchant" "Militia" "Deep" "Pirate" "Neutral" "Independent"
+	to offer
+		has "fake id: premium identity"
+		"fake id: pristine persona" == 5
+		"cargo space" >= 5
+	cargo "Sealed Dispatches" 5
+	on complete
+		payment 230000
+		dialog `Every hatch opens before you reach it. Rank, you reflect, is a license other people issue continuously, in person, at attention. The dispatches arrive sealed. So does your secret.`
+
+mission "Fake ID: Identity Work navycmdr 3"
+	name "Inspect the squadron"
+	description "Two staff officers are conducting a readiness inspection and the commander's name is on the inspection charter — retired officers of his grade are recalled for exactly this. The charter is genuine. So, for these purposes, are you."
+	job
+	repeat
+	source
+		government "Republic" "Militia"
+	destination
+		government "Republic" "Free Worlds" "Syndicate" "Merchant" "Militia" "Deep" "Pirate" "Neutral" "Independent"
+	to offer
+		has "fake id: premium identity"
+		"fake id: pristine persona" == 5
+		"bunks" >= 3
+	passengers 2
+	on complete
+		payment 210000
+		dialog `The squadron passes with commendations and the staff officers salute the name off the dock. Readiness, it turns out, includes being ready to believe in legends.`
+
+mission "Fake ID: Identity Work militiacmdr 1"
+	name "The border muster"
+	description "A border muster needs a commander the militia crews will follow without a briefing, and the commander's name is the briefing. Pirates read the muster notice and reschedule their season. Reputation is a border wall that moves."
+	job
+	repeat
+	source
+		government "Militia" "Free Worlds" "Republic"
+	destination
+		government "Republic" "Free Worlds" "Syndicate" "Merchant" "Militia" "Deep" "Pirate" "Neutral" "Independent"
+	to offer
+		has "fake id: premium identity"
+		"fake id: pristine persona" == 6
+	on complete
+		payment 230000
+		dialog `The muster completes without a shot, which the militia counts as the commander's finest kind of victory: the kind attendance achieves. The name collects the pay and the credit, in that order of honesty.`
+
+mission "Fake ID: Identity Work militiacmdr 2"
+	name "Arms for the militia"
+	description "Militia arms need moving under a name no quartermaster argues with. The commander's requisition signature is accepted at every depot in the Worlds, a fact the forger verified before he priced the folder."
+	job
+	repeat
+	source
+		government "Militia" "Free Worlds" "Republic"
+	destination
+		government "Republic" "Free Worlds" "Syndicate" "Merchant" "Militia" "Deep" "Pirate" "Neutral" "Independent"
+	to offer
+		has "fake id: premium identity"
+		"fake id: pristine persona" == 6
+		"cargo space" >= 15
+	cargo "Militia Arms" 15
+	on complete
+		payment 240000
+		dialog `Three depots, three signatures, zero arguments. The arms arrive with the paperwork in better order than the militia usually manages. Some names are logistics.`
+
+mission "Fake ID: Identity Work militiacmdr 3"
+	name "The commander's passenger"
+	description "A militia negotiator needs transport under the commander's flag — talks go better when the other side has spent the voyage contemplating the flag's record. The passenger is diplomacy. The name is the argument."
+	job
+	repeat
+	source
+		government "Militia" "Free Worlds" "Republic"
+	destination
+		government "Republic" "Free Worlds" "Syndicate" "Merchant" "Militia" "Deep" "Pirate" "Neutral" "Independent"
+	to offer
+		has "fake id: premium identity"
+		"fake id: pristine persona" == 6
+		"bunks" >= 2
+	passengers 1
+	on complete
+		payment 200000
+		dialog `The talks conclude in a day. The negotiator credits the venue, the vintage, and the flag, in reverse order of truth. The name you wear says nothing, which is what flags are for.`
+
+mission "Fake ID: Identity Work magnate 1"
+	name "The fleet's priority"
+	description "The magnate's own fleet is committed elsewhere, and the priority freight goes to the name's personal hull at the name's personal rate — which the charter sets at whatever the name asks. Market power is just a reputation that invoices."
+	job
+	repeat
+	source
+		government "Merchant" "Syndicate" "Republic"
+	destination
+		government "Republic" "Free Worlds" "Syndicate" "Merchant" "Militia" "Deep" "Pirate" "Neutral" "Independent"
+	to offer
+		has "fake id: premium identity"
+		"fake id: pristine persona" == 7
+		"cargo space" >= 30
+	cargo "Priority Freight" 30
+	on complete
+		payment 300000
+		dialog `The freight arrives ahead of schedule and the charter pays the premium without blinking. Somewhere, accountants update a column headed with the name you wear. The column is very healthy.`
+
+mission "Fake ID: Identity Work magnate 2"
+	name "Chair the route conference"
+	description "Two route directors need conveying to a conference the magnate chairs by charter — the chairmanship is hereditary in the name, and the name, give or take one death, is present."
+	job
+	repeat
+	source
+		government "Merchant" "Syndicate" "Republic"
+	destination
+		government "Republic" "Free Worlds" "Syndicate" "Merchant" "Militia" "Deep" "Pirate" "Neutral" "Independent"
+	to offer
+		has "fake id: premium identity"
+		"fake id: pristine persona" == 7
+		"bunks" >= 3
+	passengers 2
+	on complete
+		payment 220000
+		dialog `The conference ratifies the routes, the rates, and the chairman, unanimously. Corporations, you reflect, are just families with better lawyers and the same relationship with death: they file it and move on.`
+
+mission "Fake ID: Identity Work magnate 3"
+	name "The name's own cargo"
+	description "A house consignment travels only under the house name — insurance, tradition, and three separate charters demand it. The fleet is full. The name is available. The charters do not specify the name's vital status, an oversight the forger priced carefully."
+	job
+	repeat
+	source
+		government "Merchant" "Syndicate" "Republic"
+	destination
+		government "Republic" "Free Worlds" "Syndicate" "Merchant" "Militia" "Deep" "Pirate" "Neutral" "Independent"
+	to offer
+		has "fake id: premium identity"
+		"fake id: pristine persona" == 7
+		"cargo space" >= 20
+	cargo "House Consignment" 20
+	on complete
+		payment 260000
+		dialog `The consignment docks under the house flag to a salute from the house crews. Tradition is honored, insurance is satisfied, and the charters are quietly amended — for next time. There is always a next time. That is the business model.`
+
+mission "Fake ID: Identity Work surgeon 1"
+	name "The emergency run"
+	description "An outbreak station needs surgical supplies flown by the one name every port authority waves through: the surgeon's. Customs holds everyone. They hold him for exactly as long as it takes to thank him."
+	job
+	repeat
+	source
+		government "Republic" "Free Worlds" "Merchant" "Deep" "Pirate"
+	destination
+		government "Republic" "Free Worlds" "Syndicate" "Merchant" "Militia" "Deep" "Pirate" "Neutral" "Independent"
+	to offer
+		has "fake id: premium identity"
+		"fake id: pristine persona" == 8
+		"cargo space" >= 10
+	cargo "Surgical Supplies" 10
+	on complete
+		payment 250000
+		dialog `The supplies arrive inside the window the station's own doctors called impossible. The name on your papers has now saved lives on a world it never visited. Reputation, dosed correctly, is a medicine too.`
+
+mission "Fake ID: Identity Work surgeon 2"
+	name "The house call"
+	description "A wealthy patient will be treated by no one but the surgeon himself, and the surgeon's ship is the consultation. The patient's family pays for the name, the hands, and the discretion, in descending order of what they can verify."
+	job
+	repeat
+	source
+		government "Republic" "Free Worlds" "Merchant" "Deep" "Pirate"
+	destination
+		government "Republic" "Free Worlds" "Syndicate" "Merchant" "Militia" "Deep" "Pirate" "Neutral" "Independent"
+	to offer
+		has "fake id: premium identity"
+		"fake id: pristine persona" == 8
+		"bunks" >= 2
+	passengers 1
+	on complete
+		payment 230000
+		dialog `The consultation concludes with the patient resting and the family converted into donors. You performed the name flawlessly, which in medicine — as the real surgeon always said — is where recovery starts.`
+
+mission "Fake ID: Identity Work surgeon 3"
+	name "Carry the vaccine"
+	description "A vaccine cold chain needs a carrier no inspector delays and no pirate boards: the surgeon's name flies a flag even pirates honor, because half of them owe it their hands. Gratitude is the only escort that never sleeps."
+	job
+	repeat
+	source
+		government "Republic" "Free Worlds" "Merchant" "Deep" "Pirate"
+	destination
+		government "Republic" "Free Worlds" "Syndicate" "Merchant" "Militia" "Deep" "Pirate" "Neutral" "Independent"
+	to offer
+		has "fake id: premium identity"
+		"fake id: pristine persona" == 8
+		"cargo space" >= 15
+	cargo "Vaccine Cold Chain" 15
+	on complete
+		payment 270000
+		dialog `The cold chain arrives unbroken and unboarded, past three pirate patrols that tipped their running lights. The name you wear collects debts you never lent on. That, the forger says, is what premium means.`
+
+mission "Fake ID: Identity Work gunther 1"
+	name "Specimen-grade freight"
+	description "A xenobiology institute needs a specimen moved in containment rated for things with opinions, and the dead inventor's name is the only one their insurers accept for the contract — his containment designs are the standard everyone else licenses."
+	job
+	repeat
+	source
+		government "Deep" "Merchant" "Syndicate"
+	destination
+		government "Republic" "Free Worlds" "Syndicate" "Merchant" "Militia" "Deep" "Pirate" "Neutral" "Independent"
+	to offer
+		has "fake id: dead man inventor"
+		"fake id: dead man name" == 361
+		"cargo space" >= 10
+	cargo "Laboratory Specimen" 10
+	on complete
+		payment 230000
+		dialog `The specimen arrives calm, the containment unmarked, the insurers delighted. The institute's director asks if the great man ever really died. You tell her the paperwork says so, and paperwork, as he always said, is merely a hypothesis with a stamp.`
+
+# --- end identity jobs ---

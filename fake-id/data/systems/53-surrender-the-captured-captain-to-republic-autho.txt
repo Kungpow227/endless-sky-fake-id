@@ -1,0 +1,40 @@
+# Surrender the captured captain to Republic authorities through an
+# intermediary at a neutral port: Republic +15, Pirate -10, deed +1.
+# Distinct from release (+10, pirate port) and sale (1.5M, Rep -50).
+mission "Fake ID: Hand The Captain Over"
+	name "Hand the captain over"
+	description "A Republic intermediary works out of this port, quietly, the way the Republic does everything it cannot be seen doing. He will take the captain in your brig off your hands and deliver him to Republic authorities alive, in uniform, with a story about a mutineer who handed him over instead of selling him. No payment. Your Republic standing improves more than mercy alone would earn; the pirates will hear you gave the Republic its captain back, and price that accordingly."
+	job
+	repeat
+	source
+		government "Republic" "Pirate" "Freehold" "Salieri Family"
+	to offer
+		has "fake id: captain in brig"
+		not "fake id: captain sold"
+		not "fake id: captain released"
+		not "fake id: captain surrendered"
+	on accept
+		conversation
+			`He is standing when the brig door opens, uniform straightened as best a prisoner can manage. "The brokers," he says. It is not quite a question. "No," you say. "The Republic. An intermediary ashore will take you home." He studies you for a long moment. "You stole my ship," he says. "You could have sold me. Now you are handing me back like a library book." A pause. "I will have to decide what to do with all three of those facts."`
+			choice
+				`(Hand him over. Alive, in uniform, to his own people.)`
+					goto surrender
+				`(Not yet. Close the door.)`
+					goto keep
+			label surrender
+			action
+				clear "fake id: captain in brig"
+				clear "fake id: captain sale declined"
+				set "fake id: captain surrendered"
+				"fake id: captives" -= 1
+				"fake id: captives" >?= 0
+				"fake id: good deeds" += 2
+				"reputation: Republic" += 15
+				"reputation: Pirate" -= 10
+			`The intermediary does not shake your hand; intermediaries never do. The captain walks down the ramp between two men who are not quite escorts, stops at the bottom, and looks back at his ship — your ship — one last time. "Whatever they write about you," he says, "they will have to write this too." Then he is gone, home to a Republic that will debrief him for a month. Word travels in both directions: in a Republic file, beside mutiny and theft, a note now says the captain came home alive because you handed him over. In pirate ports, the note says something shorter.`
+				accept
+			label keep
+			`You close the brig door. Behind it, after a moment, you hear him sit down — a man recalculating, again, what kind of enemy he has. The intermediary ashore will keep. So will the captain. Neither of them is getting any younger.`
+				accept
+		fail
+

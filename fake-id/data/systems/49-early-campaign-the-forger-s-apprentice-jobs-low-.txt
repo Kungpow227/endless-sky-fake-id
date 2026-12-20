@@ -1,0 +1,3103 @@
+# Early campaign: the forger's apprentice jobs (low-credit friendly)
+mission "Fake ID: Early The Forger Notices You"
+	landing
+	invisible
+	source
+		government "Pirate"
+	to offer
+		not "fake id: early campaign started"
+		credits < 2000000
+	on offer
+		conversation
+			`The man at the end of the bar has been watching you count your credits twice. "New pilot," he says. "Not rich, by the look of it. I print names for a living. Sometimes I need a courier who does not ask what is in the envelope." He slides a card across. "Work for me — pirate ports, quiet cargo, real pay — and when you need to disappear someday, you will know a man."`
+				accept
+		set "fake id: early campaign started"
+		fail
+
+mission "Fake ID: Early Blank Paper"
+	name "Carry blank paper"
+	description "The forger needs blank registry stock moved to <destination>. The stock is watermarked for a registry that burned down in '09. Nobody checks watermarks on dead offices. It is only paper — paper that becomes people, but paper. Pays 60,000 credits, no questions either direction."
+	job
+	repeat
+	source
+		government "Pirate"
+	destination
+		government "Pirate" "Neutral" "Independent"
+		distance 2 6
+	to offer
+		"cargo space" >= 5
+		not "fake id: operation sold"
+		not "fake id: operation destroyed"
+		has "fake id: early campaign started"
+		credits < 2000000
+	cargo "blank registry stock" 5
+	on complete
+		payment 60000
+		"fake id: early jobs done" += 1
+
+mission "Fake ID: Early A Name For A Stranger"
+	name "A name for a stranger"
+	description "Someone on <destination> needs to stop existing by morning. Carry their new papers. Do not learn their old name. Pays 90,000 credits."
+	job
+	repeat
+	source
+		government "Pirate"
+	destination
+		government "Republic" "Free Worlds" "Syndicate" "Neutral"
+		distance 3 8
+	to offer
+		"cargo space" >= 1
+		not "fake id: operation sold"
+		not "fake id: operation destroyed"
+		has "fake id: early campaign started"
+		"fake id: early jobs done" >= 1
+	cargo "sealed identity papers" 1
+	on complete
+		payment 90000
+		"fake id: early jobs done" += 1
+
+mission "Fake ID: Early The Clerk"
+	name "The clerk"
+	description "A registry clerk on <destination> has been asking questions about the forger's paper. Deliver a sealed envelope — money, leverage, and a copy of the clerk's own file, in that order — that makes the questions stop. Nobody gets hurt; somebody gets paid. Pays 120,000 credits, and earns the forger's trust."
+	job
+	source
+		government "Pirate"
+	destination
+		government "Republic" "Syndicate"
+		distance 3 8
+	to offer
+		"cargo space" >= 1
+		not "fake id: operation sold"
+		not "fake id: operation destroyed"
+		has "fake id: early campaign started"
+		"fake id: early jobs done" >= 3
+	cargo "sealed envelope" 1
+	on complete
+		payment 120000
+		"fake id: early jobs done" += 1
+		set "fake id: forger trusts you"
+
+mission "Fake ID: Early First Papers Discount"
+	name "Your first papers, at cost"
+	description "The forger owes you. One set of first papers, at cost: 250,000 credits instead of the usual million at a pirate outfitter. They are cut for your face, which makes them useless to anyone else — no wholesale buyer will take papers with your measurements in them. The papers do nothing in your hold — when the day comes, take them to a forger on a pirate world and burn your old name for a clean slate. An identity in your pocket is insurance you hope never to use."
+	job
+	source
+		government "Pirate"
+	to offer
+		not "fake id: operation sold"
+		not "fake id: operation destroyed"
+		has "fake id: forger trusts you"
+		credits >= 250000
+	to complete
+		credits >= 250000
+	on complete
+		payment -250000
+		outfit "First Papers" 1
+		dialog `The forger slides the folder across without ceremony. "Cut for your face. Useless to anyone else, which is the closest thing to honesty this business has." Two hundred and fifty thousand credits, and a second name in your pocket.`
+
+conversation "dead man walking intro"
+	`The warrant has your name spelled correctly. Somehow, that's the part that bothers you most.`
+	`	Your photograph is already circulating through Republic security networks. Your accounts have been frozen, your pilot's license revoked, and every Republic port has effectively become a dead end. The people who hired you to fly that cargo have stopped answering your messages. You suspect they've either disappeared themselves or decided you're considerably easier to sacrifice than to protect.`
+	`	There is nowhere left to run under your own name.`
+	`	You sit across from someone who deals in identities that officially belong to people who are no longer alive. On the table between you lies a thin folder containing another person's life: identification papers, registration documents, ownership records, and a collection of outstanding obligations that someone will eventually expect you to honor.`
+	`	Among them is a debt owed to Mr. Salieri.`
+	`	You turn the first page.`
+	`	Your old life is over. The question now is whether the new one will kill you any slower.`
+	`The forger's office is behind a laundry that has not washed anything in years. Inside it smells of hot paper and ozone. Before he shows you anything, he looks at your face the way a tailor looks at shoulders. "One question first, and I only ask it once. What kind of name fits the face? The papers have to survive a dock officer looking at you, and I stock lives of every kind."`
+	choice
+		`(A man's name.)`
+			goto dmwprefman
+		`(A woman's name.)`
+			goto dmwprefwoman
+		`(Doesn't matter. Any name that fits through doors.)`
+			goto dmwprefany
+	label dmwprefman
+	action
+		"fake id: name preference" = 1
+	`He writes it in the margin of his stock book. "A man's name. Noted — I will not ask again. If you ever want it changed, your ledger page is where we change it."`
+		goto dmwfolders
+	label dmwprefwoman
+	action
+		"fake id: name preference" = 2
+	`He writes it in the margin of his stock book. "A woman's name. Noted — I will not ask again. If you ever want it changed, your ledger page is where we change it."`
+		goto dmwfolders
+	label dmwprefany
+	action
+		"fake id: name preference" = 3
+	`He writes it in the margin of his stock book. "Any name. The whole shelf is in play. Noted — I will not ask again. If you ever want it changed, your ledger page is where we change it."`
+		goto dmwfolders
+	label dmwfolders
+	`Three sets of documents lie on the desk in a neat row, each with a photograph that is not yours and a name that is about to be.`
+	`	"You understand what you are buying," the forger says. It is not a question. "Not freedom. Freedom is a word for people with no past. You are buying a past that fits through doors yours does not. The person who owned it is dead. What they owed, who they knew, who is looking for them — all of that transfers. That is the product."`
+	`	He taps the first set. "A tramp freighter captain for thirty years, which is another way of saying they were never anywhere long enough to matter. Small debts, smaller ambitions, a reputation for showing up when they said they would — rarer than you would think, and the Syndicate remembers it. The Republic barely knew them. They died the way they lived: quietly, in a port where nobody asked their name." The second: "A smuggler. Republic warrants, Militia alerts, and a list of pirate captains who would buy them a drink and dig them a grave in the same evening, depending on which story they heard last. They ran guns, medicine, and once — the story goes — an entire wedding party out of a war zone. Everyone who mattered owed them or wanted them. Sometimes both." The third: "They flew Syndicate routes for twelve years and never lost a cargo, which made them valuable, right up until they started skimming to buy a future the Syndicate had not approved. The merchants they delivered for still toast that name in ports you will be welcome in. The Syndicate still wants that name erased. And the bank — the bank always wants its money."`
+	`	"Choose," he says, "and then we will talk about what it costs a person to stop existing."`
+	choice
+		`(The nobody. A quiet name, a small life, room to grow.)`
+			goto nobody
+		`(The wanted name. Its enemies are armed; so are its friends. A 300,000-credit stash comes with it.)`
+			goto wanted
+		`(The runner. Merchant goodwill, Syndicate hatred, and a 500,000-credit bank lien the collectors will come for.)`
+			goto runner
+	label nobody
+	action
+		set "fake id: dead man nobody"
+		"reputation: Syndicate" = 25
+		"reputation: Pirate" = 25
+	`	"A coward's choice," the forger says, without judgment. "Cowards live longest. It is practically the whole secret." He feeds your old identification into a machine that makes a sound like a throat clearing, and hands you the new papers still warm from the press.`
+		goto drawname
+	label wanted
+	action
+		clear "fake id: dead man nobody"
+		set "fake id: dead man wanted"
+		"reputation: Republic" = -40
+		"reputation: Free Worlds" = 0
+		"reputation: Syndicate" = 50
+		"reputation: Militia" = 0
+		"reputation: Pirate" = 75
+		payment 300000
+	`	The forger raises an eyebrow. "Ambitious. Or desperate. In my experience they photograph the same." He feeds your old identification into a machine that makes a sound like a throat clearing, and hands you the wanted name's papers still warm from the press. Somewhere, a list with that face on it now has your face on it.`
+		goto drawname
+	label runner
+	action
+		clear "fake id: dead man nobody"
+		set "fake id: dead man runner"
+		"reputation: Syndicate" = -60
+		"reputation: Merchant" = 100
+		"reputation: Militia" = 0
+		"reputation: Deep" = 25
+		"reputation: Pirate" = 50
+	`	"The runner," the forger says. "You will eat well in merchant ports and sleep badly everywhere else." He feeds your old identification into a machine that makes a sound like a throat clearing, and hands you the runner's papers still warm from the press. The bank lien — five hundred thousand, he mentions almost as an afterthought — transfers with the name. Nobody collects it today. That is not the same as nobody collecting it.`
+		goto drawname
+	label drawname
+	action
+		clear "fake id: widow met"
+	branch drawnamenobody
+		has "fake id: dead man nobody"
+	branch drawnamewanted
+		has "fake id: dead man wanted"
+	branch drawnamerunner
+		has "fake id: dead man runner"
+	`The forger opens the folder.`
+		goto drawbio
+	label drawnamenobody
+	branch drawnamenobodyman
+		"fake id: name preference" == 1
+	branch drawnamenobodywoman
+		"fake id: name preference" == 2
+	label drawnamenobodyany
+	branch drawnnobody1
+		random < 2
+		not "fake id: dead man used 1"
+	branch drawnnobody2
+		random < 3
+		not "fake id: dead man used 2"
+	branch drawnnobody3
+		random < 3
+		not "fake id: dead man used 3"
+	branch drawnnobody4
+		random < 3
+		not "fake id: dead man used 4"
+	branch drawnnobody5
+		random < 3
+		not "fake id: dead man used 5"
+	branch drawnnobody6
+		random < 3
+		not "fake id: dead man used 6"
+	branch drawnnobody7
+		random < 3
+		not "fake id: dead man used 7"
+	branch drawnnobody8
+		random < 3
+		not "fake id: dead man used 8"
+	branch drawnnobody9
+		random < 3
+		not "fake id: dead man used 9"
+	branch drawnnobody10
+		random < 3
+		not "fake id: dead man used 10"
+	branch drawnnobody11
+		random < 3
+		not "fake id: dead man used 11"
+	branch drawnnobody12
+		random < 3
+		not "fake id: dead man used 12"
+	branch drawnnobody13
+		random < 4
+		not "fake id: dead man used 13"
+	branch drawnnobody14
+		random < 4
+		not "fake id: dead man used 14"
+	branch drawnnobody15
+		random < 4
+		not "fake id: dead man used 15"
+	branch drawnnobody16
+		random < 4
+		not "fake id: dead man used 16"
+	branch drawnnobody17
+		random < 4
+		not "fake id: dead man used 17"
+	branch drawnnobody18
+		random < 4
+		not "fake id: dead man used 18"
+	branch drawnnobody19
+		random < 5
+		not "fake id: dead man used 19"
+	branch drawnnobody20
+		random < 5
+		not "fake id: dead man used 20"
+	branch drawnnobody21
+		random < 5
+		not "fake id: dead man used 21"
+	branch drawnnobody22
+		random < 5
+		not "fake id: dead man used 22"
+	branch drawnnobody23
+		random < 6
+		not "fake id: dead man used 23"
+	branch drawnnobody24
+		random < 6
+		not "fake id: dead man used 24"
+	branch drawnnobody25
+		random < 6
+		not "fake id: dead man used 25"
+	branch drawnnobody26
+		random < 7
+		not "fake id: dead man used 26"
+	branch drawnnobody27
+		random < 7
+		not "fake id: dead man used 27"
+	branch drawnnobody28
+		random < 8
+		not "fake id: dead man used 28"
+	branch drawnnobody29
+		random < 8
+		not "fake id: dead man used 29"
+	branch drawnnobody30
+		random < 9
+		not "fake id: dead man used 30"
+	branch drawnnobody31
+		random < 10
+		not "fake id: dead man used 31"
+	branch drawnnobody32
+		random < 11
+		not "fake id: dead man used 32"
+	branch drawnnobody33
+		random < 12
+		not "fake id: dead man used 33"
+	branch drawnnobody34
+		random < 14
+		not "fake id: dead man used 34"
+	branch drawnnobody35
+		random < 17
+		not "fake id: dead man used 35"
+	branch drawnnobody36
+		random < 20
+		not "fake id: dead man used 36"
+	branch drawnnobody37
+		random < 25
+		not "fake id: dead man used 37"
+	branch drawnnobody38
+		random < 33
+		not "fake id: dead man used 38"
+	branch drawnnobody39
+		random < 50
+		not "fake id: dead man used 39"
+	branch drawnnobody40
+		random < 100
+		not "fake id: dead man used 40"
+	branch drawnnobody1
+		not "fake id: dead man used 1"
+	branch drawnnobody2
+		not "fake id: dead man used 2"
+	branch drawnnobody3
+		not "fake id: dead man used 3"
+	branch drawnnobody4
+		not "fake id: dead man used 4"
+	branch drawnnobody5
+		not "fake id: dead man used 5"
+	branch drawnnobody6
+		not "fake id: dead man used 6"
+	branch drawnnobody7
+		not "fake id: dead man used 7"
+	branch drawnnobody8
+		not "fake id: dead man used 8"
+	branch drawnnobody9
+		not "fake id: dead man used 9"
+	branch drawnnobody10
+		not "fake id: dead man used 10"
+	branch drawnnobody11
+		not "fake id: dead man used 11"
+	branch drawnnobody12
+		not "fake id: dead man used 12"
+	branch drawnnobody13
+		not "fake id: dead man used 13"
+	branch drawnnobody14
+		not "fake id: dead man used 14"
+	branch drawnnobody15
+		not "fake id: dead man used 15"
+	branch drawnnobody16
+		not "fake id: dead man used 16"
+	branch drawnnobody17
+		not "fake id: dead man used 17"
+	branch drawnnobody18
+		not "fake id: dead man used 18"
+	branch drawnnobody19
+		not "fake id: dead man used 19"
+	branch drawnnobody20
+		not "fake id: dead man used 20"
+	branch drawnnobody21
+		not "fake id: dead man used 21"
+	branch drawnnobody22
+		not "fake id: dead man used 22"
+	branch drawnnobody23
+		not "fake id: dead man used 23"
+	branch drawnnobody24
+		not "fake id: dead man used 24"
+	branch drawnnobody25
+		not "fake id: dead man used 25"
+	branch drawnnobody26
+		not "fake id: dead man used 26"
+	branch drawnnobody27
+		not "fake id: dead man used 27"
+	branch drawnnobody28
+		not "fake id: dead man used 28"
+	branch drawnnobody29
+		not "fake id: dead man used 29"
+	branch drawnnobody30
+		not "fake id: dead man used 30"
+	branch drawnnobody31
+		not "fake id: dead man used 31"
+	branch drawnnobody32
+		not "fake id: dead man used 32"
+	branch drawnnobody33
+		not "fake id: dead man used 33"
+	branch drawnnobody34
+		not "fake id: dead man used 34"
+	branch drawnnobody35
+		not "fake id: dead man used 35"
+	branch drawnnobody36
+		not "fake id: dead man used 36"
+	branch drawnnobody37
+		not "fake id: dead man used 37"
+	branch drawnnobody38
+		not "fake id: dead man used 38"
+	branch drawnnobody39
+		not "fake id: dead man used 39"
+	branch drawnnobody40
+		not "fake id: dead man used 40"
+	action
+		clear "fake id: dead man used 1"
+		clear "fake id: dead man used 2"
+		clear "fake id: dead man used 3"
+		clear "fake id: dead man used 4"
+		clear "fake id: dead man used 5"
+		clear "fake id: dead man used 6"
+		clear "fake id: dead man used 7"
+		clear "fake id: dead man used 8"
+		clear "fake id: dead man used 9"
+		clear "fake id: dead man used 10"
+		clear "fake id: dead man used 11"
+		clear "fake id: dead man used 12"
+		clear "fake id: dead man used 13"
+		clear "fake id: dead man used 14"
+		clear "fake id: dead man used 15"
+		clear "fake id: dead man used 16"
+		clear "fake id: dead man used 17"
+		clear "fake id: dead man used 18"
+		clear "fake id: dead man used 19"
+		clear "fake id: dead man used 20"
+		clear "fake id: dead man used 21"
+		clear "fake id: dead man used 22"
+		clear "fake id: dead man used 23"
+		clear "fake id: dead man used 24"
+		clear "fake id: dead man used 25"
+		clear "fake id: dead man used 26"
+		clear "fake id: dead man used 27"
+		clear "fake id: dead man used 28"
+		clear "fake id: dead man used 29"
+		clear "fake id: dead man used 30"
+		clear "fake id: dead man used 31"
+		clear "fake id: dead man used 32"
+		clear "fake id: dead man used 33"
+		clear "fake id: dead man used 34"
+		clear "fake id: dead man used 35"
+		clear "fake id: dead man used 36"
+		clear "fake id: dead man used 37"
+		clear "fake id: dead man used 38"
+		clear "fake id: dead man used 39"
+		clear "fake id: dead man used 40"
+	`The forger frowns at his stock book. "Every name of their kind has been worn once in your hearing. The stock turns over, then. Same kind of person, fresh paper."`
+		goto drawnamenobodyany
+	label drawnamenobodyman
+	branch drawnnobody1
+		random < 5
+		not "fake id: dead man used 1"
+	branch drawnnobody2
+		random < 5
+		not "fake id: dead man used 2"
+	branch drawnnobody3
+		random < 6
+		not "fake id: dead man used 3"
+	branch drawnnobody4
+		random < 6
+		not "fake id: dead man used 4"
+	branch drawnnobody5
+		random < 6
+		not "fake id: dead man used 5"
+	branch drawnnobody8
+		random < 7
+		not "fake id: dead man used 8"
+	branch drawnnobody10
+		random < 7
+		not "fake id: dead man used 10"
+	branch drawnnobody12
+		random < 8
+		not "fake id: dead man used 12"
+	branch drawnnobody13
+		random < 8
+		not "fake id: dead man used 13"
+	branch drawnnobody14
+		random < 9
+		not "fake id: dead man used 14"
+	branch drawnnobody17
+		random < 10
+		not "fake id: dead man used 17"
+	branch drawnnobody19
+		random < 11
+		not "fake id: dead man used 19"
+	branch drawnnobody20
+		random < 12
+		not "fake id: dead man used 20"
+	branch drawnnobody22
+		random < 14
+		not "fake id: dead man used 22"
+	branch drawnnobody28
+		random < 17
+		not "fake id: dead man used 28"
+	branch drawnnobody30
+		random < 20
+		not "fake id: dead man used 30"
+	branch drawnnobody34
+		random < 25
+		not "fake id: dead man used 34"
+	branch drawnnobody36
+		random < 33
+		not "fake id: dead man used 36"
+	branch drawnnobody38
+		random < 50
+		not "fake id: dead man used 38"
+	branch drawnnobody40
+		random < 100
+		not "fake id: dead man used 40"
+	branch drawnnobody1
+		not "fake id: dead man used 1"
+	branch drawnnobody2
+		not "fake id: dead man used 2"
+	branch drawnnobody3
+		not "fake id: dead man used 3"
+	branch drawnnobody4
+		not "fake id: dead man used 4"
+	branch drawnnobody5
+		not "fake id: dead man used 5"
+	branch drawnnobody8
+		not "fake id: dead man used 8"
+	branch drawnnobody10
+		not "fake id: dead man used 10"
+	branch drawnnobody12
+		not "fake id: dead man used 12"
+	branch drawnnobody13
+		not "fake id: dead man used 13"
+	branch drawnnobody14
+		not "fake id: dead man used 14"
+	branch drawnnobody17
+		not "fake id: dead man used 17"
+	branch drawnnobody19
+		not "fake id: dead man used 19"
+	branch drawnnobody20
+		not "fake id: dead man used 20"
+	branch drawnnobody22
+		not "fake id: dead man used 22"
+	branch drawnnobody28
+		not "fake id: dead man used 28"
+	branch drawnnobody30
+		not "fake id: dead man used 30"
+	branch drawnnobody34
+		not "fake id: dead man used 34"
+	branch drawnnobody36
+		not "fake id: dead man used 36"
+	branch drawnnobody38
+		not "fake id: dead man used 38"
+	branch drawnnobody40
+		not "fake id: dead man used 40"
+	action
+		clear "fake id: dead man used 1"
+		clear "fake id: dead man used 2"
+		clear "fake id: dead man used 3"
+		clear "fake id: dead man used 4"
+		clear "fake id: dead man used 5"
+		clear "fake id: dead man used 8"
+		clear "fake id: dead man used 10"
+		clear "fake id: dead man used 12"
+		clear "fake id: dead man used 13"
+		clear "fake id: dead man used 14"
+		clear "fake id: dead man used 17"
+		clear "fake id: dead man used 19"
+		clear "fake id: dead man used 20"
+		clear "fake id: dead man used 22"
+		clear "fake id: dead man used 28"
+		clear "fake id: dead man used 30"
+		clear "fake id: dead man used 34"
+		clear "fake id: dead man used 36"
+		clear "fake id: dead man used 38"
+		clear "fake id: dead man used 40"
+	`The forger frowns at his stock book. "Every name of their kind that fits your face has been worn once in your hearing. The stock turns over, then. Same kind of person, fresh paper."`
+		goto drawnamenobodyman
+	label drawnamenobodywoman
+	branch drawnnobody6
+		random < 5
+		not "fake id: dead man used 6"
+	branch drawnnobody7
+		random < 5
+		not "fake id: dead man used 7"
+	branch drawnnobody9
+		random < 6
+		not "fake id: dead man used 9"
+	branch drawnnobody11
+		random < 6
+		not "fake id: dead man used 11"
+	branch drawnnobody15
+		random < 6
+		not "fake id: dead man used 15"
+	branch drawnnobody16
+		random < 7
+		not "fake id: dead man used 16"
+	branch drawnnobody18
+		random < 7
+		not "fake id: dead man used 18"
+	branch drawnnobody21
+		random < 8
+		not "fake id: dead man used 21"
+	branch drawnnobody23
+		random < 8
+		not "fake id: dead man used 23"
+	branch drawnnobody24
+		random < 9
+		not "fake id: dead man used 24"
+	branch drawnnobody25
+		random < 10
+		not "fake id: dead man used 25"
+	branch drawnnobody26
+		random < 11
+		not "fake id: dead man used 26"
+	branch drawnnobody27
+		random < 12
+		not "fake id: dead man used 27"
+	branch drawnnobody29
+		random < 14
+		not "fake id: dead man used 29"
+	branch drawnnobody31
+		random < 17
+		not "fake id: dead man used 31"
+	branch drawnnobody32
+		random < 20
+		not "fake id: dead man used 32"
+	branch drawnnobody33
+		random < 25
+		not "fake id: dead man used 33"
+	branch drawnnobody35
+		random < 33
+		not "fake id: dead man used 35"
+	branch drawnnobody37
+		random < 50
+		not "fake id: dead man used 37"
+	branch drawnnobody39
+		random < 100
+		not "fake id: dead man used 39"
+	branch drawnnobody6
+		not "fake id: dead man used 6"
+	branch drawnnobody7
+		not "fake id: dead man used 7"
+	branch drawnnobody9
+		not "fake id: dead man used 9"
+	branch drawnnobody11
+		not "fake id: dead man used 11"
+	branch drawnnobody15
+		not "fake id: dead man used 15"
+	branch drawnnobody16
+		not "fake id: dead man used 16"
+	branch drawnnobody18
+		not "fake id: dead man used 18"
+	branch drawnnobody21
+		not "fake id: dead man used 21"
+	branch drawnnobody23
+		not "fake id: dead man used 23"
+	branch drawnnobody24
+		not "fake id: dead man used 24"
+	branch drawnnobody25
+		not "fake id: dead man used 25"
+	branch drawnnobody26
+		not "fake id: dead man used 26"
+	branch drawnnobody27
+		not "fake id: dead man used 27"
+	branch drawnnobody29
+		not "fake id: dead man used 29"
+	branch drawnnobody31
+		not "fake id: dead man used 31"
+	branch drawnnobody32
+		not "fake id: dead man used 32"
+	branch drawnnobody33
+		not "fake id: dead man used 33"
+	branch drawnnobody35
+		not "fake id: dead man used 35"
+	branch drawnnobody37
+		not "fake id: dead man used 37"
+	branch drawnnobody39
+		not "fake id: dead man used 39"
+	action
+		clear "fake id: dead man used 6"
+		clear "fake id: dead man used 7"
+		clear "fake id: dead man used 9"
+		clear "fake id: dead man used 11"
+		clear "fake id: dead man used 15"
+		clear "fake id: dead man used 16"
+		clear "fake id: dead man used 18"
+		clear "fake id: dead man used 21"
+		clear "fake id: dead man used 23"
+		clear "fake id: dead man used 24"
+		clear "fake id: dead man used 25"
+		clear "fake id: dead man used 26"
+		clear "fake id: dead man used 27"
+		clear "fake id: dead man used 29"
+		clear "fake id: dead man used 31"
+		clear "fake id: dead man used 32"
+		clear "fake id: dead man used 33"
+		clear "fake id: dead man used 35"
+		clear "fake id: dead man used 37"
+		clear "fake id: dead man used 39"
+	`The forger frowns at his stock book. "Every name of their kind that fits your face has been worn once in your hearing. The stock turns over, then. Same kind of person, fresh paper."`
+		goto drawnamenobodywoman
+	label drawnnobody1
+	action
+		"fake id: dead man name" = 1
+		"fake id: dead man gender" = 0
+		set "fake id: dead man used 1"
+	`The forger turns the papers so the name faces you. "Tomas Beck," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnnobody2
+	action
+		"fake id: dead man name" = 2
+		"fake id: dead man gender" = 0
+		set "fake id: dead man used 2"
+	`The forger turns the papers so the name faces you. "Elias Vorn," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnnobody3
+	action
+		"fake id: dead man name" = 3
+		"fake id: dead man gender" = 0
+		set "fake id: dead man used 3"
+	`The forger turns the papers so the name faces you. "Marcus Hale," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnnobody4
+	action
+		"fake id: dead man name" = 4
+		"fake id: dead man gender" = 0
+		set "fake id: dead man used 4"
+	`The forger turns the papers so the name faces you. "Jonah Pruitt," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnnobody5
+	action
+		"fake id: dead man name" = 5
+		"fake id: dead man gender" = 0
+		set "fake id: dead man used 5"
+	`The forger turns the papers so the name faces you. "Silas Crane," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnnobody6
+	action
+		"fake id: dead man name" = 6
+		"fake id: dead man gender" = 1
+		set "fake id: dead man used 6"
+	`The forger turns the papers so the name faces you. "Ada Delaney," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnnobody7
+	action
+		"fake id: dead man name" = 7
+		"fake id: dead man gender" = 1
+		set "fake id: dead man used 7"
+	`The forger turns the papers so the name faces you. "Ruth Calloway," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnnobody8
+	action
+		"fake id: dead man name" = 8
+		"fake id: dead man gender" = 0
+		set "fake id: dead man used 8"
+	`The forger turns the papers so the name faces you. "Peter Lindqvist," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnnobody9
+	action
+		"fake id: dead man name" = 9
+		"fake id: dead man gender" = 1
+		set "fake id: dead man used 9"
+	`The forger turns the papers so the name faces you. "Hilda Marren," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnnobody10
+	action
+		"fake id: dead man name" = 10
+		"fake id: dead man gender" = 0
+		set "fake id: dead man used 10"
+	`The forger turns the papers so the name faces you. "Felix Ostrow," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnnobody11
+	action
+		"fake id: dead man name" = 11
+		"fake id: dead man gender" = 1
+		set "fake id: dead man used 11"
+	`The forger turns the papers so the name faces you. "Clara Benn," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnnobody12
+	action
+		"fake id: dead man name" = 12
+		"fake id: dead man gender" = 0
+		set "fake id: dead man used 12"
+	`The forger turns the papers so the name faces you. "Walter Grady," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnnobody13
+	action
+		"fake id: dead man name" = 13
+		"fake id: dead man gender" = 0
+		set "fake id: dead man used 13"
+	`The forger turns the papers so the name faces you. "Nils Bergstrom," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnnobody14
+	action
+		"fake id: dead man name" = 14
+		"fake id: dead man gender" = 0
+		set "fake id: dead man used 14"
+	`The forger turns the papers so the name faces you. "Owen Hartley," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnnobody15
+	action
+		"fake id: dead man name" = 15
+		"fake id: dead man gender" = 1
+		set "fake id: dead man used 15"
+	`The forger turns the papers so the name faces you. "Marta Kessler," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnnobody16
+	action
+		"fake id: dead man name" = 16
+		"fake id: dead man gender" = 1
+		set "fake id: dead man used 16"
+	`The forger turns the papers so the name faces you. "Iva Petrakis," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnnobody17
+	action
+		"fake id: dead man name" = 17
+		"fake id: dead man gender" = 0
+		set "fake id: dead man used 17"
+	`The forger turns the papers so the name faces you. "Samuel Ortiz," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnnobody18
+	action
+		"fake id: dead man name" = 18
+		"fake id: dead man gender" = 1
+		set "fake id: dead man used 18"
+	`The forger turns the papers so the name faces you. "Greta Holm," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnnobody19
+	action
+		"fake id: dead man name" = 19
+		"fake id: dead man gender" = 0
+		set "fake id: dead man used 19"
+	`The forger turns the papers so the name faces you. "Daniel Reyes," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnnobody20
+	action
+		"fake id: dead man name" = 20
+		"fake id: dead man gender" = 0
+		set "fake id: dead man used 20"
+	`The forger turns the papers so the name faces you. "Anton Weiss," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnnobody21
+	action
+		"fake id: dead man name" = 21
+		"fake id: dead man gender" = 1
+		set "fake id: dead man used 21"
+	`The forger turns the papers so the name faces you. "Lucia Ferraro," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnnobody22
+	action
+		"fake id: dead man name" = 22
+		"fake id: dead man gender" = 0
+		set "fake id: dead man used 22"
+	`The forger turns the papers so the name faces you. "Henry Cobb," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnnobody23
+	action
+		"fake id: dead man name" = 23
+		"fake id: dead man gender" = 1
+		set "fake id: dead man used 23"
+	`The forger turns the papers so the name faces you. "Mira Solano," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnnobody24
+	action
+		"fake id: dead man name" = 24
+		"fake id: dead man gender" = 1
+		set "fake id: dead man used 24"
+	`The forger turns the papers so the name faces you. "Vera Anson," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnnobody25
+	action
+		"fake id: dead man name" = 25
+		"fake id: dead man gender" = 1
+		set "fake id: dead man used 25"
+	`The forger turns the papers so the name faces you. "Paula Renner," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnnobody26
+	action
+		"fake id: dead man name" = 26
+		"fake id: dead man gender" = 1
+		set "fake id: dead man used 26"
+	`The forger turns the papers so the name faces you. "Georgia Mallow," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnnobody27
+	action
+		"fake id: dead man name" = 27
+		"fake id: dead man gender" = 1
+		set "fake id: dead man used 27"
+	`The forger turns the papers so the name faces you. "Ines Duarte," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnnobody28
+	action
+		"fake id: dead man name" = 28
+		"fake id: dead man gender" = 0
+		set "fake id: dead man used 28"
+	`The forger turns the papers so the name faces you. "Karl Brandt," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnnobody29
+	action
+		"fake id: dead man name" = 29
+		"fake id: dead man gender" = 1
+		set "fake id: dead man used 29"
+	`The forger turns the papers so the name faces you. "Sofia Marek," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnnobody30
+	action
+		"fake id: dead man name" = 30
+		"fake id: dead man gender" = 0
+		set "fake id: dead man used 30"
+	`The forger turns the papers so the name faces you. "Alan Prescott," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnnobody31
+	action
+		"fake id: dead man name" = 31
+		"fake id: dead man gender" = 1
+		set "fake id: dead man used 31"
+	`The forger turns the papers so the name faces you. "Nadia Rahman," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnnobody32
+	action
+		"fake id: dead man name" = 32
+		"fake id: dead man gender" = 1
+		set "fake id: dead man used 32"
+	`The forger turns the papers so the name faces you. "Berta Kellen," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnnobody33
+	action
+		"fake id: dead man name" = 33
+		"fake id: dead man gender" = 1
+		set "fake id: dead man used 33"
+	`The forger turns the papers so the name faces you. "Elena Voss," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnnobody34
+	action
+		"fake id: dead man name" = 34
+		"fake id: dead man gender" = 0
+		set "fake id: dead man used 34"
+	`The forger turns the papers so the name faces you. "James Corrigan," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnnobody35
+	action
+		"fake id: dead man name" = 35
+		"fake id: dead man gender" = 1
+		set "fake id: dead man used 35"
+	`The forger turns the papers so the name faces you. "Tara Whitlock," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnnobody36
+	action
+		"fake id: dead man name" = 36
+		"fake id: dead man gender" = 0
+		set "fake id: dead man used 36"
+	`The forger turns the papers so the name faces you. "Omar Haddad," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnnobody37
+	action
+		"fake id: dead man name" = 37
+		"fake id: dead man gender" = 1
+		set "fake id: dead man used 37"
+	`The forger turns the papers so the name faces you. "Lena Fischer," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnnobody38
+	action
+		"fake id: dead man name" = 38
+		"fake id: dead man gender" = 0
+		set "fake id: dead man used 38"
+	`The forger turns the papers so the name faces you. "Ruben Castillo," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnnobody39
+	action
+		"fake id: dead man name" = 39
+		"fake id: dead man gender" = 1
+		set "fake id: dead man used 39"
+	`The forger turns the papers so the name faces you. "Agnes Doyle," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnnobody40
+	action
+		"fake id: dead man name" = 40
+		"fake id: dead man gender" = 0
+		set "fake id: dead man used 40"
+	`The forger turns the papers so the name faces you. "Casper Lind," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnamewanted
+	branch drawnamewantedman
+		"fake id: name preference" == 1
+	branch drawnamewantedwoman
+		"fake id: name preference" == 2
+	label drawnamewantedany
+	branch drawnwanted1
+		random < 2
+		not "fake id: dead man used 41"
+	branch drawnwanted2
+		random < 3
+		not "fake id: dead man used 42"
+	branch drawnwanted3
+		random < 3
+		not "fake id: dead man used 43"
+	branch drawnwanted4
+		random < 3
+		not "fake id: dead man used 44"
+	branch drawnwanted5
+		random < 3
+		not "fake id: dead man used 45"
+	branch drawnwanted6
+		random < 3
+		not "fake id: dead man used 46"
+	branch drawnwanted7
+		random < 3
+		not "fake id: dead man used 47"
+	branch drawnwanted8
+		random < 3
+		not "fake id: dead man used 48"
+	branch drawnwanted9
+		random < 3
+		not "fake id: dead man used 49"
+	branch drawnwanted10
+		random < 3
+		not "fake id: dead man used 50"
+	branch drawnwanted11
+		random < 3
+		not "fake id: dead man used 51"
+	branch drawnwanted12
+		random < 3
+		not "fake id: dead man used 52"
+	branch drawnwanted13
+		random < 4
+		not "fake id: dead man used 53"
+	branch drawnwanted14
+		random < 4
+		not "fake id: dead man used 54"
+	branch drawnwanted15
+		random < 4
+		not "fake id: dead man used 55"
+	branch drawnwanted16
+		random < 4
+		not "fake id: dead man used 56"
+	branch drawnwanted17
+		random < 4
+		not "fake id: dead man used 57"
+	branch drawnwanted18
+		random < 4
+		not "fake id: dead man used 58"
+	branch drawnwanted19
+		random < 5
+		not "fake id: dead man used 59"
+	branch drawnwanted20
+		random < 5
+		not "fake id: dead man used 60"
+	branch drawnwanted21
+		random < 5
+		not "fake id: dead man used 61"
+	branch drawnwanted22
+		random < 5
+		not "fake id: dead man used 62"
+	branch drawnwanted23
+		random < 6
+		not "fake id: dead man used 63"
+	branch drawnwanted24
+		random < 6
+		not "fake id: dead man used 64"
+	branch drawnwanted25
+		random < 6
+		not "fake id: dead man used 65"
+	branch drawnwanted26
+		random < 7
+		not "fake id: dead man used 66"
+	branch drawnwanted27
+		random < 7
+		not "fake id: dead man used 67"
+	branch drawnwanted28
+		random < 8
+		not "fake id: dead man used 68"
+	branch drawnwanted29
+		random < 8
+		not "fake id: dead man used 69"
+	branch drawnwanted30
+		random < 9
+		not "fake id: dead man used 70"
+	branch drawnwanted31
+		random < 10
+		not "fake id: dead man used 71"
+	branch drawnwanted32
+		random < 11
+		not "fake id: dead man used 72"
+	branch drawnwanted33
+		random < 12
+		not "fake id: dead man used 73"
+	branch drawnwanted34
+		random < 14
+		not "fake id: dead man used 74"
+	branch drawnwanted35
+		random < 17
+		not "fake id: dead man used 75"
+	branch drawnwanted36
+		random < 20
+		not "fake id: dead man used 76"
+	branch drawnwanted37
+		random < 25
+		not "fake id: dead man used 77"
+	branch drawnwanted38
+		random < 33
+		not "fake id: dead man used 78"
+	branch drawnwanted39
+		random < 50
+		not "fake id: dead man used 79"
+	branch drawnwanted40
+		random < 100
+		not "fake id: dead man used 80"
+	branch drawnwanted1
+		not "fake id: dead man used 41"
+	branch drawnwanted2
+		not "fake id: dead man used 42"
+	branch drawnwanted3
+		not "fake id: dead man used 43"
+	branch drawnwanted4
+		not "fake id: dead man used 44"
+	branch drawnwanted5
+		not "fake id: dead man used 45"
+	branch drawnwanted6
+		not "fake id: dead man used 46"
+	branch drawnwanted7
+		not "fake id: dead man used 47"
+	branch drawnwanted8
+		not "fake id: dead man used 48"
+	branch drawnwanted9
+		not "fake id: dead man used 49"
+	branch drawnwanted10
+		not "fake id: dead man used 50"
+	branch drawnwanted11
+		not "fake id: dead man used 51"
+	branch drawnwanted12
+		not "fake id: dead man used 52"
+	branch drawnwanted13
+		not "fake id: dead man used 53"
+	branch drawnwanted14
+		not "fake id: dead man used 54"
+	branch drawnwanted15
+		not "fake id: dead man used 55"
+	branch drawnwanted16
+		not "fake id: dead man used 56"
+	branch drawnwanted17
+		not "fake id: dead man used 57"
+	branch drawnwanted18
+		not "fake id: dead man used 58"
+	branch drawnwanted19
+		not "fake id: dead man used 59"
+	branch drawnwanted20
+		not "fake id: dead man used 60"
+	branch drawnwanted21
+		not "fake id: dead man used 61"
+	branch drawnwanted22
+		not "fake id: dead man used 62"
+	branch drawnwanted23
+		not "fake id: dead man used 63"
+	branch drawnwanted24
+		not "fake id: dead man used 64"
+	branch drawnwanted25
+		not "fake id: dead man used 65"
+	branch drawnwanted26
+		not "fake id: dead man used 66"
+	branch drawnwanted27
+		not "fake id: dead man used 67"
+	branch drawnwanted28
+		not "fake id: dead man used 68"
+	branch drawnwanted29
+		not "fake id: dead man used 69"
+	branch drawnwanted30
+		not "fake id: dead man used 70"
+	branch drawnwanted31
+		not "fake id: dead man used 71"
+	branch drawnwanted32
+		not "fake id: dead man used 72"
+	branch drawnwanted33
+		not "fake id: dead man used 73"
+	branch drawnwanted34
+		not "fake id: dead man used 74"
+	branch drawnwanted35
+		not "fake id: dead man used 75"
+	branch drawnwanted36
+		not "fake id: dead man used 76"
+	branch drawnwanted37
+		not "fake id: dead man used 77"
+	branch drawnwanted38
+		not "fake id: dead man used 78"
+	branch drawnwanted39
+		not "fake id: dead man used 79"
+	branch drawnwanted40
+		not "fake id: dead man used 80"
+	action
+		clear "fake id: dead man used 41"
+		clear "fake id: dead man used 42"
+		clear "fake id: dead man used 43"
+		clear "fake id: dead man used 44"
+		clear "fake id: dead man used 45"
+		clear "fake id: dead man used 46"
+		clear "fake id: dead man used 47"
+		clear "fake id: dead man used 48"
+		clear "fake id: dead man used 49"
+		clear "fake id: dead man used 50"
+		clear "fake id: dead man used 51"
+		clear "fake id: dead man used 52"
+		clear "fake id: dead man used 53"
+		clear "fake id: dead man used 54"
+		clear "fake id: dead man used 55"
+		clear "fake id: dead man used 56"
+		clear "fake id: dead man used 57"
+		clear "fake id: dead man used 58"
+		clear "fake id: dead man used 59"
+		clear "fake id: dead man used 60"
+		clear "fake id: dead man used 61"
+		clear "fake id: dead man used 62"
+		clear "fake id: dead man used 63"
+		clear "fake id: dead man used 64"
+		clear "fake id: dead man used 65"
+		clear "fake id: dead man used 66"
+		clear "fake id: dead man used 67"
+		clear "fake id: dead man used 68"
+		clear "fake id: dead man used 69"
+		clear "fake id: dead man used 70"
+		clear "fake id: dead man used 71"
+		clear "fake id: dead man used 72"
+		clear "fake id: dead man used 73"
+		clear "fake id: dead man used 74"
+		clear "fake id: dead man used 75"
+		clear "fake id: dead man used 76"
+		clear "fake id: dead man used 77"
+		clear "fake id: dead man used 78"
+		clear "fake id: dead man used 79"
+		clear "fake id: dead man used 80"
+	`The forger frowns at his stock book. "Every name of their kind has been worn once in your hearing. The stock turns over, then. Same kind of person, fresh paper."`
+		goto drawnamewantedany
+	label drawnamewantedman
+	branch drawnwanted1
+		random < 5
+		not "fake id: dead man used 41"
+	branch drawnwanted2
+		random < 5
+		not "fake id: dead man used 42"
+	branch drawnwanted4
+		random < 5
+		not "fake id: dead man used 44"
+	branch drawnwanted6
+		random < 6
+		not "fake id: dead man used 46"
+	branch drawnwanted8
+		random < 6
+		not "fake id: dead man used 48"
+	branch drawnwanted9
+		random < 6
+		not "fake id: dead man used 49"
+	branch drawnwanted12
+		random < 7
+		not "fake id: dead man used 52"
+	branch drawnwanted14
+		random < 7
+		not "fake id: dead man used 54"
+	branch drawnwanted16
+		random < 8
+		not "fake id: dead man used 56"
+	branch drawnwanted18
+		random < 8
+		not "fake id: dead man used 58"
+	branch drawnwanted20
+		random < 9
+		not "fake id: dead man used 60"
+	branch drawnwanted22
+		random < 10
+		not "fake id: dead man used 62"
+	branch drawnwanted24
+		random < 11
+		not "fake id: dead man used 64"
+	branch drawnwanted26
+		random < 12
+		not "fake id: dead man used 66"
+	branch drawnwanted28
+		random < 14
+		not "fake id: dead man used 68"
+	branch drawnwanted30
+		random < 17
+		not "fake id: dead man used 70"
+	branch drawnwanted32
+		random < 20
+		not "fake id: dead man used 72"
+	branch drawnwanted34
+		random < 25
+		not "fake id: dead man used 74"
+	branch drawnwanted36
+		random < 33
+		not "fake id: dead man used 76"
+	branch drawnwanted38
+		random < 50
+		not "fake id: dead man used 78"
+	branch drawnwanted40
+		random < 100
+		not "fake id: dead man used 80"
+	branch drawnwanted1
+		not "fake id: dead man used 41"
+	branch drawnwanted2
+		not "fake id: dead man used 42"
+	branch drawnwanted4
+		not "fake id: dead man used 44"
+	branch drawnwanted6
+		not "fake id: dead man used 46"
+	branch drawnwanted8
+		not "fake id: dead man used 48"
+	branch drawnwanted9
+		not "fake id: dead man used 49"
+	branch drawnwanted12
+		not "fake id: dead man used 52"
+	branch drawnwanted14
+		not "fake id: dead man used 54"
+	branch drawnwanted16
+		not "fake id: dead man used 56"
+	branch drawnwanted18
+		not "fake id: dead man used 58"
+	branch drawnwanted20
+		not "fake id: dead man used 60"
+	branch drawnwanted22
+		not "fake id: dead man used 62"
+	branch drawnwanted24
+		not "fake id: dead man used 64"
+	branch drawnwanted26
+		not "fake id: dead man used 66"
+	branch drawnwanted28
+		not "fake id: dead man used 68"
+	branch drawnwanted30
+		not "fake id: dead man used 70"
+	branch drawnwanted32
+		not "fake id: dead man used 72"
+	branch drawnwanted34
+		not "fake id: dead man used 74"
+	branch drawnwanted36
+		not "fake id: dead man used 76"
+	branch drawnwanted38
+		not "fake id: dead man used 78"
+	branch drawnwanted40
+		not "fake id: dead man used 80"
+	action
+		clear "fake id: dead man used 41"
+		clear "fake id: dead man used 42"
+		clear "fake id: dead man used 44"
+		clear "fake id: dead man used 46"
+		clear "fake id: dead man used 48"
+		clear "fake id: dead man used 49"
+		clear "fake id: dead man used 52"
+		clear "fake id: dead man used 54"
+		clear "fake id: dead man used 56"
+		clear "fake id: dead man used 58"
+		clear "fake id: dead man used 60"
+		clear "fake id: dead man used 62"
+		clear "fake id: dead man used 64"
+		clear "fake id: dead man used 66"
+		clear "fake id: dead man used 68"
+		clear "fake id: dead man used 70"
+		clear "fake id: dead man used 72"
+		clear "fake id: dead man used 74"
+		clear "fake id: dead man used 76"
+		clear "fake id: dead man used 78"
+		clear "fake id: dead man used 80"
+	`The forger frowns at his stock book. "Every name of their kind that fits your face has been worn once in your hearing. The stock turns over, then. Same kind of person, fresh paper."`
+		goto drawnamewantedman
+	label drawnamewantedwoman
+	branch drawnwanted3
+		random < 5
+		not "fake id: dead man used 43"
+	branch drawnwanted5
+		random < 6
+		not "fake id: dead man used 45"
+	branch drawnwanted7
+		random < 6
+		not "fake id: dead man used 47"
+	branch drawnwanted10
+		random < 6
+		not "fake id: dead man used 50"
+	branch drawnwanted11
+		random < 7
+		not "fake id: dead man used 51"
+	branch drawnwanted13
+		random < 7
+		not "fake id: dead man used 53"
+	branch drawnwanted15
+		random < 8
+		not "fake id: dead man used 55"
+	branch drawnwanted17
+		random < 8
+		not "fake id: dead man used 57"
+	branch drawnwanted19
+		random < 9
+		not "fake id: dead man used 59"
+	branch drawnwanted21
+		random < 10
+		not "fake id: dead man used 61"
+	branch drawnwanted23
+		random < 11
+		not "fake id: dead man used 63"
+	branch drawnwanted25
+		random < 12
+		not "fake id: dead man used 65"
+	branch drawnwanted27
+		random < 14
+		not "fake id: dead man used 67"
+	branch drawnwanted29
+		random < 17
+		not "fake id: dead man used 69"
+	branch drawnwanted31
+		random < 20
+		not "fake id: dead man used 71"
+	branch drawnwanted33
+		random < 25
+		not "fake id: dead man used 73"
+	branch drawnwanted35
+		random < 33
+		not "fake id: dead man used 75"
+	branch drawnwanted37
+		random < 50
+		not "fake id: dead man used 77"
+	branch drawnwanted39
+		random < 100
+		not "fake id: dead man used 79"
+	branch drawnwanted3
+		not "fake id: dead man used 43"
+	branch drawnwanted5
+		not "fake id: dead man used 45"
+	branch drawnwanted7
+		not "fake id: dead man used 47"
+	branch drawnwanted10
+		not "fake id: dead man used 50"
+	branch drawnwanted11
+		not "fake id: dead man used 51"
+	branch drawnwanted13
+		not "fake id: dead man used 53"
+	branch drawnwanted15
+		not "fake id: dead man used 55"
+	branch drawnwanted17
+		not "fake id: dead man used 57"
+	branch drawnwanted19
+		not "fake id: dead man used 59"
+	branch drawnwanted21
+		not "fake id: dead man used 61"
+	branch drawnwanted23
+		not "fake id: dead man used 63"
+	branch drawnwanted25
+		not "fake id: dead man used 65"
+	branch drawnwanted27
+		not "fake id: dead man used 67"
+	branch drawnwanted29
+		not "fake id: dead man used 69"
+	branch drawnwanted31
+		not "fake id: dead man used 71"
+	branch drawnwanted33
+		not "fake id: dead man used 73"
+	branch drawnwanted35
+		not "fake id: dead man used 75"
+	branch drawnwanted37
+		not "fake id: dead man used 77"
+	branch drawnwanted39
+		not "fake id: dead man used 79"
+	action
+		clear "fake id: dead man used 43"
+		clear "fake id: dead man used 45"
+		clear "fake id: dead man used 47"
+		clear "fake id: dead man used 50"
+		clear "fake id: dead man used 51"
+		clear "fake id: dead man used 53"
+		clear "fake id: dead man used 55"
+		clear "fake id: dead man used 57"
+		clear "fake id: dead man used 59"
+		clear "fake id: dead man used 61"
+		clear "fake id: dead man used 63"
+		clear "fake id: dead man used 65"
+		clear "fake id: dead man used 67"
+		clear "fake id: dead man used 69"
+		clear "fake id: dead man used 71"
+		clear "fake id: dead man used 73"
+		clear "fake id: dead man used 75"
+		clear "fake id: dead man used 77"
+		clear "fake id: dead man used 79"
+	`The forger frowns at his stock book. "Every name of their kind that fits your face has been worn once in your hearing. The stock turns over, then. Same kind of person, fresh paper."`
+		goto drawnamewantedwoman
+	label drawnwanted1
+	action
+		"fake id: dead man name" = 41
+		"fake id: dead man gender" = 0
+		set "fake id: dead man used 41"
+	`The forger turns the papers so the name faces you. "Dario Venn," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnwanted2
+	action
+		"fake id: dead man name" = 42
+		"fake id: dead man gender" = 0
+		set "fake id: dead man used 42"
+	`The forger turns the papers so the name faces you. "Silas Rook," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnwanted3
+	action
+		"fake id: dead man name" = 43
+		"fake id: dead man gender" = 1
+		set "fake id: dead man used 43"
+	`The forger turns the papers so the name faces you. "Mara Kestrel," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnwanted4
+	action
+		"fake id: dead man name" = 44
+		"fake id: dead man gender" = 0
+		set "fake id: dead man used 44"
+	`The forger turns the papers so the name faces you. "Joren Black," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnwanted5
+	action
+		"fake id: dead man name" = 45
+		"fake id: dead man gender" = 1
+		set "fake id: dead man used 45"
+	`The forger turns the papers so the name faces you. "Vera Strix," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnwanted6
+	action
+		"fake id: dead man name" = 46
+		"fake id: dead man gender" = 0
+		set "fake id: dead man used 46"
+	`The forger turns the papers so the name faces you. "Caspian Holt," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnwanted7
+	action
+		"fake id: dead man name" = 47
+		"fake id: dead man gender" = 1
+		set "fake id: dead man used 47"
+	`The forger turns the papers so the name faces you. "Rhea Marlowe," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnwanted8
+	action
+		"fake id: dead man name" = 48
+		"fake id: dead man gender" = 0
+		set "fake id: dead man used 48"
+	`The forger turns the papers so the name faces you. "Dante Corso," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnwanted9
+	action
+		"fake id: dead man name" = 49
+		"fake id: dead man gender" = 0
+		set "fake id: dead man used 49"
+	`The forger turns the papers so the name faces you. "Ilya Vane," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnwanted10
+	action
+		"fake id: dead man name" = 50
+		"fake id: dead man gender" = 1
+		set "fake id: dead man used 50"
+	`The forger turns the papers so the name faces you. "Sasha Morrow," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnwanted11
+	action
+		"fake id: dead man name" = 51
+		"fake id: dead man gender" = 1
+		set "fake id: dead man used 51"
+	`The forger turns the papers so the name faces you. "Kira Duvall," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnwanted12
+	action
+		"fake id: dead man name" = 52
+		"fake id: dead man gender" = 0
+		set "fake id: dead man used 52"
+	`The forger turns the papers so the name faces you. "Roman Ash," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnwanted13
+	action
+		"fake id: dead man name" = 53
+		"fake id: dead man gender" = 1
+		set "fake id: dead man used 53"
+	`The forger turns the papers so the name faces you. "Talia Voss," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnwanted14
+	action
+		"fake id: dead man name" = 54
+		"fake id: dead man gender" = 0
+		set "fake id: dead man used 54"
+	`The forger turns the papers so the name faces you. "Emric Shade," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnwanted15
+	action
+		"fake id: dead man name" = 55
+		"fake id: dead man gender" = 1
+		set "fake id: dead man used 55"
+	`The forger turns the papers so the name faces you. "Nora Flint," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnwanted16
+	action
+		"fake id: dead man name" = 56
+		"fake id: dead man gender" = 0
+		set "fake id: dead man used 56"
+	`The forger turns the papers so the name faces you. "Viktor Rane," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnwanted17
+	action
+		"fake id: dead man name" = 57
+		"fake id: dead man gender" = 1
+		set "fake id: dead man used 57"
+	`The forger turns the papers so the name faces you. "Lena Crow," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnwanted18
+	action
+		"fake id: dead man name" = 58
+		"fake id: dead man gender" = 0
+		set "fake id: dead man used 58"
+	`The forger turns the papers so the name faces you. "Silvio Brand," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnwanted19
+	action
+		"fake id: dead man name" = 59
+		"fake id: dead man gender" = 1
+		set "fake id: dead man used 59"
+	`The forger turns the papers so the name faces you. "Anya Sorrel," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnwanted20
+	action
+		"fake id: dead man name" = 60
+		"fake id: dead man gender" = 0
+		set "fake id: dead man used 60"
+	`The forger turns the papers so the name faces you. "Dorian Pike," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnwanted21
+	action
+		"fake id: dead man name" = 61
+		"fake id: dead man gender" = 1
+		set "fake id: dead man used 61"
+	`The forger turns the papers so the name faces you. "Mila Thorne," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnwanted22
+	action
+		"fake id: dead man name" = 62
+		"fake id: dead man gender" = 0
+		set "fake id: dead man used 62"
+	`The forger turns the papers so the name faces you. "Ezra Vandal," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnwanted23
+	action
+		"fake id: dead man name" = 63
+		"fake id: dead man gender" = 1
+		set "fake id: dead man used 63"
+	`The forger turns the papers so the name faces you. "Roxana Grey," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnwanted24
+	action
+		"fake id: dead man name" = 64
+		"fake id: dead man gender" = 0
+		set "fake id: dead man used 64"
+	`The forger turns the papers so the name faces you. "Tomas Rook," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnwanted25
+	action
+		"fake id: dead man name" = 65
+		"fake id: dead man gender" = 1
+		set "fake id: dead man used 65"
+	`The forger turns the papers so the name faces you. "Inessa Vale," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnwanted26
+	action
+		"fake id: dead man name" = 66
+		"fake id: dead man gender" = 0
+		set "fake id: dead man used 66"
+	`The forger turns the papers so the name faces you. "Ciro Montane," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnwanted27
+	action
+		"fake id: dead man name" = 67
+		"fake id: dead man gender" = 1
+		set "fake id: dead man used 67"
+	`The forger turns the papers so the name faces you. "Hana Sable," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnwanted28
+	action
+		"fake id: dead man name" = 68
+		"fake id: dead man gender" = 0
+		set "fake id: dead man used 68"
+	`The forger turns the papers so the name faces you. "Felix Drago," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnwanted29
+	action
+		"fake id: dead man name" = 69
+		"fake id: dead man gender" = 1
+		set "fake id: dead man used 69"
+	`The forger turns the papers so the name faces you. "Odessa Crane," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnwanted30
+	action
+		"fake id: dead man name" = 70
+		"fake id: dead man gender" = 0
+		set "fake id: dead man used 70"
+	`The forger turns the papers so the name faces you. "Rurik Voss," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnwanted31
+	action
+		"fake id: dead man name" = 71
+		"fake id: dead man gender" = 1
+		set "fake id: dead man used 71"
+	`The forger turns the papers so the name faces you. "Selene Marr," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnwanted32
+	action
+		"fake id: dead man name" = 72
+		"fake id: dead man gender" = 0
+		set "fake id: dead man used 72"
+	`The forger turns the papers so the name faces you. "Anton Krell," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnwanted33
+	action
+		"fake id: dead man name" = 73
+		"fake id: dead man gender" = 1
+		set "fake id: dead man used 73"
+	`The forger turns the papers so the name faces you. "Vera Hollis," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnwanted34
+	action
+		"fake id: dead man name" = 74
+		"fake id: dead man gender" = 0
+		set "fake id: dead man used 74"
+	`The forger turns the papers so the name faces you. "Dario Flint," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnwanted35
+	action
+		"fake id: dead man name" = 75
+		"fake id: dead man gender" = 1
+		set "fake id: dead man used 75"
+	`The forger turns the papers so the name faces you. "Mina Corvane," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnwanted36
+	action
+		"fake id: dead man name" = 76
+		"fake id: dead man gender" = 0
+		set "fake id: dead man used 76"
+	`The forger turns the papers so the name faces you. "Jasper Quinn," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnwanted37
+	action
+		"fake id: dead man name" = 77
+		"fake id: dead man gender" = 1
+		set "fake id: dead man used 77"
+	`The forger turns the papers so the name faces you. "Lilith Rane," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnwanted38
+	action
+		"fake id: dead man name" = 78
+		"fake id: dead man gender" = 0
+		set "fake id: dead man used 78"
+	`The forger turns the papers so the name faces you. "Oskar Venn," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnwanted39
+	action
+		"fake id: dead man name" = 79
+		"fake id: dead man gender" = 1
+		set "fake id: dead man used 79"
+	`The forger turns the papers so the name faces you. "Tessa Marlowe," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnwanted40
+	action
+		"fake id: dead man name" = 80
+		"fake id: dead man gender" = 0
+		set "fake id: dead man used 80"
+	`The forger turns the papers so the name faces you. "Rafe Duvall," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnamerunner
+	branch drawnamerunnerman
+		"fake id: name preference" == 1
+	branch drawnamerunnerwoman
+		"fake id: name preference" == 2
+	label drawnamerunnerany
+	branch drawnrunner1
+		random < 2
+		not "fake id: dead man used 81"
+	branch drawnrunner2
+		random < 3
+		not "fake id: dead man used 82"
+	branch drawnrunner3
+		random < 3
+		not "fake id: dead man used 83"
+	branch drawnrunner4
+		random < 3
+		not "fake id: dead man used 84"
+	branch drawnrunner5
+		random < 3
+		not "fake id: dead man used 85"
+	branch drawnrunner6
+		random < 3
+		not "fake id: dead man used 86"
+	branch drawnrunner7
+		random < 3
+		not "fake id: dead man used 87"
+	branch drawnrunner8
+		random < 3
+		not "fake id: dead man used 88"
+	branch drawnrunner9
+		random < 3
+		not "fake id: dead man used 89"
+	branch drawnrunner10
+		random < 3
+		not "fake id: dead man used 90"
+	branch drawnrunner11
+		random < 3
+		not "fake id: dead man used 91"
+	branch drawnrunner12
+		random < 3
+		not "fake id: dead man used 92"
+	branch drawnrunner13
+		random < 4
+		not "fake id: dead man used 93"
+	branch drawnrunner14
+		random < 4
+		not "fake id: dead man used 94"
+	branch drawnrunner15
+		random < 4
+		not "fake id: dead man used 95"
+	branch drawnrunner16
+		random < 4
+		not "fake id: dead man used 96"
+	branch drawnrunner17
+		random < 4
+		not "fake id: dead man used 97"
+	branch drawnrunner18
+		random < 4
+		not "fake id: dead man used 98"
+	branch drawnrunner19
+		random < 5
+		not "fake id: dead man used 99"
+	branch drawnrunner20
+		random < 5
+		not "fake id: dead man used 100"
+	branch drawnrunner21
+		random < 5
+		not "fake id: dead man used 101"
+	branch drawnrunner22
+		random < 5
+		not "fake id: dead man used 102"
+	branch drawnrunner23
+		random < 6
+		not "fake id: dead man used 103"
+	branch drawnrunner24
+		random < 6
+		not "fake id: dead man used 104"
+	branch drawnrunner25
+		random < 6
+		not "fake id: dead man used 105"
+	branch drawnrunner26
+		random < 7
+		not "fake id: dead man used 106"
+	branch drawnrunner27
+		random < 7
+		not "fake id: dead man used 107"
+	branch drawnrunner28
+		random < 8
+		not "fake id: dead man used 108"
+	branch drawnrunner29
+		random < 8
+		not "fake id: dead man used 109"
+	branch drawnrunner30
+		random < 9
+		not "fake id: dead man used 110"
+	branch drawnrunner31
+		random < 10
+		not "fake id: dead man used 111"
+	branch drawnrunner32
+		random < 11
+		not "fake id: dead man used 112"
+	branch drawnrunner33
+		random < 12
+		not "fake id: dead man used 113"
+	branch drawnrunner34
+		random < 14
+		not "fake id: dead man used 114"
+	branch drawnrunner35
+		random < 17
+		not "fake id: dead man used 115"
+	branch drawnrunner36
+		random < 20
+		not "fake id: dead man used 116"
+	branch drawnrunner37
+		random < 25
+		not "fake id: dead man used 117"
+	branch drawnrunner38
+		random < 33
+		not "fake id: dead man used 118"
+	branch drawnrunner39
+		random < 50
+		not "fake id: dead man used 119"
+	branch drawnrunner40
+		random < 100
+		not "fake id: dead man used 120"
+	branch drawnrunner1
+		not "fake id: dead man used 81"
+	branch drawnrunner2
+		not "fake id: dead man used 82"
+	branch drawnrunner3
+		not "fake id: dead man used 83"
+	branch drawnrunner4
+		not "fake id: dead man used 84"
+	branch drawnrunner5
+		not "fake id: dead man used 85"
+	branch drawnrunner6
+		not "fake id: dead man used 86"
+	branch drawnrunner7
+		not "fake id: dead man used 87"
+	branch drawnrunner8
+		not "fake id: dead man used 88"
+	branch drawnrunner9
+		not "fake id: dead man used 89"
+	branch drawnrunner10
+		not "fake id: dead man used 90"
+	branch drawnrunner11
+		not "fake id: dead man used 91"
+	branch drawnrunner12
+		not "fake id: dead man used 92"
+	branch drawnrunner13
+		not "fake id: dead man used 93"
+	branch drawnrunner14
+		not "fake id: dead man used 94"
+	branch drawnrunner15
+		not "fake id: dead man used 95"
+	branch drawnrunner16
+		not "fake id: dead man used 96"
+	branch drawnrunner17
+		not "fake id: dead man used 97"
+	branch drawnrunner18
+		not "fake id: dead man used 98"
+	branch drawnrunner19
+		not "fake id: dead man used 99"
+	branch drawnrunner20
+		not "fake id: dead man used 100"
+	branch drawnrunner21
+		not "fake id: dead man used 101"
+	branch drawnrunner22
+		not "fake id: dead man used 102"
+	branch drawnrunner23
+		not "fake id: dead man used 103"
+	branch drawnrunner24
+		not "fake id: dead man used 104"
+	branch drawnrunner25
+		not "fake id: dead man used 105"
+	branch drawnrunner26
+		not "fake id: dead man used 106"
+	branch drawnrunner27
+		not "fake id: dead man used 107"
+	branch drawnrunner28
+		not "fake id: dead man used 108"
+	branch drawnrunner29
+		not "fake id: dead man used 109"
+	branch drawnrunner30
+		not "fake id: dead man used 110"
+	branch drawnrunner31
+		not "fake id: dead man used 111"
+	branch drawnrunner32
+		not "fake id: dead man used 112"
+	branch drawnrunner33
+		not "fake id: dead man used 113"
+	branch drawnrunner34
+		not "fake id: dead man used 114"
+	branch drawnrunner35
+		not "fake id: dead man used 115"
+	branch drawnrunner36
+		not "fake id: dead man used 116"
+	branch drawnrunner37
+		not "fake id: dead man used 117"
+	branch drawnrunner38
+		not "fake id: dead man used 118"
+	branch drawnrunner39
+		not "fake id: dead man used 119"
+	branch drawnrunner40
+		not "fake id: dead man used 120"
+	action
+		clear "fake id: dead man used 81"
+		clear "fake id: dead man used 82"
+		clear "fake id: dead man used 83"
+		clear "fake id: dead man used 84"
+		clear "fake id: dead man used 85"
+		clear "fake id: dead man used 86"
+		clear "fake id: dead man used 87"
+		clear "fake id: dead man used 88"
+		clear "fake id: dead man used 89"
+		clear "fake id: dead man used 90"
+		clear "fake id: dead man used 91"
+		clear "fake id: dead man used 92"
+		clear "fake id: dead man used 93"
+		clear "fake id: dead man used 94"
+		clear "fake id: dead man used 95"
+		clear "fake id: dead man used 96"
+		clear "fake id: dead man used 97"
+		clear "fake id: dead man used 98"
+		clear "fake id: dead man used 99"
+		clear "fake id: dead man used 100"
+		clear "fake id: dead man used 101"
+		clear "fake id: dead man used 102"
+		clear "fake id: dead man used 103"
+		clear "fake id: dead man used 104"
+		clear "fake id: dead man used 105"
+		clear "fake id: dead man used 106"
+		clear "fake id: dead man used 107"
+		clear "fake id: dead man used 108"
+		clear "fake id: dead man used 109"
+		clear "fake id: dead man used 110"
+		clear "fake id: dead man used 111"
+		clear "fake id: dead man used 112"
+		clear "fake id: dead man used 113"
+		clear "fake id: dead man used 114"
+		clear "fake id: dead man used 115"
+		clear "fake id: dead man used 116"
+		clear "fake id: dead man used 117"
+		clear "fake id: dead man used 118"
+		clear "fake id: dead man used 119"
+		clear "fake id: dead man used 120"
+	`The forger frowns at his stock book. "Every name of their kind has been worn once in your hearing. The stock turns over, then. Same kind of person, fresh paper."`
+		goto drawnamerunnerany
+	label drawnamerunnerman
+	branch drawnrunner1
+		random < 5
+		not "fake id: dead man used 81"
+	branch drawnrunner3
+		random < 5
+		not "fake id: dead man used 83"
+	branch drawnrunner5
+		random < 6
+		not "fake id: dead man used 85"
+	branch drawnrunner7
+		random < 6
+		not "fake id: dead man used 87"
+	branch drawnrunner9
+		random < 6
+		not "fake id: dead man used 89"
+	branch drawnrunner11
+		random < 7
+		not "fake id: dead man used 91"
+	branch drawnrunner13
+		random < 7
+		not "fake id: dead man used 93"
+	branch drawnrunner15
+		random < 8
+		not "fake id: dead man used 95"
+	branch drawnrunner17
+		random < 8
+		not "fake id: dead man used 97"
+	branch drawnrunner19
+		random < 9
+		not "fake id: dead man used 99"
+	branch drawnrunner21
+		random < 10
+		not "fake id: dead man used 101"
+	branch drawnrunner23
+		random < 11
+		not "fake id: dead man used 103"
+	branch drawnrunner25
+		random < 12
+		not "fake id: dead man used 105"
+	branch drawnrunner27
+		random < 14
+		not "fake id: dead man used 107"
+	branch drawnrunner29
+		random < 17
+		not "fake id: dead man used 109"
+	branch drawnrunner31
+		random < 20
+		not "fake id: dead man used 111"
+	branch drawnrunner33
+		random < 25
+		not "fake id: dead man used 113"
+	branch drawnrunner35
+		random < 33
+		not "fake id: dead man used 115"
+	branch drawnrunner37
+		random < 50
+		not "fake id: dead man used 117"
+	branch drawnrunner39
+		random < 100
+		not "fake id: dead man used 119"
+	branch drawnrunner1
+		not "fake id: dead man used 81"
+	branch drawnrunner3
+		not "fake id: dead man used 83"
+	branch drawnrunner5
+		not "fake id: dead man used 85"
+	branch drawnrunner7
+		not "fake id: dead man used 87"
+	branch drawnrunner9
+		not "fake id: dead man used 89"
+	branch drawnrunner11
+		not "fake id: dead man used 91"
+	branch drawnrunner13
+		not "fake id: dead man used 93"
+	branch drawnrunner15
+		not "fake id: dead man used 95"
+	branch drawnrunner17
+		not "fake id: dead man used 97"
+	branch drawnrunner19
+		not "fake id: dead man used 99"
+	branch drawnrunner21
+		not "fake id: dead man used 101"
+	branch drawnrunner23
+		not "fake id: dead man used 103"
+	branch drawnrunner25
+		not "fake id: dead man used 105"
+	branch drawnrunner27
+		not "fake id: dead man used 107"
+	branch drawnrunner29
+		not "fake id: dead man used 109"
+	branch drawnrunner31
+		not "fake id: dead man used 111"
+	branch drawnrunner33
+		not "fake id: dead man used 113"
+	branch drawnrunner35
+		not "fake id: dead man used 115"
+	branch drawnrunner37
+		not "fake id: dead man used 117"
+	branch drawnrunner39
+		not "fake id: dead man used 119"
+	action
+		clear "fake id: dead man used 81"
+		clear "fake id: dead man used 83"
+		clear "fake id: dead man used 85"
+		clear "fake id: dead man used 87"
+		clear "fake id: dead man used 89"
+		clear "fake id: dead man used 91"
+		clear "fake id: dead man used 93"
+		clear "fake id: dead man used 95"
+		clear "fake id: dead man used 97"
+		clear "fake id: dead man used 99"
+		clear "fake id: dead man used 101"
+		clear "fake id: dead man used 103"
+		clear "fake id: dead man used 105"
+		clear "fake id: dead man used 107"
+		clear "fake id: dead man used 109"
+		clear "fake id: dead man used 111"
+		clear "fake id: dead man used 113"
+		clear "fake id: dead man used 115"
+		clear "fake id: dead man used 117"
+		clear "fake id: dead man used 119"
+	`The forger frowns at his stock book. "Every name of their kind that fits your face has been worn once in your hearing. The stock turns over, then. Same kind of person, fresh paper."`
+		goto drawnamerunnerman
+	label drawnamerunnerwoman
+	branch drawnrunner2
+		random < 5
+		not "fake id: dead man used 82"
+	branch drawnrunner4
+		random < 5
+		not "fake id: dead man used 84"
+	branch drawnrunner6
+		random < 6
+		not "fake id: dead man used 86"
+	branch drawnrunner8
+		random < 6
+		not "fake id: dead man used 88"
+	branch drawnrunner10
+		random < 6
+		not "fake id: dead man used 90"
+	branch drawnrunner12
+		random < 7
+		not "fake id: dead man used 92"
+	branch drawnrunner14
+		random < 7
+		not "fake id: dead man used 94"
+	branch drawnrunner16
+		random < 8
+		not "fake id: dead man used 96"
+	branch drawnrunner18
+		random < 8
+		not "fake id: dead man used 98"
+	branch drawnrunner20
+		random < 9
+		not "fake id: dead man used 100"
+	branch drawnrunner22
+		random < 10
+		not "fake id: dead man used 102"
+	branch drawnrunner24
+		random < 11
+		not "fake id: dead man used 104"
+	branch drawnrunner26
+		random < 12
+		not "fake id: dead man used 106"
+	branch drawnrunner28
+		random < 14
+		not "fake id: dead man used 108"
+	branch drawnrunner30
+		random < 17
+		not "fake id: dead man used 110"
+	branch drawnrunner32
+		random < 20
+		not "fake id: dead man used 112"
+	branch drawnrunner34
+		random < 25
+		not "fake id: dead man used 114"
+	branch drawnrunner36
+		random < 33
+		not "fake id: dead man used 116"
+	branch drawnrunner38
+		random < 50
+		not "fake id: dead man used 118"
+	branch drawnrunner40
+		random < 100
+		not "fake id: dead man used 120"
+	branch drawnrunner2
+		not "fake id: dead man used 82"
+	branch drawnrunner4
+		not "fake id: dead man used 84"
+	branch drawnrunner6
+		not "fake id: dead man used 86"
+	branch drawnrunner8
+		not "fake id: dead man used 88"
+	branch drawnrunner10
+		not "fake id: dead man used 90"
+	branch drawnrunner12
+		not "fake id: dead man used 92"
+	branch drawnrunner14
+		not "fake id: dead man used 94"
+	branch drawnrunner16
+		not "fake id: dead man used 96"
+	branch drawnrunner18
+		not "fake id: dead man used 98"
+	branch drawnrunner20
+		not "fake id: dead man used 100"
+	branch drawnrunner22
+		not "fake id: dead man used 102"
+	branch drawnrunner24
+		not "fake id: dead man used 104"
+	branch drawnrunner26
+		not "fake id: dead man used 106"
+	branch drawnrunner28
+		not "fake id: dead man used 108"
+	branch drawnrunner30
+		not "fake id: dead man used 110"
+	branch drawnrunner32
+		not "fake id: dead man used 112"
+	branch drawnrunner34
+		not "fake id: dead man used 114"
+	branch drawnrunner36
+		not "fake id: dead man used 116"
+	branch drawnrunner38
+		not "fake id: dead man used 118"
+	branch drawnrunner40
+		not "fake id: dead man used 120"
+	action
+		clear "fake id: dead man used 82"
+		clear "fake id: dead man used 84"
+		clear "fake id: dead man used 86"
+		clear "fake id: dead man used 88"
+		clear "fake id: dead man used 90"
+		clear "fake id: dead man used 92"
+		clear "fake id: dead man used 94"
+		clear "fake id: dead man used 96"
+		clear "fake id: dead man used 98"
+		clear "fake id: dead man used 100"
+		clear "fake id: dead man used 102"
+		clear "fake id: dead man used 104"
+		clear "fake id: dead man used 106"
+		clear "fake id: dead man used 108"
+		clear "fake id: dead man used 110"
+		clear "fake id: dead man used 112"
+		clear "fake id: dead man used 114"
+		clear "fake id: dead man used 116"
+		clear "fake id: dead man used 118"
+		clear "fake id: dead man used 120"
+	`The forger frowns at his stock book. "Every name of their kind that fits your face has been worn once in your hearing. The stock turns over, then. Same kind of person, fresh paper."`
+		goto drawnamerunnerwoman
+	label drawnrunner1
+	action
+		"fake id: dead man name" = 81
+		"fake id: dead man gender" = 0
+		set "fake id: dead man used 81"
+	`The forger turns the papers so the name faces you. "Elias Brandt," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnrunner2
+	action
+		"fake id: dead man name" = 82
+		"fake id: dead man gender" = 1
+		set "fake id: dead man used 82"
+	`The forger turns the papers so the name faces you. "Mira Kovac," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnrunner3
+	action
+		"fake id: dead man name" = 83
+		"fake id: dead man gender" = 0
+		set "fake id: dead man used 83"
+	`The forger turns the papers so the name faces you. "Tomas Ilic," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnrunner4
+	action
+		"fake id: dead man name" = 84
+		"fake id: dead man gender" = 1
+		set "fake id: dead man used 84"
+	`The forger turns the papers so the name faces you. "Sana Petrelli," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnrunner5
+	action
+		"fake id: dead man name" = 85
+		"fake id: dead man gender" = 0
+		set "fake id: dead man used 85"
+	`The forger turns the papers so the name faces you. "Joren Vask," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnrunner6
+	action
+		"fake id: dead man name" = 86
+		"fake id: dead man gender" = 1
+		set "fake id: dead man used 86"
+	`The forger turns the papers so the name faces you. "Lena Moretti," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnrunner7
+	action
+		"fake id: dead man name" = 87
+		"fake id: dead man gender" = 0
+		set "fake id: dead man used 87"
+	`The forger turns the papers so the name faces you. "Aris Demetriou," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnrunner8
+	action
+		"fake id: dead man name" = 88
+		"fake id: dead man gender" = 1
+		set "fake id: dead man used 88"
+	`The forger turns the papers so the name faces you. "Clara Vint," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnrunner9
+	action
+		"fake id: dead man name" = 89
+		"fake id: dead man gender" = 0
+		set "fake id: dead man used 89"
+	`The forger turns the papers so the name faces you. "Dario Lenz," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnrunner10
+	action
+		"fake id: dead man name" = 90
+		"fake id: dead man gender" = 1
+		set "fake id: dead man used 90"
+	`The forger turns the papers so the name faces you. "Nadia Kroll," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnrunner11
+	action
+		"fake id: dead man name" = 91
+		"fake id: dead man gender" = 0
+		set "fake id: dead man used 91"
+	`The forger turns the papers so the name faces you. "Felix Arman," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnrunner12
+	action
+		"fake id: dead man name" = 92
+		"fake id: dead man gender" = 1
+		set "fake id: dead man used 92"
+	`The forger turns the papers so the name faces you. "Irena Sobek," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnrunner13
+	action
+		"fake id: dead man name" = 93
+		"fake id: dead man gender" = 0
+		set "fake id: dead man used 93"
+	`The forger turns the papers so the name faces you. "Marco Venn," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnrunner14
+	action
+		"fake id: dead man name" = 94
+		"fake id: dead man gender" = 1
+		set "fake id: dead man used 94"
+	`The forger turns the papers so the name faces you. "Talia Brenner," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnrunner15
+	action
+		"fake id: dead man name" = 95
+		"fake id: dead man gender" = 0
+		set "fake id: dead man used 95"
+	`The forger turns the papers so the name faces you. "Oskar Lindt," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnrunner16
+	action
+		"fake id: dead man name" = 96
+		"fake id: dead man gender" = 1
+		set "fake id: dead man used 96"
+	`The forger turns the papers so the name faces you. "Rhea Castellan," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnrunner17
+	action
+		"fake id: dead man name" = 97
+		"fake id: dead man gender" = 0
+		set "fake id: dead man used 97"
+	`The forger turns the papers so the name faces you. "Viktor Hale," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnrunner18
+	action
+		"fake id: dead man name" = 98
+		"fake id: dead man gender" = 1
+		set "fake id: dead man used 98"
+	`The forger turns the papers so the name faces you. "Sofia Brandt," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnrunner19
+	action
+		"fake id: dead man name" = 99
+		"fake id: dead man gender" = 0
+		set "fake id: dead man used 99"
+	`The forger turns the papers so the name faces you. "Emil Kovac," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnrunner20
+	action
+		"fake id: dead man name" = 100
+		"fake id: dead man gender" = 1
+		set "fake id: dead man used 100"
+	`The forger turns the papers so the name faces you. "Anya Petrelli," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnrunner21
+	action
+		"fake id: dead man name" = 101
+		"fake id: dead man gender" = 0
+		set "fake id: dead man used 101"
+	`The forger turns the papers so the name faces you. "Ruben Vask," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnrunner22
+	action
+		"fake id: dead man name" = 102
+		"fake id: dead man gender" = 1
+		set "fake id: dead man used 102"
+	`The forger turns the papers so the name faces you. "Marta Lenz," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnrunner23
+	action
+		"fake id: dead man name" = 103
+		"fake id: dead man gender" = 0
+		set "fake id: dead man used 103"
+	`The forger turns the papers so the name faces you. "Silas Arman," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnrunner24
+	action
+		"fake id: dead man name" = 104
+		"fake id: dead man gender" = 1
+		set "fake id: dead man used 104"
+	`The forger turns the papers so the name faces you. "Ines Kroll," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnrunner25
+	action
+		"fake id: dead man name" = 105
+		"fake id: dead man gender" = 0
+		set "fake id: dead man used 105"
+	`The forger turns the papers so the name faces you. "Dante Moretti," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnrunner26
+	action
+		"fake id: dead man name" = 106
+		"fake id: dead man gender" = 1
+		set "fake id: dead man used 106"
+	`The forger turns the papers so the name faces you. "Lena Sobek," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnrunner27
+	action
+		"fake id: dead man name" = 107
+		"fake id: dead man gender" = 0
+		set "fake id: dead man used 107"
+	`The forger turns the papers so the name faces you. "Aris Vint," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnrunner28
+	action
+		"fake id: dead man name" = 108
+		"fake id: dead man gender" = 1
+		set "fake id: dead man used 108"
+	`The forger turns the papers so the name faces you. "Mira Demetriou," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnrunner29
+	action
+		"fake id: dead man name" = 109
+		"fake id: dead man gender" = 0
+		set "fake id: dead man used 109"
+	`The forger turns the papers so the name faces you. "Joren Castellan," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnrunner30
+	action
+		"fake id: dead man name" = 110
+		"fake id: dead man gender" = 1
+		set "fake id: dead man used 110"
+	`The forger turns the papers so the name faces you. "Sana Lindt," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnrunner31
+	action
+		"fake id: dead man name" = 111
+		"fake id: dead man gender" = 0
+		set "fake id: dead man used 111"
+	`The forger turns the papers so the name faces you. "Tomas Brenner," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnrunner32
+	action
+		"fake id: dead man name" = 112
+		"fake id: dead man gender" = 1
+		set "fake id: dead man used 112"
+	`The forger turns the papers so the name faces you. "Clara Kovac," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnrunner33
+	action
+		"fake id: dead man name" = 113
+		"fake id: dead man gender" = 0
+		set "fake id: dead man used 113"
+	`The forger turns the papers so the name faces you. "Felix Ilic," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnrunner34
+	action
+		"fake id: dead man name" = 114
+		"fake id: dead man gender" = 1
+		set "fake id: dead man used 114"
+	`The forger turns the papers so the name faces you. "Nadia Vask," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnrunner35
+	action
+		"fake id: dead man name" = 115
+		"fake id: dead man gender" = 0
+		set "fake id: dead man used 115"
+	`The forger turns the papers so the name faces you. "Marco Arman," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnrunner36
+	action
+		"fake id: dead man name" = 116
+		"fake id: dead man gender" = 1
+		set "fake id: dead man used 116"
+	`The forger turns the papers so the name faces you. "Irena Lenz," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnrunner37
+	action
+		"fake id: dead man name" = 117
+		"fake id: dead man gender" = 0
+		set "fake id: dead man used 117"
+	`The forger turns the papers so the name faces you. "Oskar Petrelli," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnrunner38
+	action
+		"fake id: dead man name" = 118
+		"fake id: dead man gender" = 1
+		set "fake id: dead man used 118"
+	`The forger turns the papers so the name faces you. "Talia Kroll," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnrunner39
+	action
+		"fake id: dead man name" = 119
+		"fake id: dead man gender" = 0
+		set "fake id: dead man used 119"
+	`The forger turns the papers so the name faces you. "Emil Moretti," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawnrunner40
+	action
+		"fake id: dead man name" = 120
+		"fake id: dead man gender" = 1
+		set "fake id: dead man used 120"
+	`The forger turns the papers so the name faces you. "Rhea Sobek," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+		goto drawbio
+	label drawbio
+	branch drawbionobody
+		has "fake id: dead man nobody"
+	branch drawbiowanted
+		has "fake id: dead man wanted"
+	branch drawbiorunner
+		has "fake id: dead man runner"
+	`The forger turns a page.`
+		goto drawresidue
+	label drawbionobody
+	branch drawnbionobody1
+		random < 12
+	branch drawnbionobody2
+		random < 14
+	branch drawnbionobody3
+		random < 17
+	branch drawnbionobody4
+		random < 20
+	branch drawnbionobody5
+		random < 25
+	branch drawnbionobody6
+		random < 33
+	branch drawnbionobody7
+		random < 50
+	branch drawnbionobody8
+		random < 100
+	`The forger turns a page.`
+		goto drawresidue
+	label drawnbionobody1
+	action
+		"fake id: dead man bio" = 1
+	`"The life attached to the name," the forger says, "was a tramp freighter captain out of New Portland who hauled machine parts and never signed a contract they had read twice. That is the story the records tell. Learn it the way you would learn a route: well enough to fly it half asleep."`
+		goto drawresidue
+	label drawnbionobody2
+	action
+		"fake id: dead man bio" = 2
+	`"The life attached to the name," the forger says, "was a grain hauler from Heartland who knew every dockside diner between there and the rim and tipped like someone apologizing. That is the story the records tell. Learn it the way you would learn a route: well enough to fly it half asleep."`
+		goto drawresidue
+	label drawnbionobody3
+	action
+		"fake id: dead man bio" = 3
+	`"The life attached to the name," the forger says, "was a salvage tug pilot out of Rust who bought broken ships cheap, fixed them cheaper, and sold them to optimists. That is the story the records tell. Learn it the way you would learn a route: well enough to fly it half asleep."`
+		goto drawresidue
+	label drawnbionobody4
+	action
+		"fake id: dead man bio" = 4
+	`"The life attached to the name," the forger says, "was a water-tanker captain from New India who kept a garden in the cargo bay and talked to it on long hauls. That is the story the records tell. Learn it the way you would learn a route: well enough to fly it half asleep."`
+		goto drawresidue
+	label drawnbionobody5
+	action
+		"fake id: dead man bio" = 5
+	`"The life attached to the name," the forger says, "was a mail runner out of Farpoint who carried letters nobody trusted to a network and read none of them, mostly. That is the story the records tell. Learn it the way you would learn a route: well enough to fly it half asleep."`
+		goto drawresidue
+	label drawnbionobody6
+	action
+		"fake id: dead man bio" = 6
+	`"The life attached to the name," the forger says, "was a mining-supply hauler from Zug who owed money in six ports and was owed favors in seven. That is the story the records tell. Learn it the way you would learn a route: well enough to fly it half asleep."`
+		goto drawresidue
+	label drawnbionobody7
+	action
+		"fake id: dead man bio" = 7
+	`"The life attached to the name," the forger says, "was a ferry captain out of New Holland who ran colonists south and empty berths north and preferred the empty berths. That is the story the records tell. Learn it the way you would learn a route: well enough to fly it half asleep."`
+		goto drawresidue
+	label drawnbionobody8
+	action
+		"fake id: dead man bio" = 8
+	`"The life attached to the name," the forger says, "was a parts trader from Geminus who could price a used drive by ear and never once paid asking price. That is the story the records tell. Learn it the way you would learn a route: well enough to fly it half asleep."`
+		goto drawresidue
+	label drawbiowanted
+	branch drawnbiowanted1
+		random < 12
+	branch drawnbiowanted2
+		random < 14
+	branch drawnbiowanted3
+		random < 17
+	branch drawnbiowanted4
+		random < 20
+	branch drawnbiowanted5
+		random < 25
+	branch drawnbiowanted6
+		random < 33
+	branch drawnbiowanted7
+		random < 50
+	branch drawnbiowanted8
+		random < 100
+	`The forger turns a page.`
+		goto drawresidue
+	label drawnbiowanted1
+	action
+		"fake id: dead man bio" = 9
+	`"The life attached to the name," the forger says, "was a gunrunner out of Deadman's Cove who moved medicine in the same crates and charged the pirates less for both. That is the story the records tell. Learn it the way you would learn a route: well enough to fly it half asleep."`
+		goto drawresidue
+	label drawnbiowanted2
+	action
+		"fake id: dead man bio" = 10
+	`"The life attached to the name," the forger says, "was a smuggler from New Tortuga who once flew a wedding party out of a war zone and never stopped telling it. That is the story the records tell. Learn it the way you would learn a route: well enough to fly it half asleep."`
+		goto drawresidue
+	label drawnbiowanted3
+	action
+		"fake id: dead man bio" = 11
+	`"The life attached to the name," the forger says, "was a blockade runner out of Bloodsea who painted their ship three colors in a year and answered to none of them. That is the story the records tell. Learn it the way you would learn a route: well enough to fly it half asleep."`
+		goto drawresidue
+	label drawnbiowanted4
+	action
+		"fake id: dead man bio" = 12
+	`"The life attached to the name," the forger says, "was a fence's courier from Buccaneer Bay who carried other people's secrets and kept their own in a locker with no key. That is the story the records tell. Learn it the way you would learn a route: well enough to fly it half asleep."`
+		goto drawresidue
+	label drawnbiowanted5
+	action
+		"fake id: dead man bio" = 13
+	`"The life attached to the name," the forger says, "was a pirate quartermaster out of Sinter who kept the shares honest and the rum watered, in that order. That is the story the records tell. Learn it the way you would learn a route: well enough to fly it half asleep."`
+		goto drawresidue
+	label drawnbiowanted6
+	action
+		"fake id: dead man bio" = 14
+	`"The life attached to the name," the forger says, "was a warrant-dodger from Stormhold who changed transponders the way other people change shirts. That is the story the records tell. Learn it the way you would learn a route: well enough to fly it half asleep."`
+		goto drawresidue
+	label drawnbiowanted7
+	action
+		"fake id: dead man bio" = 15
+	`"The life attached to the name," the forger says, "was a contraband hauler out of Shroud who knew which Republic patrols took bribes and which took offense. That is the story the records tell. Learn it the way you would learn a route: well enough to fly it half asleep."`
+		goto drawresidue
+	label drawnbiowanted8
+	action
+		"fake id: dead man bio" = 16
+	`"The life attached to the name," the forger says, "was a raider's navigator from Muspel who charted escape routes for captains who could not read a star map. That is the story the records tell. Learn it the way you would learn a route: well enough to fly it half asleep."`
+		goto drawresidue
+	label drawbiorunner
+	branch drawnbiorunner1
+		random < 12
+	branch drawnbiorunner2
+		random < 14
+	branch drawnbiorunner3
+		random < 17
+	branch drawnbiorunner4
+		random < 20
+	branch drawnbiorunner5
+		random < 25
+	branch drawnbiorunner6
+		random < 33
+	branch drawnbiorunner7
+		random < 50
+	branch drawnbiorunner8
+		random < 100
+	`The forger turns a page.`
+		goto drawresidue
+	label drawnbiorunner1
+	action
+		"fake id: dead man bio" = 17
+	`"The life attached to the name," the forger says, "was a Syndicate route captain out of Vinci who flew twelve years without losing a cargo and skimmed the last one. That is the story the records tell. Learn it the way you would learn a route: well enough to fly it half asleep."`
+		goto drawresidue
+	label drawnbiorunner2
+	action
+		"fake id: dead man bio" = 18
+	`"The life attached to the name," the forger says, "was a contract courier from New China who delivered on time through two wars and billed both sides for the risk. That is the story the records tell. Learn it the way you would learn a route: well enough to fly it half asleep."`
+		goto drawresidue
+	label drawnbiorunner3
+	action
+		"fake id: dead man bio" = 19
+	`"The life attached to the name," the forger says, "was a Syndicate factor's pilot out of Placer who kept two sets of books and a third in their head. That is the story the records tell. Learn it the way you would learn a route: well enough to fly it half asleep."`
+		goto drawresidue
+	label drawnbiorunner4
+	action
+		"fake id: dead man bio" = 20
+	`"The life attached to the name," the forger says, "was a luxury-goods runner from Shangri-La who carried perfume, wine, and once a very nervous executive. That is the story the records tell. Learn it the way you would learn a route: well enough to fly it half asleep."`
+		goto drawresidue
+	label drawnbiorunner5
+	action
+		"fake id: dead man bio" = 21
+	`"The life attached to the name," the forger says, "was a Syndicate mail captain out of Sunracer who read the seals, never the letters, and charged for the difference. That is the story the records tell. Learn it the way you would learn a route: well enough to fly it half asleep."`
+		goto drawresidue
+	label drawnbiorunner6
+	action
+		"fake id: dead man bio" = 22
+	`"The life attached to the name," the forger says, "was a bonded courier from New Switzerland who insured their cargo, their ship, and their own silence. That is the story the records tell. Learn it the way you would learn a route: well enough to fly it half asleep."`
+		goto drawresidue
+	label drawnbiorunner7
+	action
+		"fake id: dead man bio" = 23
+	`"The life attached to the name," the forger says, "was a Syndicate scheduler out of Pearl who knew every lane closure before the lane crews did. That is the story the records tell. Learn it the way you would learn a route: well enough to fly it half asleep."`
+		goto drawresidue
+	label drawnbiorunner8
+	action
+		"fake id: dead man bio" = 24
+	`"The life attached to the name," the forger says, "was a high-value hauler from Solace who flew unarmed on principle and paid pirates on schedule. That is the story the records tell. Learn it the way you would learn a route: well enough to fly it half asleep."`
+		goto drawresidue
+	label drawresidue
+	branch drawnresidue0
+		random < 25
+	branch drawnresidue1
+		random < 20
+	branch drawnresidue2
+		random < 25
+	branch drawnresidue3
+		random < 34
+	branch drawnresidue4
+		random < 50
+	branch drawnresidue5
+		random < 100
+	`The forger turns a page.`
+		goto drawkeepsake
+	label drawnresidue0
+	action
+		"fake id: dead man residue" = 0
+	`The forger turns a page. "No one left who will come looking, as far as anyone knows. That is the rarest thing in my stock, and I do not charge extra for it."`
+	`The forger turns a page.`
+		goto drawkeepsake
+	label drawnresidue1
+	action
+		"fake id: dead man residue" = 1
+	`The forger turns a page. "One thing. They left a creditor — not the bank, a person. Polite, patient, keeps a ledger. People like that do not forget a name just because it changes faces."`
+	`The forger turns a page.`
+		goto drawkeepsake
+	label drawnresidue2
+	action
+		"fake id: dead man residue" = 2
+	`The forger turns a page. "One thing. They had a sibling. Close, once. Grief makes people observant, and siblings know the walk, not just the face."`
+	`The forger turns a page.`
+		goto drawkeepsake
+	label drawnresidue3
+	action
+		"fake id: dead man residue" = 3
+	`The forger turns a page. "One thing. An old crewmate is still out there, the loyal kind. Loyal people test you with shared memories. Smile and change the subject."`
+	`The forger turns a page.`
+		goto drawkeepsake
+	label drawnresidue4
+	action
+		"fake id: dead man residue" = 4
+	`The forger turns a page. "One thing. They left a partner behind — not married, which somehow makes it worse. Unfinished business with a heartbeat."`
+	`The forger turns a page.`
+		goto drawkeepsake
+	label drawnresidue5
+	action
+		"fake id: dead man residue" = 5
+	`The forger turns a page. "One thing. Their old employer still considers the name an asset on their books. Employers do not grieve. They reassign."`
+	`The forger turns a page.`
+		goto drawkeepsake
+	label drawkeepsake
+	branch drawnkeepsake1
+		random < 8
+	branch drawnkeepsake2
+		random < 9
+	branch drawnkeepsake3
+		random < 10
+	branch drawnkeepsake4
+		random < 11
+	branch drawnkeepsake5
+		random < 12
+	branch drawnkeepsake6
+		random < 14
+	branch drawnkeepsake7
+		random < 17
+	branch drawnkeepsake8
+		random < 20
+	branch drawnkeepsake9
+		random < 25
+	branch drawnkeepsake10
+		random < 33
+	branch drawnkeepsake11
+		random < 50
+	branch drawnkeepsake12
+		random < 100
+	`The forger turns a page.`
+		goto drawjitter
+	label drawnkeepsake1
+	action
+		"fake id: dead man keepsake" = 1
+	`In the folder, under the papers, is a brass compass that points at nothing in particular. The forger does not mention it. It is not worth anything to anyone but the person who kept it, which is now, on paper, you.`
+	`The forger turns a page.`
+		goto drawjitter
+	label drawnkeepsake2
+	action
+		"fake id: dead man keepsake" = 2
+	`In the folder, under the papers, is a chipped enamel mug with a ship's name worn off. The forger does not mention it. It is not worth anything to anyone but the person who kept it, which is now, on paper, you.`
+	`The forger turns a page.`
+		goto drawjitter
+	label drawnkeepsake3
+	action
+		"fake id: dead man keepsake" = 3
+	`In the folder, under the papers, is a paper star chart, folded soft as cloth. The forger does not mention it. It is not worth anything to anyone but the person who kept it, which is now, on paper, you.`
+	`The forger turns a page.`
+		goto drawjitter
+	label drawnkeepsake4
+	action
+		"fake id: dead man keepsake" = 4
+	`In the folder, under the papers, is a wedding band on a length of cord. The forger does not mention it. It is not worth anything to anyone but the person who kept it, which is now, on paper, you.`
+	`The forger turns a page.`
+		goto drawjitter
+	label drawnkeepsake5
+	action
+		"fake id: dead man keepsake" = 5
+	`In the folder, under the papers, is a child's drawing of a ship, laminated. The forger does not mention it. It is not worth anything to anyone but the person who kept it, which is now, on paper, you.`
+	`The forger turns a page.`
+		goto drawjitter
+	label drawnkeepsake6
+	action
+		"fake id: dead man keepsake" = 6
+	`In the folder, under the papers, is a harmonica with two notes missing. The forger does not mention it. It is not worth anything to anyone but the person who kept it, which is now, on paper, you.`
+	`The forger turns a page.`
+		goto drawjitter
+	label drawnkeepsake7
+	action
+		"fake id: dead man keepsake" = 7
+	`In the folder, under the papers, is a set of dice worn smooth as teeth. The forger does not mention it. It is not worth anything to anyone but the person who kept it, which is now, on paper, you.`
+	`The forger turns a page.`
+		goto drawjitter
+	label drawnkeepsake8
+	action
+		"fake id: dead man keepsake" = 8
+	`In the folder, under the papers, is a prayer card from a port chapel. The forger does not mention it. It is not worth anything to anyone but the person who kept it, which is now, on paper, you.`
+	`The forger turns a page.`
+		goto drawjitter
+	label drawnkeepsake9
+	action
+		"fake id: dead man keepsake" = 9
+	`In the folder, under the papers, is a brass key that fits no lock anyone can find. The forger does not mention it. It is not worth anything to anyone but the person who kept it, which is now, on paper, you.`
+	`The forger turns a page.`
+		goto drawjitter
+	label drawnkeepsake10
+	action
+		"fake id: dead man keepsake" = 10
+	`In the folder, under the papers, is a photograph of a crew, faces sun-faded. The forger does not mention it. It is not worth anything to anyone but the person who kept it, which is now, on paper, you.`
+	`The forger turns a page.`
+		goto drawjitter
+	label drawnkeepsake11
+	action
+		"fake id: dead man keepsake" = 11
+	`In the folder, under the papers, is a notebook of dockside prices in careful handwriting. The forger does not mention it. It is not worth anything to anyone but the person who kept it, which is now, on paper, you.`
+	`The forger turns a page.`
+		goto drawjitter
+	label drawnkeepsake12
+	action
+		"fake id: dead man keepsake" = 12
+	`In the folder, under the papers, is a tin of tea from a world that no longer exports it. The forger does not mention it. It is not worth anything to anyone but the person who kept it, which is now, on paper, you.`
+	`The forger turns a page.`
+		goto drawjitter
+	label drawjitter
+	branch drawnjitterlow
+		random < 25
+	branch drawnjitterhigh
+		random < 34
+	action
+		"fake id: dead man jitter" = 2
+	`The forger nods at the figures. "Standing about where their kind usually lands. No surprises in the margins."`
+		goto drawdone
+	label drawnjitterlow
+	branch drawnjitterlownobody
+		has "fake id: dead man nobody"
+	branch drawnjitterlowwanted
+		has "fake id: dead man wanted"
+	branch drawnjitterlowrunner
+		has "fake id: dead man runner"
+	`The forger closes the folder.`
+		goto drawdone
+	label drawnjitterlownobody
+	action
+		"fake id: dead man jitter" = 1
+		"reputation: Syndicate" -= 10
+		"reputation: Pirate" -= 10
+	`The forger shrugs. "Their standing was a little thinner than the usual run of their kind. Names vary. Yours will have to do."`
+		goto drawdone
+	label drawnjitterlowwanted
+	action
+		"fake id: dead man jitter" = 1
+		"reputation: Syndicate" -= 10
+		"reputation: Pirate" -= 10
+	`The forger shrugs. "Their standing was a little thinner than the usual run of their kind. Names vary. Yours will have to do."`
+		goto drawdone
+	label drawnjitterlowrunner
+	action
+		"fake id: dead man jitter" = 1
+		"reputation: Merchant" -= 10
+		"reputation: Deep" -= 10
+		"reputation: Pirate" -= 10
+	`The forger shrugs. "Their standing was a little thinner than the usual run of their kind. Names vary. Yours will have to do."`
+		goto drawdone
+	label drawnjitterhigh
+	branch drawnjitterhighnobody
+		has "fake id: dead man nobody"
+	branch drawnjitterhighwanted
+		has "fake id: dead man wanted"
+	branch drawnjitterhighrunner
+		has "fake id: dead man runner"
+	`The forger closes the folder.`
+		goto drawdone
+	label drawnjitterhighnobody
+	action
+		"fake id: dead man jitter" = 3
+		"reputation: Syndicate" += 10
+		"reputation: Pirate" += 10
+	`The forger raises an eyebrow at the figures. "Better standing than their kind usually manages. Somebody, somewhere, remembers this name fondly. Try not to spend it all at once."`
+		goto drawdone
+	label drawnjitterhighwanted
+	action
+		"fake id: dead man jitter" = 3
+		"reputation: Republic" += 10
+		"reputation: Free Worlds" += 10
+		"reputation: Syndicate" += 10
+		"reputation: Militia" += 10
+		"reputation: Pirate" += 10
+	`The forger raises an eyebrow at the figures. "Better standing than their kind usually manages. Somebody, somewhere, remembers this name fondly. Try not to spend it all at once."`
+		goto drawdone
+	label drawnjitterhighrunner
+	action
+		"fake id: dead man jitter" = 3
+		"reputation: Syndicate" += 10
+		"reputation: Merchant" += 10
+		"reputation: Militia" += 10
+		"reputation: Deep" += 10
+		"reputation: Pirate" += 10
+	`The forger raises an eyebrow at the figures. "Better standing than their kind usually manages. Somebody, somewhere, remembers this name fondly. Try not to spend it all at once."`
+		goto drawdone
+	label drawdone
+	`The folder closes. The name inside it is yours to carry now.`
+		goto signing
+	label signing
+	`Outside, Bloodsea's red ocean is doing its best impression of a warning. Your ship waits in the dock with another person's registration and a fresh coat of paint, her name — Second Chance — painted by someone with a sense of humor or none at all.`
+	`	Somewhere out there, people who knew the dead person are going about their business, unaware they have been replaced. One of them is named Salieri. Sign the papers, and the replacement is complete:`
+	name
+	`	That is the name on the papers now. It will do. It will have to.`
+
+mission "Fake ID: Boarding Papers (Wanted)"
+	boarding
+	repeat
+	minor
+	to offer
+		"outfit: Dead Man's Papers" == 0
+		random < 20
+	source
+		government "Pirate"
+		not attributes "automaton"
+	on offer
+		outfit "Dead Man's Papers" 1
+		set "fake id: stolen wanted"
+		clear "fake id: stolen runner"
+		clear "fake id: stolen officer"
+		clear "fake id: stolen heir"
+		clear "fake id: stolen defector"
+		clear "fake id: stolen nobody"
+		clear "fake id: stolen explorer"
+		clear "fake id: stolen bountyhunter"
+		clear "fake id: stolen aristocrat"
+		clear "fake id: stolen inventor"
+		conversation
+			`In the pirate captain's cabin, under a bunk that smells of rum and gun oil, you find a sealed identity kit: papers, registration, a life in a folder. Tucked in with it are Republic warrants, all bearing the same face, and a locker key with no locker attached — his stash, 300,000 credits, waits wherever that key fits. Whoever they were, the pirates loved them and the Republic has their face on a list. Take these Dead Man's Papers to a pirate forger and that wanted name — warrants, stash, and all — becomes yours. The name inside is sealed. The warrants, unfortunately, are not.`
+				decline
+	destination "Earth"
+
+mission "Fake ID: Boarding Papers (Heir)"
+	boarding
+	repeat
+	minor
+	to offer
+		"outfit: Dead Man's Papers" == 0
+		random < 20
+	source
+		government "Merchant"
+		not attributes "automaton"
+	on offer
+		outfit "Dead Man's Papers" 1
+		set "fake id: stolen heir"
+		clear "fake id: stolen wanted"
+		clear "fake id: stolen runner"
+		clear "fake id: stolen officer"
+		clear "fake id: stolen defector"
+		clear "fake id: stolen nobody"
+		clear "fake id: stolen explorer"
+		clear "fake id: stolen bountyhunter"
+		clear "fake id: stolen aristocrat"
+		clear "fake id: stolen inventor"
+		conversation
+			`In the merchant captain's cabin, in a drawer of pressed uniforms and family photographs, you find a sealed identity kit: papers, registration, a life in a folder. The folder is stamped with a shipping family's crest, three generations deep, and clipped to estate documents that still expect an heir to sign for them — 200,000 credits of estate money released to the name. The merchants adored him, the Republic found him respectable, and his family will write, and will notice. Take these Dead Man's Papers to a pirate forger and the heir's name — estate, dinners, and all — becomes yours. The name inside is sealed. The family, unfortunately, is not.`
+				decline
+	destination "Earth"
+
+mission "Fake ID: Boarding Papers (Runner)"
+	boarding
+	repeat
+	minor
+	to offer
+		"outfit: Dead Man's Papers" == 0
+		random < 20
+	source
+		government "Syndicate"
+		not attributes "automaton"
+	on offer
+		outfit "Dead Man's Papers" 1
+		set "fake id: stolen runner"
+		clear "fake id: stolen wanted"
+		clear "fake id: stolen officer"
+		clear "fake id: stolen heir"
+		clear "fake id: stolen defector"
+		clear "fake id: stolen nobody"
+		clear "fake id: stolen explorer"
+		clear "fake id: stolen bountyhunter"
+		clear "fake id: stolen aristocrat"
+		clear "fake id: stolen inventor"
+		conversation
+			`In the Syndicate captain's cabin, taped beneath a desk drawer full of route schedules, you find a sealed identity kit: papers, registration, a life in a folder. Route ledgers in a careful hand show years of cargoes delivered and, lately, a little skimmed off the top, next to bank notices for half a million credits. The merchants he delivered for still toast his name; the Syndicate still wants it erased. Take these Dead Man's Papers to a pirate forger and the runner's name — goodwill, hatred, and the 500,000-credit lien — becomes yours. The name inside is sealed. The bank notices are not.`
+				decline
+	destination "Earth"
+
+mission "Fake ID: Boarding Papers (Officer)"
+	boarding
+	repeat
+	minor
+	to offer
+		"outfit: Dead Man's Papers" == 0
+		random < 20
+	source
+		government "Militia" "Free Worlds" "Republic"
+		not attributes "automaton"
+	on offer
+		outfit "Dead Man's Papers" 1
+		set "fake id: stolen officer"
+		clear "fake id: stolen wanted"
+		clear "fake id: stolen runner"
+		clear "fake id: stolen heir"
+		clear "fake id: stolen defector"
+		clear "fake id: stolen nobody"
+		clear "fake id: stolen explorer"
+		clear "fake id: stolen bountyhunter"
+		clear "fake id: stolen aristocrat"
+		clear "fake id: stolen inventor"
+		conversation
+			`In the captain's cabin, behind commendations turned face-down on the desk, you find a sealed identity kit: papers, registration, a life in a folder. With it are cashiering papers for a Militia officer who sold patrol routes, a Republic commendation he could never frame, and bank notices for a quarter of a million credits. The Republic appreciated them; the Free Worlds and the Militia did not. Take these Dead Man's Papers to a pirate forger and the disgraced officer's name — both faces, and the 250,000-credit debt — becomes yours. The name inside is sealed. The commendations stay face-down.`
+				decline
+	destination "Earth"
+
+mission "Fake ID: Boarding Papers (Defector)"
+	boarding
+	repeat
+	minor
+	to offer
+		"outfit: Dead Man's Papers" == 0
+		random < 20
+	source
+		government "Deep" "Deep Security"
+		not attributes "automaton"
+	on offer
+		outfit "Dead Man's Papers" 1
+		set "fake id: stolen defector"
+		clear "fake id: stolen wanted"
+		clear "fake id: stolen runner"
+		clear "fake id: stolen officer"
+		clear "fake id: stolen heir"
+		clear "fake id: stolen nobody"
+		clear "fake id: stolen explorer"
+		clear "fake id: stolen bountyhunter"
+		clear "fake id: stolen aristocrat"
+		clear "fake id: stolen inventor"
+		conversation
+			`In the captain's cabin there are no photographs, no letters, nothing personal at all — only a sealed identity kit and listening logs: which patrol routes are real, which officials can be bought, and which questions make a room go quiet. He worked for the Deep, and then he stopped showing up; the Deep mourned him, the Free Worlds remember a favor, and the Republic remembers the rest. Take these Dead Man's Papers to a pirate forger and the defector's name becomes yours — you will know things, officially, whether you actually know them or not. The name inside is sealed. So, officially, are the listening logs.`
+				decline
+	destination "Earth"
+
+mission "Fake ID: Boarding Papers (Nobody)"
+	boarding
+	repeat
+	minor
+	to offer
+		"outfit: Dead Man's Papers" == 0
+		random < 20
+	source
+		government "Neutral" "Independent" "Republic"
+		not attributes "automaton"
+	on offer
+		outfit "Dead Man's Papers" 1
+		set "fake id: stolen nobody"
+		clear "fake id: stolen wanted"
+		clear "fake id: stolen runner"
+		clear "fake id: stolen officer"
+		clear "fake id: stolen heir"
+		clear "fake id: stolen defector"
+		conversation
+			`In the captain's cabin, in a locker of spare parts and unpaid docking receipts, you find a sealed identity kit: papers, registration, a life in a folder. It is an unremarkable life: a tramp captain, small debts the bank has written off, smaller ambitions, a reputation for showing up when he said he would — the Syndicate remembers that, and pirates remember him kindly. Nobody much is looking for him, which is its own kind of value. Take these Dead Man's Papers to a pirate forger and the nobody's quiet name becomes yours. The name inside is sealed, which suits a man nobody was looking for.`
+				decline
+	destination "Earth"
+
+conversation "stolen colors intro"
+	`The mutiny happened on the dock at Glaze, in full view of a port that noticed nothing. An hour ago you were enlisted crew: a grunt with a bunk and a rating, watching your captain order the guns trained on people who were not shooting back. Somebody had to say no first.`
+	`	It was you. You are still not sure whether that makes you brave or simply the slowest to understand what it would cost.`
+	`	The captain is confined aboard his own ship now, in his own brig, shouting treason through the door at anyone who passes. The officers who stood with him are locked in theirs. And the crew — your crew, apparently — named their captain on the dock, between the cargo loaders and the fuel lines, like it was a promotion and not a death sentence. They named the grunt who said no.`
+	`	Here is the strange part: the Republic does not know. The port authority at Glaze has your transponder on file and no reason to doubt it. As far as anyone ashore is concerned, this is still a Navy frigate on a routine port call, and you are still nobody in particular. Docked, you are invisible.`
+	`	Your chief does the math out loud, because nobody else will. "Dock crew nearly finished her, Captain. Repairs and restock both — hull's at about eighty-five percent, shields are full, and they got half the torpedoes loaded before the mutiny interrupted the final work. Thirty of sixty. The other thirty are still on the dock, and so is the rest of the repair bill."`
+	`	But this ship has no orders to leave. No clearance, no sailing orders, no reason on any manifest to lift off that dock. The moment she rises without permission, Glaze will hail her and ask why — and when the answer comes back wrong, or does not come back at all, the captain in the brig will find a way to tell them everything. Takeoff is the point of no return. There is no version of leaving that is not discovery.`
+	`	South of here, the map changes its mind. But the only way out runs through Republic space — two jumps south-west to Bloodsea, a pirate port close to other pirate systems, full of people with no love for the Republic's Navy, its courts, or its firing squads. They will not hand you back. What they will make of a mutineer captain in a stolen frigate is another question, and it is the only one you get to ask.`
+	`	You are not penniless, at least. Two hundred and fifty thousand credits of saved pay, no bank loan, no mortgage, nothing owed to anyone. Your papers are your own, under your real name, which for now is even true. The name you give here is the name the Navy has — the one that will go on the treason dispatch. You will buy another soon enough. Sign the registry under your real name. Give them a captain to salute:`
+	name
+	`	That is your real name, the one on your Navy record. It matches the transponder, and someday — the day you lift off this dock without clearance — it is the name they will come looking for. Until then: Borrowed Authority, docked at Glaze, colors flying, mutiny undiscovered. The whole Republic behind you, pirate space ahead — if you can run the two jumps of Republic space in between — and a crew who chose you watching to see when you give the order to rise.`
+

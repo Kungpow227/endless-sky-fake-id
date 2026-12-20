@@ -1,0 +1,104 @@
+# Ambient spaceport chatter about Mr. Salieri. Vanilla has no generic
+# spaceport phrase pool: planet "spaceport" lines are static per-planet
+# descriptions, and "phrase" nodes only generate text where a mission
+# references them. The ambient mechanism is the culture-conversation
+# pattern (human/culture conversations.txt): a minor mission sourced by
+# government, offered at random on landing, conversation ending in
+# decline. These follow it, with "repeat" added so the chatter recurs
+# instead of firing once ever. Three Pirate + three Syndicate at
+# random < 2 each: roughly a 6% chance of overhearing one per landing
+# on either kind of world. No conditions, flags, payments, or reputation
+# changes: the name is a saying and a warning long before it is a man
+# you have met, and nothing here gates or grants access to anything.
+
+mission "Fake ID: Salieri Chatter (Pirate Debt)"
+	minor
+	repeat
+	source
+		government "Pirate"
+		not attributes "station"
+	to offer
+		random < 2
+	on offer
+		conversation
+			`Two dockhands are arguing over a cargo manifest by the fuel lines. "Pay what you owe," one says, "or don't. Just don't owe Salieri. Banks sell your debt. Salieri keeps it, and he collects in person." The other man suddenly finds the manifest very interesting.`
+				decline
+
+mission "Fake ID: Salieri Chatter (Pirate Regards)"
+	minor
+	repeat
+	source
+		government "Pirate"
+		not attributes "station"
+	to offer
+		random < 2
+	on offer
+		conversation
+			`At the next table in the spaceport bar, a captain raises her glass to an empty chair. "Mr. Salieri sends his regards," she says, and the whole table laughs the way people laugh at a funeral joke — too loud, and a little too fast. Nobody explains it to you. Nobody has to.`
+				decline
+
+mission "Fake ID: Salieri Chatter (Pirate Dead Men)"
+	minor
+	repeat
+	source
+		government "Pirate"
+		not attributes "station"
+	to offer
+		random < 2
+	on offer
+		conversation
+			`A broker is telling a new pilot which names never to borrow. "Dead men owe the most," he says. "They can't argue the interest, and Salieri never writes off a debt just because the man who signed for it stopped breathing. Somebody always inherits."`
+				decline
+
+mission "Fake ID: Salieri Chatter (Syndicate Debt)"
+	minor
+	repeat
+	source
+		government "Syndicate"
+		not attributes "station"
+	to offer
+		random < 2
+	on offer
+		conversation
+			`In the departure lounge, two Syndicate clerks are discussing a colleague who resigned mid-contract. "He owed money in three systems," one says. "Two of them were banks." The other lowers her voice. "And the third?" "The third," he says, "sent his regards."`
+				decline
+
+mission "Fake ID: Salieri Chatter (Syndicate Regards)"
+	minor
+	repeat
+	source
+		government "Syndicate"
+		not attributes "station"
+	to offer
+		random < 2
+	on offer
+		conversation
+			`Someone has written on the spaceport notice board, under a list of impounded ships: "Mr. Salieri sends his regards." It has not been crossed out. Everything else on the board has been crossed out, stamped, or replaced — that line alone has been left exactly as it is, which tells you more than the words do.`
+				decline
+
+mission "Fake ID: Salieri Chatter (Syndicate Dead Men)"
+	minor
+	repeat
+	source
+		government "Syndicate"
+		not attributes "station"
+	to offer
+		random < 2
+	on offer
+		conversation
+			`An insurance adjuster at the bar is explaining why certain policies pay out to nobody. "If the beneficiary owed Salieri, the family doesn't contest it," she says. "Dead men owing money is just business. Dead men owing him is a closed account." She finishes her drink and changes the subject.`
+				decline
+
+mission "Fake ID: Salieri Chatter (Pirate Jobseeker)"
+	minor
+	repeat
+	source
+		government "Pirate"
+		not attributes "station"
+	to offer
+		random < 2
+	on offer
+		conversation
+			`A young man by the job board is asking everyone who passes where Mr. Salieri does his hiring. "Heard he pays well," he says, bright as a new hull. "Better than the Syndicate, anyway. I can fly, I can keep quiet, I don't ask questions—" The dockhands around him go very still. "Kid," one of them says at last, "nobody finds work with Salieri. Work with Salieri finds people. And yes, the pay's good. Quitting just isn't in the contract." The young man laughs. Then he realizes nobody else is laughing.`
+				decline
+
