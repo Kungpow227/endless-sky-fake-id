@@ -1,6 +1,6 @@
 # Fake ID 1.0
 
-An identity-forgery plugin for **Endless Sky 0.10.4**. Buy a new name,
+An identity-forgery plugin for **Endless Sky 0.11.4**. Buy a new name,
 inherit a dead person's life, cover a stolen military hull, work for
 Mr. Salieri, go undercover for the Navy, found a Freehold, seize
 worlds, or build a business empire on forged paper. 586 missions, two
