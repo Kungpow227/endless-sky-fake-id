@@ -37,6 +37,7 @@ mission "Fake ID: Hot Identity Papers"
 				"fake id: customs record" = 0
 				"fake id: customs scrutiny" = 0
 				"fake id: identities compromised" += 1
+				set "fake id: registration stale"
 				"fake id: rename kind" = 3
 				"fake id: rename pending" = 1
 				set "fake id: identity hot"
@@ -72,6 +73,7 @@ mission "Fake ID: Hot Identity Papers"
 				"fake id: customs record" = 0
 				"fake id: customs scrutiny" = 0
 				"fake id: identities compromised" += 1
+				set "fake id: registration stale"
 				"fake id: rename kind" = 3
 				"fake id: rename pending" = 1
 				set "fake id: identity hot"
@@ -304,6 +306,8 @@ mission "Fake ID: The Identity Ledger"
 				has "fake id: dead man wanted"
 			branch ledgerprofilerunner
 				has "fake id: dead man runner"
+			branch ledgerprofileadmiral
+				has "fake id: dead man admiral"
 			branch ledgerprofileofficer
 				has "fake id: dead man officer"
 			branch ledgerprofileheir
@@ -328,6 +332,9 @@ mission "Fake ID: The Identity Ledger"
 				goto ledgernamestart
 			label ledgerprofilerunner
 			`He reads the profile column plainly. "Syndicate runner. Flew their routes for years, then started skimming; the last entry is a ship found drifting, cargo gone, log wiped. Enemies: the Syndicate wants this name erased — stay out of Syndicate space. Friends: merchants speak well of them, pirates too, and the Deep owes the name a small favor. Republic, Free Worlds, and Militia have no quarrel with it. Debts: a 500,000-credit bank lien transferred with the name and was taken from your account."`
+				goto ledgernamestart
+			label ledgerprofileadmiral
+			`He reads the profile column plainly. "A flag officer of the Third Fleet — missing in action, not dead, and the Navy wants to believe. Friends: the Republic Navy and the Militia. Enemies: the Free Worlds, whose fleet this face broke, and every pirate it hunted. The Syndicate distrusts the name. Money: pay and pension frozen while they are missing; their effects wait at New India. No licenses come with the rank — hull licenses are still earned or purchased. And customs scrutiny sits pinned at the cap: the most recognizable missing man in the Republic does not get lazy scanners."`
 				goto ledgernamestart
 			label ledgerprofileofficer
 			`He reads the profile column plainly. "Disgraced Militia officer; sold patrol routes and kept the receipts. The Free Worlds court-martialed them in absentia and the Militia struck the name from the rolls. Enemies: the Free Worlds and the Militia — keep this name out of Free Worlds space. Friends: the Republic appreciated the routes. Syndicate, merchants, and Deep have no quarrel with it; pirates remember the uniform and will act on it — keep this name out of pirate space. Debts: a 250,000-credit bank lien transferred with the name and was taken from your account."`
@@ -357,6 +364,22 @@ mission "Fake ID: The Identity Ledger"
 			`He taps the name once. "Doctor Gunther Wachenstein. Full title — he insisted. The butler head says good morning. The toast array was never fully disabled. If a dinosaur turns up, that is above my pay grade and, frankly, above yours."`
 				goto ledgernamestart
 			label ledgernamestart
+			branch ledgername401
+				"fake id: dead man name" == 401
+			branch ledgername402
+				"fake id: dead man name" == 402
+			branch ledgername403
+				"fake id: dead man name" == 403
+			branch ledgername404
+				"fake id: dead man name" == 404
+			branch ledgername405
+				"fake id: dead man name" == 405
+			branch ledgername406
+				"fake id: dead man name" == 406
+			branch ledgername407
+				"fake id: dead man name" == 407
+			branch ledgername408
+				"fake id: dead man name" == 408
 			branch ledgername0
 				"fake id: dead man name" == 1
 			branch ledgername1
@@ -1158,6 +1181,30 @@ mission "Fake ID: The Identity Ledger"
 			branch ledgername399
 				"fake id: dead man name" == 400
 			`He taps a name in the ledger that is not yours. "That is the name the records answer to."`
+				goto ledgerbio
+			label ledgername401
+			`He reads the entry aloud. "Admiral Nathaniel Greer." He looks up. "That is the name the records answer to. Collectors will use it. So will anyone who served under him, loved him, or owed him."`
+				goto ledgerbio
+			label ledgername402
+			`He reads the entry aloud. "Admiral Marcus Webb." He looks up. "That is the name the records answer to. Collectors will use it. So will anyone who served under him, loved him, or owed him."`
+				goto ledgerbio
+			label ledgername403
+			`He reads the entry aloud. "Admiral Jonathan Pryce." He looks up. "That is the name the records answer to. Collectors will use it. So will anyone who served under him, loved him, or owed him."`
+				goto ledgerbio
+			label ledgername404
+			`He reads the entry aloud. "Admiral Samuel Okafor." He looks up. "That is the name the records answer to. Collectors will use it. So will anyone who served under him, loved him, or owed him."`
+				goto ledgerbio
+			label ledgername405
+			`He reads the entry aloud. "Admiral Catherine Voss." He looks up. "That is the name the records answer to. Collectors will use it. So will anyone who served under her, loved her, or owed her."`
+				goto ledgerbio
+			label ledgername406
+			`He reads the entry aloud. "Admiral Ingrid Halvorsen." He looks up. "That is the name the records answer to. Collectors will use it. So will anyone who served under her, loved her, or owed her."`
+				goto ledgerbio
+			label ledgername407
+			`He reads the entry aloud. "Admiral Maria Santos." He looks up. "That is the name the records answer to. Collectors will use it. So will anyone who served under her, loved her, or owed her."`
+				goto ledgerbio
+			label ledgername408
+			`He reads the entry aloud. "Admiral Eleanor Shaw." He looks up. "That is the name the records answer to. Collectors will use it. So will anyone who served under her, loved her, or owed her."`
 				goto ledgerbio
 			label ledgername0
 			`He reads the entry aloud. "Tomas Beck." He looks up. "That is the name the records answer to. Collectors will use it. So will anyone who loved them, owed them, or employed them."`
@@ -2360,6 +2407,8 @@ mission "Fake ID: The Identity Ledger"
 			`He reads the entry aloud. "Doctor Agnes Dynamo." He looks up. "That is the name the records answer to. Collectors will use it. So will anyone who loved them, owed them, or employed them."`
 				goto ledgerbio
 			label ledgerbio
+			branch ledgerbio401
+				"fake id: dead man bio" == 401
 			branch ledgerbio0
 				"fake id: dead man bio" == 1
 			branch ledgerbio1
@@ -2521,6 +2570,9 @@ mission "Fake ID: The Identity Ledger"
 			branch ledgerbio79
 				"fake id: dead man bio" == 80
 			`"The life on file is the story," he says. "The less you add to it, the longer it holds."`
+				goto ledgerresidue
+			label ledgerbio401
+			`"The life on file," he says, "was a Republic flag officer — Third Fleet, carrier group command, lost with his flagship and listed missing in action. If anyone asks, that is the story. The less you add to it, the longer it holds."`
 				goto ledgerresidue
 			label ledgerbio0
 			`"The life on file," he says, "was a tramp freighter captain out of New Portland who hauled machine parts and never signed a contract they had read twice. If anyone asks, that is the story. The less you add to it, the longer it holds."`
@@ -5423,6 +5475,8 @@ mission "Fake ID: The Identity Ledger"
 				random < 100
 			label ledslavedone
 			`He closes the asset page. "Unclaimed means unclaimed. Burn the name and every unclaimed line on that page is forfeit — permanently, and no fee buys it back."`
+			branch ledcustomsadmiral
+				has "fake id: dead man admiral"
 			branch ledcustomsnone
 				"fake id: customs record" < 1
 			branch ledcustomsknown
@@ -5432,6 +5486,10 @@ mission "Fake ID: The Identity Ledger"
 				random < 100
 			label ledcustomsknown
 			`He taps a column headed with a customs stamp, and the column is not short. "Catches on this name, and scrutiny near the cap — six points at most, fading a point a clean month. Known, but not doomed: the rolls stay independent. Burning the identity wipes this page entirely; the record belongs to the name, not the face."`
+			branch ledgerpref
+				random < 100
+			label ledcustomsadmiral
+			`He taps a column headed with a customs stamp. "No catches needed on this name, Captain — scrutiny is pinned at the cap, six points, because every lawful scanner in Republic space is looking for this face. A point fades every clean month, if the months stay clean. Burning the identity wipes this page entirely; the record belongs to the name, not the face."`
 			branch ledgerpref
 				random < 100
 			label ledcustomsnone
