@@ -266,6 +266,7 @@ mission "Fake ID: Claim Your Inheritance 1 (Martini)"
 			label claimimpoundburned1
 			action
 					"fake id: identities compromised" += 1
+					set "fake id: registration stale"
 					"fake id: rename kind" = 3
 					"fake id: rename pending" = 1
 					"fake id: asset1 state" = 2
@@ -326,6 +327,7 @@ mission "Fake ID: Claim Your Inheritance 1 (Martini)"
 			label claimimpoundburned2
 			action
 					"fake id: identities compromised" += 1
+					set "fake id: registration stale"
 					"fake id: rename kind" = 3
 					"fake id: rename pending" = 1
 					"fake id: asset1 state" = 2
@@ -386,6 +388,7 @@ mission "Fake ID: Claim Your Inheritance 1 (Martini)"
 			label claimimpoundburned3
 			action
 					"fake id: identities compromised" += 1
+					set "fake id: registration stale"
 					"fake id: rename kind" = 3
 					"fake id: rename pending" = 1
 					"fake id: asset1 state" = 2
@@ -446,6 +449,7 @@ mission "Fake ID: Claim Your Inheritance 1 (Martini)"
 			label claimimpoundburned4
 			action
 					"fake id: identities compromised" += 1
+					set "fake id: registration stale"
 					"fake id: rename kind" = 3
 					"fake id: rename pending" = 1
 					"fake id: asset1 state" = 2
@@ -506,6 +510,7 @@ mission "Fake ID: Claim Your Inheritance 1 (Martini)"
 			label claimimpoundburned5
 			action
 					"fake id: identities compromised" += 1
+					set "fake id: registration stale"
 					"fake id: rename kind" = 3
 					"fake id: rename pending" = 1
 					"fake id: asset1 state" = 2
@@ -566,6 +571,7 @@ mission "Fake ID: Claim Your Inheritance 1 (Martini)"
 			label claimimpoundburned6
 			action
 					"fake id: identities compromised" += 1
+					set "fake id: registration stale"
 					"fake id: rename kind" = 3
 					"fake id: rename pending" = 1
 					"fake id: asset1 state" = 2
@@ -626,6 +632,7 @@ mission "Fake ID: Claim Your Inheritance 1 (Martini)"
 			label claimimpoundburned7
 			action
 					"fake id: identities compromised" += 1
+					set "fake id: registration stale"
 					"fake id: rename kind" = 3
 					"fake id: rename pending" = 1
 					"fake id: asset1 state" = 2
@@ -686,6 +693,7 @@ mission "Fake ID: Claim Your Inheritance 1 (Martini)"
 			label claimimpoundburned8
 			action
 					"fake id: identities compromised" += 1
+					set "fake id: registration stale"
 					"fake id: rename kind" = 3
 					"fake id: rename pending" = 1
 					"fake id: asset1 state" = 2
@@ -746,6 +754,7 @@ mission "Fake ID: Claim Your Inheritance 1 (Martini)"
 			label claimimpoundburned9
 			action
 					"fake id: identities compromised" += 1
+					set "fake id: registration stale"
 					"fake id: rename kind" = 3
 					"fake id: rename pending" = 1
 					"fake id: asset1 state" = 2
@@ -840,6 +849,7 @@ mission "Fake ID: Claim Your Inheritance 1 (Martini)"
 			label claimimpoundburned10
 			action
 					"fake id: identities compromised" += 1
+					set "fake id: registration stale"
 					"fake id: rename kind" = 3
 					"fake id: rename pending" = 1
 					"fake id: asset1 state" = 2
@@ -866,6 +876,7 @@ mission "Fake ID: Claim Your Inheritance 1 (Martini)"
 			label claimimpoundburned11
 			action
 					"fake id: identities compromised" += 1
+					set "fake id: registration stale"
 					"fake id: rename kind" = 3
 					"fake id: rename pending" = 1
 					"fake id: asset1 state" = 2
@@ -2914,6 +2925,7 @@ mission "Fake ID: Claim Your Inheritance 2 (Hopper)"
 			label claimimpoundburned1
 			action
 					"fake id: identities compromised" += 1
+					set "fake id: registration stale"
 					"fake id: rename kind" = 3
 					"fake id: rename pending" = 1
 					"fake id: asset1 state" = 2
@@ -2974,6 +2986,7 @@ mission "Fake ID: Claim Your Inheritance 2 (Hopper)"
 			label claimimpoundburned2
 			action
 					"fake id: identities compromised" += 1
+					set "fake id: registration stale"
 					"fake id: rename kind" = 3
 					"fake id: rename pending" = 1
 					"fake id: asset1 state" = 2
@@ -3034,6 +3047,7 @@ mission "Fake ID: Claim Your Inheritance 2 (Hopper)"
 			label claimimpoundburned3
 			action
 					"fake id: identities compromised" += 1
+					set "fake id: registration stale"
 					"fake id: rename kind" = 3
 					"fake id: rename pending" = 1
 					"fake id: asset1 state" = 2
@@ -3094,6 +3108,7 @@ mission "Fake ID: Claim Your Inheritance 2 (Hopper)"
 			label claimimpoundburned4
 			action
 					"fake id: identities compromised" += 1
+					set "fake id: registration stale"
 					"fake id: rename kind" = 3
 					"fake id: rename pending" = 1
 					"fake id: asset1 state" = 2
@@ -3154,6 +3169,7 @@ mission "Fake ID: Claim Your Inheritance 2 (Hopper)"
 			label claimimpoundburned5
 			action
 					"fake id: identities compromised" += 1
+					set "fake id: registration stale"
 					"fake id: rename kind" = 3
 					"fake id: rename pending" = 1
 					"fake id: asset1 state" = 2
@@ -3214,6 +3230,7 @@ mission "Fake ID: Claim Your Inheritance 2 (Hopper)"
 			label claimimpoundburned6
 			action
 					"fake id: identities compromised" += 1
+					set "fake id: registration stale"
 					"fake id: rename kind" = 3
 					"fake id: rename pending" = 1
 					"fake id: asset1 state" = 2
@@ -3274,6 +3291,7 @@ mission "Fake ID: Claim Your Inheritance 2 (Hopper)"
 			label claimimpoundburned7
 			action
 					"fake id: identities compromised" += 1
+					set "fake id: registration stale"
 					"fake id: rename kind" = 3
 					"fake id: rename pending" = 1
 					"fake id: asset1 state" = 2
@@ -3334,6 +3352,7 @@ mission "Fake ID: Claim Your Inheritance 2 (Hopper)"
 			label claimimpoundburned8
 			action
 					"fake id: identities compromised" += 1
+					set "fake id: registration stale"
 					"fake id: rename kind" = 3
 					"fake id: rename pending" = 1
 					"fake id: asset1 state" = 2
@@ -3394,6 +3413,7 @@ mission "Fake ID: Claim Your Inheritance 2 (Hopper)"
 			label claimimpoundburned9
 			action
 					"fake id: identities compromised" += 1
+					set "fake id: registration stale"
 					"fake id: rename kind" = 3
 					"fake id: rename pending" = 1
 					"fake id: asset1 state" = 2
@@ -3488,6 +3508,7 @@ mission "Fake ID: Claim Your Inheritance 2 (Hopper)"
 			label claimimpoundburned10
 			action
 					"fake id: identities compromised" += 1
+					set "fake id: registration stale"
 					"fake id: rename kind" = 3
 					"fake id: rename pending" = 1
 					"fake id: asset1 state" = 2
@@ -3514,6 +3535,7 @@ mission "Fake ID: Claim Your Inheritance 2 (Hopper)"
 			label claimimpoundburned11
 			action
 					"fake id: identities compromised" += 1
+					set "fake id: registration stale"
 					"fake id: rename kind" = 3
 					"fake id: rename pending" = 1
 					"fake id: asset1 state" = 2
@@ -5562,6 +5584,7 @@ mission "Fake ID: Claim Your Inheritance 2 (Glaze)"
 			label claimimpoundburned1
 			action
 					"fake id: identities compromised" += 1
+					set "fake id: registration stale"
 					"fake id: rename kind" = 3
 					"fake id: rename pending" = 1
 					"fake id: asset1 state" = 2
@@ -5622,6 +5645,7 @@ mission "Fake ID: Claim Your Inheritance 2 (Glaze)"
 			label claimimpoundburned2
 			action
 					"fake id: identities compromised" += 1
+					set "fake id: registration stale"
 					"fake id: rename kind" = 3
 					"fake id: rename pending" = 1
 					"fake id: asset1 state" = 2
@@ -5682,6 +5706,7 @@ mission "Fake ID: Claim Your Inheritance 2 (Glaze)"
 			label claimimpoundburned3
 			action
 					"fake id: identities compromised" += 1
+					set "fake id: registration stale"
 					"fake id: rename kind" = 3
 					"fake id: rename pending" = 1
 					"fake id: asset1 state" = 2
@@ -5742,6 +5767,7 @@ mission "Fake ID: Claim Your Inheritance 2 (Glaze)"
 			label claimimpoundburned4
 			action
 					"fake id: identities compromised" += 1
+					set "fake id: registration stale"
 					"fake id: rename kind" = 3
 					"fake id: rename pending" = 1
 					"fake id: asset1 state" = 2
@@ -5802,6 +5828,7 @@ mission "Fake ID: Claim Your Inheritance 2 (Glaze)"
 			label claimimpoundburned5
 			action
 					"fake id: identities compromised" += 1
+					set "fake id: registration stale"
 					"fake id: rename kind" = 3
 					"fake id: rename pending" = 1
 					"fake id: asset1 state" = 2
@@ -5862,6 +5889,7 @@ mission "Fake ID: Claim Your Inheritance 2 (Glaze)"
 			label claimimpoundburned6
 			action
 					"fake id: identities compromised" += 1
+					set "fake id: registration stale"
 					"fake id: rename kind" = 3
 					"fake id: rename pending" = 1
 					"fake id: asset1 state" = 2
@@ -5922,6 +5950,7 @@ mission "Fake ID: Claim Your Inheritance 2 (Glaze)"
 			label claimimpoundburned7
 			action
 					"fake id: identities compromised" += 1
+					set "fake id: registration stale"
 					"fake id: rename kind" = 3
 					"fake id: rename pending" = 1
 					"fake id: asset1 state" = 2
@@ -5982,6 +6011,7 @@ mission "Fake ID: Claim Your Inheritance 2 (Glaze)"
 			label claimimpoundburned8
 			action
 					"fake id: identities compromised" += 1
+					set "fake id: registration stale"
 					"fake id: rename kind" = 3
 					"fake id: rename pending" = 1
 					"fake id: asset1 state" = 2
@@ -6042,6 +6072,7 @@ mission "Fake ID: Claim Your Inheritance 2 (Glaze)"
 			label claimimpoundburned9
 			action
 					"fake id: identities compromised" += 1
+					set "fake id: registration stale"
 					"fake id: rename kind" = 3
 					"fake id: rename pending" = 1
 					"fake id: asset1 state" = 2
@@ -6136,6 +6167,7 @@ mission "Fake ID: Claim Your Inheritance 2 (Glaze)"
 			label claimimpoundburned10
 			action
 					"fake id: identities compromised" += 1
+					set "fake id: registration stale"
 					"fake id: rename kind" = 3
 					"fake id: rename pending" = 1
 					"fake id: asset1 state" = 2
@@ -6162,6 +6194,7 @@ mission "Fake ID: Claim Your Inheritance 2 (Glaze)"
 			label claimimpoundburned11
 			action
 					"fake id: identities compromised" += 1
+					set "fake id: registration stale"
 					"fake id: rename kind" = 3
 					"fake id: rename pending" = 1
 					"fake id: asset1 state" = 2
@@ -8210,6 +8243,7 @@ mission "Fake ID: Claim Your Inheritance 2 (New India)"
 			label claimimpoundburned1
 			action
 					"fake id: identities compromised" += 1
+					set "fake id: registration stale"
 					"fake id: rename kind" = 3
 					"fake id: rename pending" = 1
 					"fake id: asset1 state" = 2
@@ -8270,6 +8304,7 @@ mission "Fake ID: Claim Your Inheritance 2 (New India)"
 			label claimimpoundburned2
 			action
 					"fake id: identities compromised" += 1
+					set "fake id: registration stale"
 					"fake id: rename kind" = 3
 					"fake id: rename pending" = 1
 					"fake id: asset1 state" = 2
@@ -8330,6 +8365,7 @@ mission "Fake ID: Claim Your Inheritance 2 (New India)"
 			label claimimpoundburned3
 			action
 					"fake id: identities compromised" += 1
+					set "fake id: registration stale"
 					"fake id: rename kind" = 3
 					"fake id: rename pending" = 1
 					"fake id: asset1 state" = 2
@@ -8390,6 +8426,7 @@ mission "Fake ID: Claim Your Inheritance 2 (New India)"
 			label claimimpoundburned4
 			action
 					"fake id: identities compromised" += 1
+					set "fake id: registration stale"
 					"fake id: rename kind" = 3
 					"fake id: rename pending" = 1
 					"fake id: asset1 state" = 2
@@ -8450,6 +8487,7 @@ mission "Fake ID: Claim Your Inheritance 2 (New India)"
 			label claimimpoundburned5
 			action
 					"fake id: identities compromised" += 1
+					set "fake id: registration stale"
 					"fake id: rename kind" = 3
 					"fake id: rename pending" = 1
 					"fake id: asset1 state" = 2
@@ -8510,6 +8548,7 @@ mission "Fake ID: Claim Your Inheritance 2 (New India)"
 			label claimimpoundburned6
 			action
 					"fake id: identities compromised" += 1
+					set "fake id: registration stale"
 					"fake id: rename kind" = 3
 					"fake id: rename pending" = 1
 					"fake id: asset1 state" = 2
@@ -8570,6 +8609,7 @@ mission "Fake ID: Claim Your Inheritance 2 (New India)"
 			label claimimpoundburned7
 			action
 					"fake id: identities compromised" += 1
+					set "fake id: registration stale"
 					"fake id: rename kind" = 3
 					"fake id: rename pending" = 1
 					"fake id: asset1 state" = 2
@@ -8630,6 +8670,7 @@ mission "Fake ID: Claim Your Inheritance 2 (New India)"
 			label claimimpoundburned8
 			action
 					"fake id: identities compromised" += 1
+					set "fake id: registration stale"
 					"fake id: rename kind" = 3
 					"fake id: rename pending" = 1
 					"fake id: asset1 state" = 2
@@ -8690,6 +8731,7 @@ mission "Fake ID: Claim Your Inheritance 2 (New India)"
 			label claimimpoundburned9
 			action
 					"fake id: identities compromised" += 1
+					set "fake id: registration stale"
 					"fake id: rename kind" = 3
 					"fake id: rename pending" = 1
 					"fake id: asset1 state" = 2
@@ -8784,6 +8826,7 @@ mission "Fake ID: Claim Your Inheritance 2 (New India)"
 			label claimimpoundburned10
 			action
 					"fake id: identities compromised" += 1
+					set "fake id: registration stale"
 					"fake id: rename kind" = 3
 					"fake id: rename pending" = 1
 					"fake id: asset1 state" = 2
@@ -8810,6 +8853,7 @@ mission "Fake ID: Claim Your Inheritance 2 (New India)"
 			label claimimpoundburned11
 			action
 					"fake id: identities compromised" += 1
+					set "fake id: registration stale"
 					"fake id: rename kind" = 3
 					"fake id: rename pending" = 1
 					"fake id: asset1 state" = 2
@@ -10858,6 +10902,7 @@ mission "Fake ID: Claim Your Inheritance 2 (Ada)"
 			label claimimpoundburned1
 			action
 					"fake id: identities compromised" += 1
+					set "fake id: registration stale"
 					"fake id: rename kind" = 3
 					"fake id: rename pending" = 1
 					"fake id: asset1 state" = 2
@@ -10918,6 +10963,7 @@ mission "Fake ID: Claim Your Inheritance 2 (Ada)"
 			label claimimpoundburned2
 			action
 					"fake id: identities compromised" += 1
+					set "fake id: registration stale"
 					"fake id: rename kind" = 3
 					"fake id: rename pending" = 1
 					"fake id: asset1 state" = 2
@@ -10978,6 +11024,7 @@ mission "Fake ID: Claim Your Inheritance 2 (Ada)"
 			label claimimpoundburned3
 			action
 					"fake id: identities compromised" += 1
+					set "fake id: registration stale"
 					"fake id: rename kind" = 3
 					"fake id: rename pending" = 1
 					"fake id: asset1 state" = 2
@@ -11038,6 +11085,7 @@ mission "Fake ID: Claim Your Inheritance 2 (Ada)"
 			label claimimpoundburned4
 			action
 					"fake id: identities compromised" += 1
+					set "fake id: registration stale"
 					"fake id: rename kind" = 3
 					"fake id: rename pending" = 1
 					"fake id: asset1 state" = 2
@@ -11098,6 +11146,7 @@ mission "Fake ID: Claim Your Inheritance 2 (Ada)"
 			label claimimpoundburned5
 			action
 					"fake id: identities compromised" += 1
+					set "fake id: registration stale"
 					"fake id: rename kind" = 3
 					"fake id: rename pending" = 1
 					"fake id: asset1 state" = 2
@@ -11158,6 +11207,7 @@ mission "Fake ID: Claim Your Inheritance 2 (Ada)"
 			label claimimpoundburned6
 			action
 					"fake id: identities compromised" += 1
+					set "fake id: registration stale"
 					"fake id: rename kind" = 3
 					"fake id: rename pending" = 1
 					"fake id: asset1 state" = 2
@@ -11218,6 +11268,7 @@ mission "Fake ID: Claim Your Inheritance 2 (Ada)"
 			label claimimpoundburned7
 			action
 					"fake id: identities compromised" += 1
+					set "fake id: registration stale"
 					"fake id: rename kind" = 3
 					"fake id: rename pending" = 1
 					"fake id: asset1 state" = 2
@@ -11278,6 +11329,7 @@ mission "Fake ID: Claim Your Inheritance 2 (Ada)"
 			label claimimpoundburned8
 			action
 					"fake id: identities compromised" += 1
+					set "fake id: registration stale"
 					"fake id: rename kind" = 3
 					"fake id: rename pending" = 1
 					"fake id: asset1 state" = 2
@@ -11338,6 +11390,7 @@ mission "Fake ID: Claim Your Inheritance 2 (Ada)"
 			label claimimpoundburned9
 			action
 					"fake id: identities compromised" += 1
+					set "fake id: registration stale"
 					"fake id: rename kind" = 3
 					"fake id: rename pending" = 1
 					"fake id: asset1 state" = 2
@@ -11432,6 +11485,7 @@ mission "Fake ID: Claim Your Inheritance 2 (Ada)"
 			label claimimpoundburned10
 			action
 					"fake id: identities compromised" += 1
+					set "fake id: registration stale"
 					"fake id: rename kind" = 3
 					"fake id: rename pending" = 1
 					"fake id: asset1 state" = 2
@@ -11458,6 +11512,7 @@ mission "Fake ID: Claim Your Inheritance 2 (Ada)"
 			label claimimpoundburned11
 			action
 					"fake id: identities compromised" += 1
+					set "fake id: registration stale"
 					"fake id: rename kind" = 3
 					"fake id: rename pending" = 1
 					"fake id: asset1 state" = 2
@@ -13506,6 +13561,7 @@ mission "Fake ID: Claim Your Inheritance 2 (Bloodsea)"
 			label claimimpoundburned1
 			action
 					"fake id: identities compromised" += 1
+					set "fake id: registration stale"
 					"fake id: rename kind" = 3
 					"fake id: rename pending" = 1
 					"fake id: asset1 state" = 2
@@ -13566,6 +13622,7 @@ mission "Fake ID: Claim Your Inheritance 2 (Bloodsea)"
 			label claimimpoundburned2
 			action
 					"fake id: identities compromised" += 1
+					set "fake id: registration stale"
 					"fake id: rename kind" = 3
 					"fake id: rename pending" = 1
 					"fake id: asset1 state" = 2
@@ -13626,6 +13683,7 @@ mission "Fake ID: Claim Your Inheritance 2 (Bloodsea)"
 			label claimimpoundburned3
 			action
 					"fake id: identities compromised" += 1
+					set "fake id: registration stale"
 					"fake id: rename kind" = 3
 					"fake id: rename pending" = 1
 					"fake id: asset1 state" = 2
@@ -13686,6 +13744,7 @@ mission "Fake ID: Claim Your Inheritance 2 (Bloodsea)"
 			label claimimpoundburned4
 			action
 					"fake id: identities compromised" += 1
+					set "fake id: registration stale"
 					"fake id: rename kind" = 3
 					"fake id: rename pending" = 1
 					"fake id: asset1 state" = 2
@@ -13746,6 +13805,7 @@ mission "Fake ID: Claim Your Inheritance 2 (Bloodsea)"
 			label claimimpoundburned5
 			action
 					"fake id: identities compromised" += 1
+					set "fake id: registration stale"
 					"fake id: rename kind" = 3
 					"fake id: rename pending" = 1
 					"fake id: asset1 state" = 2
@@ -13806,6 +13866,7 @@ mission "Fake ID: Claim Your Inheritance 2 (Bloodsea)"
 			label claimimpoundburned6
 			action
 					"fake id: identities compromised" += 1
+					set "fake id: registration stale"
 					"fake id: rename kind" = 3
 					"fake id: rename pending" = 1
 					"fake id: asset1 state" = 2
@@ -13866,6 +13927,7 @@ mission "Fake ID: Claim Your Inheritance 2 (Bloodsea)"
 			label claimimpoundburned7
 			action
 					"fake id: identities compromised" += 1
+					set "fake id: registration stale"
 					"fake id: rename kind" = 3
 					"fake id: rename pending" = 1
 					"fake id: asset1 state" = 2
@@ -13926,6 +13988,7 @@ mission "Fake ID: Claim Your Inheritance 2 (Bloodsea)"
 			label claimimpoundburned8
 			action
 					"fake id: identities compromised" += 1
+					set "fake id: registration stale"
 					"fake id: rename kind" = 3
 					"fake id: rename pending" = 1
 					"fake id: asset1 state" = 2
@@ -13986,6 +14049,7 @@ mission "Fake ID: Claim Your Inheritance 2 (Bloodsea)"
 			label claimimpoundburned9
 			action
 					"fake id: identities compromised" += 1
+					set "fake id: registration stale"
 					"fake id: rename kind" = 3
 					"fake id: rename pending" = 1
 					"fake id: asset1 state" = 2
@@ -14080,6 +14144,7 @@ mission "Fake ID: Claim Your Inheritance 2 (Bloodsea)"
 			label claimimpoundburned10
 			action
 					"fake id: identities compromised" += 1
+					set "fake id: registration stale"
 					"fake id: rename kind" = 3
 					"fake id: rename pending" = 1
 					"fake id: asset1 state" = 2
@@ -14106,6 +14171,7 @@ mission "Fake ID: Claim Your Inheritance 2 (Bloodsea)"
 			label claimimpoundburned11
 			action
 					"fake id: identities compromised" += 1
+					set "fake id: registration stale"
 					"fake id: rename kind" = 3
 					"fake id: rename pending" = 1
 					"fake id: asset1 state" = 2

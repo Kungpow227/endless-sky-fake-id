@@ -323,11 +323,11 @@ ship "Blackbird" "Blackbird (Laboratory)"
 outfit "Dead Man's Papers"
 	plural "Dead Man's Papers"
 	category "Systems"
-	cost 400000
+	cost 0
 	thumbnail "outfit/forged identity"
 	mass 0
 	"outfit space" 0
-	description `A complete identity for 400,000 credits — cheaper than a Forged Identity because it is not a blank. It belonged to a real dead person, and you inherit the life whole: the name, the standing, the friends and the enemies. Reputation is somewhat randomized and comes with the name — most were nobodies, some were wanted or running with liens and hostile patrols attached, a few were heirs, explorers, an aristocrat with money and open doors, or an inventor with a Syndicate problem. Debts may be taken from your account; inheritances may land in it; baggage may follow, including people who collect for Mr. Salieri. Rarely the name owns a ship at a dock or a limited business stake — claimed in person, forfeited if you burn the identity. This is not a clean slate. Take the papers to a pirate world and the forger will explain the gamble before he opens the folder; you can walk away with them unused. The first time you claim, he asks what kind of name fits your face — a man's, a woman's, or doesn't matter — and remembers it; your identity ledger page is where you change it.`
+	description `A complete identity for 100,000 credits — cheaper than a Forged Identity because it is not a blank. The papers are only the document: registering the name to you costs a further 300,000, paid to the forger when you claim them, and that fee covers burning your old identity as well as registering the new one. Unregistered papers are just paper — collect them, carry them, sell them. It belonged to a real dead person, and you inherit the life whole: the name, the standing, the friends and the enemies. Reputation is somewhat randomized and comes with the name — most were nobodies, some were wanted or running with liens and hostile patrols attached, a few were heirs, explorers, an aristocrat with money and open doors, or an inventor with a Syndicate problem. Debts may be taken from your account; inheritances may land in it; baggage may follow, including people who collect for Mr. Salieri. Rarely the name owns a ship at a dock or a limited business stake — claimed in person, forfeited if you burn the identity. This is not a clean slate. Take the papers to a pirate world and the forger will explain the gamble before he opens the folder; you can walk away with them unused. The first time you claim, he asks what kind of name fits your face — a man's, a woman's, or doesn't matter — and remembers it; your identity ledger page is where you change it.`
 
 mission "Fake ID: A Dead Man's Clean Slate"
 	name "A dead man's clean slate"
@@ -342,6 +342,8 @@ mission "Fake ID: A Dead Man's Clean Slate"
 		"outfit: Dead Man's Papers" >= 1
 	on accept
 		conversation
+			branch regfee
+				"credits" < 300000
 			branch assetburnwarn
 				or
 					and
@@ -362,8 +364,11 @@ mission "Fake ID: A Dead Man's Clean Slate"
 					goto deadmanpitch
 				`(Not yet. Keep the name until I have claimed what it owns.)`
 					decline
+			label regfee
+			`The forger taps the folder but does not open it. "The papers are only the document. Registering the name to you — the registry entries, the transponder records, the file remade with your face at the front of it — that is the work, and the work is 300,000." You cannot cover it. The folder goes back on the shelf, the papers stay in your hold, and the dead keep their names a while longer.`
+				decline
 			label deadmanpitch
-			`The forger does not open the folder. "Before we do this, understand what you are buying. A Forged Identity is a blank — nobody, nowhere, clean. Dead Man's Papers are cheaper because they are not blank. They are a real dead person's life, and you inherit it whole: the name, the standing, the friends and the enemies. Reputation comes with the name, and it is somewhat randomized — most of my stock were nobodies, some were wanted or running from the Syndicate with liens attached, a few were heirs, explorers, an aristocrat with money and doors that open, even an inventor the Syndicate is still angry at. You do not choose. Patrols that hated them will hate you. Debts may already be taken from your account; inheritances may land in it. Rarely — rarely — the name owns a ship at a dock or a stake in something, and even then you claim it in person or lose it when you burn the name. This is not a clean slate. It is a gamble with a dossier at the end."`
+			`The forger does not open the folder. "Before we do this, understand what you are buying. A Forged Identity is a blank — nobody, nowhere, clean. Dead Man's Papers are cheaper because they are not blank. They are a real dead person's life, and you inherit it whole: the name, the standing, the friends and the enemies. Reputation comes with the name, and it is somewhat randomized — most of my stock were nobodies, some were wanted or running from the Syndicate with liens attached, a few were heirs, explorers, an aristocrat with money and doors that open, even an inventor the Syndicate is still angry at. You do not choose. Patrols that hated them will hate you. Debts may already be taken from your account; inheritances may land in it. Rarely — rarely — the name owns a ship at a dock or a stake in something, and even then you claim it in person or lose it when you burn the name. This is not a clean slate. It is a gamble with a dossier at the end. And understand: the papers themselves are only half the price — registering the name to you costs 300,000, paid before the folder opens. No registration, no identity."`
 			choice
 				`(I understand. Open the folder.)`
 					goto deadmanconfirm
@@ -371,6 +376,7 @@ mission "Fake ID: A Dead Man's Clean Slate"
 					decline
 			label deadmanconfirm
 			action
+				payment -300000
 				"fake id: elite mercenary" = 0
 				"salary: Captain Vex" = 0
 				"fake id: asset1 state" = "fake id: asset1 state" + ( 1 - "fake id: asset1 state" ) * ( 2 - "fake id: asset1 state" ) * "fake id: asset1 kind" * ( 3 - "fake id: asset1 kind" ) / 2
@@ -396,6 +402,7 @@ mission "Fake ID: A Dead Man's Clean Slate"
 				clear "fake id: syndicate credentials"
 				"fake id: identities purchased" += 1
 				set "fake id: identity changed"
+				set "fake id: registration stale"
 			branch nameprefset
 				"fake id: name preference" >= 1
 			`The forger does not open the folder yet. "Before I pull a life off the shelf — what kind of name fits the face? The papers have to survive a dock officer looking at you, and I stock lives of every kind. Tell me once and I will remember it. The gamble is whose life you get, not whether it matches."`
@@ -422,6 +429,8 @@ mission "Fake ID: A Dead Man's Clean Slate"
 			`He nods and writes something in the margin of his stock book. "Any name, then. The whole shelf is in play. Noted — I will not ask again. If you ever want it changed, your ledger page is where we change it." He pulls the folder.`
 				goto nameprefset
 			label nameprefset
+			branch admiral
+				has "fake id: stolen admiral"
 			branch wanted
 				has "fake id: stolen wanted"
 			branch runner
@@ -460,6 +469,48 @@ mission "Fake ID: A Dead Man's Clean Slate"
 				random < 19
 			branch aristocrat
 				random < 17
+			label admiral
+			action
+				clear "fake id: dead man wanted"
+				clear "fake id: dead man runner"
+				clear "fake id: dead man nobody"
+				clear "fake id: dead man heir"
+				clear "fake id: dead man defector"
+				clear "fake id: dead man explorer"
+				clear "fake id: dead man bountyhunter"
+				clear "fake id: dead man aristocrat"
+				clear "fake id: dead man inventor"
+				set "fake id: dead man officer"
+				set "fake id: dead man admiral"
+				clear "fake id: stolen wanted"
+				clear "fake id: stolen runner"
+				clear "fake id: stolen officer"
+				clear "fake id: stolen heir"
+				clear "fake id: stolen defector"
+				clear "fake id: stolen nobody"
+				clear "fake id: stolen explorer"
+				clear "fake id: stolen bountyhunter"
+				clear "fake id: stolen aristocrat"
+				clear "fake id: stolen inventor"
+				clear "fake id: stolen admiral"
+				"reputation: Republic" = 65
+				"reputation: Free Worlds" = -50
+				"reputation: Syndicate" = -20
+				"reputation: Merchant" = 10
+				"reputation: Militia" = 55
+				"reputation: Deep" = 0
+				"reputation: Pirate" = -50
+				"fake id: customs scrutiny" = 6
+				"fake id: asset1 kind" = 2
+				"fake id: asset1 planet" = 3
+				"fake id: asset1 ship" = 0
+				"fake id: asset1 fee" = 150000
+				"fake id: asset1 state" = 0
+				"fake id: asset1 flavor" = 1
+				"fake id: asset2 kind" = 0
+				"fake id: business kind" = 0
+			`The forger opens the folder and turns it so you can read along. This is the part where the missing person stops being a kind of person and becomes a specific one.`
+				goto drawname
 			label nobody
 			action
 				clear "fake id: dead man wanted"
@@ -471,6 +522,7 @@ mission "Fake ID: A Dead Man's Clean Slate"
 				clear "fake id: dead man bountyhunter"
 				clear "fake id: dead man aristocrat"
 				clear "fake id: dead man inventor"
+				clear "fake id: dead man admiral"
 				set "fake id: dead man nobody"
 				clear "fake id: stolen wanted"
 				clear "fake id: stolen runner"
@@ -482,6 +534,7 @@ mission "Fake ID: A Dead Man's Clean Slate"
 				clear "fake id: stolen bountyhunter"
 				clear "fake id: stolen aristocrat"
 				clear "fake id: stolen inventor"
+				clear "fake id: stolen admiral"
 				"reputation: Republic" = 0
 				"reputation: Free Worlds" = 0
 				"reputation: Syndicate" = 25
@@ -502,6 +555,7 @@ mission "Fake ID: A Dead Man's Clean Slate"
 				clear "fake id: dead man bountyhunter"
 				clear "fake id: dead man aristocrat"
 				clear "fake id: dead man inventor"
+				clear "fake id: dead man admiral"
 				set "fake id: dead man wanted"
 				clear "fake id: stolen wanted"
 				clear "fake id: stolen runner"
@@ -513,6 +567,7 @@ mission "Fake ID: A Dead Man's Clean Slate"
 				clear "fake id: stolen bountyhunter"
 				clear "fake id: stolen aristocrat"
 				clear "fake id: stolen inventor"
+				clear "fake id: stolen admiral"
 				"reputation: Republic" = -40
 				"reputation: Free Worlds" = 0
 				"reputation: Syndicate" = 50
@@ -534,6 +589,7 @@ mission "Fake ID: A Dead Man's Clean Slate"
 				clear "fake id: dead man bountyhunter"
 				clear "fake id: dead man aristocrat"
 				clear "fake id: dead man inventor"
+				clear "fake id: dead man admiral"
 				set "fake id: dead man runner"
 				clear "fake id: stolen wanted"
 				clear "fake id: stolen runner"
@@ -545,6 +601,7 @@ mission "Fake ID: A Dead Man's Clean Slate"
 				clear "fake id: stolen bountyhunter"
 				clear "fake id: stolen aristocrat"
 				clear "fake id: stolen inventor"
+				clear "fake id: stolen admiral"
 				"reputation: Republic" = 0
 				"reputation: Free Worlds" = 0
 				"reputation: Syndicate" = -60
@@ -566,6 +623,7 @@ mission "Fake ID: A Dead Man's Clean Slate"
 				clear "fake id: dead man bountyhunter"
 				clear "fake id: dead man aristocrat"
 				clear "fake id: dead man inventor"
+				clear "fake id: dead man admiral"
 				set "fake id: dead man officer"
 				clear "fake id: stolen wanted"
 				clear "fake id: stolen runner"
@@ -577,6 +635,7 @@ mission "Fake ID: A Dead Man's Clean Slate"
 				clear "fake id: stolen bountyhunter"
 				clear "fake id: stolen aristocrat"
 				clear "fake id: stolen inventor"
+				clear "fake id: stolen admiral"
 				"reputation: Republic" = 50
 				"reputation: Free Worlds" = -50
 				"reputation: Syndicate" = 0
@@ -598,6 +657,7 @@ mission "Fake ID: A Dead Man's Clean Slate"
 				clear "fake id: dead man bountyhunter"
 				clear "fake id: dead man aristocrat"
 				clear "fake id: dead man inventor"
+				clear "fake id: dead man admiral"
 				set "fake id: dead man heir"
 				clear "fake id: stolen wanted"
 				clear "fake id: stolen runner"
@@ -609,6 +669,7 @@ mission "Fake ID: A Dead Man's Clean Slate"
 				clear "fake id: stolen bountyhunter"
 				clear "fake id: stolen aristocrat"
 				clear "fake id: stolen inventor"
+				clear "fake id: stolen admiral"
 				"reputation: Republic" = 25
 				"reputation: Free Worlds" = 0
 				"reputation: Syndicate" = 0
@@ -626,6 +687,7 @@ mission "Fake ID: A Dead Man's Clean Slate"
 				clear "fake id: dead man officer"
 				clear "fake id: dead man nobody"
 				clear "fake id: dead man heir"
+				clear "fake id: dead man admiral"
 				set "fake id: dead man defector"
 				clear "fake id: stolen wanted"
 				clear "fake id: stolen runner"
@@ -637,6 +699,7 @@ mission "Fake ID: A Dead Man's Clean Slate"
 				clear "fake id: stolen bountyhunter"
 				clear "fake id: stolen aristocrat"
 				clear "fake id: stolen inventor"
+				clear "fake id: stolen admiral"
 				"reputation: Republic" = -25
 				"reputation: Free Worlds" = 25
 				"reputation: Syndicate" = 0
@@ -657,6 +720,7 @@ mission "Fake ID: A Dead Man's Clean Slate"
 				clear "fake id: dead man bountyhunter"
 				clear "fake id: dead man aristocrat"
 				clear "fake id: dead man inventor"
+				clear "fake id: dead man admiral"
 				set "fake id: dead man explorer"
 				clear "fake id: stolen wanted"
 				clear "fake id: stolen runner"
@@ -668,6 +732,7 @@ mission "Fake ID: A Dead Man's Clean Slate"
 				clear "fake id: stolen bountyhunter"
 				clear "fake id: stolen aristocrat"
 				clear "fake id: stolen inventor"
+				clear "fake id: stolen admiral"
 				"reputation: Republic" = 10
 				"reputation: Free Worlds" = 10
 				"reputation: Syndicate" = 0
@@ -689,6 +754,7 @@ mission "Fake ID: A Dead Man's Clean Slate"
 				clear "fake id: dead man explorer"
 				clear "fake id: dead man aristocrat"
 				clear "fake id: dead man inventor"
+				clear "fake id: dead man admiral"
 				set "fake id: dead man bountyhunter"
 				clear "fake id: stolen wanted"
 				clear "fake id: stolen runner"
@@ -700,6 +766,7 @@ mission "Fake ID: A Dead Man's Clean Slate"
 				clear "fake id: stolen bountyhunter"
 				clear "fake id: stolen aristocrat"
 				clear "fake id: stolen inventor"
+				clear "fake id: stolen admiral"
 				"reputation: Republic" = 25
 				"reputation: Free Worlds" = 10
 				"reputation: Syndicate" = 0
@@ -720,6 +787,7 @@ mission "Fake ID: A Dead Man's Clean Slate"
 				clear "fake id: dead man defector"
 				clear "fake id: dead man explorer"
 				clear "fake id: dead man bountyhunter"
+				clear "fake id: dead man admiral"
 				set "fake id: dead man aristocrat"
 				clear "fake id: stolen wanted"
 				clear "fake id: stolen runner"
@@ -731,6 +799,7 @@ mission "Fake ID: A Dead Man's Clean Slate"
 				clear "fake id: stolen bountyhunter"
 				clear "fake id: stolen aristocrat"
 				clear "fake id: stolen inventor"
+				clear "fake id: stolen admiral"
 				"reputation: Republic" = 75
 				"reputation: Free Worlds" = 0
 				"reputation: Syndicate" = 50
@@ -752,6 +821,7 @@ mission "Fake ID: A Dead Man's Clean Slate"
 				clear "fake id: dead man explorer"
 				clear "fake id: dead man bountyhunter"
 				clear "fake id: dead man aristocrat"
+				clear "fake id: dead man admiral"
 				set "fake id: dead man inventor"
 				clear "fake id: stolen wanted"
 				clear "fake id: stolen runner"
@@ -763,6 +833,7 @@ mission "Fake ID: A Dead Man's Clean Slate"
 				clear "fake id: stolen bountyhunter"
 				clear "fake id: stolen aristocrat"
 				clear "fake id: stolen inventor"
+				clear "fake id: stolen admiral"
 				"reputation: Republic" = 0
 				"reputation: Free Worlds" = 10
 				"reputation: Syndicate" = -50
@@ -776,6 +847,8 @@ mission "Fake ID: A Dead Man's Clean Slate"
 			label drawname
 			action
 				clear "fake id: widow met"
+			branch drawnameadmiral
+				has "fake id: dead man admiral"
 			branch drawnamenobody
 				has "fake id: dead man nobody"
 			branch drawnamewanted
@@ -797,6 +870,132 @@ mission "Fake ID: A Dead Man's Clean Slate"
 			branch drawnameinventor
 				has "fake id: dead man inventor"
 			`The forger opens the folder.`
+				goto drawbio
+			label drawnameadmiral
+			branch admiralman
+				"fake id: name preference" == 1
+			branch admiralwoman
+				"fake id: name preference" == 2
+			label admiralany
+			branch admiralname401
+				random < 12
+				not "fake id: dead man used 401"
+			branch admiralname402
+				random < 14
+				not "fake id: dead man used 402"
+			branch admiralname403
+				random < 17
+				not "fake id: dead man used 403"
+			branch admiralname404
+				random < 20
+				not "fake id: dead man used 404"
+			branch admiralname405
+				random < 25
+				not "fake id: dead man used 405"
+			branch admiralname406
+				random < 33
+				not "fake id: dead man used 406"
+			branch admiralname407
+				random < 50
+				not "fake id: dead man used 407"
+			branch admiralname408
+				not "fake id: dead man used 408"
+			action
+				clear "fake id: dead man used 401"
+				clear "fake id: dead man used 402"
+				clear "fake id: dead man used 403"
+				clear "fake id: dead man used 404"
+				clear "fake id: dead man used 405"
+				clear "fake id: dead man used 406"
+				clear "fake id: dead man used 407"
+				clear "fake id: dead man used 408"
+			`The forger frowns at the shelf. "We have been through every flag officer I stock. The Navy only loses so many. We start again — carefully."`
+				goto admiralany
+			label admiralman
+			branch admiralname401
+				random < 25
+				not "fake id: dead man used 401"
+			branch admiralname402
+				random < 33
+				not "fake id: dead man used 402"
+			branch admiralname403
+				random < 50
+				not "fake id: dead man used 403"
+			branch admiralname404
+				not "fake id: dead man used 404"
+			action
+				clear "fake id: dead man used 401"
+				clear "fake id: dead man used 402"
+				clear "fake id: dead man used 403"
+				clear "fake id: dead man used 404"
+			`The forger frowns at the shelf. "We have been through every flag officer I stock. The Navy only loses so many. We start again — carefully."`
+				goto admiralman
+			label admiralwoman
+			branch admiralname405
+				random < 25
+				not "fake id: dead man used 405"
+			branch admiralname406
+				random < 33
+				not "fake id: dead man used 406"
+			branch admiralname407
+				random < 50
+				not "fake id: dead man used 407"
+			branch admiralname408
+				not "fake id: dead man used 408"
+			action
+				clear "fake id: dead man used 405"
+				clear "fake id: dead man used 406"
+				clear "fake id: dead man used 407"
+				clear "fake id: dead man used 408"
+			`The forger frowns at the shelf. "We have been through every flag officer I stock. The Navy only loses so many. We start again — carefully."`
+				goto admiralwoman
+			label admiralname401
+			action
+				"fake id: dead man name" = 401
+				set "fake id: dead man used 401"
+			`The forger turns the papers so the name faces you. "Admiral Nathaniel Greer," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+				goto drawbio
+			label admiralname402
+			action
+				"fake id: dead man name" = 402
+				set "fake id: dead man used 402"
+			`The forger turns the papers so the name faces you. "Admiral Marcus Webb," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+				goto drawbio
+			label admiralname403
+			action
+				"fake id: dead man name" = 403
+				set "fake id: dead man used 403"
+			`The forger turns the papers so the name faces you. "Admiral Jonathan Pryce," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+				goto drawbio
+			label admiralname404
+			action
+				"fake id: dead man name" = 404
+				set "fake id: dead man used 404"
+			`The forger turns the papers so the name faces you. "Admiral Samuel Okafor," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+				goto drawbio
+			label admiralname405
+			action
+				"fake id: dead man name" = 405
+				set "fake id: dead man used 405"
+			`The forger turns the papers so the name faces you. "Admiral Catherine Voss," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+				goto drawbio
+			label admiralname406
+			action
+				"fake id: dead man name" = 406
+				set "fake id: dead man used 406"
+			`The forger turns the papers so the name faces you. "Admiral Ingrid Halvorsen," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+				goto drawbio
+			label admiralname407
+			action
+				"fake id: dead man name" = 407
+				set "fake id: dead man used 407"
+			`The forger turns the papers so the name faces you. "Admiral Maria Santos," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
+				goto drawbio
+			label admiralname408
+			action
+				"fake id: dead man name" = 408
+				set "fake id: dead man used 408"
+			`The forger turns the papers so the name faces you. "Admiral Eleanor Shaw," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
 				goto drawbio
 			label drawnamenobody
 			branch drawnamenobodyman
@@ -8569,6 +8768,8 @@ mission "Fake ID: A Dead Man's Clean Slate"
 			`The forger turns the papers so the name faces you. "Doctor Agnes Dynamo," he says. "That is who you are now. Answer to it like you were born to it, or do not answer at all."`
 				goto drawbio
 			label drawbio
+			branch drawbioadmiral
+				has "fake id: dead man admiral"
 			branch drawbionobody
 				has "fake id: dead man nobody"
 			branch drawbiowanted
@@ -8590,6 +8791,11 @@ mission "Fake ID: A Dead Man's Clean Slate"
 			branch drawbioinventor
 				has "fake id: dead man inventor"
 			`The forger turns a page.`
+				goto drawresidue
+			label drawbioadmiral
+			action
+				"fake id: dead man bio" = 401
+			`"The life attached to the name," the forger says, "was a Republic flag officer — Third Fleet, carrier group command, lost with his flagship and listed missing in action. That is the story the records tell. Learn it the way you would learn a route: well enough to fly it half asleep."`
 				goto drawresidue
 			label drawbionobody
 			branch drawnbionobody1
@@ -9555,6 +9761,8 @@ mission "Fake ID: A Dead Man's Clean Slate"
 			branch assetroll
 				random < 100
 			label assetroll
+			branch assetrolladmiral
+				has "fake id: dead man admiral"
 			branch assetrollnobody
 				has "fake id: dead man nobody"
 			branch assetrollwanted
@@ -9576,6 +9784,9 @@ mission "Fake ID: A Dead Man's Clean Slate"
 			branch assetrollinventor
 				has "fake id: dead man inventor"
 			branch assetdossier
+				random < 100
+			label assetrolladmiral
+			branch drawdoneprofile
 				random < 100
 			label assetrollnobody
 			branch assetclear1kindnobody
@@ -13415,6 +13626,8 @@ mission "Fake ID: A Dead Man's Clean Slate"
 				has "fake id: dead man wanted"
 			branch profilerunner
 				has "fake id: dead man runner"
+			branch profileadmiral
+				has "fake id: dead man admiral"
 			branch profileofficer
 				has "fake id: dead man officer"
 			branch profileheir
@@ -16024,6 +16237,8 @@ mission "Fake ID: A Dead Man's Clean Slate"
 				has "fake id: dead man wanted"
 			branch profilerunner
 				has "fake id: dead man runner"
+			branch profileadmiral
+				has "fake id: dead man admiral"
 			branch profileofficer
 				has "fake id: dead man officer"
 			branch profileheir
@@ -16051,6 +16266,10 @@ mission "Fake ID: A Dead Man's Clean Slate"
 			label profilerunner
 			`"Syndicate runner," the forger says. "Flew their routes for years — twelve years without losing a cargo, by one account — and then started skimming, a little at first, the way a person tests ice. The Syndicate does not forgive arithmetic. They ran, and running is a debt that compounds. The last entry in the file is a ship found drifting with the cargo gone and the log wiped. Whether they made it somewhere quiet or not, the name came to me, and names only come to me one way."`
 			`"Enemies: the Syndicate wants this name erased, and Syndicate patrols will act on that — stay out of Syndicate space. Friends: the merchants still speak well of them, the pirates too, and the Deep owes the name a small favor. The Republic, Free Worlds, and Militia have no quarrel with it; a Militia patrol will wave this name through like any other. Debts: they owed the bank 500,000 credits. The lien transferred with the name. It has already been taken from your account. The identity ledger will read the whole entry back — story, friends, enemies, debts — if you want it again."`
+				goto assetdossier
+			label profileadmiral
+			`"A flag officer," the forger says. "A carrier group commander of the Third Fleet. Their flagship was lost in action and no body was ever recovered, so the Navy — which does not abandon its own — lists them as missing in action. Not dead. Missing. The distinction is the entire value of this folder: a dead man's face is fraud, but a missing admiral who walks into a spaceport is a miracle the Navy wants to believe in."`
+			`"Friends: the Republic Navy, down to the last ensign — you will be saluted by people who served under this face. Enemies: the Free Worlds — this face broke their fleet in the war, and they keep their dead where their children can read the names — and the pirates he spent a career hunting. One rival wears his command and likes it. The Syndicate does not hate the name, exactly — it distrusts it. A Republic admiral is a man who knows where fleets are, and the Syndicate distrusts anything it cannot buy. Expect cold courtesy and full prices, not gunfire — unless there is a war on, in which case expect gunfire. Money: none taken, none paid — an admiral's pay and pension stay frozen while he is missing, and unfreezing them means answering questions you cannot answer. Their effects are held at New India; the ledger has the details. And the name burns easily, captain — he is the most recognizable missing man in the Republic, and every month you wear him, someone who knew him is a month closer to you. And understand this plainly: the name carries no licenses. Rank is not paperwork. Whatever hull you fly him in still needs its licenses earned or purchased, and every officer who salutes you will remember your face."`
 				goto assetdossier
 			label profileofficer
 			`"Disgraced Militia officer," the forger says. "Sold patrol routes to pirates, a little at a time, and kept the receipts like an honest person. The Republic appreciated the routes. The Free Worlds court-martialed them in absentia, and the Militia — their own service — struck the name from the rolls. They drank the last of the money in ports where nobody saluted, and died owing a bank and an apology. The commendation the Republic sent is still unframed. It is in the folder."`
