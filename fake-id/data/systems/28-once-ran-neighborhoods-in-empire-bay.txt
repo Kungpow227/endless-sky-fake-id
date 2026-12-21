@@ -58,6 +58,7 @@ mission "Fake ID: Salieri Recruiter"
 	source
 		government "Pirate" "Syndicate" "Salieri Family"
 	to offer
+		not "fake id: dead man officer"
 		"fake id: smuggling runs" >= 3
 		not "fake id: collector met"
 		not "fake id: salieri recruited"
@@ -95,6 +96,7 @@ mission "Fake ID: A Job for Mr. Salieri (Courier, Recruited)"
 		distance 3 10
 	cargo "nerve gas" 1 1
 	to offer
+		not "fake id: dead man officer"
 		"cargo space" >= 1
 		has "fake id: salieri recruited"
 		not "fake id: salieri betrayed"
@@ -113,6 +115,7 @@ mission "Fake ID: A Job for Mr. Salieri (Intimidation, Recruited)"
 		government "Syndicate" "Neutral" "Independent"
 		distance 3 10
 	to offer
+		not "fake id: dead man officer"
 		has "fake id: salieri recruited"
 		not "fake id: salieri betrayed"
 		not "fake id: salieri intimidation done"
@@ -131,6 +134,7 @@ mission "Fake ID: A Job for Mr. Salieri (Heist, Recruited)"
 		distance 3 10
 	passengers 4
 	to offer
+		not "fake id: dead man officer"
 		has "fake id: salieri recruited"
 		not "fake id: salieri betrayed"
 		not "fake id: salieri heist done"

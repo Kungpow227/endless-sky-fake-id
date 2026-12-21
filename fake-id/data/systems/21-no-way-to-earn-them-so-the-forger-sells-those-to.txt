@@ -28,6 +28,7 @@ mission "Fake ID: Militia Hull Recognized (Premium)"
 		"reputation: Free Worlds" <?= -200
 		clear "fake id: forged identity active"
 		"fake id: identities compromised" += 1
+		set "fake id: registration stale"
 		"fake id: rename kind" = 3
 		"fake id: rename pending" = 1
 		set "fake id: identity hot"
@@ -93,6 +94,7 @@ mission "Fake ID: Militia Hull Recognized (Spoofed) (Premium)"
 		"reputation: Free Worlds" <?= -200
 		clear "fake id: forged identity active"
 		"fake id: identities compromised" += 1
+		set "fake id: registration stale"
 		"fake id: rename kind" = 3
 		"fake id: rename pending" = 1
 		set "fake id: identity hot"
@@ -189,6 +191,7 @@ mission "Fake ID: Papers Please (Premium)"
 			action
 				clear "fake id: forged identity active"
 				"fake id: identities compromised" += 1
+				set "fake id: registration stale"
 				"fake id: rename kind" = 3
 				"fake id: rename pending" = 1
 				set "fake id: identity hot"
@@ -289,6 +292,7 @@ mission "Fake ID: Papers Please (Pirate Rig) (Premium)"
 			action
 				clear "fake id: forged identity active"
 				"fake id: identities compromised" += 1
+				set "fake id: registration stale"
 				"fake id: rename kind" = 3
 				"fake id: rename pending" = 1
 				set "fake id: identity hot"

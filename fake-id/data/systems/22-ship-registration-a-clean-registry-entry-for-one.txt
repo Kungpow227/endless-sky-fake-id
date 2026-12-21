@@ -27,6 +27,17 @@ mission "Fake ID: Registration Navy"
 	on complete
 		payment -500000
 		set "fake id: registration navy"
+		"fake id: license record militia" = "fake id: license record militia" + "license: Militia" * ( 1 - "fake id: license record militia" )
+		clear "license: Militia"
+		"fake id: license record navy" = "fake id: license record navy" + "license: Navy" * ( 1 - "fake id: license record navy" )
+		clear "license: Navy"
+		"fake id: license record navyaux" = "fake id: license record navyaux" + "license: Navy Auxiliary" * ( 1 - "fake id: license record navyaux" )
+		clear "license: Navy Auxiliary"
+		"fake id: license record navycruiser" = "fake id: license record navycruiser" + "license: Navy Cruiser" * ( 1 - "fake id: license record navycruiser" )
+		clear "license: Navy Cruiser"
+		"fake id: license record navycarrier" = "fake id: license record navycarrier" + "license: Navy Carrier" * ( 1 - "fake id: license record navycarrier" )
+		clear "license: Navy Carrier"
+		clear "fake id: registration stale"
 		dialog `The forger shows you the registry entry on a screen that officially does not exist. Your name. A Navy hull. Clean. "One inspection," he says. "It answers once. After that the entry is flagged and the story is over. Do not waste it on a routine landing if you can help it."`
 
 mission "Fake ID: Registration Navy Auxiliary"
@@ -48,6 +59,7 @@ mission "Fake ID: Registration Navy Auxiliary"
 	on complete
 		payment -1500000
 		set "fake id: registration navy auxiliary"
+		clear "fake id: registration stale"
 		dialog `The forger shows you the registry entry on a screen that officially does not exist. Your name. A Navy Auxiliary hull. Clean. "One inspection," he says. "It answers once. After that the entry is flagged and the story is over. Do not waste it on a routine landing if you can help it."`
 
 mission "Fake ID: Registration Navy Cruiser"
@@ -69,6 +81,7 @@ mission "Fake ID: Registration Navy Cruiser"
 	on complete
 		payment -2000000
 		set "fake id: registration navy cruiser"
+		clear "fake id: registration stale"
 		dialog `The forger shows you the registry entry on a screen that officially does not exist. Your name. A Navy Cruiser hull. Clean. "One inspection," he says. "It answers once. After that the entry is flagged and the story is over. Do not waste it on a routine landing if you can help it."`
 
 mission "Fake ID: Registration Navy Carrier"
@@ -90,6 +103,7 @@ mission "Fake ID: Registration Navy Carrier"
 	on complete
 		payment -3000000
 		set "fake id: registration navy carrier"
+		clear "fake id: registration stale"
 		dialog `The forger shows you the registry entry on a screen that officially does not exist. Your name. A Navy Carrier hull. Clean. "One inspection," he says. "It answers once. After that the entry is flagged and the story is over. Do not waste it on a routine landing if you can help it."`
 
 mission "Fake ID: Registration Militia"
@@ -113,6 +127,7 @@ mission "Fake ID: Registration Militia"
 	on complete
 		payment -750000
 		set "fake id: registration militia"
+		clear "fake id: registration stale"
 		dialog `The forger shows you the registry entry on a screen that officially does not exist. Your name. A Militia hull. Clean. "One inspection," he says. "It answers once. After that the entry is flagged and the story is over. Do not waste it on a routine landing if you can help it."`
 
 

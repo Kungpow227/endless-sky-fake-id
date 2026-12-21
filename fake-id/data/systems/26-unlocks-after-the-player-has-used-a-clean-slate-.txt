@@ -96,6 +96,7 @@ mission "Fake ID: The Choice"
 				"reputation: Republic" += 100
 				clear "fake id: forged identity active"
 				"fake id: identities compromised" += 1
+				set "fake id: registration stale"
 				"fake id: rename kind" = 3
 				"fake id: rename pending" = 1
 				set "fake id: identity hot"

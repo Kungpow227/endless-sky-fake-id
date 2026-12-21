@@ -2478,6 +2478,7 @@ mission "Fake ID: Someone Who Loved Him"
 				set "fake id: widow met"
 				clear "fake id: forged identity active"
 				"fake id: identities compromised" += 1
+				set "fake id: registration stale"
 				"fake id: rename kind" = 3
 				"fake id: rename pending" = 1
 				set "fake id: identity hot"
@@ -5075,6 +5076,11 @@ mission "Fake ID: The Collector"
 				or
 					random < 12
 					"fake id: baggage landings" >= 6
+			and
+				has "fake id: dead man officer"
+				not "fake id: collector met"
+				not "fake id: salieri betrayed"
+				"fake id: baggage landings" >= 2
 	npc
 		government "Bounty Hunter"
 		personality nemesis

@@ -108,6 +108,7 @@ mission "Fake ID: An Immaculate Clean Slate"
 				clear "fake id: mutiny discovered"
 				"fake id: identities purchased" += 1
 				set "fake id: identity changed"
+				set "fake id: registration stale"
 				"tribute: Sinter" = 0
 				"tribute: Starcross" = 0
 				"tribute: Muspel" = 0
@@ -268,6 +269,7 @@ mission "Fake ID: An Immaculate Clean Slate"
 				clear "fake id: dead man bountyhunter"
 				clear "fake id: dead man aristocrat"
 				clear "fake id: dead man inventor"
+				clear "fake id: dead man admiral"
 				clear "fake id: republic credentials"
 				clear "fake id: free worlds credentials"
 				clear "fake id: syndicate credentials"
@@ -276,6 +278,7 @@ mission "Fake ID: An Immaculate Clean Slate"
 				clear "fake id: stolen bountyhunter"
 				clear "fake id: stolen aristocrat"
 				clear "fake id: stolen inventor"
+				clear "fake id: stolen admiral"
 				clear "fake id: stolen wanted"
 				clear "fake id: stolen runner"
 				clear "fake id: stolen officer"
@@ -519,6 +522,7 @@ mission "Fake ID: An Immaculate Clean Slate"
 				clear "fake id: mutiny discovered"
 				"fake id: identities purchased" += 1
 				set "fake id: identity changed"
+				set "fake id: registration stale"
 				"tribute: Sinter" = 0
 				"tribute: Starcross" = 0
 				"tribute: Muspel" = 0
@@ -679,6 +683,7 @@ mission "Fake ID: An Immaculate Clean Slate"
 				clear "fake id: dead man bountyhunter"
 				clear "fake id: dead man aristocrat"
 				clear "fake id: dead man inventor"
+				clear "fake id: dead man admiral"
 				clear "fake id: republic credentials"
 				clear "fake id: free worlds credentials"
 				clear "fake id: syndicate credentials"
@@ -687,6 +692,7 @@ mission "Fake ID: An Immaculate Clean Slate"
 				clear "fake id: stolen bountyhunter"
 				clear "fake id: stolen aristocrat"
 				clear "fake id: stolen inventor"
+				clear "fake id: stolen admiral"
 				clear "fake id: stolen wanted"
 				clear "fake id: stolen runner"
 				clear "fake id: stolen officer"
@@ -742,6 +748,7 @@ mission "Fake ID: Hull Recognized (Premium)"
 		"reputation: Republic" <?= -200
 		clear "fake id: forged identity active"
 		"fake id: identities compromised" += 1
+		set "fake id: registration stale"
 		"fake id: rename kind" = 3
 		"fake id: rename pending" = 1
 		set "fake id: identity hot"
@@ -749,6 +756,19 @@ mission "Fake ID: Hull Recognized (Premium)"
 		clear "fake id: free worlds credentials"
 		clear "fake id: syndicate credentials"
 		clear "fake id: dead man baggage"
+		clear "fake id: dead man nobody"
+		clear "fake id: dead man wanted"
+		clear "fake id: dead man runner"
+		clear "fake id: dead man officer"
+		clear "fake id: dead man heir"
+		clear "fake id: dead man defector"
+		clear "fake id: dead man explorer"
+		clear "fake id: dead man bountyhunter"
+		clear "fake id: dead man aristocrat"
+		clear "fake id: dead man inventor"
+		clear "fake id: dead man admiral"
+		"fake id: pristine persona" = 0
+		clear "fake id: elite mercenary"
 		"fake id: dead man name" = 0
 		"fake id: dead man gender" = 0
 		"fake id: dead man bio" = 0
@@ -827,6 +847,7 @@ mission "Fake ID: Hull Recognized (Spoofed) (Premium)"
 		"reputation: Republic" <?= -200
 		clear "fake id: forged identity active"
 		"fake id: identities compromised" += 1
+		set "fake id: registration stale"
 		"fake id: rename kind" = 3
 		"fake id: rename pending" = 1
 		set "fake id: identity hot"
@@ -834,6 +855,19 @@ mission "Fake ID: Hull Recognized (Spoofed) (Premium)"
 		clear "fake id: free worlds credentials"
 		clear "fake id: syndicate credentials"
 		clear "fake id: dead man baggage"
+		clear "fake id: dead man nobody"
+		clear "fake id: dead man wanted"
+		clear "fake id: dead man runner"
+		clear "fake id: dead man officer"
+		clear "fake id: dead man heir"
+		clear "fake id: dead man defector"
+		clear "fake id: dead man explorer"
+		clear "fake id: dead man bountyhunter"
+		clear "fake id: dead man aristocrat"
+		clear "fake id: dead man inventor"
+		clear "fake id: dead man admiral"
+		"fake id: pristine persona" = 0
+		clear "fake id: elite mercenary"
 		"fake id: dead man name" = 0
 		"fake id: dead man gender" = 0
 		"fake id: dead man bio" = 0

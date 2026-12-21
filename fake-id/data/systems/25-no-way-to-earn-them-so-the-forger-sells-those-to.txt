@@ -59,6 +59,7 @@ mission "Fake ID: Papers Please (Credentialed)"
 			action
 				clear "fake id: forged identity active"
 				"fake id: identities compromised" += 1
+				set "fake id: registration stale"
 				"fake id: rename kind" = 3
 				"fake id: rename pending" = 1
 				set "fake id: identity hot"
@@ -114,6 +115,7 @@ mission "Fake ID: Militia Hull Recognized (Credentialed)"
 		"reputation: Free Worlds" <?= -200
 		clear "fake id: forged identity active"
 		"fake id: identities compromised" += 1
+		set "fake id: registration stale"
 		"fake id: rename kind" = 3
 		"fake id: rename pending" = 1
 		set "fake id: identity hot"
@@ -178,6 +180,7 @@ mission "Fake ID: Militia Hull Recognized (Spoofed) (Credentialed)"
 		"reputation: Free Worlds" <?= -200
 		clear "fake id: forged identity active"
 		"fake id: identities compromised" += 1
+		set "fake id: registration stale"
 		"fake id: rename kind" = 3
 		"fake id: rename pending" = 1
 		set "fake id: identity hot"

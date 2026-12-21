@@ -164,6 +164,7 @@ mission "Fake ID: Hull Recognized (Credentialed)"
 		"reputation: Republic" <?= -200
 		clear "fake id: forged identity active"
 		"fake id: identities compromised" += 1
+		set "fake id: registration stale"
 		"fake id: rename kind" = 3
 		"fake id: rename pending" = 1
 		set "fake id: identity hot"
@@ -171,6 +172,19 @@ mission "Fake ID: Hull Recognized (Credentialed)"
 		clear "fake id: free worlds credentials"
 		clear "fake id: syndicate credentials"
 		clear "fake id: dead man baggage"
+		clear "fake id: dead man nobody"
+		clear "fake id: dead man wanted"
+		clear "fake id: dead man runner"
+		clear "fake id: dead man officer"
+		clear "fake id: dead man heir"
+		clear "fake id: dead man defector"
+		clear "fake id: dead man explorer"
+		clear "fake id: dead man bountyhunter"
+		clear "fake id: dead man aristocrat"
+		clear "fake id: dead man inventor"
+		clear "fake id: dead man admiral"
+		"fake id: pristine persona" = 0
+		clear "fake id: elite mercenary"
 		"fake id: dead man name" = 0
 		"fake id: dead man gender" = 0
 		"fake id: dead man bio" = 0
@@ -248,6 +262,7 @@ mission "Fake ID: Hull Recognized (Spoofed) (Credentialed)"
 		"reputation: Republic" <?= -200
 		clear "fake id: forged identity active"
 		"fake id: identities compromised" += 1
+		set "fake id: registration stale"
 		"fake id: rename kind" = 3
 		"fake id: rename pending" = 1
 		set "fake id: identity hot"
@@ -255,6 +270,19 @@ mission "Fake ID: Hull Recognized (Spoofed) (Credentialed)"
 		clear "fake id: free worlds credentials"
 		clear "fake id: syndicate credentials"
 		clear "fake id: dead man baggage"
+		clear "fake id: dead man nobody"
+		clear "fake id: dead man wanted"
+		clear "fake id: dead man runner"
+		clear "fake id: dead man officer"
+		clear "fake id: dead man heir"
+		clear "fake id: dead man defector"
+		clear "fake id: dead man explorer"
+		clear "fake id: dead man bountyhunter"
+		clear "fake id: dead man aristocrat"
+		clear "fake id: dead man inventor"
+		clear "fake id: dead man admiral"
+		"fake id: pristine persona" = 0
+		clear "fake id: elite mercenary"
 		"fake id: dead man name" = 0
 		"fake id: dead man gender" = 0
 		"fake id: dead man bio" = 0

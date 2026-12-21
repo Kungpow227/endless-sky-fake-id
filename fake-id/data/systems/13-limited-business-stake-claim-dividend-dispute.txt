@@ -1845,6 +1845,7 @@ mission "Fake ID: Papers Please"
 			action
 				clear "fake id: forged identity active"
 				"fake id: identities compromised" += 1
+				set "fake id: registration stale"
 				"fake id: rename kind" = 3
 				"fake id: rename pending" = 1
 				set "fake id: identity hot"
@@ -1932,6 +1933,7 @@ mission "Fake ID: Papers Please (Spoofed)"
 			action
 				clear "fake id: forged identity active"
 				"fake id: identities compromised" += 1
+				set "fake id: registration stale"
 				"fake id: rename kind" = 3
 				"fake id: rename pending" = 1
 				set "fake id: identity hot"
@@ -2394,6 +2396,7 @@ mission "Fake ID: Old Friend"
 				set "fake id: old friend met"
 				clear "fake id: forged identity active"
 				"fake id: identities compromised" += 1
+				set "fake id: registration stale"
 				"fake id: rename kind" = 3
 				"fake id: rename pending" = 1
 				set "fake id: identity hot"
@@ -2433,6 +2436,7 @@ mission "Fake ID: Old Friend"
 				set "fake id: old friend met"
 				clear "fake id: forged identity active"
 				"fake id: identities compromised" += 1
+				set "fake id: registration stale"
 				"fake id: rename kind" = 3
 				"fake id: rename pending" = 1
 				set "fake id: identity hot"
@@ -2471,6 +2475,7 @@ mission "Fake ID: Old Friend"
 				set "fake id: old friend met"
 				clear "fake id: forged identity active"
 				"fake id: identities compromised" += 1
+				set "fake id: registration stale"
 				"fake id: rename kind" = 3
 				"fake id: rename pending" = 1
 				set "fake id: identity hot"
@@ -2530,6 +2535,7 @@ mission "Fake ID: Dead Man's Debts"
 			action
 				clear "fake id: forged identity active"
 				"fake id: identities compromised" += 1
+				set "fake id: registration stale"
 				"fake id: rename kind" = 3
 				"fake id: rename pending" = 1
 				set "fake id: identity hot"
