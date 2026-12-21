@@ -1,0 +1,3006 @@
+# --- end identity jobs ---
+
+mission "Fake ID: Boarding Papers (Admiral)"
+	boarding
+	repeat
+	minor
+	to offer
+		random < 20
+	source
+		government "Republic"
+		category "Heavy Warship"
+		not attributes "automaton"
+	on offer
+		outfit "Dead Man's Papers" 1
+		set "fake id: stolen admiral"
+		clear "fake id: stolen wanted"
+		clear "fake id: stolen runner"
+		clear "fake id: stolen officer"
+		clear "fake id: stolen heir"
+		clear "fake id: stolen defector"
+		clear "fake id: stolen nobody"
+		clear "fake id: stolen explorer"
+		clear "fake id: stolen bountyhunter"
+		clear "fake id: stolen aristocrat"
+		clear "fake id: stolen inventor"
+		conversation
+			`The flag cabin is intact, which feels like trespass. A dress uniform hangs pressed behind glass. The effects locker is sealed with a fleet stamp, and inside it, nested in the admiral's own document case, is a complete identity kit: papers, seals, service record, a life in a folder. His ship is gone and he was not found with her, so the Navy will list him the way it lists its own when there is no body to bury: missing in action. Take these Dead Man's Papers to a pirate forger and the missing admiral's name — the rank, the record, and every question that comes with both — becomes yours. The name inside is sealed. The Navy's hope that he is alive, unfortunately for you, is not.`
+				accept
+
+mission "Fake ID: The Admiral Recognized"
+	landing
+	invisible
+	repeat
+	source
+		government "Republic"
+	to offer
+		has "fake id: dead man admiral"
+		"fake id: admiral sighting day" <= "days since start" - 14
+	on offer
+		conversation
+			branch fire
+				or
+					and
+						"fake id: admiral cover" >= 3
+						random < 10
+					and
+						"fake id: admiral cover" == 2
+						random < 20
+					and
+						"fake id: admiral cover" == 1
+						random < 30
+					and
+						"fake id: admiral cover" <= 0
+						random < 40
+			label quiet
+				decline
+			label fire
+			`A lieutenant commander crosses the concourse at a pace just short of running, and stops in front of you the way ships stop for a flagship. "Admiral." The salute is perfect and the voice is not. "Sir. We were told — the fleet was told there were no survivors." Behind him, his aide is already deciding who to call first.`
+			choice
+				`"You kept the fleet waiting, Lieutenant."`
+					goto playalong
+				`"Some things remain classified, Commander."`
+					goto classified
+				`Walk away without a word.`
+					goto walkaway
+			label playalong
+			action
+				"reputation: Republic" += 3
+				"fake id: admiral sighting day" = "days since start"
+			branch thequestion
+				random < 30
+			`"Whatever you need, sir. Whenever you are ready to report in." He steps aside still holding the salute, and you walk out of the spaceport as a story that will be told in every wardroom in the sector by midnight: the Admiral came back. Stories like that protect a name. They also precede it, everywhere it goes.`
+				accept
+			label thequestion
+			`Then the aide leans in, smiling the smile of a man about to be part of history. "Sir, the dispatch at Caldera Gap — the signal that turned the fleet. The history crews are writing it up, and nobody ever recorded the exact words. What was the signal, Admiral?" The lieutenant commander watches you the way officers watch a man they want very much to believe.`
+			choice
+				`"Full line ahead. Let them come."`
+					goto wronganswer
+				`"Some things remain classified, Commander."`
+					goto classified2
+			label wronganswer
+			action
+				"fake id: identities compromised" += 1
+				set "fake id: registration stale"
+				"fake id: rename kind" = 3
+				"fake id: rename pending" = 1
+				clear "fake id: dead man admiral"
+				clear "fake id: dead man officer"
+				clear "fake id: dead man baggage"
+				"fake id: dead man name" = 0
+				set "fake id: identity hot"
+				"reputation: Republic" -= 20
+			`The aide's smile goes first. Then the lieutenant commander's face does something careful and terrible, because the signal at Caldera Gap is carved on a memorial he has stood in front of, and those were not the words. "That is not —" He stops. He does not salute. By the time you reach your ship there is a priority message ahead of you, and the Admiral's name is burned out of the Navy's missing file and into its other one. The one with your face in it.`
+				accept
+			label classified
+			branch bribe
+				"credits" >= 150000
+			branch toopoor
+				random < 100
+			`The aide waits.`
+				accept
+			label classified2
+			branch bribe
+				"credits" >= 150000
+			branch walkaway
+				random < 100
+			`The aide waits.`
+				accept
+			label bribe
+			action
+				payment -150000
+				"fake id: admiral sighting day" = "days since start"
+			`You press a credit chit into the aide's hand and use the voice the name came with. "The Admiral's return is a fleet matter, and it will be announced by the fleet." The aide understands money and orders in equal measure. The lieutenant commander salutes a secret and keeps it — for now, and for 150,000 credits.`
+				accept
+			label toopoor
+			`You reach for the chit that would buy his silence and find your accounts short of an admiral's discretion. The aide's expression changes first.`
+				goto walkaway
+			label walkaway
+			action
+				"reputation: Republic" -= 5
+				"fake id: customs scrutiny" = 6
+				"fake id: admiral sighting day" = "days since start"
+			`You walk, and behind you the aide makes the call. By tonight there is a sighting report with your face in it, filed in a folder that was supposed to stay closed: THE ADMIRAL — REPORTED ALIVE. The Navy will not call it fraud. Not yet. They will call it a lead, and leads get followed.`
+				accept
+
+mission "Fake ID: Navy Patrol Contract"
+	job
+	repeat
+	source
+		government "Republic" "Militia"
+	destination
+		government "Republic" "Militia"
+	to offer
+		or
+			has "fake id: dead man admiral"
+			"license: Navy" >= 1
+	description `The Navy is short hulls on the southern patrol routes and is contracting licensed captains and officers of record to fly a sweep in its name. The work is presence, not combat — mostly. The pay is Navy standard and the paperwork is already proud of you.`
+	on complete
+		payment 180000
+		dialog `The sector commander signs the patrol report without reading it, the way commanders sign things from people whose credentials they have already decided to trust. The Navy pays on time. It is the one thing everyone agrees the Navy does.`
+
+mission "Fake ID: Navy Escort the Navy Transport"
+	job
+	repeat
+	source
+		government "Republic"
+	destination
+		government "Republic"
+	to offer
+		or
+			has "fake id: dead man admiral"
+			"license: Navy" >= 1
+	description `A Navy transport is moving stores through lanes the pirates have been reading like a timetable. The Navy wants an escort whose credentials close questions before they open — an officer's name, or a licensed hull flying in company.`
+	on complete
+		payment 220000
+		dialog `The transport's captain sends her thanks in proper form: brief, correct, and copied to a file you will never see. Somewhere in a Navy office, your name has just been written down in the column reserved for the reliable.`
+
+mission "Fake ID: Navy Carry the Fleet Dispatches (Navy)"
+	job
+	repeat
+	source
+		government "Republic"
+	destination
+		government "Republic"
+	to offer
+		or
+			has "fake id: dead man admiral"
+			"license: Navy" >= 1
+	cargo "Sealed Dispatches" 2
+	description `Sealed dispatches move between fleet commands under an officer's seal or a licensed captain's bond. The case is light. The list of people who would pay to open it is not.`
+	on complete
+		payment 200000
+		dialog `The receiving officer breaks the seal in front of you, checks the contents against a list, and nods once. Whatever was in the case, it arrived. In the Navy, that is a reputation you can spend.`
+
+mission "Fake ID: Navy Ferry the Inspection Team"
+	job
+	repeat
+	source
+		government "Republic" "Militia"
+	destination
+		government "Republic" "Militia"
+	to offer
+		or
+			has "fake id: dead man admiral"
+			"license: Navy" >= 1
+	passengers 4
+	description `A Navy inspection team needs passage to a station whose commander has been expecting them for a month and preparing for six. They travel under credentials — yours. They are polite, observant, and writing everything down.`
+	on complete
+		payment 240000
+		dialog `The team's leader thanks you with the exact warmth regulations permit. Behind her, the station commander's smile has the structural integrity of wet paper. Your name is now attached, in a Navy file, to a very bad week for somebody else.`
+
+mission "Fake ID: Navy Anti-Smuggling Sweep"
+	job
+	repeat
+	source
+		government "Republic"
+	destination
+		government "Republic"
+	to offer
+		or
+			has "fake id: dead man admiral"
+			"license: Navy" >= 1
+	description `Customs is mounting a sweep and the Navy is lending it credibility: a contracted captain with the right credentials, flying the lanes the smugglers watch, being visibly the law. The irony budget for this work is not your problem. The pay is.`
+	on complete
+		payment 260000
+		dialog `The sweep nets two couriers, a hold full of untaxed electronics, and one very surprised fence. Customs sends a commendation to an office that files it under your name. The name, wherever its owner is, is having an excellent quarter.`
+
+mission "Fake ID: Navy Deliver the Court-Martial Summons"
+	job
+	repeat
+	source
+		government "Republic"
+	destination
+		government "Republic"
+	to offer
+		or
+			has "fake id: dead man admiral"
+			"license: Navy" >= 1
+	passengers 1
+	description `A summons must be served in person, by an officer of record or a licensed captain acting for the Navy, to a lieutenant who has been avoiding the mail with professional dedication. The Navy would like this done quietly and correctly.`
+	on complete
+		payment 150000
+		dialog `The lieutenant reads the summons twice, sits down slowly, and asks if you knew. You did not, and you say so, and it is somehow the kindest part of his day. The Navy's paperwork closes over him like water. Yours stays clean.`
+
+mission "Fake ID: Where Is Your Ship"
+	landing
+	invisible
+	repeat
+	source
+		government "Republic"
+	to offer
+		or
+			has "fake id: dead man admiral"
+			and
+				has "fake id: pristine persona"
+				"fake id: pristine persona" == 5
+		"fake id: ship questioned day" <= "days since start" - 21
+		random < 30
+		"ship model: Rainmaker" == 0
+		"ship model: Gunboat" == 0
+		"ship model: Lance" == 0
+		"ship model: Combat Drone" == 0
+		"ship model: Surveillance Drone" == 0
+		"ship model: Dropship" == 0
+		"ship model: Frigate" == 0
+		"ship model: Auxiliary" == 0
+		"ship model: Cruiser" == 0
+		"ship model: Carrier" == 0
+		"ship model: Leviathan" == 0
+	on offer
+		conversation
+			`The dock officer walks the length of your ship once, slowly, the way a man reads a sentence he does not believe. Then he looks at you — at the face the whole Republic saluted this morning — and at the hull behind you, which is many things, none of them a Navy flagship. "Admiral." He keeps his voice down, which is worse than shouting. "Forgive me. Where is your ship?"`
+			choice
+				`"In refit, Commander. This is a liaison hull."`
+					goto refittry
+				`"Classified movement. You understand."`
+					goto classifiedtry
+				`"Log a hull number for me." (75,000)`
+					goto bribetry
+			label refittry
+			branch refitworks
+				random < 50
+			branch refitfails
+				random < 100
+			label classifiedtry
+			branch classifiedworks
+				"reputation: Republic" >= 60
+			branch refitfails
+				random < 100
+			label bribetry
+			branch bribeworks
+				"credits" >= 75000
+			branch refitfails
+				random < 100
+			label refitworks
+			action
+				"fake id: ship questioned day" = "days since start"
+			`He nods like a man who has decided, professionally, to believe you. "Of course, Admiral. Refit." He salutes and goes, and the story goes with him: the Admiral, traveling quiet, in an unmarked hull, on fleet business. It is a better story than the truth. It is also, now, the story on record.`
+				accept
+			label classifiedworks
+			action
+				"fake id: ship questioned day" = "days since start"
+			`Whatever doubts he had do not survive the word "classified" spoken in that voice, by that face, with that record behind it. "Understood, Admiral. Nothing to log." He salutes a secret and keeps it. Rank has its privileges, and plausible deniability is most of them.`
+				accept
+			label bribeworks
+			action
+				payment -75000
+				"fake id: ship questioned day" = "days since start"
+			`The chit changes hands inside the salute, which is the oldest sleight of hand in any navy. By tonight the port log shows a Navy hull number berthed where your ship sits, attached to a maintenance hold that will never be queried. The officer forgets your face with professional thoroughness. It costs him nothing. It costs you 75,000.`
+				accept
+			label refitfails
+			action
+				"reputation: Republic" -= 5
+				"fake id: customs scrutiny" = 6
+				"fake id: ship questioned day" = "days since start"
+			`He does not argue. Officers of his grade never argue with admirals. He salutes, withdraws, and writes it all down somewhere you cannot see, in the careful handwriting of a man building a file: the Admiral, arrived on a hull that is not his, with an explanation that is not either. Files like that do not close. They accumulate.`
+				accept
+
+
+mission "Fake ID: Boarding Captives (Small Craft)"
+	boarding
+	repeat
+	minor
+	source
+		category "Fighter"
+		category "Interceptor"
+		not attributes "automaton"
+	to offer
+		( "outfit: Brig" + "outfit: Wachenstein Specimen Containment" ) >= 1
+	on offer
+		"fake id: brig room" = "outfit: Brig"
+		"fake id: brig room" += "outfit: Wachenstein Specimen Containment"
+		"fake id: brig room" *= 4
+		"fake id: brig room" -= "fake id: captives"
+		"fake id: brig room" -= "fake id: slaves"
+		"fake id: brig room" -= "fake id: pe slaves"
+		"fake id: brig room" -= "fake id: captain in brig"
+		conversation
+			branch noroom
+				"fake id: brig room" <= 0
+			branch take1
+				random < 100
+			label noroom
+			`The surviving crew throws down its arms and waits to be taken — and there is nowhere to put them. Your brig is full to the bars. Your crew waves the prisoners into the prize's boats instead, with water, rations, and the particular silence of people being set adrift by professionals. A brig is a promise about capacity. Yours is kept.`
+				decline
+			label take1
+			action
+				"fake id: captives rolled" = 1
+			`One of the surviving crew surrendered rather than die for cargo. Your crew sorts them at the airlock, counting bunks as they go.`
+				goto addchain
+			label addchain
+			branch add1
+				and
+					"fake id: captives rolled" >= 1
+					"fake id: brig room" >= 1
+					or
+						"fake id: captives rolled" == 1
+						"fake id: brig room" == 1
+			`Nobody fits. The prisoners are waved into the prize's boats.`
+				decline
+			label add1
+			branch add1partial
+				"fake id: captives rolled" > "fake id: brig room"
+			action
+				"fake id: captives" += 1
+				"fake id: captives rolled" = 0
+			`One is marched to the brig — every bunk it had left. The brig, at least, is honest about what it is. Brokers at pirate and family ports buy captives outright; other brokers arrange ransoms. Either way, the whole brig goes at once. Your identity ledger keeps the running count.`
+				decline
+			label add1partial
+			action
+				"fake id: captives" += 1
+				"fake id: captives rolled" = 0
+			`Only 1 of them fit. The brig takes what it has room for and the rest are put into the prize's boats with water and rations — a full brig is a full brig, and overcrowding a cell is how crews die quietly. The 1 in the cells are yours to sell or ransom; the ledger keeps the count.`
+				decline
+	destination "Earth"
+
+mission "Fake ID: Boarding Captives (Light Warship)"
+	boarding
+	repeat
+	minor
+	source
+		category "Light Warship"
+		not attributes "automaton"
+	to offer
+		( "outfit: Brig" + "outfit: Wachenstein Specimen Containment" ) >= 1
+	on offer
+		"fake id: brig room" = "outfit: Brig"
+		"fake id: brig room" += "outfit: Wachenstein Specimen Containment"
+		"fake id: brig room" *= 4
+		"fake id: brig room" -= "fake id: captives"
+		"fake id: brig room" -= "fake id: slaves"
+		"fake id: brig room" -= "fake id: pe slaves"
+		"fake id: brig room" -= "fake id: captain in brig"
+		conversation
+			branch noroom
+				"fake id: brig room" <= 0
+			branch take1
+				random < 33
+			branch take2
+				random < 50
+			branch take3
+				random < 100
+			label noroom
+			`The surviving crew throws down its arms and waits to be taken — and there is nowhere to put them. Your brig is full to the bars. Your crew waves the prisoners into the prize's boats instead, with water, rations, and the particular silence of people being set adrift by professionals. A brig is a promise about capacity. Yours is kept.`
+				decline
+			label take1
+			action
+				"fake id: captives rolled" = 1
+			`One of the surviving crew surrendered rather than die for cargo. Your crew sorts them at the airlock, counting bunks as they go.`
+				goto addchain
+			label take2
+			action
+				"fake id: captives rolled" = 2
+			`Two of the surviving crew surrendered rather than die for cargo. Your crew sorts them at the airlock, counting bunks as they go.`
+				goto addchain
+			label take3
+			action
+				"fake id: captives rolled" = 3
+			`Three of the surviving crew surrendered rather than die for cargo. Your crew sorts them at the airlock, counting bunks as they go.`
+				goto addchain
+			label addchain
+			branch add3
+				and
+					"fake id: captives rolled" >= 3
+					"fake id: brig room" >= 3
+					or
+						"fake id: captives rolled" == 3
+						"fake id: brig room" == 3
+			branch add2
+				and
+					"fake id: captives rolled" >= 2
+					"fake id: brig room" >= 2
+					or
+						"fake id: captives rolled" == 2
+						"fake id: brig room" == 2
+			branch add1
+				and
+					"fake id: captives rolled" >= 1
+					"fake id: brig room" >= 1
+					or
+						"fake id: captives rolled" == 1
+						"fake id: brig room" == 1
+			`Nobody fits. The prisoners are waved into the prize's boats.`
+				decline
+			label add1
+			branch add1partial
+				"fake id: captives rolled" > "fake id: brig room"
+			action
+				"fake id: captives" += 1
+				"fake id: captives rolled" = 0
+			`One is marched to the brig — every bunk it had left. The brig, at least, is honest about what it is. Brokers at pirate and family ports buy captives outright; other brokers arrange ransoms. Either way, the whole brig goes at once. Your identity ledger keeps the running count.`
+				decline
+			label add1partial
+			action
+				"fake id: captives" += 1
+				"fake id: captives rolled" = 0
+			`Only 1 of them fit. The brig takes what it has room for and the rest are put into the prize's boats with water and rations — a full brig is a full brig, and overcrowding a cell is how crews die quietly. The 1 in the cells are yours to sell or ransom; the ledger keeps the count.`
+				decline
+			label add2
+			branch add2partial
+				"fake id: captives rolled" > "fake id: brig room"
+			action
+				"fake id: captives" += 2
+				"fake id: captives rolled" = 0
+			`Two are marched to the brig — every bunk it had left. The brig, at least, is honest about what it is. Brokers at pirate and family ports buy captives outright; other brokers arrange ransoms. Either way, the whole brig goes at once. Your identity ledger keeps the running count.`
+				decline
+			label add2partial
+			action
+				"fake id: captives" += 2
+				"fake id: captives rolled" = 0
+			`Only 2 of them fit. The brig takes what it has room for and the rest are put into the prize's boats with water and rations — a full brig is a full brig, and overcrowding a cell is how crews die quietly. The 2 in the cells are yours to sell or ransom; the ledger keeps the count.`
+				decline
+			label add3
+			branch add3partial
+				"fake id: captives rolled" > "fake id: brig room"
+			action
+				"fake id: captives" += 3
+				"fake id: captives rolled" = 0
+			`Three are marched to the brig — every bunk it had left. The brig, at least, is honest about what it is. Brokers at pirate and family ports buy captives outright; other brokers arrange ransoms. Either way, the whole brig goes at once. Your identity ledger keeps the running count.`
+				decline
+			label add3partial
+			action
+				"fake id: captives" += 3
+				"fake id: captives rolled" = 0
+			`Only 3 of them fit. The brig takes what it has room for and the rest are put into the prize's boats with water and rations — a full brig is a full brig, and overcrowding a cell is how crews die quietly. The 3 in the cells are yours to sell or ransom; the ledger keeps the count.`
+				decline
+	destination "Earth"
+
+mission "Fake ID: Boarding Captives (Medium Warship)"
+	boarding
+	repeat
+	minor
+	source
+		category "Medium Warship"
+		not attributes "automaton"
+	to offer
+		( "outfit: Brig" + "outfit: Wachenstein Specimen Containment" ) >= 1
+	on offer
+		"fake id: brig room" = "outfit: Brig"
+		"fake id: brig room" += "outfit: Wachenstein Specimen Containment"
+		"fake id: brig room" *= 4
+		"fake id: brig room" -= "fake id: captives"
+		"fake id: brig room" -= "fake id: slaves"
+		"fake id: brig room" -= "fake id: pe slaves"
+		"fake id: brig room" -= "fake id: captain in brig"
+		conversation
+			branch noroom
+				"fake id: brig room" <= 0
+			branch take2
+				random < 25
+			branch take3
+				random < 33
+			branch take4
+				random < 50
+			branch take5
+				random < 100
+			label noroom
+			`The surviving crew throws down its arms and waits to be taken — and there is nowhere to put them. Your brig is full to the bars. Your crew waves the prisoners into the prize's boats instead, with water, rations, and the particular silence of people being set adrift by professionals. A brig is a promise about capacity. Yours is kept.`
+				decline
+			label take2
+			action
+				"fake id: captives rolled" = 2
+			`Two of the surviving crew surrendered rather than die for cargo. Your crew sorts them at the airlock, counting bunks as they go.`
+				goto addchain
+			label take3
+			action
+				"fake id: captives rolled" = 3
+			`Three of the surviving crew surrendered rather than die for cargo. Your crew sorts them at the airlock, counting bunks as they go.`
+				goto addchain
+			label take4
+			action
+				"fake id: captives rolled" = 4
+			`Four of the surviving crew surrendered rather than die for cargo. Your crew sorts them at the airlock, counting bunks as they go.`
+				goto addchain
+			label take5
+			action
+				"fake id: captives rolled" = 5
+			`Five of the surviving crew surrendered rather than die for cargo. Your crew sorts them at the airlock, counting bunks as they go.`
+				goto addchain
+			label addchain
+			branch add5
+				and
+					"fake id: captives rolled" >= 5
+					"fake id: brig room" >= 5
+					or
+						"fake id: captives rolled" == 5
+						"fake id: brig room" == 5
+			branch add4
+				and
+					"fake id: captives rolled" >= 4
+					"fake id: brig room" >= 4
+					or
+						"fake id: captives rolled" == 4
+						"fake id: brig room" == 4
+			branch add3
+				and
+					"fake id: captives rolled" >= 3
+					"fake id: brig room" >= 3
+					or
+						"fake id: captives rolled" == 3
+						"fake id: brig room" == 3
+			branch add2
+				and
+					"fake id: captives rolled" >= 2
+					"fake id: brig room" >= 2
+					or
+						"fake id: captives rolled" == 2
+						"fake id: brig room" == 2
+			branch add1
+				and
+					"fake id: captives rolled" >= 1
+					"fake id: brig room" >= 1
+					or
+						"fake id: captives rolled" == 1
+						"fake id: brig room" == 1
+			`Nobody fits. The prisoners are waved into the prize's boats.`
+				decline
+			label add1
+			branch add1partial
+				"fake id: captives rolled" > "fake id: brig room"
+			action
+				"fake id: captives" += 1
+				"fake id: captives rolled" = 0
+			`One is marched to the brig — every bunk it had left. The brig, at least, is honest about what it is. Brokers at pirate and family ports buy captives outright; other brokers arrange ransoms. Either way, the whole brig goes at once. Your identity ledger keeps the running count.`
+				decline
+			label add1partial
+			action
+				"fake id: captives" += 1
+				"fake id: captives rolled" = 0
+			`Only 1 of them fit. The brig takes what it has room for and the rest are put into the prize's boats with water and rations — a full brig is a full brig, and overcrowding a cell is how crews die quietly. The 1 in the cells are yours to sell or ransom; the ledger keeps the count.`
+				decline
+			label add2
+			branch add2partial
+				"fake id: captives rolled" > "fake id: brig room"
+			action
+				"fake id: captives" += 2
+				"fake id: captives rolled" = 0
+			`Two are marched to the brig — every bunk it had left. The brig, at least, is honest about what it is. Brokers at pirate and family ports buy captives outright; other brokers arrange ransoms. Either way, the whole brig goes at once. Your identity ledger keeps the running count.`
+				decline
+			label add2partial
+			action
+				"fake id: captives" += 2
+				"fake id: captives rolled" = 0
+			`Only 2 of them fit. The brig takes what it has room for and the rest are put into the prize's boats with water and rations — a full brig is a full brig, and overcrowding a cell is how crews die quietly. The 2 in the cells are yours to sell or ransom; the ledger keeps the count.`
+				decline
+			label add3
+			branch add3partial
+				"fake id: captives rolled" > "fake id: brig room"
+			action
+				"fake id: captives" += 3
+				"fake id: captives rolled" = 0
+			`Three are marched to the brig — every bunk it had left. The brig, at least, is honest about what it is. Brokers at pirate and family ports buy captives outright; other brokers arrange ransoms. Either way, the whole brig goes at once. Your identity ledger keeps the running count.`
+				decline
+			label add3partial
+			action
+				"fake id: captives" += 3
+				"fake id: captives rolled" = 0
+			`Only 3 of them fit. The brig takes what it has room for and the rest are put into the prize's boats with water and rations — a full brig is a full brig, and overcrowding a cell is how crews die quietly. The 3 in the cells are yours to sell or ransom; the ledger keeps the count.`
+				decline
+			label add4
+			branch add4partial
+				"fake id: captives rolled" > "fake id: brig room"
+			action
+				"fake id: captives" += 4
+				"fake id: captives rolled" = 0
+			`Four are marched to the brig — every bunk it had left. The brig, at least, is honest about what it is. Brokers at pirate and family ports buy captives outright; other brokers arrange ransoms. Either way, the whole brig goes at once. Your identity ledger keeps the running count.`
+				decline
+			label add4partial
+			action
+				"fake id: captives" += 4
+				"fake id: captives rolled" = 0
+			`Only 4 of them fit. The brig takes what it has room for and the rest are put into the prize's boats with water and rations — a full brig is a full brig, and overcrowding a cell is how crews die quietly. The 4 in the cells are yours to sell or ransom; the ledger keeps the count.`
+				decline
+			label add5
+			branch add5partial
+				"fake id: captives rolled" > "fake id: brig room"
+			action
+				"fake id: captives" += 5
+				"fake id: captives rolled" = 0
+			`Five are marched to the brig — every bunk it had left. The brig, at least, is honest about what it is. Brokers at pirate and family ports buy captives outright; other brokers arrange ransoms. Either way, the whole brig goes at once. Your identity ledger keeps the running count.`
+				decline
+			label add5partial
+			action
+				"fake id: captives" += 5
+				"fake id: captives rolled" = 0
+			`Only 5 of them fit. The brig takes what it has room for and the rest are put into the prize's boats with water and rations — a full brig is a full brig, and overcrowding a cell is how crews die quietly. The 5 in the cells are yours to sell or ransom; the ledger keeps the count.`
+				decline
+	destination "Earth"
+
+mission "Fake ID: Boarding Captives (Heavy Warship)"
+	boarding
+	repeat
+	minor
+	source
+		category "Heavy Warship"
+		not attributes "automaton"
+	to offer
+		( "outfit: Brig" + "outfit: Wachenstein Specimen Containment" ) >= 1
+	on offer
+		"fake id: brig room" = "outfit: Brig"
+		"fake id: brig room" += "outfit: Wachenstein Specimen Containment"
+		"fake id: brig room" *= 4
+		"fake id: brig room" -= "fake id: captives"
+		"fake id: brig room" -= "fake id: slaves"
+		"fake id: brig room" -= "fake id: pe slaves"
+		"fake id: brig room" -= "fake id: captain in brig"
+		conversation
+			branch noroom
+				"fake id: brig room" <= 0
+			branch take4
+				random < 20
+			branch take5
+				random < 25
+			branch take6
+				random < 33
+			branch take7
+				random < 50
+			branch take8
+				random < 100
+			label noroom
+			`The surviving crew throws down its arms and waits to be taken — and there is nowhere to put them. Your brig is full to the bars. Your crew waves the prisoners into the prize's boats instead, with water, rations, and the particular silence of people being set adrift by professionals. A brig is a promise about capacity. Yours is kept.`
+				decline
+			label take4
+			action
+				"fake id: captives rolled" = 4
+			`Four of the surviving crew surrendered rather than die for cargo. Your crew sorts them at the airlock, counting bunks as they go.`
+				goto addchain
+			label take5
+			action
+				"fake id: captives rolled" = 5
+			`Five of the surviving crew surrendered rather than die for cargo. Your crew sorts them at the airlock, counting bunks as they go.`
+				goto addchain
+			label take6
+			action
+				"fake id: captives rolled" = 6
+			`Six of the surviving crew surrendered rather than die for cargo. Your crew sorts them at the airlock, counting bunks as they go.`
+				goto addchain
+			label take7
+			action
+				"fake id: captives rolled" = 7
+			`Seven of the surviving crew surrendered rather than die for cargo. Your crew sorts them at the airlock, counting bunks as they go.`
+				goto addchain
+			label take8
+			action
+				"fake id: captives rolled" = 8
+			`Eight of the surviving crew surrendered rather than die for cargo. Your crew sorts them at the airlock, counting bunks as they go.`
+				goto addchain
+			label addchain
+			branch add8
+				and
+					"fake id: captives rolled" >= 8
+					"fake id: brig room" >= 8
+					or
+						"fake id: captives rolled" == 8
+						"fake id: brig room" == 8
+			branch add7
+				and
+					"fake id: captives rolled" >= 7
+					"fake id: brig room" >= 7
+					or
+						"fake id: captives rolled" == 7
+						"fake id: brig room" == 7
+			branch add6
+				and
+					"fake id: captives rolled" >= 6
+					"fake id: brig room" >= 6
+					or
+						"fake id: captives rolled" == 6
+						"fake id: brig room" == 6
+			branch add5
+				and
+					"fake id: captives rolled" >= 5
+					"fake id: brig room" >= 5
+					or
+						"fake id: captives rolled" == 5
+						"fake id: brig room" == 5
+			branch add4
+				and
+					"fake id: captives rolled" >= 4
+					"fake id: brig room" >= 4
+					or
+						"fake id: captives rolled" == 4
+						"fake id: brig room" == 4
+			branch add3
+				and
+					"fake id: captives rolled" >= 3
+					"fake id: brig room" >= 3
+					or
+						"fake id: captives rolled" == 3
+						"fake id: brig room" == 3
+			branch add2
+				and
+					"fake id: captives rolled" >= 2
+					"fake id: brig room" >= 2
+					or
+						"fake id: captives rolled" == 2
+						"fake id: brig room" == 2
+			branch add1
+				and
+					"fake id: captives rolled" >= 1
+					"fake id: brig room" >= 1
+					or
+						"fake id: captives rolled" == 1
+						"fake id: brig room" == 1
+			`Nobody fits. The prisoners are waved into the prize's boats.`
+				decline
+			label add1
+			branch add1partial
+				"fake id: captives rolled" > "fake id: brig room"
+			action
+				"fake id: captives" += 1
+				"fake id: captives rolled" = 0
+			`One is marched to the brig — every bunk it had left. The brig, at least, is honest about what it is. Brokers at pirate and family ports buy captives outright; other brokers arrange ransoms. Either way, the whole brig goes at once. Your identity ledger keeps the running count.`
+				decline
+			label add1partial
+			action
+				"fake id: captives" += 1
+				"fake id: captives rolled" = 0
+			`Only 1 of them fit. The brig takes what it has room for and the rest are put into the prize's boats with water and rations — a full brig is a full brig, and overcrowding a cell is how crews die quietly. The 1 in the cells are yours to sell or ransom; the ledger keeps the count.`
+				decline
+			label add2
+			branch add2partial
+				"fake id: captives rolled" > "fake id: brig room"
+			action
+				"fake id: captives" += 2
+				"fake id: captives rolled" = 0
+			`Two are marched to the brig — every bunk it had left. The brig, at least, is honest about what it is. Brokers at pirate and family ports buy captives outright; other brokers arrange ransoms. Either way, the whole brig goes at once. Your identity ledger keeps the running count.`
+				decline
+			label add2partial
+			action
+				"fake id: captives" += 2
+				"fake id: captives rolled" = 0
+			`Only 2 of them fit. The brig takes what it has room for and the rest are put into the prize's boats with water and rations — a full brig is a full brig, and overcrowding a cell is how crews die quietly. The 2 in the cells are yours to sell or ransom; the ledger keeps the count.`
+				decline
+			label add3
+			branch add3partial
+				"fake id: captives rolled" > "fake id: brig room"
+			action
+				"fake id: captives" += 3
+				"fake id: captives rolled" = 0
+			`Three are marched to the brig — every bunk it had left. The brig, at least, is honest about what it is. Brokers at pirate and family ports buy captives outright; other brokers arrange ransoms. Either way, the whole brig goes at once. Your identity ledger keeps the running count.`
+				decline
+			label add3partial
+			action
+				"fake id: captives" += 3
+				"fake id: captives rolled" = 0
+			`Only 3 of them fit. The brig takes what it has room for and the rest are put into the prize's boats with water and rations — a full brig is a full brig, and overcrowding a cell is how crews die quietly. The 3 in the cells are yours to sell or ransom; the ledger keeps the count.`
+				decline
+			label add4
+			branch add4partial
+				"fake id: captives rolled" > "fake id: brig room"
+			action
+				"fake id: captives" += 4
+				"fake id: captives rolled" = 0
+			`Four are marched to the brig — every bunk it had left. The brig, at least, is honest about what it is. Brokers at pirate and family ports buy captives outright; other brokers arrange ransoms. Either way, the whole brig goes at once. Your identity ledger keeps the running count.`
+				decline
+			label add4partial
+			action
+				"fake id: captives" += 4
+				"fake id: captives rolled" = 0
+			`Only 4 of them fit. The brig takes what it has room for and the rest are put into the prize's boats with water and rations — a full brig is a full brig, and overcrowding a cell is how crews die quietly. The 4 in the cells are yours to sell or ransom; the ledger keeps the count.`
+				decline
+			label add5
+			branch add5partial
+				"fake id: captives rolled" > "fake id: brig room"
+			action
+				"fake id: captives" += 5
+				"fake id: captives rolled" = 0
+			`Five are marched to the brig — every bunk it had left. The brig, at least, is honest about what it is. Brokers at pirate and family ports buy captives outright; other brokers arrange ransoms. Either way, the whole brig goes at once. Your identity ledger keeps the running count.`
+				decline
+			label add5partial
+			action
+				"fake id: captives" += 5
+				"fake id: captives rolled" = 0
+			`Only 5 of them fit. The brig takes what it has room for and the rest are put into the prize's boats with water and rations — a full brig is a full brig, and overcrowding a cell is how crews die quietly. The 5 in the cells are yours to sell or ransom; the ledger keeps the count.`
+				decline
+			label add6
+			branch add6partial
+				"fake id: captives rolled" > "fake id: brig room"
+			action
+				"fake id: captives" += 6
+				"fake id: captives rolled" = 0
+			`Six are marched to the brig — every bunk it had left. The brig, at least, is honest about what it is. Brokers at pirate and family ports buy captives outright; other brokers arrange ransoms. Either way, the whole brig goes at once. Your identity ledger keeps the running count.`
+				decline
+			label add6partial
+			action
+				"fake id: captives" += 6
+				"fake id: captives rolled" = 0
+			`Only 6 of them fit. The brig takes what it has room for and the rest are put into the prize's boats with water and rations — a full brig is a full brig, and overcrowding a cell is how crews die quietly. The 6 in the cells are yours to sell or ransom; the ledger keeps the count.`
+				decline
+			label add7
+			branch add7partial
+				"fake id: captives rolled" > "fake id: brig room"
+			action
+				"fake id: captives" += 7
+				"fake id: captives rolled" = 0
+			`Seven are marched to the brig — every bunk it had left. The brig, at least, is honest about what it is. Brokers at pirate and family ports buy captives outright; other brokers arrange ransoms. Either way, the whole brig goes at once. Your identity ledger keeps the running count.`
+				decline
+			label add7partial
+			action
+				"fake id: captives" += 7
+				"fake id: captives rolled" = 0
+			`Only 7 of them fit. The brig takes what it has room for and the rest are put into the prize's boats with water and rations — a full brig is a full brig, and overcrowding a cell is how crews die quietly. The 7 in the cells are yours to sell or ransom; the ledger keeps the count.`
+				decline
+			label add8
+			branch add8partial
+				"fake id: captives rolled" > "fake id: brig room"
+			action
+				"fake id: captives" += 8
+				"fake id: captives rolled" = 0
+			`Eight are marched to the brig — every bunk it had left. The brig, at least, is honest about what it is. Brokers at pirate and family ports buy captives outright; other brokers arrange ransoms. Either way, the whole brig goes at once. Your identity ledger keeps the running count.`
+				decline
+			label add8partial
+			action
+				"fake id: captives" += 8
+				"fake id: captives rolled" = 0
+			`Only 8 of them fit. The brig takes what it has room for and the rest are put into the prize's boats with water and rations — a full brig is a full brig, and overcrowding a cell is how crews die quietly. The 8 in the cells are yours to sell or ransom; the ledger keeps the count.`
+				decline
+	destination "Earth"
+
+mission "Fake ID: Boarding Captives (Light Freighter)"
+	boarding
+	repeat
+	minor
+	source
+		category "Light Freighter"
+		not attributes "automaton"
+	to offer
+		( "outfit: Brig" + "outfit: Wachenstein Specimen Containment" ) >= 1
+	on offer
+		"fake id: brig room" = "outfit: Brig"
+		"fake id: brig room" += "outfit: Wachenstein Specimen Containment"
+		"fake id: brig room" *= 4
+		"fake id: brig room" -= "fake id: captives"
+		"fake id: brig room" -= "fake id: slaves"
+		"fake id: brig room" -= "fake id: pe slaves"
+		"fake id: brig room" -= "fake id: captain in brig"
+		conversation
+			branch noroom
+				"fake id: brig room" <= 0
+			branch take1
+				random < 50
+			branch take2
+				random < 100
+			label noroom
+			`The surviving crew throws down its arms and waits to be taken — and there is nowhere to put them. Your brig is full to the bars. Your crew waves the prisoners into the prize's boats instead, with water, rations, and the particular silence of people being set adrift by professionals. A brig is a promise about capacity. Yours is kept.`
+				decline
+			label take1
+			action
+				"fake id: captives rolled" = 1
+			`One of the surviving crew surrendered rather than die for cargo. Your crew sorts them at the airlock, counting bunks as they go.`
+				goto addchain
+			label take2
+			action
+				"fake id: captives rolled" = 2
+			`Two of the surviving crew surrendered rather than die for cargo. Your crew sorts them at the airlock, counting bunks as they go.`
+				goto addchain
+			label addchain
+			branch add2
+				and
+					"fake id: captives rolled" >= 2
+					"fake id: brig room" >= 2
+					or
+						"fake id: captives rolled" == 2
+						"fake id: brig room" == 2
+			branch add1
+				and
+					"fake id: captives rolled" >= 1
+					"fake id: brig room" >= 1
+					or
+						"fake id: captives rolled" == 1
+						"fake id: brig room" == 1
+			`Nobody fits. The prisoners are waved into the prize's boats.`
+				decline
+			label add1
+			branch add1partial
+				"fake id: captives rolled" > "fake id: brig room"
+			action
+				"fake id: captives" += 1
+				"fake id: captives rolled" = 0
+			`One is marched to the brig — every bunk it had left. The brig, at least, is honest about what it is. Brokers at pirate and family ports buy captives outright; other brokers arrange ransoms. Either way, the whole brig goes at once. Your identity ledger keeps the running count.`
+				decline
+			label add1partial
+			action
+				"fake id: captives" += 1
+				"fake id: captives rolled" = 0
+			`Only 1 of them fit. The brig takes what it has room for and the rest are put into the prize's boats with water and rations — a full brig is a full brig, and overcrowding a cell is how crews die quietly. The 1 in the cells are yours to sell or ransom; the ledger keeps the count.`
+				decline
+			label add2
+			branch add2partial
+				"fake id: captives rolled" > "fake id: brig room"
+			action
+				"fake id: captives" += 2
+				"fake id: captives rolled" = 0
+			`Two are marched to the brig — every bunk it had left. The brig, at least, is honest about what it is. Brokers at pirate and family ports buy captives outright; other brokers arrange ransoms. Either way, the whole brig goes at once. Your identity ledger keeps the running count.`
+				decline
+			label add2partial
+			action
+				"fake id: captives" += 2
+				"fake id: captives rolled" = 0
+			`Only 2 of them fit. The brig takes what it has room for and the rest are put into the prize's boats with water and rations — a full brig is a full brig, and overcrowding a cell is how crews die quietly. The 2 in the cells are yours to sell or ransom; the ledger keeps the count.`
+				decline
+	destination "Earth"
+
+mission "Fake ID: Boarding Captives (Medium Freighter)"
+	boarding
+	repeat
+	minor
+	source
+		category "Medium Freighter"
+		not attributes "automaton"
+	to offer
+		( "outfit: Brig" + "outfit: Wachenstein Specimen Containment" ) >= 1
+	on offer
+		"fake id: brig room" = "outfit: Brig"
+		"fake id: brig room" += "outfit: Wachenstein Specimen Containment"
+		"fake id: brig room" *= 4
+		"fake id: brig room" -= "fake id: captives"
+		"fake id: brig room" -= "fake id: slaves"
+		"fake id: brig room" -= "fake id: pe slaves"
+		"fake id: brig room" -= "fake id: captain in brig"
+		conversation
+			branch noroom
+				"fake id: brig room" <= 0
+			branch take2
+				random < 33
+			branch take3
+				random < 50
+			branch take4
+				random < 100
+			label noroom
+			`The surviving crew throws down its arms and waits to be taken — and there is nowhere to put them. Your brig is full to the bars. Your crew waves the prisoners into the prize's boats instead, with water, rations, and the particular silence of people being set adrift by professionals. A brig is a promise about capacity. Yours is kept.`
+				decline
+			label take2
+			action
+				"fake id: captives rolled" = 2
+			`Two of the surviving crew surrendered rather than die for cargo. Your crew sorts them at the airlock, counting bunks as they go.`
+				goto addchain
+			label take3
+			action
+				"fake id: captives rolled" = 3
+			`Three of the surviving crew surrendered rather than die for cargo. Your crew sorts them at the airlock, counting bunks as they go.`
+				goto addchain
+			label take4
+			action
+				"fake id: captives rolled" = 4
+			`Four of the surviving crew surrendered rather than die for cargo. Your crew sorts them at the airlock, counting bunks as they go.`
+				goto addchain
+			label addchain
+			branch add4
+				and
+					"fake id: captives rolled" >= 4
+					"fake id: brig room" >= 4
+					or
+						"fake id: captives rolled" == 4
+						"fake id: brig room" == 4
+			branch add3
+				and
+					"fake id: captives rolled" >= 3
+					"fake id: brig room" >= 3
+					or
+						"fake id: captives rolled" == 3
+						"fake id: brig room" == 3
+			branch add2
+				and
+					"fake id: captives rolled" >= 2
+					"fake id: brig room" >= 2
+					or
+						"fake id: captives rolled" == 2
+						"fake id: brig room" == 2
+			branch add1
+				and
+					"fake id: captives rolled" >= 1
+					"fake id: brig room" >= 1
+					or
+						"fake id: captives rolled" == 1
+						"fake id: brig room" == 1
+			`Nobody fits. The prisoners are waved into the prize's boats.`
+				decline
+			label add1
+			branch add1partial
+				"fake id: captives rolled" > "fake id: brig room"
+			action
+				"fake id: captives" += 1
+				"fake id: captives rolled" = 0
+			`One is marched to the brig — every bunk it had left. The brig, at least, is honest about what it is. Brokers at pirate and family ports buy captives outright; other brokers arrange ransoms. Either way, the whole brig goes at once. Your identity ledger keeps the running count.`
+				decline
+			label add1partial
+			action
+				"fake id: captives" += 1
+				"fake id: captives rolled" = 0
+			`Only 1 of them fit. The brig takes what it has room for and the rest are put into the prize's boats with water and rations — a full brig is a full brig, and overcrowding a cell is how crews die quietly. The 1 in the cells are yours to sell or ransom; the ledger keeps the count.`
+				decline
+			label add2
+			branch add2partial
+				"fake id: captives rolled" > "fake id: brig room"
+			action
+				"fake id: captives" += 2
+				"fake id: captives rolled" = 0
+			`Two are marched to the brig — every bunk it had left. The brig, at least, is honest about what it is. Brokers at pirate and family ports buy captives outright; other brokers arrange ransoms. Either way, the whole brig goes at once. Your identity ledger keeps the running count.`
+				decline
+			label add2partial
+			action
+				"fake id: captives" += 2
+				"fake id: captives rolled" = 0
+			`Only 2 of them fit. The brig takes what it has room for and the rest are put into the prize's boats with water and rations — a full brig is a full brig, and overcrowding a cell is how crews die quietly. The 2 in the cells are yours to sell or ransom; the ledger keeps the count.`
+				decline
+			label add3
+			branch add3partial
+				"fake id: captives rolled" > "fake id: brig room"
+			action
+				"fake id: captives" += 3
+				"fake id: captives rolled" = 0
+			`Three are marched to the brig — every bunk it had left. The brig, at least, is honest about what it is. Brokers at pirate and family ports buy captives outright; other brokers arrange ransoms. Either way, the whole brig goes at once. Your identity ledger keeps the running count.`
+				decline
+			label add3partial
+			action
+				"fake id: captives" += 3
+				"fake id: captives rolled" = 0
+			`Only 3 of them fit. The brig takes what it has room for and the rest are put into the prize's boats with water and rations — a full brig is a full brig, and overcrowding a cell is how crews die quietly. The 3 in the cells are yours to sell or ransom; the ledger keeps the count.`
+				decline
+			label add4
+			branch add4partial
+				"fake id: captives rolled" > "fake id: brig room"
+			action
+				"fake id: captives" += 4
+				"fake id: captives rolled" = 0
+			`Four are marched to the brig — every bunk it had left. The brig, at least, is honest about what it is. Brokers at pirate and family ports buy captives outright; other brokers arrange ransoms. Either way, the whole brig goes at once. Your identity ledger keeps the running count.`
+				decline
+			label add4partial
+			action
+				"fake id: captives" += 4
+				"fake id: captives rolled" = 0
+			`Only 4 of them fit. The brig takes what it has room for and the rest are put into the prize's boats with water and rations — a full brig is a full brig, and overcrowding a cell is how crews die quietly. The 4 in the cells are yours to sell or ransom; the ledger keeps the count.`
+				decline
+	destination "Earth"
+
+mission "Fake ID: Boarding Captives (Heavy Freighter)"
+	boarding
+	repeat
+	minor
+	source
+		category "Heavy Freighter"
+		not attributes "automaton"
+	to offer
+		( "outfit: Brig" + "outfit: Wachenstein Specimen Containment" ) >= 1
+	on offer
+		"fake id: brig room" = "outfit: Brig"
+		"fake id: brig room" += "outfit: Wachenstein Specimen Containment"
+		"fake id: brig room" *= 4
+		"fake id: brig room" -= "fake id: captives"
+		"fake id: brig room" -= "fake id: slaves"
+		"fake id: brig room" -= "fake id: pe slaves"
+		"fake id: brig room" -= "fake id: captain in brig"
+		conversation
+			branch noroom
+				"fake id: brig room" <= 0
+			branch take3
+				random < 25
+			branch take4
+				random < 33
+			branch take5
+				random < 50
+			branch take6
+				random < 100
+			label noroom
+			`The surviving crew throws down its arms and waits to be taken — and there is nowhere to put them. Your brig is full to the bars. Your crew waves the prisoners into the prize's boats instead, with water, rations, and the particular silence of people being set adrift by professionals. A brig is a promise about capacity. Yours is kept.`
+				decline
+			label take3
+			action
+				"fake id: captives rolled" = 3
+			`Three of the surviving crew surrendered rather than die for cargo. Your crew sorts them at the airlock, counting bunks as they go.`
+				goto addchain
+			label take4
+			action
+				"fake id: captives rolled" = 4
+			`Four of the surviving crew surrendered rather than die for cargo. Your crew sorts them at the airlock, counting bunks as they go.`
+				goto addchain
+			label take5
+			action
+				"fake id: captives rolled" = 5
+			`Five of the surviving crew surrendered rather than die for cargo. Your crew sorts them at the airlock, counting bunks as they go.`
+				goto addchain
+			label take6
+			action
+				"fake id: captives rolled" = 6
+			`Six of the surviving crew surrendered rather than die for cargo. Your crew sorts them at the airlock, counting bunks as they go.`
+				goto addchain
+			label addchain
+			branch add6
+				and
+					"fake id: captives rolled" >= 6
+					"fake id: brig room" >= 6
+					or
+						"fake id: captives rolled" == 6
+						"fake id: brig room" == 6
+			branch add5
+				and
+					"fake id: captives rolled" >= 5
+					"fake id: brig room" >= 5
+					or
+						"fake id: captives rolled" == 5
+						"fake id: brig room" == 5
+			branch add4
+				and
+					"fake id: captives rolled" >= 4
+					"fake id: brig room" >= 4
+					or
+						"fake id: captives rolled" == 4
+						"fake id: brig room" == 4
+			branch add3
+				and
+					"fake id: captives rolled" >= 3
+					"fake id: brig room" >= 3
+					or
+						"fake id: captives rolled" == 3
+						"fake id: brig room" == 3
+			branch add2
+				and
+					"fake id: captives rolled" >= 2
+					"fake id: brig room" >= 2
+					or
+						"fake id: captives rolled" == 2
+						"fake id: brig room" == 2
+			branch add1
+				and
+					"fake id: captives rolled" >= 1
+					"fake id: brig room" >= 1
+					or
+						"fake id: captives rolled" == 1
+						"fake id: brig room" == 1
+			`Nobody fits. The prisoners are waved into the prize's boats.`
+				decline
+			label add1
+			branch add1partial
+				"fake id: captives rolled" > "fake id: brig room"
+			action
+				"fake id: captives" += 1
+				"fake id: captives rolled" = 0
+			`One is marched to the brig — every bunk it had left. The brig, at least, is honest about what it is. Brokers at pirate and family ports buy captives outright; other brokers arrange ransoms. Either way, the whole brig goes at once. Your identity ledger keeps the running count.`
+				decline
+			label add1partial
+			action
+				"fake id: captives" += 1
+				"fake id: captives rolled" = 0
+			`Only 1 of them fit. The brig takes what it has room for and the rest are put into the prize's boats with water and rations — a full brig is a full brig, and overcrowding a cell is how crews die quietly. The 1 in the cells are yours to sell or ransom; the ledger keeps the count.`
+				decline
+			label add2
+			branch add2partial
+				"fake id: captives rolled" > "fake id: brig room"
+			action
+				"fake id: captives" += 2
+				"fake id: captives rolled" = 0
+			`Two are marched to the brig — every bunk it had left. The brig, at least, is honest about what it is. Brokers at pirate and family ports buy captives outright; other brokers arrange ransoms. Either way, the whole brig goes at once. Your identity ledger keeps the running count.`
+				decline
+			label add2partial
+			action
+				"fake id: captives" += 2
+				"fake id: captives rolled" = 0
+			`Only 2 of them fit. The brig takes what it has room for and the rest are put into the prize's boats with water and rations — a full brig is a full brig, and overcrowding a cell is how crews die quietly. The 2 in the cells are yours to sell or ransom; the ledger keeps the count.`
+				decline
+			label add3
+			branch add3partial
+				"fake id: captives rolled" > "fake id: brig room"
+			action
+				"fake id: captives" += 3
+				"fake id: captives rolled" = 0
+			`Three are marched to the brig — every bunk it had left. The brig, at least, is honest about what it is. Brokers at pirate and family ports buy captives outright; other brokers arrange ransoms. Either way, the whole brig goes at once. Your identity ledger keeps the running count.`
+				decline
+			label add3partial
+			action
+				"fake id: captives" += 3
+				"fake id: captives rolled" = 0
+			`Only 3 of them fit. The brig takes what it has room for and the rest are put into the prize's boats with water and rations — a full brig is a full brig, and overcrowding a cell is how crews die quietly. The 3 in the cells are yours to sell or ransom; the ledger keeps the count.`
+				decline
+			label add4
+			branch add4partial
+				"fake id: captives rolled" > "fake id: brig room"
+			action
+				"fake id: captives" += 4
+				"fake id: captives rolled" = 0
+			`Four are marched to the brig — every bunk it had left. The brig, at least, is honest about what it is. Brokers at pirate and family ports buy captives outright; other brokers arrange ransoms. Either way, the whole brig goes at once. Your identity ledger keeps the running count.`
+				decline
+			label add4partial
+			action
+				"fake id: captives" += 4
+				"fake id: captives rolled" = 0
+			`Only 4 of them fit. The brig takes what it has room for and the rest are put into the prize's boats with water and rations — a full brig is a full brig, and overcrowding a cell is how crews die quietly. The 4 in the cells are yours to sell or ransom; the ledger keeps the count.`
+				decline
+			label add5
+			branch add5partial
+				"fake id: captives rolled" > "fake id: brig room"
+			action
+				"fake id: captives" += 5
+				"fake id: captives rolled" = 0
+			`Five are marched to the brig — every bunk it had left. The brig, at least, is honest about what it is. Brokers at pirate and family ports buy captives outright; other brokers arrange ransoms. Either way, the whole brig goes at once. Your identity ledger keeps the running count.`
+				decline
+			label add5partial
+			action
+				"fake id: captives" += 5
+				"fake id: captives rolled" = 0
+			`Only 5 of them fit. The brig takes what it has room for and the rest are put into the prize's boats with water and rations — a full brig is a full brig, and overcrowding a cell is how crews die quietly. The 5 in the cells are yours to sell or ransom; the ledger keeps the count.`
+				decline
+			label add6
+			branch add6partial
+				"fake id: captives rolled" > "fake id: brig room"
+			action
+				"fake id: captives" += 6
+				"fake id: captives rolled" = 0
+			`Six are marched to the brig — every bunk it had left. The brig, at least, is honest about what it is. Brokers at pirate and family ports buy captives outright; other brokers arrange ransoms. Either way, the whole brig goes at once. Your identity ledger keeps the running count.`
+				decline
+			label add6partial
+			action
+				"fake id: captives" += 6
+				"fake id: captives rolled" = 0
+			`Only 6 of them fit. The brig takes what it has room for and the rest are put into the prize's boats with water and rations — a full brig is a full brig, and overcrowding a cell is how crews die quietly. The 6 in the cells are yours to sell or ransom; the ledger keeps the count.`
+				decline
+	destination "Earth"
+
+mission "Fake ID: Boarding Captives (Transport)"
+	boarding
+	repeat
+	minor
+	source
+		category "Transport"
+		category "Luxury"
+		category "Special"
+		not attributes "automaton"
+	to offer
+		( "outfit: Brig" + "outfit: Wachenstein Specimen Containment" ) >= 1
+	on offer
+		"fake id: brig room" = "outfit: Brig"
+		"fake id: brig room" += "outfit: Wachenstein Specimen Containment"
+		"fake id: brig room" *= 4
+		"fake id: brig room" -= "fake id: captives"
+		"fake id: brig room" -= "fake id: slaves"
+		"fake id: brig room" -= "fake id: pe slaves"
+		"fake id: brig room" -= "fake id: captain in brig"
+		conversation
+			branch noroom
+				"fake id: brig room" <= 0
+			branch take2
+				random < 25
+			branch take3
+				random < 33
+			branch take4
+				random < 50
+			branch take5
+				random < 100
+			label noroom
+			`The surviving crew throws down its arms and waits to be taken — and there is nowhere to put them. Your brig is full to the bars. Your crew waves the prisoners into the prize's boats instead, with water, rations, and the particular silence of people being set adrift by professionals. A brig is a promise about capacity. Yours is kept.`
+				decline
+			label take2
+			action
+				"fake id: captives rolled" = 2
+			`Two of the surviving crew surrendered rather than die for cargo. Your crew sorts them at the airlock, counting bunks as they go.`
+				goto addchain
+			label take3
+			action
+				"fake id: captives rolled" = 3
+			`Three of the surviving crew surrendered rather than die for cargo. Your crew sorts them at the airlock, counting bunks as they go.`
+				goto addchain
+			label take4
+			action
+				"fake id: captives rolled" = 4
+			`Four of the surviving crew surrendered rather than die for cargo. Your crew sorts them at the airlock, counting bunks as they go.`
+				goto addchain
+			label take5
+			action
+				"fake id: captives rolled" = 5
+			`Five of the surviving crew surrendered rather than die for cargo. Your crew sorts them at the airlock, counting bunks as they go.`
+				goto addchain
+			label addchain
+			branch add5
+				and
+					"fake id: captives rolled" >= 5
+					"fake id: brig room" >= 5
+					or
+						"fake id: captives rolled" == 5
+						"fake id: brig room" == 5
+			branch add4
+				and
+					"fake id: captives rolled" >= 4
+					"fake id: brig room" >= 4
+					or
+						"fake id: captives rolled" == 4
+						"fake id: brig room" == 4
+			branch add3
+				and
+					"fake id: captives rolled" >= 3
+					"fake id: brig room" >= 3
+					or
+						"fake id: captives rolled" == 3
+						"fake id: brig room" == 3
+			branch add2
+				and
+					"fake id: captives rolled" >= 2
+					"fake id: brig room" >= 2
+					or
+						"fake id: captives rolled" == 2
+						"fake id: brig room" == 2
+			branch add1
+				and
+					"fake id: captives rolled" >= 1
+					"fake id: brig room" >= 1
+					or
+						"fake id: captives rolled" == 1
+						"fake id: brig room" == 1
+			`Nobody fits. The prisoners are waved into the prize's boats.`
+				decline
+			label add1
+			branch add1partial
+				"fake id: captives rolled" > "fake id: brig room"
+			action
+				"fake id: captives" += 1
+				"fake id: captives rolled" = 0
+			`One is marched to the brig — every bunk it had left. The brig, at least, is honest about what it is. Brokers at pirate and family ports buy captives outright; other brokers arrange ransoms. Either way, the whole brig goes at once. Your identity ledger keeps the running count.`
+				decline
+			label add1partial
+			action
+				"fake id: captives" += 1
+				"fake id: captives rolled" = 0
+			`Only 1 of them fit. The brig takes what it has room for and the rest are put into the prize's boats with water and rations — a full brig is a full brig, and overcrowding a cell is how crews die quietly. The 1 in the cells are yours to sell or ransom; the ledger keeps the count.`
+				decline
+			label add2
+			branch add2partial
+				"fake id: captives rolled" > "fake id: brig room"
+			action
+				"fake id: captives" += 2
+				"fake id: captives rolled" = 0
+			`Two are marched to the brig — every bunk it had left. The brig, at least, is honest about what it is. Brokers at pirate and family ports buy captives outright; other brokers arrange ransoms. Either way, the whole brig goes at once. Your identity ledger keeps the running count.`
+				decline
+			label add2partial
+			action
+				"fake id: captives" += 2
+				"fake id: captives rolled" = 0
+			`Only 2 of them fit. The brig takes what it has room for and the rest are put into the prize's boats with water and rations — a full brig is a full brig, and overcrowding a cell is how crews die quietly. The 2 in the cells are yours to sell or ransom; the ledger keeps the count.`
+				decline
+			label add3
+			branch add3partial
+				"fake id: captives rolled" > "fake id: brig room"
+			action
+				"fake id: captives" += 3
+				"fake id: captives rolled" = 0
+			`Three are marched to the brig — every bunk it had left. The brig, at least, is honest about what it is. Brokers at pirate and family ports buy captives outright; other brokers arrange ransoms. Either way, the whole brig goes at once. Your identity ledger keeps the running count.`
+				decline
+			label add3partial
+			action
+				"fake id: captives" += 3
+				"fake id: captives rolled" = 0
+			`Only 3 of them fit. The brig takes what it has room for and the rest are put into the prize's boats with water and rations — a full brig is a full brig, and overcrowding a cell is how crews die quietly. The 3 in the cells are yours to sell or ransom; the ledger keeps the count.`
+				decline
+			label add4
+			branch add4partial
+				"fake id: captives rolled" > "fake id: brig room"
+			action
+				"fake id: captives" += 4
+				"fake id: captives rolled" = 0
+			`Four are marched to the brig — every bunk it had left. The brig, at least, is honest about what it is. Brokers at pirate and family ports buy captives outright; other brokers arrange ransoms. Either way, the whole brig goes at once. Your identity ledger keeps the running count.`
+				decline
+			label add4partial
+			action
+				"fake id: captives" += 4
+				"fake id: captives rolled" = 0
+			`Only 4 of them fit. The brig takes what it has room for and the rest are put into the prize's boats with water and rations — a full brig is a full brig, and overcrowding a cell is how crews die quietly. The 4 in the cells are yours to sell or ransom; the ledger keeps the count.`
+				decline
+			label add5
+			branch add5partial
+				"fake id: captives rolled" > "fake id: brig room"
+			action
+				"fake id: captives" += 5
+				"fake id: captives rolled" = 0
+			`Five are marched to the brig — every bunk it had left. The brig, at least, is honest about what it is. Brokers at pirate and family ports buy captives outright; other brokers arrange ransoms. Either way, the whole brig goes at once. Your identity ledger keeps the running count.`
+				decline
+			label add5partial
+			action
+				"fake id: captives" += 5
+				"fake id: captives rolled" = 0
+			`Only 5 of them fit. The brig takes what it has room for and the rest are put into the prize's boats with water and rations — a full brig is a full brig, and overcrowding a cell is how crews die quietly. The 5 in the cells are yours to sell or ransom; the ledger keeps the count.`
+				decline
+	destination "Earth"
+
+mission "Fake ID: The Registry Mismatch"
+	landing
+	invisible
+	repeat
+	source
+		government "Republic"
+	to offer
+		has "fake id: dead man admiral"
+		"fake id: registry day" <= "days since start" - 7
+		random < 50
+		not "license: Navy"
+		not "fake id: registration navy"
+		or
+			"ship model: Rainmaker" >= 1
+			"ship model: Gunboat" >= 1
+			"ship model: Lance" >= 1
+			"ship model: Combat Drone" >= 1
+			"ship model: Surveillance Drone" >= 1
+			"ship model: Dropship" >= 1
+			"ship model: Frigate" >= 1
+			"ship model: Auxiliary" >= 1
+			"ship model: Cruiser" >= 1
+			"ship model: Carrier" >= 1
+			"ship model: Leviathan" >= 1
+	on offer
+		conversation
+			`The registry officer is waiting at the berth with a slate and the expression of a man whose morning was fine until your ship landed. "Admiral." He salutes first — the face earns that — and then he does his job. "This hull's registry lists her under another officer's command. There is no transfer order, no pool draw, no flag assignment in the file." He turns the slate slightly, not enough to read. "I am required to ask, sir: whose ship is this?"`
+			choice
+				`"A flag transfer, Commander. The paperwork is being processed."`
+					goto transfertry
+				`"Ask the fleet office. In writing." (Pull rank.)`
+					goto ranktry
+				`"Amend the registry." (100,000)`
+					goto amendtry
+			label transfertry
+			branch transferworks
+				"fake id: admiral cover" >= 2
+			branch transferroll
+				random < 45
+			branch transferfails
+				random < 100
+			label ranktry
+			branch rankworks
+				"reputation: Republic" >= 60
+			branch transferfails
+				random < 100
+			label amendtry
+			branch amendworks
+				"credits" >= 100000
+			branch transferfails
+				random < 100
+			label transferworks
+			action
+				"fake id: registry day" = "days since start"
+			`Somewhere behind you, weeks of the forger's quiet work pays for itself: a sighting logged in another sector, a transfer clerk who remembers processing exactly this hull, a file that agrees with your story in every particular that can be checked today. "Processed," the officer says, and closes the slate. "Of course, sir."`
+				accept
+			label transferroll
+			action
+				"fake id: registry day" = "days since start"
+			`He looks at the slate, at the hull, at the face the Republic buried with honors pending. Men have built careers on less than this discrepancy — and ended them on less than this admiral. "Being processed," he repeats, and writes it down in the tone of a man who has decided which of those he is doing. "Very good, sir."`
+				accept
+			label rankworks
+			action
+				"fake id: registry day" = "days since start"
+			`The question dies the way questions die in navies: upward, into a chain of command with your face at the top of it. "Sir." He salutes and withdraws, and the written inquiry, if it is ever written, will be answered by an office that answers to admirals. Rank is a license that never expires. It is also, you reflect, the only one this name actually holds.`
+				accept
+			label amendworks
+			action
+				payment -100000
+				set "fake id: registration navy"
+				clear "fake id: registration stale"
+				"fake id: registry day" = "days since start"
+			`The slate changes hands inside a discussion of berthing fees, and by the time it comes back the registry agrees with reality: this hull is assigned to the Admiral, effective last month, backdated with a clerk's unhurried precision. It is not a license. It is better than a license — it is a record, and records are what the Republic actually believes. This class of hull will not be questioned again.`
+				accept
+			label transferfails
+			action
+				"reputation: Republic" -= 10
+				"fake id: registry day" = "days since start"
+			branch burncheck
+				random < 30
+			`He salutes, withdraws, and files the discrepancy in the careful handwriting of a man building something: the Admiral, flying another officer's hull, with an explanation that is not one. The file goes to the fleet office. Files like that do not close. They accumulate, and they circulate.`
+				accept
+			label burncheck
+			action
+				"fake id: identities compromised" += 1
+				set "fake id: registration stale"
+				"fake id: rename kind" = 3
+				"fake id: rename pending" = 1
+				"fake id: asset1 state" = "fake id: asset1 state" + ( 1 - "fake id: asset1 state") * ( 2 - "fake id: asset1 state") * "fake id: asset1 kind" * ( 3 - "fake id: asset1 kind") / 2
+				"fake id: asset2 state" = "fake id: asset2 state" + ( 1 - "fake id: asset2 state") * ( 2 - "fake id: asset2 state") * "fake id: asset2 kind" * ( 3 - "fake id: asset2 kind") / 2
+				"fake id: business state" = "fake id: business state" + "fake id: business kind" * ( 2 - "fake id: business state")
+				clear "fake id: forged identity active"
+				set "fake id: identity hot"
+				clear "fake id: republic credentials"
+				clear "fake id: free worlds credentials"
+				clear "fake id: syndicate credentials"
+				clear "fake id: dead man baggage"
+				"fake id: dead man name" = 0
+				"fake id: dead man gender" = 0
+				"fake id: dead man bio" = 0
+				"fake id: dead man residue" = 0
+				"fake id: dead man keepsake" = 0
+				"fake id: dead man jitter" = 0
+				clear "fake id: elite mercenary"
+				"salary: Captain Vex" = 0
+				"fake id: customs record" = 0
+				"fake id: customs scrutiny" = 0
+				clear "fake id: premium identity"
+				"fake id: pristine persona" = 0
+				clear "fake id: dead man nobody"
+				clear "fake id: dead man wanted"
+				clear "fake id: dead man runner"
+				clear "fake id: dead man officer"
+				clear "fake id: dead man heir"
+				clear "fake id: dead man defector"
+				clear "fake id: dead man explorer"
+				clear "fake id: dead man bountyhunter"
+				clear "fake id: dead man aristocrat"
+				clear "fake id: dead man inventor"
+				clear "fake id: dead man admiral"
+			`The fleet office does the one thing no forger can schedule: it asks the crew of your old flagship. One of them — an aide, a signals officer, someone who poured your coffee through two campaigns — reads the discrepancy report, looks at the berthing photograph, and says the sentence that ends names. "That is not the Admiral." The inquiry takes eleven days to become a warrant. The name you are wearing is burned out of the Navy's missing file and into its wanted one, and there is nothing left to wear.`
+				accept
+
+mission "Fake ID: Heat Housekeeping"
+	landing
+	invisible
+	repeat
+	source
+		government "Republic" "Syndicate" "Free Worlds" "Merchant" "Militia" "Deep" "Pirate" "Salieri Family" "Neutral" "Independent" "Freehold" "Hai"
+	to offer
+		or
+			"fake id: customs scrutiny" < 0
+			"fake id: customs scrutiny" > 6
+			"fake id: admiral cover" > 3
+			and
+				not "fake id: dead man admiral"
+				"fake id: admiral cover" > 0
+	on offer
+		"fake id: customs scrutiny" >?= 0
+		"fake id: customs scrutiny" <?= 6
+		"fake id: admiral cover" <?= 3
+		"fake id: admiral cover" = "fake id: admiral cover" * "fake id: dead man admiral"
+	on accept
+		fail
+
+mission "Fake ID: Plant a Sighting"
+	job
+	repeat
+	source
+		government "Pirate" "Salieri Family" "Freehold" "Syndicate"
+	destination
+		government "Republic" "Free Worlds" "Syndicate" "Merchant" "Militia" "Deep" "Neutral" "Independent"
+	to offer
+		has "fake id: dead man baggage"
+		or
+			"fake id: customs scrutiny" >= 1
+			and
+				has "fake id: dead man admiral"
+				"fake id: admiral cover" <= 2
+	passengers 1
+	description `It is about the file, not the face. The person whose name you wear has a record, and every sighting of you adds to it, building a trail an investigator can follow. Eventually, the record begins to contradict itself. The same person, appearing in two places within the same week. No clerk wants to stake a career on detaining someone whose identity is disputed, so inspections grow less thorough, suspicions become harder to substantiate, and official attention quietly fades. And there is always the possibility that the person whose name you wear is still alive.`
+	on complete
+		payment 60000
+		"fake id: customs scrutiny" -= 2
+		"fake id: admiral cover" += "fake id: dead man admiral"
+		dialog `Somewhere far behind you, a harbormaster files his report: the person you are supposed to be, alive, buying fuel with cash and complaining about the weather. It is not a good likeness and it does not need to be. It needs to sit in the file disagreeing with every report about you. The next officer who pulls the record finds two stories instead of one, and does the safest thing a bureaucrat can do, which is nothing, slowly. Your name just got quieter.`
+
+mission "Fake ID: Recover Their Effects"
+	job
+	repeat
+	source
+		government "Pirate" "Salieri Family" "Freehold" "Syndicate"
+	destination
+		government "Republic" "Free Worlds" "Syndicate" "Merchant" "Militia" "Deep" "Neutral" "Independent"
+	to offer
+		has "fake id: dead man baggage"
+		or
+			"fake id: customs scrutiny" >= 1
+			and
+				has "fake id: dead man admiral"
+				"fake id: admiral cover" <= 2
+	cargo "Personal Effects" 5
+	description `The person whose name you wear left effects in storage — and storage gets audited, and audits get read by people whose job is noticing that a dead person's locker was never claimed by the estate. The forger wants those effects moved somewhere no audit reaches. Five tons of a life, boxed. Move it, and one more thread connecting the name to questions gets cut: customs scrutiny on this name drops, and a famous face gets a little harder to place.`
+	on complete
+		payment 90000
+		"fake id: customs scrutiny" -= 2
+		"fake id: admiral cover" += "fake id: dead man admiral"
+		dialog `The effects are gone from every ledger that matters — refiled under a name that never existed, in a warehouse that does not answer questions. Whatever the auditors eventually conclude, it will not involve the contents of that locker. Your name just got quieter.`
+
+mission "Fake ID: Move the Witness"
+	job
+	repeat
+	source
+		government "Pirate" "Salieri Family" "Freehold" "Syndicate"
+	destination
+		government "Republic" "Free Worlds" "Syndicate" "Merchant" "Militia" "Deep" "Neutral" "Independent"
+	to offer
+		has "fake id: dead man baggage"
+		or
+			"fake id: customs scrutiny" >= 1
+			and
+				has "fake id: dead man admiral"
+				"fake id: admiral cover" <= 2
+	passengers 2
+	description `Somebody knew the person whose name you are wearing — really knew them — and has started saying so in rooms where it travels. The forger's solution is not violence; it is geography. The witness gets passage, a stake, and a new life somewhere the story has no audience, arranged before the story finds one. Take them, and the loudest voice that could contradict your face goes quiet: customs scrutiny on this name drops, and recognition gets that much less likely.`
+	on complete
+		payment 120000
+		"fake id: customs scrutiny" -= 2
+		"fake id: admiral cover" += "fake id: dead man admiral"
+		dialog `The witness signs the forger's receipt with a hand that only shakes a little, and by tomorrow they are a rumor in a port where nobody knows the name they knew. People rarely talk about the dead once the living have been kind to them. Your name just got quieter.`
+
+mission "Fake ID: Thin the File"
+	name "Thin the file"
+	job
+	repeat
+	source
+		government "Pirate" "Salieri Family" "Freehold"
+	to offer
+		has "fake id: dead man baggage"
+		or
+			"fake id: customs scrutiny" >= 1
+			has "fake id: dead man admiral"
+	description `A forger's standing offer for names that have grown loud: for 200,000 credits, the file on the person you are wearing gets thinner — a sighting report lost, a registry cross-reference broken, a photograph that no longer quite matches. Customs scrutiny on the name drops sharply, and if the name is the Admiral's, the cover deepens: recognition gets rarer. Paper cannot make a face unknown. It can make it unremarkable, which is better.`
+	on accept
+		conversation
+			`The forger prices the work the way his kind prices anything: by how much noise the name has made. "Two hundred thousand," he says. "Reports get misfiled. A clerk develops a sudden interest in a different drawer. The photograph in the file — the one that looks exactly like you, because it is exactly like the person — acquires a cousin, a scar, a different jaw. Nothing is destroyed. Destruction is loud. Things are merely... thinned."`
+			choice
+				`"Thin it." (200,000 credits)`
+					goto thintry
+				`"Not yet."`
+					goto notyet
+			label thintry
+			branch thinit
+				"credits" >= 200000
+			branch toopoor
+				random < 100
+			label thinit
+			action
+				payment -200000
+				"fake id: customs scrutiny" -= 3
+				"fake id: admiral cover" += "fake id: dead man admiral"
+			`It takes nine days and no visible change at all, which the forger assures you is the change working. The name you are wearing is the same name. It is simply a name that fewer systems agree about, in fewer particulars, with less confidence. Believability, purchased wholesale.`
+				accept
+			label toopoor
+			`The forger shrugs with genuine sympathy. "Thin files are a luxury, like thick ones. Come back with the fee and the name gets quieter. Come back without it and the name stays exactly as loud as it is."`
+				decline
+			label notyet
+			`"It keeps," the forger says. "Files do. That is rather the problem I am offering to solve."`
+				decline
+		fail
+
+
+mission "Fake ID: Escort Wing — Republic Navy Gunboat Screen"
+	name "Escort contract: Gunboat Screen"
+	to offer
+		has "fake id: hire republic gunboatscreen"
+	on offer
+		clear "fake id: hire republic gunboatscreen"
+	description `Your hired Republic Navy escort wing. The ships keep station with you until you abort this contract or they are lost.`
+	npc accompany save
+		government "Republic"
+		personality escort
+		ship "Gunboat" "RNS Vigilant"
+		ship "Gunboat" "RNS Steadfast"
+
+mission "Fake ID: Escort Wing — Republic Navy Cruiser Screen"
+	name "Escort contract: Cruiser Screen"
+	to offer
+		has "fake id: hire republic cruiserscreen"
+	on offer
+		clear "fake id: hire republic cruiserscreen"
+	description `Your hired Republic Navy escort wing. The ships keep station with you until you abort this contract or they are lost.`
+	npc accompany save
+		government "Republic"
+		personality escort
+		ship "Rainmaker" "RNS Long Watch"
+		ship "Gunboat" "RNS Vigilant"
+
+mission "Fake ID: Escort Wing — Republic Navy Flag Escort"
+	name "Escort contract: Flag Escort"
+	to offer
+		has "fake id: hire republic flagescort"
+	on offer
+		clear "fake id: hire republic flagescort"
+	description `Your hired Republic Navy escort wing. The ships keep station with you until you abort this contract or they are lost.`
+	npc accompany save
+		government "Republic"
+		personality escort
+		ship "Frigate" "RNS Due Authority"
+		ship "Gunboat" "RNS Vigilant"
+		ship "Gunboat" "RNS Steadfast"
+
+mission "Fake ID: Escort Wing — Merchant Guilds Argosy Escort"
+	name "Escort contract: Argosy Escort"
+	to offer
+		has "fake id: hire merchant argosyescort"
+	on offer
+		clear "fake id: hire merchant argosyescort"
+	description `Your hired Merchant Guilds escort wing. The ships keep station with you until you abort this contract or they are lost.`
+	npc accompany save
+		government "Merchant"
+		personality escort
+		ship "Argosy" "Family Business"
+
+mission "Fake ID: Escort Wing — Merchant Guilds Argosy Pair"
+	name "Escort contract: Argosy Pair"
+	to offer
+		has "fake id: hire merchant argosypair"
+	on offer
+		clear "fake id: hire merchant argosypair"
+	description `Your hired Merchant Guilds escort wing. The ships keep station with you until you abort this contract or they are lost.`
+	npc accompany save
+		government "Merchant"
+		personality escort
+		ship "Argosy" "Family Business"
+		ship "Argosy" "Carrying On"
+
+mission "Fake ID: Escort Wing — the Family Dagger Pair"
+	name "Escort contract: Dagger Pair"
+	to offer
+		has "fake id: hire family daggerpair"
+	on offer
+		clear "fake id: hire family daggerpair"
+	description `Your hired the Family escort wing. The ships keep station with you until you abort this contract or they are lost.`
+	npc accompany save
+		government "Salieri Family"
+		personality escort
+		ship "Dagger" "Little Friend"
+		ship "Dagger" "Good Manners"
+
+mission "Fake ID: Escort Wing — the Family Family Wing"
+	name "Escort contract: Family Wing"
+	to offer
+		has "fake id: hire family familywing"
+	on offer
+		clear "fake id: hire family familywing"
+	description `Your hired the Family escort wing. The ships keep station with you until you abort this contract or they are lost.`
+	npc accompany save
+		government "Salieri Family"
+		personality escort
+		ship "Scrapper" "Found Money"
+		ship "Dagger" "Little Friend"
+		ship "Dagger" "Good Manners"
+
+
+mission "Fake ID: Escort Wing — Syndicate Quicksilver Screen"
+	name "Escort contract: Quicksilver Screen"
+	to offer
+		has "fake id: hire syndicate quicksilverscreen"
+	on offer
+		clear "fake id: hire syndicate quicksilverscreen"
+	description `Your hired Syndicate escort wing. The ships keep station with you until you abort this contract or they are lost.`
+	npc accompany save
+		government "Syndicate"
+		personality escort
+		ship "Quicksilver" "Working Capital"
+		ship "Quicksilver" "Petty Cash"
+		ship "Quicksilver" "Loose Change"
+
+mission "Fake ID: Escort Wing — Syndicate Splinter Escort"
+	name "Escort contract: Splinter Escort"
+	to offer
+		has "fake id: hire syndicate splinterescort"
+	on offer
+		clear "fake id: hire syndicate splinterescort"
+	description `Your hired Syndicate escort wing. The ships keep station with you until you abort this contract or they are lost.`
+	npc accompany save
+		government "Syndicate"
+		personality escort
+		ship "Splinter" "Hostile Takeover"
+		ship "Quicksilver" "Working Capital"
+		ship "Quicksilver" "Petty Cash"
+
+mission "Fake ID: Escort Wing — Syndicate Syndicate Wing"
+	name "Escort contract: Syndicate Wing"
+	to offer
+		has "fake id: hire syndicate syndicatewing"
+	on offer
+		clear "fake id: hire syndicate syndicatewing"
+	description `Your hired Syndicate escort wing. The ships keep station with you until you abort this contract or they are lost.`
+	npc accompany save
+		government "Syndicate"
+		personality escort
+		ship "Splinter" "Hostile Takeover"
+		ship "Splinter" "Leveraged Buyout"
+		ship "Quicksilver" "Working Capital"
+		ship "Quicksilver" "Petty Cash"
+
+
+mission "Fake ID: Escort Wing — Free Worlds Militia Hawk Wing"
+	name "Escort contract: Hawk Wing"
+	to offer
+		has "fake id: hire freeworlds hawkwing"
+	on offer
+		clear "fake id: hire freeworlds hawkwing"
+	description `Your hired Free Worlds Militia escort wing. The ships keep station with you until you abort this contract or they are lost.`
+	npc accompany save
+		government "Free Worlds"
+		personality escort
+		ship "Hawk" "Home Guard"
+		ship "Hawk" "Second Alarm"
+
+mission "Fake ID: Escort Wing — Free Worlds Militia Falcon Wing"
+	name "Escort contract: Falcon Wing"
+	to offer
+		has "fake id: hire freeworlds falconwing"
+	on offer
+		clear "fake id: hire freeworlds falconwing"
+	description `Your hired Free Worlds Militia escort wing. The ships keep station with you until you abort this contract or they are lost.`
+	npc accompany save
+		government "Free Worlds"
+		personality escort
+		ship "Falcon" "Long Furrow"
+		ship "Hawk" "Home Guard"
+
+mission "Fake ID: Escort Wing — Free Worlds Militia Bastion Wing"
+	name "Escort contract: Bastion Wing"
+	to offer
+		has "fake id: hire freeworlds bastionwing"
+	on offer
+		clear "fake id: hire freeworlds bastionwing"
+	description `Your hired Free Worlds Militia escort wing. The ships keep station with you until you abort this contract or they are lost.`
+	npc accompany save
+		government "Free Worlds"
+		personality escort
+		ship "Bastion" "Neighborhood Watch"
+		ship "Falcon" "Long Furrow"
+
+mission "Fake ID: Escort Wing — the Deep Quiet Pair"
+	name "Escort contract: Quiet Pair"
+	to offer
+		has "fake id: hire deep quietpair"
+	on offer
+		clear "fake id: hire deep quietpair"
+	description `Your hired the Deep escort wing. The ships keep station with you until you abort this contract or they are lost.`
+	npc accompany save
+		government "Deep"
+		personality escort
+		ship "Raven" "Quiet Instrument"
+		ship "Raven" "Control Group"
+
+mission "Fake ID: Escort Wing — the Deep Baseline Wing"
+	name "Escort contract: Baseline Wing"
+	to offer
+		has "fake id: hire deep baselinewing"
+	on offer
+		clear "fake id: hire deep baselinewing"
+	description `Your hired the Deep escort wing. The ships keep station with you until you abort this contract or they are lost.`
+	npc accompany save
+		government "Deep"
+		personality escort
+		ship "Corvette" "Long Baseline"
+		ship "Raven" "Quiet Instrument"
+
+mission "Fake ID: Registration Cleanup"
+	landing
+	invisible
+	repeat
+	source
+		government "Republic" "Syndicate" "Free Worlds" "Merchant" "Militia" "Deep" "Pirate" "Salieri Family" "Neutral" "Independent" "Freehold" "Hai"
+	to offer
+		has "fake id: registration stale"
+	on offer
+		clear "fake id: registration navy"
+		clear "fake id: registration navy auxiliary"
+		clear "fake id: registration navy cruiser"
+		clear "fake id: registration navy carrier"
+		clear "fake id: registration militia"
+		clear "fake id: registration stale"
+	on accept
+		fail
+
+mission "Fake ID: Hull Recognized (Dead Man)"
+	landing
+	invisible
+	repeat
+	source
+		government "Republic"
+	to offer
+		"fake id: customs day" != "days since start"
+		has "fake id: hull warning seen"
+		not "fake id: mutiny undiscovered"
+		not "fake id: forged identity active"
+		not "fake id: premium identity"
+		not "fake id: dead man admiral"
+		not "fake id: dead man officer"
+		or
+			has "fake id: dead man nobody"
+			has "fake id: dead man wanted"
+			has "fake id: dead man runner"
+			has "fake id: dead man heir"
+			has "fake id: dead man defector"
+			has "fake id: dead man explorer"
+			has "fake id: dead man bountyhunter"
+			has "fake id: dead man aristocrat"
+			has "fake id: dead man inventor"
+		or
+			and
+				or
+					"ship model: Rainmaker" >= 1
+					"ship model: Gunboat" >= 1
+					"ship model: Lance" >= 1
+					"ship model: Combat Drone" >= 1
+					"ship model: Surveillance Drone" >= 1
+					"ship model: Dropship" >= 1
+					"ship model: Frigate" >= 1
+				not "license: Navy"
+				not "fake id: registration navy"
+			and
+				"ship model: Auxiliary" >= 1
+				not "license: Navy Auxiliary"
+				not "fake id: registration navy auxiliary"
+			and
+				"ship model: Cruiser" >= 1
+				not "license: Navy Cruiser"
+				not "fake id: registration navy cruiser"
+			and
+				"ship model: Carrier" >= 1
+				not "license: Navy Carrier"
+				not "fake id: registration navy carrier"
+		"outfit (installed): Transponder Spoof" == 0
+		random < 25
+	on offer
+		"fake id: security day" = "days since start"
+		"reputation: Republic" <?= -200
+		clear "fake id: forged identity active"
+		"fake id: identities compromised" += 1
+		set "fake id: registration stale"
+		"fake id: rename kind" = 3
+		"fake id: rename pending" = 1
+		set "fake id: identity hot"
+		clear "fake id: republic credentials"
+		clear "fake id: free worlds credentials"
+		clear "fake id: syndicate credentials"
+		clear "fake id: dead man baggage"
+		"fake id: dead man name" = 0
+		"fake id: dead man gender" = 0
+		"fake id: dead man bio" = 0
+		"fake id: dead man residue" = 0
+		"fake id: dead man keepsake" = 0
+		"fake id: dead man jitter" = 0
+		"reputation: Republic" = "reputation: Republic" * ( 1 - "fake id: premium identity" )
+		"reputation: Free Worlds" = "reputation: Free Worlds" * ( 1 - "fake id: premium identity" )
+		"reputation: Syndicate" = "reputation: Syndicate" * ( 1 - "fake id: premium identity" )
+		"reputation: Merchant" = "reputation: Merchant" * ( 1 - "fake id: premium identity" )
+		"reputation: Militia" = "reputation: Militia" * ( 1 - "fake id: premium identity" )
+		"reputation: Deep" = "reputation: Deep" * ( 1 - "fake id: premium identity" )
+		"reputation: Pirate" = "reputation: Pirate" * ( 1 - "fake id: premium identity" )
+		clear "fake id: premium identity"
+		"fake id: customs record" = 0
+		"fake id: customs scrutiny" = 0
+		clear "fake id: elite mercenary"
+		"fake id: pristine persona" = 0
+		clear "fake id: dead man nobody"
+		clear "fake id: dead man wanted"
+		clear "fake id: dead man runner"
+		clear "fake id: dead man officer"
+		clear "fake id: dead man heir"
+		clear "fake id: dead man defector"
+		clear "fake id: dead man explorer"
+		clear "fake id: dead man bountyhunter"
+		clear "fake id: dead man aristocrat"
+		clear "fake id: dead man inventor"
+		clear "fake id: dead man admiral"
+		conversation
+			`The landing officer does not look at your face. She looks at the hull registry, then at the name on your papers, then back at the registry. The name has a history, a service record, a whole paper life. What it has never had is this ship.`
+			`A Navy hull answers to a Navy name, and yours is not on its papers. She does not need to prove who you are. She only needs to prove who you are not.`
+			`The identity is burned, and your Republic standing drops to hostile if it was not there already. Other governments have not been told. Yet.`
+				accept
+	on accept
+		fail
+
+mission "Fake ID: Hull Recognized (Dead Man, Spoofed)"
+	landing
+	invisible
+	repeat
+	source
+		government "Republic"
+	to offer
+		"fake id: customs day" != "days since start"
+		has "fake id: hull warning seen"
+		not "fake id: mutiny undiscovered"
+		not "fake id: forged identity active"
+		not "fake id: premium identity"
+		not "fake id: dead man admiral"
+		not "fake id: dead man officer"
+		or
+			has "fake id: dead man nobody"
+			has "fake id: dead man wanted"
+			has "fake id: dead man runner"
+			has "fake id: dead man heir"
+			has "fake id: dead man defector"
+			has "fake id: dead man explorer"
+			has "fake id: dead man bountyhunter"
+			has "fake id: dead man aristocrat"
+			has "fake id: dead man inventor"
+		or
+			and
+				or
+					"ship model: Rainmaker" >= 1
+					"ship model: Gunboat" >= 1
+					"ship model: Lance" >= 1
+					"ship model: Combat Drone" >= 1
+					"ship model: Surveillance Drone" >= 1
+					"ship model: Dropship" >= 1
+					"ship model: Frigate" >= 1
+				not "license: Navy"
+				not "fake id: registration navy"
+			and
+				"ship model: Auxiliary" >= 1
+				not "license: Navy Auxiliary"
+				not "fake id: registration navy auxiliary"
+			and
+				"ship model: Cruiser" >= 1
+				not "license: Navy Cruiser"
+				not "fake id: registration navy cruiser"
+			and
+				"ship model: Carrier" >= 1
+				not "license: Navy Carrier"
+				not "fake id: registration navy carrier"
+		"outfit (installed): Transponder Spoof" >= 1
+		random < 8
+	on offer
+		"fake id: security day" = "days since start"
+		"reputation: Republic" <?= -200
+		clear "fake id: forged identity active"
+		"fake id: identities compromised" += 1
+		set "fake id: registration stale"
+		"fake id: rename kind" = 3
+		"fake id: rename pending" = 1
+		set "fake id: identity hot"
+		clear "fake id: republic credentials"
+		clear "fake id: free worlds credentials"
+		clear "fake id: syndicate credentials"
+		clear "fake id: dead man baggage"
+		"fake id: dead man name" = 0
+		"fake id: dead man gender" = 0
+		"fake id: dead man bio" = 0
+		"fake id: dead man residue" = 0
+		"fake id: dead man keepsake" = 0
+		"fake id: dead man jitter" = 0
+		"reputation: Republic" = "reputation: Republic" * ( 1 - "fake id: premium identity" )
+		"reputation: Free Worlds" = "reputation: Free Worlds" * ( 1 - "fake id: premium identity" )
+		"reputation: Syndicate" = "reputation: Syndicate" * ( 1 - "fake id: premium identity" )
+		"reputation: Merchant" = "reputation: Merchant" * ( 1 - "fake id: premium identity" )
+		"reputation: Militia" = "reputation: Militia" * ( 1 - "fake id: premium identity" )
+		"reputation: Deep" = "reputation: Deep" * ( 1 - "fake id: premium identity" )
+		"reputation: Pirate" = "reputation: Pirate" * ( 1 - "fake id: premium identity" )
+		clear "fake id: premium identity"
+		"fake id: customs record" = 0
+		"fake id: customs scrutiny" = 0
+		clear "fake id: elite mercenary"
+		"fake id: pristine persona" = 0
+		clear "fake id: dead man nobody"
+		clear "fake id: dead man wanted"
+		clear "fake id: dead man runner"
+		clear "fake id: dead man officer"
+		clear "fake id: dead man heir"
+		clear "fake id: dead man defector"
+		clear "fake id: dead man explorer"
+		clear "fake id: dead man bountyhunter"
+		clear "fake id: dead man aristocrat"
+		clear "fake id: dead man inventor"
+		clear "fake id: dead man admiral"
+		conversation
+			`The landing officer does not look at your face. She looks at the hull registry, then at the name on your papers, then back at the registry. The name has a history, a service record, a whole paper life. What it has never had is this ship.`
+			`A Navy hull answers to a Navy name, and yours is not on its papers. She does not need to prove who you are. She only needs to prove who you are not.`
+			`The identity is burned, and your Republic standing drops to hostile if it was not there already. Other governments have not been told. Yet.`
+				accept
+	on accept
+		fail
+
+mission "Fake ID: Hull Recognized (Dead Man, Officer)"
+	landing
+	invisible
+	repeat
+	source
+		government "Republic"
+	to offer
+		"fake id: customs day" != "days since start"
+		has "fake id: hull warning seen"
+		not "fake id: mutiny undiscovered"
+		not "fake id: forged identity active"
+		not "fake id: premium identity"
+		not "fake id: dead man admiral"
+		has "fake id: dead man officer"
+		or
+			and
+				or
+					"ship model: Rainmaker" >= 1
+					"ship model: Gunboat" >= 1
+					"ship model: Lance" >= 1
+					"ship model: Combat Drone" >= 1
+					"ship model: Surveillance Drone" >= 1
+					"ship model: Dropship" >= 1
+					"ship model: Frigate" >= 1
+				not "license: Navy"
+				not "fake id: registration navy"
+			and
+				"ship model: Auxiliary" >= 1
+				not "license: Navy Auxiliary"
+				not "fake id: registration navy auxiliary"
+			and
+				"ship model: Cruiser" >= 1
+				not "license: Navy Cruiser"
+				not "fake id: registration navy cruiser"
+			and
+				"ship model: Carrier" >= 1
+				not "license: Navy Carrier"
+				not "fake id: registration navy carrier"
+		"outfit (installed): Transponder Spoof" == 0
+		random < 35
+	on offer
+		"fake id: security day" = "days since start"
+		"reputation: Republic" <?= -200
+		clear "fake id: forged identity active"
+		"fake id: identities compromised" += 1
+		set "fake id: registration stale"
+		"fake id: rename kind" = 3
+		"fake id: rename pending" = 1
+		set "fake id: identity hot"
+		clear "fake id: republic credentials"
+		clear "fake id: free worlds credentials"
+		clear "fake id: syndicate credentials"
+		clear "fake id: dead man baggage"
+		"fake id: dead man name" = 0
+		"fake id: dead man gender" = 0
+		"fake id: dead man bio" = 0
+		"fake id: dead man residue" = 0
+		"fake id: dead man keepsake" = 0
+		"fake id: dead man jitter" = 0
+		"reputation: Republic" = "reputation: Republic" * ( 1 - "fake id: premium identity" )
+		"reputation: Free Worlds" = "reputation: Free Worlds" * ( 1 - "fake id: premium identity" )
+		"reputation: Syndicate" = "reputation: Syndicate" * ( 1 - "fake id: premium identity" )
+		"reputation: Merchant" = "reputation: Merchant" * ( 1 - "fake id: premium identity" )
+		"reputation: Militia" = "reputation: Militia" * ( 1 - "fake id: premium identity" )
+		"reputation: Deep" = "reputation: Deep" * ( 1 - "fake id: premium identity" )
+		"reputation: Pirate" = "reputation: Pirate" * ( 1 - "fake id: premium identity" )
+		clear "fake id: premium identity"
+		"fake id: customs record" = 0
+		"fake id: customs scrutiny" = 0
+		clear "fake id: elite mercenary"
+		"fake id: pristine persona" = 0
+		clear "fake id: dead man nobody"
+		clear "fake id: dead man wanted"
+		clear "fake id: dead man runner"
+		clear "fake id: dead man officer"
+		clear "fake id: dead man heir"
+		clear "fake id: dead man defector"
+		clear "fake id: dead man explorer"
+		clear "fake id: dead man bountyhunter"
+		clear "fake id: dead man aristocrat"
+		clear "fake id: dead man inventor"
+		clear "fake id: dead man admiral"
+		conversation
+			`The landing officer does not look at your face. She looks at the hull registry, then at the name on your papers, then back at the registry. The name has a history, a service record, a whole paper life. What it has never had is this ship.`
+			`A Navy hull answers to a Navy name, and yours is not on its papers. She does not need to prove who you are. She only needs to prove who you are not.`
+			`The identity is burned, and your Republic standing drops to hostile if it was not there already. Other governments have not been told. Yet.`
+				accept
+	on accept
+		fail
+
+mission "Fake ID: Hull Recognized (Dead Man, Officer, Spoofed)"
+	landing
+	invisible
+	repeat
+	source
+		government "Republic"
+	to offer
+		"fake id: customs day" != "days since start"
+		has "fake id: hull warning seen"
+		not "fake id: mutiny undiscovered"
+		not "fake id: forged identity active"
+		not "fake id: premium identity"
+		not "fake id: dead man admiral"
+		has "fake id: dead man officer"
+		or
+			and
+				or
+					"ship model: Rainmaker" >= 1
+					"ship model: Gunboat" >= 1
+					"ship model: Lance" >= 1
+					"ship model: Combat Drone" >= 1
+					"ship model: Surveillance Drone" >= 1
+					"ship model: Dropship" >= 1
+					"ship model: Frigate" >= 1
+				not "license: Navy"
+				not "fake id: registration navy"
+			and
+				"ship model: Auxiliary" >= 1
+				not "license: Navy Auxiliary"
+				not "fake id: registration navy auxiliary"
+			and
+				"ship model: Cruiser" >= 1
+				not "license: Navy Cruiser"
+				not "fake id: registration navy cruiser"
+			and
+				"ship model: Carrier" >= 1
+				not "license: Navy Carrier"
+				not "fake id: registration navy carrier"
+		"outfit (installed): Transponder Spoof" >= 1
+		random < 12
+	on offer
+		"fake id: security day" = "days since start"
+		"reputation: Republic" <?= -200
+		clear "fake id: forged identity active"
+		"fake id: identities compromised" += 1
+		set "fake id: registration stale"
+		"fake id: rename kind" = 3
+		"fake id: rename pending" = 1
+		set "fake id: identity hot"
+		clear "fake id: republic credentials"
+		clear "fake id: free worlds credentials"
+		clear "fake id: syndicate credentials"
+		clear "fake id: dead man baggage"
+		"fake id: dead man name" = 0
+		"fake id: dead man gender" = 0
+		"fake id: dead man bio" = 0
+		"fake id: dead man residue" = 0
+		"fake id: dead man keepsake" = 0
+		"fake id: dead man jitter" = 0
+		"reputation: Republic" = "reputation: Republic" * ( 1 - "fake id: premium identity" )
+		"reputation: Free Worlds" = "reputation: Free Worlds" * ( 1 - "fake id: premium identity" )
+		"reputation: Syndicate" = "reputation: Syndicate" * ( 1 - "fake id: premium identity" )
+		"reputation: Merchant" = "reputation: Merchant" * ( 1 - "fake id: premium identity" )
+		"reputation: Militia" = "reputation: Militia" * ( 1 - "fake id: premium identity" )
+		"reputation: Deep" = "reputation: Deep" * ( 1 - "fake id: premium identity" )
+		"reputation: Pirate" = "reputation: Pirate" * ( 1 - "fake id: premium identity" )
+		clear "fake id: premium identity"
+		"fake id: customs record" = 0
+		"fake id: customs scrutiny" = 0
+		clear "fake id: elite mercenary"
+		"fake id: pristine persona" = 0
+		clear "fake id: dead man nobody"
+		clear "fake id: dead man wanted"
+		clear "fake id: dead man runner"
+		clear "fake id: dead man officer"
+		clear "fake id: dead man heir"
+		clear "fake id: dead man defector"
+		clear "fake id: dead man explorer"
+		clear "fake id: dead man bountyhunter"
+		clear "fake id: dead man aristocrat"
+		clear "fake id: dead man inventor"
+		clear "fake id: dead man admiral"
+		conversation
+			`The landing officer does not look at your face. She looks at the hull registry, then at the name on your papers, then back at the registry. The name has a history, a service record, a whole paper life. What it has never had is this ship.`
+			`A Navy hull answers to a Navy name, and yours is not on its papers. She does not need to prove who you are. She only needs to prove who you are not.`
+			`The identity is burned, and your Republic standing drops to hostile if it was not there already. Other governments have not been told. Yet.`
+				accept
+	on accept
+		fail
+
+
+mission "Fake ID: License Record"
+	landing
+	invisible
+	repeat
+	source
+		government "Republic" "Syndicate" "Free Worlds" "Merchant" "Militia" "Deep" "Pirate" "Salieri Family" "Neutral" "Independent" "Freehold" "Hai"
+	to offer
+		or
+			and
+				"license: Militia" >= 1
+				not "fake id: license record militia"
+			and
+				"license: Navy" >= 1
+				not "fake id: license record navy"
+			and
+				"license: Navy Auxiliary" >= 1
+				not "fake id: license record navyaux"
+			and
+				"license: Navy Cruiser" >= 1
+				not "fake id: license record navycruiser"
+			and
+				"license: Navy Carrier" >= 1
+				not "fake id: license record navycarrier"
+	on offer
+		"fake id: license record militia" = "fake id: license record militia" + "license: Militia" * ( 1 - "fake id: license record militia" )
+		"fake id: license record navy" = "fake id: license record navy" + "license: Navy" * ( 1 - "fake id: license record navy" )
+		"fake id: license record navyaux" = "fake id: license record navyaux" + "license: Navy Auxiliary" * ( 1 - "fake id: license record navyaux" )
+		"fake id: license record navycruiser" = "fake id: license record navycruiser" + "license: Navy Cruiser" * ( 1 - "fake id: license record navycruiser" )
+		"fake id: license record navycarrier" = "fake id: license record navycarrier" + "license: Navy Carrier" * ( 1 - "fake id: license record navycarrier" )
+	on accept
+		fail
+
+mission "Fake ID: Re-register Licenses"
+	name "Re-register licenses under this name"
+	job
+	repeat
+	source
+		government "Pirate" "Salieri Family" "Freehold"
+	to offer
+		has "fake id: used clean slate"
+		or
+			and
+				has "fake id: license record militia"
+				"license: Militia" == 0
+			and
+				has "fake id: license record navy"
+				"license: Navy" == 0
+			and
+				has "fake id: license record navyaux"
+				"license: Navy Auxiliary" == 0
+			and
+				has "fake id: license record navycruiser"
+				"license: Navy Cruiser" == 0
+			and
+				has "fake id: license record navycarrier"
+				"license: Navy Carrier" == 0
+	description `Licenses are issued to a name, and your old name is gone. The forger keeps the acquisition record — every license you have ever legitimately held — and for a flat administrative fee per document he will re-issue them under the name you currently wear. Cheaper than buying them again. Less legal than it sounds, more legal than the alternative.`
+	on accept
+		conversation
+			`The forger opens a different drawer for this — not blanks, but a card index, kept in a hand you almost recognize as your own. Every license you have ever held is in it. None of them, currently, is yours: they were issued to names you no longer answer to.`
+			`He can fix that. A fee per document, the registry amended, the license re-issued to the name on the papers in front of him — this name, not the old one. The record of what you earned stays in the drawer either way.`
+			choice
+				`(Re-issue the Militia license — 200,000.)`
+					goto regmilitiacheck
+				`(Re-issue the Navy license — 300,000.)`
+					goto regnavycheck
+				`(Re-issue the Navy Auxiliary license — 800,000.)`
+					goto regnavyauxcheck
+				`(Re-issue the Navy Cruiser license — 1,000,000.)`
+					goto regnavycruisercheck
+				`(Re-issue the Navy Carrier license — 1,500,000.)`
+					goto regnavycarriercheck
+				`(Re-issue everything on record.)`
+					goto regall1
+				`(Not today.)`
+					goto regpass
+			label regmilitiacheck
+			branch regmilitiago
+				and
+					has "fake id: license record militia"
+					"license: Militia" == 0
+					"credits" >= 200000
+			`That document is not waiting in the drawer — either this name already holds it, or no name of yours ever earned it. The forger does not sell from this drawer. He only re-issues what the record proves you had.`
+				goto regpass
+			label regmilitiago
+			action
+				payment -200000
+				set "license: Militia"
+			`Ten minutes of penmanship and one stamp that should not exist. The Militia license is yours again — issued, this time, to the name you are wearing. Anyone who checks will find it exactly where it should be, which is the entire point.`
+				accept
+			label regnavycheck
+			branch regnavygo
+				and
+					has "fake id: license record navy"
+					"license: Navy" == 0
+					"credits" >= 300000
+			`That document is not waiting in the drawer — either this name already holds it, or no name of yours ever earned it. The forger does not sell from this drawer. He only re-issues what the record proves you had.`
+				goto regpass
+			label regnavygo
+			action
+				payment -300000
+				set "license: Navy"
+			`Ten minutes of penmanship and one stamp that should not exist. The Navy license is yours again — issued, this time, to the name you are wearing. Anyone who checks will find it exactly where it should be, which is the entire point.`
+				accept
+			label regnavyauxcheck
+			branch regnavyauxgo
+				and
+					has "fake id: license record navyaux"
+					"license: Navy Auxiliary" == 0
+					"credits" >= 800000
+			`That document is not waiting in the drawer — either this name already holds it, or no name of yours ever earned it. The forger does not sell from this drawer. He only re-issues what the record proves you had.`
+				goto regpass
+			label regnavyauxgo
+			action
+				payment -800000
+				set "license: Navy Auxiliary"
+			`Ten minutes of penmanship and one stamp that should not exist. The Navy Auxiliary license is yours again — issued, this time, to the name you are wearing. Anyone who checks will find it exactly where it should be, which is the entire point.`
+				accept
+			label regnavycruisercheck
+			branch regnavycruisergo
+				and
+					has "fake id: license record navycruiser"
+					"license: Navy Cruiser" == 0
+					"credits" >= 1000000
+			`That document is not waiting in the drawer — either this name already holds it, or no name of yours ever earned it. The forger does not sell from this drawer. He only re-issues what the record proves you had.`
+				goto regpass
+			label regnavycruisergo
+			action
+				payment -1000000
+				set "license: Navy Cruiser"
+			`Ten minutes of penmanship and one stamp that should not exist. The Navy Cruiser license is yours again — issued, this time, to the name you are wearing. Anyone who checks will find it exactly where it should be, which is the entire point.`
+				accept
+			label regnavycarriercheck
+			branch regnavycarriergo
+				and
+					has "fake id: license record navycarrier"
+					"license: Navy Carrier" == 0
+					"credits" >= 1500000
+			`That document is not waiting in the drawer — either this name already holds it, or no name of yours ever earned it. The forger does not sell from this drawer. He only re-issues what the record proves you had.`
+				goto regpass
+			label regnavycarriergo
+			action
+				payment -1500000
+				set "license: Navy Carrier"
+			`Ten minutes of penmanship and one stamp that should not exist. The Navy Carrier license is yours again — issued, this time, to the name you are wearing. Anyone who checks will find it exactly where it should be, which is the entire point.`
+				accept
+			label regall1
+			branch regall2
+				or
+					not "fake id: license record militia"
+					"license: Militia" >= 1
+					"credits" < 200000
+			action
+				payment -200000
+				set "license: Militia"
+			label regall2
+			branch regall3
+				or
+					not "fake id: license record navy"
+					"license: Navy" >= 1
+					"credits" < 300000
+			action
+				payment -300000
+				set "license: Navy"
+			label regall3
+			branch regall4
+				or
+					not "fake id: license record navyaux"
+					"license: Navy Auxiliary" >= 1
+					"credits" < 800000
+			action
+				payment -800000
+				set "license: Navy Auxiliary"
+			label regall4
+			branch regall5
+				or
+					not "fake id: license record navycruiser"
+					"license: Navy Cruiser" >= 1
+					"credits" < 1000000
+			action
+				payment -1000000
+				set "license: Navy Cruiser"
+			label regall5
+			branch regalldone
+				or
+					not "fake id: license record navycarrier"
+					"license: Navy Carrier" >= 1
+					"credits" < 1500000
+			action
+				payment -1500000
+				set "license: Navy Carrier"
+			label regalldone
+			`The drawer closes. Whatever the record held that this name lacked, it holds now — each document charged once, each issued to the name you wear. What the drawer did not hold, no fee in the galaxy was going to add.`
+				accept
+			label regpass
+			`The drawer stays shut. The record, the forger notes, is patient — it has already outlived several of you.`
+				decline
+		fail
+
+
+mission "Fake ID: Buy Dead Man's Papers"
+	name "Buy Dead Man's Papers — 100,000"
+	job
+	repeat
+	source
+		government "Pirate" "Salieri Family" "Freehold"
+	description `The forger sells Dead Man's Papers at 100,000 a set — documents only. Registering a name to yourself is a separate 300,000 service, charged when you claim them. Unregistered papers are a commodity: carry them, stockpile them, sell them back here. No legitimate outfitter in the galaxy will pay one credit for a dead man's identity.`
+	on accept
+		conversation
+			`The forger keeps the papers in a cabinet that does not officially exist, filed by a system he does not explain. 100,000 a set, documents only — the name inside becomes yours only when it is registered to you, and registration is its own service at its own price.`
+			label buystart
+			choice
+				`(Buy a set — 100,000.)`
+					goto buycheck
+				`(Walk away.)`
+					goto buypass
+			label buycheck
+			branch buygo
+				"credits" >= 100000
+			`He names the price once and looks at your account the way a scale looks at luggage. Come back with the money; the dead are patient, and so is he.`
+				goto buypass
+			label buygo
+			action
+				payment -100000
+				outfit "Dead Man's Papers" 1
+			`A folder changes hands. Inside: a life, complete, unregistered — worth exactly what you paid for it here, and nothing anywhere else in the galaxy.`
+			choice
+				`(Buy another set.)`
+					goto buystart
+				`(Done.)`
+					accept
+			label buypass
+			`The cabinet closes. It will keep.`
+				decline
+		fail
+
+mission "Fake ID: Sell Dead Man's Papers"
+	name "Sell Dead Man's Papers — 100,000"
+	job
+	repeat
+	source
+		government "Pirate" "Salieri Family" "Freehold"
+	to offer
+		"outfit: Dead Man's Papers" >= 1
+	description `The forger buys unregistered Dead Man's Papers at 100,000 a set — the only market for them anywhere. Looted, inherited, or simply surplus: if the name inside was never registered to you, it is inventory, and this is where inventory sells.`
+	on accept
+		conversation
+			`The forger weighs a set of papers the way other men weigh scrap — by the folder, not the life. 100,000 a set for unregistered stock. What a name is worth once it is registered to a face is a different conversation, and a more expensive one.`
+			label sellstart
+			choice
+				`(Sell a set — 100,000.)`
+					goto sellcheck
+				`(Keep them.)`
+					goto sellpass
+			label sellcheck
+			branch sellgo
+				"outfit: Dead Man's Papers" >= 1
+			`Your hold is empty of stock. The offer stands whenever it is not.`
+				goto sellpass
+			label sellgo
+			action
+				outfit "Dead Man's Papers" -1
+				payment 100000
+			`The folder goes into the cabinet that does not officially exist. Somewhere in it is a life you boarded, bought, or inherited and never wore — converted, at the only window in the galaxy that converts it, into money.`
+			choice
+				`(Sell another set.)`
+					goto sellstart
+				`(Done.)`
+					accept
+			label sellpass
+			`The cabinet stays shut. Stock keeps.`
+				decline
+		fail
+
+
+mission "Fake ID: The Spouse's Tour"
+	job
+	repeat
+	source
+		government "Pirate" "Salieri Family" "Freehold" "Syndicate"
+	destination
+		government "Deep" "Free Worlds" "Neutral" "Independent"
+	to offer
+		has "fake id: dead man baggage"
+		has "fake id: dead man admiral"
+		"fake id: admiral cover" <= 2
+	passengers 1
+	description `The person whose name you wear was married, and the spouse is still alive — worse, the spouse is traveling. A liner tour of the core worlds, a famous grief, interviews in every port: the Navy owes the families of the missing a debt, and the spouse is collecting it in public, one tearful broadcast at a time. Every appearance prints the name you wear in larger type. Every question about the missing admiral is a question that ends at your face. The forger has arranged the alternative: a quiet world, a house, a pension that arrives without a name attached — if someone the spouse will believe delivers the offer in person. That someone, unavoidably, is you. Meet the liner's passenger at the port of departure and carry them somewhere the broadcasts do not reach. Do it, and the loudest voice attached to your name goes quiet: scrutiny drops, and the file's version of the marriage ends in privacy instead of print.`
+	on complete
+		payment 150000
+		"fake id: customs scrutiny" -= 2
+		"fake id: admiral cover" += "fake id: dead man admiral"
+		dialog `It is the strangest conversation of your stolen life. Across the table sits the person who knew the admiral best — the voice, the habits, the way the uniform was supposed to sit — and you pass. Not because you are convincing. Because grief wants the pension to be real, wants the house to be quiet, wants one part of this to stop hurting, and suspicion would cost all three. The spouse signs nothing. There is nothing to sign. But the tour is cancelled, the broadcasts end, and the name you wear retires from public life at last. Whatever the file says about the marriage from here on, it says it in a whisper.`
+
+
+mission "Fake ID: Hire Escorts — Republic Navy"
+	name "Hire escorts: Republic Navy"
+	job
+	repeat
+	source
+		government "Republic"
+	to offer
+		or
+			has "fake id: dead man admiral"
+			"reputation: Republic" >= 40
+	description `A standing privilege of the name and its standing: hire Republic Navy hulls as escorts. They fly with you — fighting your fights, following your jumps — until you release the contract from your mission log or they are lost. They are not yours; they are theirs, lent to a name their faction trusts. Burn the name and no faction will crew for it again.`
+	on accept
+		conversation
+			`The fleet liaison does not blink. An admiral traveling without a screen is the irregularity; this merely corrects it. The Navy details hulls to flag officers the way it issues weather reports — routinely, and with total confidence that the paperwork outranks the questions.`
+			choice
+				`(Detail the Gunboat Screen — 250,000.)`
+					goto hiregunboatscreencheck
+				`(Detail the Cruiser Screen — 500,000.)`
+					goto hirecruiserscreencheck
+				`(Detail the Flag Escort — 900,000.)`
+					goto hireflagescortcheck
+				`(Not today.)`
+					goto hirepass
+			label hiregunboatscreencheck
+			branch hiregunboatscreengo
+				"credits" >= 250000
+			`The rate is quoted once, without apology, and your account is short of it. Escorts are a privilege of standing; paying for them is a privilege of money. Today you have only the first.`
+				goto hirepass
+			label hiregunboatscreengo
+			action
+				payment -250000
+				set "fake id: hire republic gunboatscreen"
+			`It is arranged with the speed of an institution that had the orders half-written. The wing will join you in space and keep station until you release the contract. Fly well, and remember whose hulls are spending their paint on your quarrels.`
+				accept
+			label hirecruiserscreencheck
+			branch hirecruiserscreengo
+				"credits" >= 500000
+			`The rate is quoted once, without apology, and your account is short of it. Escorts are a privilege of standing; paying for them is a privilege of money. Today you have only the first.`
+				goto hirepass
+			label hirecruiserscreengo
+			action
+				payment -500000
+				set "fake id: hire republic cruiserscreen"
+			`It is arranged with the speed of an institution that had the orders half-written. The wing will join you in space and keep station until you release the contract. Fly well, and remember whose hulls are spending their paint on your quarrels.`
+				accept
+			label hireflagescortcheck
+			branch hireflagescortgo
+				"credits" >= 900000
+			`The rate is quoted once, without apology, and your account is short of it. Escorts are a privilege of standing; paying for them is a privilege of money. Today you have only the first.`
+				goto hirepass
+			label hireflagescortgo
+			action
+				payment -900000
+				set "fake id: hire republic flagescort"
+			`It is arranged with the speed of an institution that had the orders half-written. The wing will join you in space and keep station until you release the contract. Fly well, and remember whose hulls are spending their paint on your quarrels.`
+				accept
+			label hirepass
+			`The offer stands as long as the name and its standing do. Both, you reflect, are more perishable than the ships.`
+				decline
+		fail
+
+mission "Fake ID: Hire Escorts — Free Worlds Militia"
+	name "Hire escorts: Free Worlds Militia"
+	job
+	repeat
+	source
+		government "Free Worlds" "Militia"
+	to offer
+		or
+			has "fake id: dead man officer"
+			and
+				has "fake id: pristine persona"
+				"fake id: pristine persona" == 6
+			"reputation: Free Worlds" >= 40
+	description `A standing privilege of the name and its standing: hire Free Worlds Militia hulls as escorts. They fly with you — fighting your fights, following your jumps — until you release the contract from your mission log or they are lost. They are not yours; they are theirs, lent to a name their faction trusts. Burn the name and no faction will crew for it again.`
+	on accept
+		conversation
+			`The militia does not have spare ships. It has neighbors, and neighbors with standing can call them out: a commission the worlds respect, a reputation the captains trust, and the militia flies in company until you release it. The quartermaster calls it mutual defense. The captains call it the good duty.`
+			choice
+				`(Detail the Hawk Wing — 150,000.)`
+					goto hirehawkwingcheck
+				`(Detail the Falcon Wing — 350,000.)`
+					goto hirefalconwingcheck
+				`(Detail the Bastion Wing — 600,000.)`
+					goto hirebastionwingcheck
+				`(Not today.)`
+					goto hirepass
+			label hirehawkwingcheck
+			branch hirehawkwinggo
+				"credits" >= 150000
+			`The rate is quoted once, without apology, and your account is short of it. Escorts are a privilege of standing; paying for them is a privilege of money. Today you have only the first.`
+				goto hirepass
+			label hirehawkwinggo
+			action
+				payment -150000
+				set "fake id: hire freeworlds hawkwing"
+			`It is arranged with the speed of an institution that had the orders half-written. The wing will join you in space and keep station until you release the contract. Fly well, and remember whose hulls are spending their paint on your quarrels.`
+				accept
+			label hirefalconwingcheck
+			branch hirefalconwinggo
+				"credits" >= 350000
+			`The rate is quoted once, without apology, and your account is short of it. Escorts are a privilege of standing; paying for them is a privilege of money. Today you have only the first.`
+				goto hirepass
+			label hirefalconwinggo
+			action
+				payment -350000
+				set "fake id: hire freeworlds falconwing"
+			`It is arranged with the speed of an institution that had the orders half-written. The wing will join you in space and keep station until you release the contract. Fly well, and remember whose hulls are spending their paint on your quarrels.`
+				accept
+			label hirebastionwingcheck
+			branch hirebastionwinggo
+				"credits" >= 600000
+			`The rate is quoted once, without apology, and your account is short of it. Escorts are a privilege of standing; paying for them is a privilege of money. Today you have only the first.`
+				goto hirepass
+			label hirebastionwinggo
+			action
+				payment -600000
+				set "fake id: hire freeworlds bastionwing"
+			`It is arranged with the speed of an institution that had the orders half-written. The wing will join you in space and keep station until you release the contract. Fly well, and remember whose hulls are spending their paint on your quarrels.`
+				accept
+			label hirepass
+			`The offer stands as long as the name and its standing do. Both, you reflect, are more perishable than the ships.`
+				decline
+		fail
+
+mission "Fake ID: Hire Escorts — Syndicate"
+	name "Hire escorts: Syndicate"
+	job
+	repeat
+	source
+		government "Syndicate"
+	to offer
+		or
+			or
+				has "fake id: dead man aristocrat"
+			and
+				has "fake id: pristine persona"
+				"fake id: pristine persona" == 2
+			and
+				has "fake id: pristine persona"
+				"fake id: pristine persona" == 7
+			"reputation: Syndicate" >= 40
+	description `A standing privilege of the name and its standing: hire Syndicate hulls as escorts. They fly with you — fighting your fights, following your jumps — until you release the contract from your mission log or they are lost. They are not yours; they are theirs, lent to a name their faction trusts. Burn the name and no faction will crew for it again.`
+	on accept
+		conversation
+			`The Syndicate does not sell escorts. It extends them, to names whose credit the board has personally underwritten, at rates that assume the favor is remembered. The hulls are company hulls. The captains are company people. The loyalty is to the account, and the account, today, is yours.`
+			choice
+				`(Detail the Quicksilver Screen — 150,000.)`
+					goto hirequicksilverscreencheck
+				`(Detail the Splinter Escort — 400,000.)`
+					goto hiresplinterescortcheck
+				`(Detail the Syndicate Wing — 650,000.)`
+					goto hiresyndicatewingcheck
+				`(Not today.)`
+					goto hirepass
+			label hirequicksilverscreencheck
+			branch hirequicksilverscreengo
+				"credits" >= 150000
+			`The rate is quoted once, without apology, and your account is short of it. Escorts are a privilege of standing; paying for them is a privilege of money. Today you have only the first.`
+				goto hirepass
+			label hirequicksilverscreengo
+			action
+				payment -150000
+				set "fake id: hire syndicate quicksilverscreen"
+			`It is arranged with the speed of an institution that had the orders half-written. The wing will join you in space and keep station until you release the contract. Fly well, and remember whose hulls are spending their paint on your quarrels.`
+				accept
+			label hiresplinterescortcheck
+			branch hiresplinterescortgo
+				"credits" >= 400000
+			`The rate is quoted once, without apology, and your account is short of it. Escorts are a privilege of standing; paying for them is a privilege of money. Today you have only the first.`
+				goto hirepass
+			label hiresplinterescortgo
+			action
+				payment -400000
+				set "fake id: hire syndicate splinterescort"
+			`It is arranged with the speed of an institution that had the orders half-written. The wing will join you in space and keep station until you release the contract. Fly well, and remember whose hulls are spending their paint on your quarrels.`
+				accept
+			label hiresyndicatewingcheck
+			branch hiresyndicatewinggo
+				"credits" >= 650000
+			`The rate is quoted once, without apology, and your account is short of it. Escorts are a privilege of standing; paying for them is a privilege of money. Today you have only the first.`
+				goto hirepass
+			label hiresyndicatewinggo
+			action
+				payment -650000
+				set "fake id: hire syndicate syndicatewing"
+			`It is arranged with the speed of an institution that had the orders half-written. The wing will join you in space and keep station until you release the contract. Fly well, and remember whose hulls are spending their paint on your quarrels.`
+				accept
+			label hirepass
+			`The offer stands as long as the name and its standing do. Both, you reflect, are more perishable than the ships.`
+				decline
+		fail
+
+mission "Fake ID: Hire Escorts — Merchant Guilds"
+	name "Hire escorts: Merchant Guilds"
+	job
+	repeat
+	source
+		government "Merchant"
+	to offer
+		or
+			has "fake id: dead man heir"
+			"reputation: Merchant" >= 40
+	description `A standing privilege of the name and its standing: hire Merchant Guilds hulls as escorts. They fly with you — fighting your fights, following your jumps — until you release the contract from your mission log or they are lost. They are not yours; they are theirs, lent to a name their faction trusts. Burn the name and no faction will crew for it again.`
+	on accept
+		conversation
+			`Guild hulls fly in company with guild names — that is most of what the guild is for. The factor details two armed merchantmen to the heir's flag without being asked twice. Pirates read a guild screen the way weather reads a coastline: carefully, and from a distance.`
+			choice
+				`(Detail the Argosy Escort — 200,000.)`
+					goto hireargosyescortcheck
+				`(Detail the Argosy Pair — 375,000.)`
+					goto hireargosypaircheck
+				`(Not today.)`
+					goto hirepass
+			label hireargosyescortcheck
+			branch hireargosyescortgo
+				"credits" >= 200000
+			`The rate is quoted once, without apology, and your account is short of it. Escorts are a privilege of standing; paying for them is a privilege of money. Today you have only the first.`
+				goto hirepass
+			label hireargosyescortgo
+			action
+				payment -200000
+				set "fake id: hire merchant argosyescort"
+			`It is arranged with the speed of an institution that had the orders half-written. The wing will join you in space and keep station until you release the contract. Fly well, and remember whose hulls are spending their paint on your quarrels.`
+				accept
+			label hireargosypaircheck
+			branch hireargosypairgo
+				"credits" >= 375000
+			`The rate is quoted once, without apology, and your account is short of it. Escorts are a privilege of standing; paying for them is a privilege of money. Today you have only the first.`
+				goto hirepass
+			label hireargosypairgo
+			action
+				payment -375000
+				set "fake id: hire merchant argosypair"
+			`It is arranged with the speed of an institution that had the orders half-written. The wing will join you in space and keep station until you release the contract. Fly well, and remember whose hulls are spending their paint on your quarrels.`
+				accept
+			label hirepass
+			`The offer stands as long as the name and its standing do. Both, you reflect, are more perishable than the ships.`
+				decline
+		fail
+
+mission "Fake ID: Hire Escorts — the Deep"
+	name "Hire escorts: the Deep"
+	job
+	repeat
+	source
+		government "Deep"
+	to offer
+		or
+			has "fake id: dead man defector"
+			has "fake id: dead man inventor"
+			"reputation: Deep" >= 40
+	description `A standing privilege of the name and its standing: hire the Deep hulls as escorts. They fly with you — fighting your fights, following your jumps — until you release the contract from your mission log or they are lost. They are not yours; they are theirs, lent to a name their faction trusts. Burn the name and no faction will crew for it again.`
+	on accept
+		conversation
+			`The Deep does not announce its escorts. Two refitted hulls simply begin keeping station with yours beyond the last charted buoy, flying no colors anyone can read, answering hails with the Deep's customary poetry: nothing. Clearance like yours is the only introduction they have ever required.`
+			choice
+				`(Detail the Quiet Pair — 200,000.)`
+					goto hirequietpaircheck
+				`(Detail the Baseline Wing — 400,000.)`
+					goto hirebaselinewingcheck
+				`(Not today.)`
+					goto hirepass
+			label hirequietpaircheck
+			branch hirequietpairgo
+				"credits" >= 200000
+			`The rate is quoted once, without apology, and your account is short of it. Escorts are a privilege of standing; paying for them is a privilege of money. Today you have only the first.`
+				goto hirepass
+			label hirequietpairgo
+			action
+				payment -200000
+				set "fake id: hire deep quietpair"
+			`It is arranged with the speed of an institution that had the orders half-written. The wing will join you in space and keep station until you release the contract. Fly well, and remember whose hulls are spending their paint on your quarrels.`
+				accept
+			label hirebaselinewingcheck
+			branch hirebaselinewinggo
+				"credits" >= 400000
+			`The rate is quoted once, without apology, and your account is short of it. Escorts are a privilege of standing; paying for them is a privilege of money. Today you have only the first.`
+				goto hirepass
+			label hirebaselinewinggo
+			action
+				payment -400000
+				set "fake id: hire deep baselinewing"
+			`It is arranged with the speed of an institution that had the orders half-written. The wing will join you in space and keep station until you release the contract. Fly well, and remember whose hulls are spending their paint on your quarrels.`
+				accept
+			label hirepass
+			`The offer stands as long as the name and its standing do. Both, you reflect, are more perishable than the ships.`
+				decline
+		fail
+
+mission "Fake ID: Hire Escorts — the Family"
+	name "Hire escorts: the Family"
+	job
+	repeat
+	source
+		government "Pirate" "Salieri Family"
+	to offer
+		has "fake id: salieri made man"
+	description `A standing privilege of the name and its standing: hire the Family hulls as escorts. They fly with you — fighting your fights, following your jumps — until you release the contract from your mission log or they are lost. They are not yours; they are theirs, lent to a name their faction trusts. Burn the name and no faction will crew for it again.`
+	on accept
+		conversation
+			`A made man mentions he is traveling and the family hears a request. Hulls appear — not the family's best, because the family's best is deniable, but hulls with crews who understand that your safety is a reflection on people whose reflections matter to them.`
+			choice
+				`(Detail the Dagger Pair — 100,000.)`
+					goto hiredaggerpaircheck
+				`(Detail the Family Wing — 220,000.)`
+					goto hirefamilywingcheck
+				`(Not today.)`
+					goto hirepass
+			label hiredaggerpaircheck
+			branch hiredaggerpairgo
+				"credits" >= 100000
+			`The rate is quoted once, without apology, and your account is short of it. Escorts are a privilege of standing; paying for them is a privilege of money. Today you have only the first.`
+				goto hirepass
+			label hiredaggerpairgo
+			action
+				payment -100000
+				set "fake id: hire family daggerpair"
+			`It is arranged with the speed of an institution that had the orders half-written. The wing will join you in space and keep station until you release the contract. Fly well, and remember whose hulls are spending their paint on your quarrels.`
+				accept
+			label hirefamilywingcheck
+			branch hirefamilywinggo
+				"credits" >= 220000
+			`The rate is quoted once, without apology, and your account is short of it. Escorts are a privilege of standing; paying for them is a privilege of money. Today you have only the first.`
+				goto hirepass
+			label hirefamilywinggo
+			action
+				payment -220000
+				set "fake id: hire family familywing"
+			`It is arranged with the speed of an institution that had the orders half-written. The wing will join you in space and keep station until you release the contract. Fly well, and remember whose hulls are spending their paint on your quarrels.`
+				accept
+			label hirepass
+			`The offer stands as long as the name and its standing do. Both, you reflect, are more perishable than the ships.`
+				decline
+		fail
+
+
+mission "Fake ID: Hire Escorts — Pirate"
+	name "Hire escorts: Pirate"
+	job
+	repeat
+	source
+		government "Pirate"
+	to offer
+		"reputation: Pirate" >= 40
+	description `A standing privilege of the name and its standing: hire Pirate hulls as escorts. They fly with you — fighting your fights, following your jumps — until you release the contract from your mission log or they are lost. They are not yours; they are theirs, lent to a name their faction trusts. Burn the name and no faction will crew for it again.`
+	on accept
+		conversation
+			`No papers are requested. Pirate captains do not hire out to names, they hire out to weight, and yours currently has some. The rate buys hulls and guns and a very specific kind of loyalty: the kind that lasts exactly as long as the contract and not one jump longer, which everyone at the table considers the honest kind.`
+			choice
+				`(Detail the Dagger Wing — 120,000.)`
+					goto hiredaggerwingcheck
+				`(Detail the Raider Wing — 350,000.)`
+					goto hireraiderwingcheck
+				`(Detail the Pirate Wing — 600,000.)`
+					goto hirepiratewingcheck
+				`(Not today.)`
+					goto hirepass
+			label hiredaggerwingcheck
+			branch hiredaggerwinggo
+				"credits" >= 120000
+			`The rate is quoted once, without apology, and your account is short of it. Escorts are a privilege of standing; paying for them is a privilege of money. Today you have only the first.`
+				goto hirepass
+			label hiredaggerwinggo
+			action
+				payment -120000
+				set "fake id: hire pirate daggerwing"
+			`It is arranged with the speed of an institution that had the orders half-written. The wing will join you in space and keep station until you release the contract. Fly well, and remember whose hulls are spending their paint on your quarrels.`
+				accept
+			label hireraiderwingcheck
+			branch hireraiderwinggo
+				"credits" >= 350000
+			`The rate is quoted once, without apology, and your account is short of it. Escorts are a privilege of standing; paying for them is a privilege of money. Today you have only the first.`
+				goto hirepass
+			label hireraiderwinggo
+			action
+				payment -350000
+				set "fake id: hire pirate raiderwing"
+			`It is arranged with the speed of an institution that had the orders half-written. The wing will join you in space and keep station until you release the contract. Fly well, and remember whose hulls are spending their paint on your quarrels.`
+				accept
+			label hirepiratewingcheck
+			branch hirepiratewinggo
+				"credits" >= 600000
+			`The rate is quoted once, without apology, and your account is short of it. Escorts are a privilege of standing; paying for them is a privilege of money. Today you have only the first.`
+				goto hirepass
+			label hirepiratewinggo
+			action
+				payment -600000
+				set "fake id: hire pirate piratewing"
+			`It is arranged with the speed of an institution that had the orders half-written. The wing will join you in space and keep station until you release the contract. Fly well, and remember whose hulls are spending their paint on your quarrels.`
+				accept
+			label hirepass
+			`The offer stands as long as the name and its standing do. Both, you reflect, are more perishable than the ships.`
+				decline
+		fail
+
+mission "Fake ID: Escort Wing — Pirate Dagger Wing"
+	name "Escort contract: Dagger Wing"
+	to offer
+		has "fake id: hire pirate daggerwing"
+	on offer
+		clear "fake id: hire pirate daggerwing"
+	description `Your hired Pirate escort wing. The ships keep station with you until you abort this contract or they are lost.`
+	npc accompany save
+		government "Pirate"
+		personality escort
+		ship "Dagger" "Bad Company"
+		ship "Dagger" "No Questions"
+		ship "Hawk" "Easy Money"
+
+mission "Fake ID: Escort Wing — Pirate Raider Wing"
+	name "Escort contract: Raider Wing"
+	to offer
+		has "fake id: hire pirate raiderwing"
+	on offer
+		clear "fake id: hire pirate raiderwing"
+	description `Your hired Pirate escort wing. The ships keep station with you until you abort this contract or they are lost.`
+	npc accompany save
+		government "Pirate"
+		personality escort
+		ship "Falcon" "Paid in Full"
+		ship "Dagger" "Bad Company"
+		ship "Dagger" "No Questions"
+
+mission "Fake ID: Escort Wing — Pirate Pirate Wing"
+	name "Escort contract: Pirate Wing"
+	to offer
+		has "fake id: hire pirate piratewing"
+	on offer
+		clear "fake id: hire pirate piratewing"
+	description `Your hired Pirate escort wing. The ships keep station with you until you abort this contract or they are lost.`
+	npc accompany save
+		government "Pirate"
+		personality escort
+		ship "Splinter" "Black Ledger"
+		ship "Falcon" "Paid in Full"
