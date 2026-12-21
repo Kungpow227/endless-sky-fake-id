@@ -1,11 +1,52 @@
-# Fake ID 1.0.6 beta
+# Fake ID 1.0.7 beta
 
 An identity-forgery plugin for **Endless Sky 0.11.4** (also loads on 0.10.4). Buy a new name,
 inherit a dead person's life, cover a stolen military hull, work for
 Mr. Salieri, go undercover for the Navy, found a Freehold, seize
-worlds, or build a business empire on forged paper. 818 missions, two
+worlds, or build a business empire on forged paper. 878 missions, two
 alternative starts, two governments (the Freehold and the Salieri
 Family).
+
+## What's new in 1.0.7
+
+- **The Admiral:** board a Republic cruiser, carrier, or Leviathan and you may
+  loot a missing flag officer's papers — one of eight (four men, four
+  women), each boarded and killed fighting you, which is why the Navy
+  lists them missing in action, not dead. Claim the name and the Navy
+  salutes (Republic 65, Militia 55, Free Worlds -50, Pirate -50), the
+  effects wait at New India, and customs scrutiny starts pinned at the
+  cap. Rank is not paperwork: the name carries no licenses. Officers
+  who knew the face may recognize it in Republic space, and landing an
+  unlicensed, unregistered Navy hull draws a registry inquiry.
+- **Papers stack:** looting Dead Man's Papers is no longer blocked while you
+  already carry some. The Militia Officer now loots only from Militia and
+  Free Worlds hulls — a Republic officer is a different life entirely.
+- **Papers are cheap, registration is the cost:** Dead Man's Papers
+  trade at 100,000 — but only in pirate space, through the forger, and
+  the papers alone are just documents. Registering a name to you costs
+  300,000 at claim, and that fee covers burning your old identity too.
+- **Officers are locked out:** wearing an Officer or Admiral face, Salieri
+  does not recruit you and the slave market and captive brokers will not
+  deal with you. Forger services — claim and ledger — stay open.
+- **The Collector comes early for officers:** an officer life with Salieri
+  baggage draws the Collector by the third landing under the name —
+  two full landings of breathing room first (the counter increments
+  after each landing's check: 0 to 1, 1 to 2, then he fires).
+- **Licenses belong to the name:** changing identities deactivates the
+  old name's hull licenses; the forger re-issues any on your permanent
+  record under your current name for a flat fee (200,000–1,500,000).
+- **Faction mercenaries:** hire a faction's ships as temporary escorts
+  if you wear that faction's identity *or* hold reputation 40+ with
+  them — Republic Navy, Free Worlds Militia, Syndicate, Merchant
+  Guilds, and the Deep. Pirates crew for reputation only (40+); the
+  Family for made men only. Nothing is owned; wings go home when the
+  contract ends.
+- **New work:** six Navy contracts for the Admiral or a Navy license
+  holder, and forger heat work to cool a name down — Plant a Sighting,
+  Recover Their Effects, Move the Witness, Thin the File, and the
+  Admiral-only Spouse's Tour.
+- **Captives capped by the brig:** boarding takes the surrendered crew,
+  scaled by ship size, but only as many as your brig capacity holds.
 
 ## What's new in 1.0.6
 
@@ -40,7 +81,7 @@ Family).
 
 ## Install
 
-1. Extract `fake-id-v1.0.6-beta.zip` **into your Endless Sky `plugins` folder
+1. Extract `fake-id-v1.0.7-beta.zip` **into your Endless Sky `plugins` folder
    itself**. The zip already contains a `fake-id/` folder, so you
    should end up with:
 
@@ -114,7 +155,7 @@ Other identity outfits, all at pirate outfitters:
 |---|---|---|
 | Forged Identity | 1,000,000 | The standard clean slate |
 | First Papers | 250,000 | Not sold; earned via the forger's apprentice path (below) |
-| Dead Man's Papers | 400,000 | Inherit a dead person's life (below) |
+| Dead Man's Papers | 100,000 | Inherit a dead person's life (below) |
 | Immaculate Identity | 2,500,000 | Premium papers, no reputation gate. Grants +25 reputation with all seven human governments while worn — burn or abandon the name and the standing dies with it |
 | Transponder Spoof | 100,000 | Scan interference + radar jamming; cuts inspection odds |
 
@@ -150,16 +191,38 @@ each landing rolls independently (no accumulating suspicion):
 | Immaculate + Spoof | 2% |
 | Faction credentials | 10% |
 | Credentials + Spoof | 1% |
+| Dead Man's Papers | 25% |
+| Dead Man's + Spoof | 8% |
+| Dead Man Officer | 35% |
+| Officer + Spoof | 12% |
+
+A dead man's name has a real paper history — it just never owned
+*this ship* — so it draws a shorter look than a blank Forged slate,
+and an officer's known face draws a longer one. The Admiral is the
+exception: nobody asks an admiral for a license, so he faces the
+registry inquiry instead.
 
 Recognition burns the identity and drops standing with the hull's
 owners to hostile. Ways out: park the ship elsewhere and land without
-it (no hull, no roll), hold the license for that hull (permanent
-peace for that hull), or buy a one-shot clean registration.
+it (no hull, no roll), hold the license for that hull (peace for
+that hull while the name that holds it lasts), or buy a one-shot
+clean registration.
 
 **Forged licenses** (pirate job board, after your first clean slate;
 chain prerequisites apply): Navy 3,000,000; Navy Auxiliary 8,000,000
 (needs Navy); Navy Cruiser 10,000,000; Navy Carrier 15,000,000;
 Militia 2,000,000 (standalone).
+
+**Licenses belong to the name.** Changing identities — claiming a
+replacement, burning a name, or losing one — deactivates every hull
+license the old name held. The forger keeps a permanent record of
+every license you have ever acquired, though, and at Pirate,
+Salieri, or Freehold ports he will re-issue any of them under the
+name you currently wear for a flat administrative fee: Militia
+200,000; Navy 300,000; Auxiliary 800,000; Cruiser 1,000,000;
+Carrier 1,500,000 — singly, or everything on record in one visit.
+He only re-issues what the record proves you had; the drawer is not
+a shop.
 
 **Clean registrations** (one-shot, re-buyable; consumed when they
 answer an inspection): Navy 500,000; Militia 750,000; Auxiliary
@@ -186,7 +249,7 @@ problem is only ever a hull that is not yours on paper.
 
 ## Dead Man's Papers
 
-400,000 credits buys a dead person's life — and it is a gamble. One of
+100,000 credits buys a dead person's life — and it is a gamble. One of
 400 names (202 male / 198 female; pronouns follow the draw). The first time you claim papers — bought, looted, or in Dead Man Walking — the forger asks once what kind of name fits your face (a man's, a woman's, or doesn't matter) and remembers it; the identity ledger shows the preference and lets you change it for future draws, a biography,
 relationship residue, a keepsake, and reputation jitter (±10). The
 forger reads the whole dossier aloud when you claim the name — who they
@@ -213,7 +276,7 @@ in a save until a profile's pool is exhausted.
 Before the folder opens, the forger explains the gamble — reputation
 is somewhat randomized and comes with the name, friends and enemies
 alike. Walk away and the papers stay unused in your hold; resell them
-at the outfitter (100,000 back on the 400,000) if the gamble isn't
+at the outfitter for the full 100,000 back if the gamble isn't
 for you. Identity documents take no outfit space and no mass, so a
 fully kitted ship can always carry papers; the Transponder Spoof is
 hardware and still takes space.
