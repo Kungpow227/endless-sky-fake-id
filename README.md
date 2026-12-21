@@ -9,6 +9,8 @@ Family).
 
 ## What's new in 1.0.7
 
+**1.0.7.1 hotfix:** license deactivation on identity change actually works now — in 1.0.7 the cleanup never fired, so licenses stayed active under a new name (and one registration job wiped them instead). Fixed and verified end-to-end; your permanent license record is unaffected.
+
 - **The Admiral:** board a Republic cruiser, carrier, or Leviathan and you may
   loot a missing flag officer's papers — one of eight (four men, four
   women), each boarded and killed fighting you, which is why the Navy
