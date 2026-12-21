@@ -1,6 +1,6 @@
 name "Fake ID"
-about `Buy a new name, inherit a dead person's life, or disappear. Forged identities, Dead Man's Papers, hull recognition, the Salieri Family, and the consequences of wearing someone else's name. 755 missions.`
-version 1.0.6-beta
+about `Buy a new name, inherit a dead person's life, or disappear. Forged identities, Dead Man's Papers, hull recognition, the Salieri Family, and the consequences of wearing someone else's name. 878 missions.`
+version 1.0.7-beta
 authors
 	"Austin Forbes"
 tags
