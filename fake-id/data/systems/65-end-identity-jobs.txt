@@ -1888,6 +1888,16 @@ mission "Fake ID: Registration Cleanup"
 		clear "fake id: registration navy cruiser"
 		clear "fake id: registration navy carrier"
 		clear "fake id: registration militia"
+		"fake id: license record militia" = "fake id: license record militia" + "license: Militia" * ( 1 - "fake id: license record militia" )
+		clear "license: Militia"
+		"fake id: license record navy" = "fake id: license record navy" + "license: Navy" * ( 1 - "fake id: license record navy" )
+		clear "license: Navy"
+		"fake id: license record navyaux" = "fake id: license record navyaux" + "license: Navy Auxiliary" * ( 1 - "fake id: license record navyaux" )
+		clear "license: Navy Auxiliary"
+		"fake id: license record navycruiser" = "fake id: license record navycruiser" + "license: Navy Cruiser" * ( 1 - "fake id: license record navycruiser" )
+		clear "license: Navy Cruiser"
+		"fake id: license record navycarrier" = "fake id: license record navycarrier" + "license: Navy Carrier" * ( 1 - "fake id: license record navycarrier" )
+		clear "license: Navy Carrier"
 		clear "fake id: registration stale"
 	on accept
 		fail
