@@ -3,11 +3,13 @@
 An identity-forgery plugin for **Endless Sky 0.11.4** (also loads on 0.10.4). Buy a new name,
 inherit a dead person's life, cover a stolen military hull, work for
 Mr. Salieri, go undercover for the Navy, found a Freehold, seize
-worlds, or build a business empire on forged paper. 878 missions, two
+worlds, or build a business empire on forged paper. 876 missions, two
 alternative starts, two governments (the Freehold and the Salieri
 Family).
 
 ## What's new in 1.0.7
+
+**1.0.7.2 patch:** two bounty-desk services removed by design ruling — Transfer the Bounty and Prove Him Dead. Both let you erase a Dead Man's record while keeping the name, which breaks the tier design: a Dead Man's record is the point of the cheaper tier. The exits from a name's baggage are unchanged: work it off through the Salieri jobs, or burn the name. Bounty Information and Fabricate a Bounty remain.
 
 **1.0.7.1 hotfix:** license deactivation on identity change actually works now — in 1.0.7 the cleanup never fired, so licenses stayed active under a new name (and one registration job wiped them instead). Fixed and verified end-to-end; your permanent license record is unaffected.
 
@@ -334,7 +336,6 @@ two settlements and a landing; refusing costs Merchant −25 / Syndicate
   four brokered factions).
 - **Bounty manipulation:** bounty information 100,000; fabricate a
   bounty 500,000 (15% backfire: Republic −25; otherwise Pirate +10);
-  transfer a bounty 750,000; prove-him-dead fee 250,000.
 - **Wholesale identities:** buy-back at 950,000; factory wholesale at
   2,000,000 once you control the operation (below).
 - **The Identity Operation:** after 2+ broker purchases the architect
